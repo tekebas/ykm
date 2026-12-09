@@ -41,7 +41,7 @@ class RefCounter(models.Model):
             counter, _ = cls.objects.select_for_update().get_or_create(year=year)
             counter.last += 1
             counter.save(update_fields=["last"])
-        return f"BIY-{year}-{counter.last:05d}"
+        return f"YKM-{year}-{counter.last:05d}"
 
 
 class QuoteRequest(models.Model):

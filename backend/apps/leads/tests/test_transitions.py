@@ -12,7 +12,7 @@ from apps.locations.models import District
 def make_request(**kw):
     d, _ = District.objects.get_or_create(name="Kadıköy", slug="kadikoy", defaults={"is_served": True})
     defaults = dict(
-        public_ref=f"BIY-T-{QuoteRequest.objects.count() + 1}",
+        public_ref=f"YKM-T-{QuoteRequest.objects.count() + 1}",
         primary_type="kat_karsiligi",
         district=d,
         building_type="apartman",

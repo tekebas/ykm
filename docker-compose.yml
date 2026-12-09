@@ -3,13 +3,13 @@ services:
   db:
     image: postgres:17-alpine
     environment:
-      POSTGRES_DB: biy
-      POSTGRES_USER: biy
-      POSTGRES_PASSWORD: biy
+      POSTGRES_DB: ykm
+      POSTGRES_USER: ykm
+      POSTGRES_PASSWORD: ykm
     volumes: [pgdata:/var/lib/postgresql/data]
     ports: ["5432:5432"]
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U biy"]
+      test: ["CMD-SHELL", "pg_isready -U ykm"]
       interval: 5s
       retries: 10
 
@@ -22,7 +22,7 @@ services:
     command: sh -c "python manage.py migrate --noinput && python manage.py bootstrap_site --dev && gunicorn config.wsgi:application --bind 0.0.0.0:8000 --reload"
     env_file: ./backend/.env.example
     environment:
-      DATABASE_URL: postgres://biy:biy@db:5432/biy
+      DATABASE_URL: postgres://ykm:ykm@db:5432/ykm
       REDIS_URL: redis://redis:6379/0
       FRONTEND_URL: http://frontend:3000
       WAGTAILADMIN_BASE_URL: http://localhost:8000
@@ -40,7 +40,7 @@ services:
     command: python manage.py run_huey
     env_file: ./backend/.env.example
     environment:
-      DATABASE_URL: postgres://biy:biy@db:5432/biy
+      DATABASE_URL: postgres://ykm:ykm@db:5432/ykm
       REDIS_URL: redis://redis:6379/0
       FRONTEND_URL: http://frontend:3000
       FRONTEND_REVALIDATE_SECRET: dev-revalidate

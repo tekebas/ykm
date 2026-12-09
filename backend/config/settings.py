@@ -154,7 +154,7 @@ if S3_BUCKET:
     }
 
 # --- Wagtail ----------------------------------------------------------------
-WAGTAIL_SITE_NAME = "Bir İstanbul Yapı"
+WAGTAIL_SITE_NAME = "YKM"
 FRONTEND_URL = env("FRONTEND_URL", "http://localhost:3000").rstrip("/")
 WAGTAILADMIN_BASE_URL = env("WAGTAILADMIN_BASE_URL", "http://localhost:8000")
 WAGTAIL_I18N_ENABLED = False  # VARSAYIM: v1 yalnız Türkçe
@@ -189,7 +189,7 @@ LEADS_SLA_HOURS = int(env("LEADS_SLA_HOURS", "2"))
 # --- Huey (arka plan görevleri) -----------------------------------------------
 REDIS_URL = env("REDIS_URL")
 HUEY = {
-    "name": "biy",
+    "name": "ykm",
     "immediate": not REDIS_URL,  # Redis yoksa görevler senkron çalışır (yerel/test)
     "connection": {"url": REDIS_URL} if REDIS_URL else {},
     "huey_class": "huey.RedisHuey" if REDIS_URL else "huey.MemoryHuey",
@@ -198,7 +198,7 @@ HUEY = {
 
 # --- E-posta ------------------------------------------------------------------
 EMAIL_BACKEND = env("EMAIL_BACKEND", "django.core.mail.backends.console.EmailBackend")
-DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", "noreply@biristanbulyapi.com")
+DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", "noreply@example.com")
 
 # --- Güvenlik (üretim) --------------------------------------------------------
 if not DEBUG:

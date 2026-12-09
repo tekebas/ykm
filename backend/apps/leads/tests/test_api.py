@@ -52,7 +52,7 @@ class QuoteRequestApiTests(TestCase):
     def test_creates_request_with_consent_and_audit(self):
         r = self.post(payload())
         self.assertEqual(r.status_code, 201, r.content)
-        self.assertRegex(r.json()["public_ref"], r"^BIY-\d{4}-00001$")
+        self.assertRegex(r.json()["public_ref"], r"^YKM-\d{4}-00001$")
         self.assertTrue(r.json()["upload_token"])
         qr = QuoteRequest.objects.get()
         self.assertEqual(qr.phone, "+905321234567")

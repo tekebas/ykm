@@ -25,7 +25,7 @@ class Migration(migrations.Migration):
                 (
                     "legal_name",
                     models.CharField(
-                        default="Bir İstanbul Yapı",
+                        default="YKM",
                         max_length=200,
                         verbose_name="Ticari unvan",
                     ),
@@ -33,7 +33,7 @@ class Migration(migrations.Migration):
                 (
                     "brand_name",
                     models.CharField(
-                        default="Bir İstanbul Yapı",
+                        default="YKM",
                         max_length=120,
                         verbose_name="Marka adı",
                     ),

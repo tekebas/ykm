@@ -38,7 +38,7 @@ const EMPTY: Form = {
 };
 
 const STEPS = ["Talep türü", "Konum", "Yapı", "Malik durumu", "İletişim"] as const;
-const STORAGE_KEY = "biy:wizard:v1"; // yalnız sessionStorage; kişisel veri sunucuya onaysız gitmez
+const STORAGE_KEY = "ykm:wizard:v1"; // yalnız sessionStorage; kişisel veri sunucuya onaysız gitmez
 
 type State = { step: number; form: Form; idempotencyKey: string };
 type Action =
@@ -156,7 +156,7 @@ export function QuoteWizard({ districts }: { districts: District[] }) {
   // Geri tuşu: URL değişmeden adım geri (history state ile; ?step= yok → indeks kirliliği yok)
   useEffect(() => {
     const onPop = (e: PopStateEvent) => {
-      const step = (e.state as { biyStep?: number } | null)?.biyStep;
+      const step = (e.state as { ykmStep?: number } | null)?.ykmStep;
       if (typeof step === "number") dispatch({ type: "go", step });
     };
     window.addEventListener("popstate", onPop);
@@ -165,7 +165,7 @@ export function QuoteWizard({ districts }: { districts: District[] }) {
 
   function goTo(step: number) {
     dispatch({ type: "go", step });
-    window.history.pushState({ biyStep: step }, "");
+    window.history.pushState({ ykmStep: step }, "");
     requestAnimationFrame(() => headingRef.current?.focus());
   }
 

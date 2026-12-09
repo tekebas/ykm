@@ -1,4 +1,4 @@
-# Bir İstanbul Yapı — Web Platformu
+# YKM — Web Platformu
 
 Kentsel dönüşüm ve inşaat firması için kurumsal site, bölgesel rehberler ve teklif/ön analiz sihirbazı.
 

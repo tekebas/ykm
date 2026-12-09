@@ -19,5 +19,5 @@ def _on_change(sender, instance, **kwargs):
         transaction.on_commit(lambda: revalidate_frontend(path=path, tags=tags))
 
 
-page_published.connect(_on_change, dispatch_uid="biy_revalidate_published")
-page_unpublished.connect(_on_change, dispatch_uid="biy_revalidate_unpublished")
+page_published.connect(_on_change, dispatch_uid="ykm_revalidate_published")
+page_unpublished.connect(_on_change, dispatch_uid="ykm_revalidate_unpublished")

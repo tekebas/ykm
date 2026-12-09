@@ -12,13 +12,13 @@ jobs:
     services:
       postgres:
         image: postgres:17-alpine
-        env: { POSTGRES_DB: biy, POSTGRES_USER: biy, POSTGRES_PASSWORD: biy }
+        env: { POSTGRES_DB: ykm, POSTGRES_USER: ykm, POSTGRES_PASSWORD: ykm }
         ports: ["5432:5432"]
         options: >-
-          --health-cmd "pg_isready -U biy" --health-interval 5s --health-retries 10
+          --health-cmd "pg_isready -U ykm" --health-interval 5s --health-retries 10
     env:
       DJANGO_DEBUG: "1"
-      DATABASE_URL: postgres://biy:biy@localhost:5432/biy
+      DATABASE_URL: postgres://ykm:ykm@localhost:5432/ykm
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

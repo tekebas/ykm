@@ -70,8 +70,8 @@ export async function listAllPages(): Promise<IndexedPage[]> {
 export async function getSiteInfo(): Promise<SiteInfo> {
   const fallback: SiteInfo = {
     organization: {
-      legal_name: "Bir İstanbul Yapı",
-      brand_name: "Bir İstanbul Yapı",
+      legal_name: "YKM",
+      brand_name: "YKM",
       short_description: "",
       phone: "",
       whatsapp: "",
