@@ -1,0 +1,42 @@
+import Link from "next/link";
+
+import type { SiteInfo } from "@/lib/types";
+
+export function SiteFooter({ site }: { site: SiteInfo }) {
+  const o = site.organization;
+  return (
+    <footer className="mt-16 border-t border-stone-200 bg-stone-50">
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 text-sm text-stone-700 md:grid-cols-3">
+        <div>
+          <p className="font-semibold text-stone-900">{o.legal_name}</p>
+          {o.address.street_address ? (
+            <address className="mt-2 not-italic">
+              {o.address.street_address}, {o.address.district}/{o.address.city}
+            </address>
+          ) : null}
+          {o.phone ? <p className="mt-1"><a href={`tel:${o.phone}`}>{o.phone}</a></p> : null}
+          {o.email ? <p><a href={`mailto:${o.email}`}>{o.email}</a></p> : null}
+        </div>
+        {site.served_districts.length ? (
+          <div>
+            <p className="font-semibold text-stone-900">Hizmet bölgeleri</p>
+            <ul className="mt-2 grid grid-cols-2 gap-1">
+              {site.served_districts.map((d) => (
+                <li key={d.slug}>
+                  {d.guide_path ? <Link href={d.guide_path}>{d.name}</Link> : d.name}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
+        <div>
+          <p className="font-semibold text-stone-900">Yasal</p>
+          <ul className="mt-2 space-y-1">
+            <li><Link href="/kvkk/">KVKK Aydınlatma Metni</Link></li>
+            <li><Link href="/iletisim/">İletişim</Link></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+  );
+}

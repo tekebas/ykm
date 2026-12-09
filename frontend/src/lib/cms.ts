@@ -1,0 +1,114 @@
+import "server-only";
+
+import type { AnyPage, SiteInfo } from "./types";
+
+const CMS = (process.env.CMS_API_URL ?? "http://localhost:8000").replace(/\/$/, "");
+const DEFAULT_REVALIDATE = 3600; // yayın sinyali gelmese bile 1 saatte bir tazelenir
+
+type FetchOpts = { tags?: string[]; revalidate?: number };
+
+async function cmsFetch<T>(path: string, { tags = [], revalidate = DEFAULT_REVALIDATE }: FetchOpts = {}) {
+  const res = await fetch(`${CMS}${path}`, {
+    headers: { Accept: "application/json" },
+    next: { revalidate, tags: ["cms", ...tags] },
+  });
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error(`CMS ${res.status} ${path}`);
+  return (await res.json()) as T;
+}
+
+/** Wagtail `find` ucu: path → sayfa detayı (tüm api_fields dahil). */
+export async function getPageByPath(path: string): Promise<AnyPage | null> {
+  const normalized = path.endsWith("/") ? path : `${path}/`;
+  const tags = ["cms", `path:${normalized}`];
+  // `find` detay ucuna yönlendirir; Location'daki host, iç ağ adresiyle uyuşmayabilir
+  // (Docker/K8s). Bu yüzden yönlendirmeyi elle izleyip yalnız yolunu kullanırız.
+  const res = await fetch(`${CMS}/api/v2/pages/find/?html_path=${encodeURIComponent(normalized)}`, {
+    redirect: "manual",
+    next: { revalidate: DEFAULT_REVALIDATE, tags },
+  });
+  if (res.status === 404) return null;
+  const location = res.headers.get("location");
+  if (res.status >= 300 && res.status < 400 && location) {
+    const u = new URL(location, CMS);
+    return cmsFetch<AnyPage>(`${u.pathname}${u.search}`, { tags: tags.slice(1) });
+  }
+  if (!res.ok) throw new Error(`CMS ${res.status} find ${normalized}`);
+  return (await res.json()) as AnyPage;
+}
+
+type ListResponse<T> = { meta: { total_count: number }; items: T[] };
+
+export type PageListItem = {
+  id: number;
+  title: string;
+  meta: { type: string; html_url: string | null; slug: string; last_published_at?: string | null };
+  noindex?: boolean;
+  [k: string]: unknown;
+};
+
+export async function listPages(params: Record<string, string>, tags: string[] = []) {
+  const qs = new URLSearchParams({ limit: "100", ...params });
+  return cmsFetch<ListResponse<PageListItem>>(`/api/v2/pages/?${qs}`, { tags });
+}
+
+export type IndexedPage = {
+  id: number;
+  title: string;
+  type: string;
+  path: string;
+  noindex: boolean;
+  search_description: string;
+  lastmod: string | null;
+};
+
+/** Tüm yayındaki sayfalar (sitemap, llms.txt, generateStaticParams) — tek çağrı. */
+export async function listAllPages(): Promise<IndexedPage[]> {
+  return (await cmsFetch<IndexedPage[]>("/api/v1/pages/index/", { tags: ["sitemap"] })) ?? [];
+}
+
+export async function getSiteInfo(): Promise<SiteInfo> {
+  const fallback: SiteInfo = {
+    organization: {
+      legal_name: "YKM",
+      brand_name: "YKM",
+      short_description: "",
+      phone: "",
+      whatsapp: "",
+      email: "",
+      address: { street_address: "", district: "", city: "İstanbul", postal_code: "", country: "TR" },
+      geo: null,
+      founding_year: null,
+      opening_hours: "",
+      same_as: [],
+    },
+    served_districts: [],
+  };
+  try {
+    return (await cmsFetch<SiteInfo>("/api/v1/site/", { tags: ["site"], revalidate: 600 })) ?? fallback;
+  } catch {
+    return fallback; // CMS kısa süre erişilemezse site yine render edilir
+  }
+}
+
+/** Wagtail html_url (backend hostu içerir) → Next.js yolu. */
+export function toPath(htmlUrl: string | null | undefined): string | null {
+  if (!htmlUrl) return null;
+  try {
+    return new URL(htmlUrl).pathname;
+  } catch {
+    return htmlUrl.startsWith("/") ? htmlUrl : null;
+  }
+}
+
+export const pageType = (p: { meta: { type: string } }) => p.meta.type.replace(/^pages\./, "");
+
+/** Breadcrumb için atalar (kök hariç), kökten yaprağa sıralı. */
+export async function getAncestors(pageId: number) {
+  const res = await listPages({ ancestor_of: String(pageId), fields: "_,title,html_url" }, [
+    `page:${pageId}`,
+  ]).catch(() => null);
+  return (res?.items ?? [])
+    .map((p) => ({ name: p.title, path: toPath(p.meta.html_url) ?? "/" }))
+    .filter((p) => p.path !== "/");
+}
