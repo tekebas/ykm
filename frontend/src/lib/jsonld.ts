@@ -95,3 +95,38 @@ export function articleLd(opts: { headline: string; path: string; dateModified?:
     publisher: { "@id": ORG_ID },
   };
 }
+
+/** Konut projesi: ApartmentComplex (Place > Residence). Temsili projeler için ÜRETİLMEZ. */
+export function projectLd(opts: {
+  name: string;
+  description: string;
+  path: string;
+  image?: string | null;
+  district?: string | null;
+  units?: number | null;
+}): Json {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ApartmentComplex",
+    name: opts.name,
+    description: opts.description,
+    url: absoluteUrl(opts.path),
+    image: opts.image ?? undefined,
+    numberOfAccommodationUnits: opts.units ?? undefined,
+    address: opts.district
+      ? { "@type": "PostalAddress", addressLocality: opts.district, addressRegion: "İstanbul", addressCountry: "TR" }
+      : undefined,
+    containedInPlace: opts.district ? { "@type": "AdministrativeArea", name: `${opts.district}, İstanbul` } : undefined,
+  };
+}
+
+/** Liste sayfası: ItemList (yalnız gerçek, indekslenebilir öğeler). */
+export function itemListLd(name: string, items: { name: string; path: string }[]): Json | null {
+  if (!items.length) return null;
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name,
+    itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.name, url: absoluteUrl(it.path) })),
+  };
+}

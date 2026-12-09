@@ -9,6 +9,8 @@ ignore = ["S101", "S308", "DJ001", "DJ008", "DJ012"]
 
 [tool.ruff.lint.per-file-ignores]
 "**/tests/*" = ["S105", "S106"]
+# Uzun Türkçe örnek metinler; rastgelelik yalnız görsel üretimi için (kriptografik değil)
+"apps/pages/management/commands/seed_demo_content.py" = ["E501", "S311"]
 
 [tool.ruff.lint.isort]
 known-first-party = ["apps", "config"]

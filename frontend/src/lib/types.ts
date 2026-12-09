@@ -27,10 +27,13 @@ export type FlexPage = BasePage & {
   intro: string;
   body: StreamBlock[];
 };
-export type DistrictRef = { name: string; slug: string } | null;
+export type DistrictRef = { name: string; slug: string; guide_path?: string | null } | null;
+export type ProjectStatus = "ongoing" | "completed" | "planned";
 export type ProjectPage = BasePage & {
-  status: "ongoing" | "completed" | "planned";
+  status: ProjectStatus;
+  is_demo: boolean;
   district: DistrictRef;
+  neighbourhood: { name: string; slug: string } | null;
   summary: string;
   cover_image: Image;
   cover_thumb: Image;
