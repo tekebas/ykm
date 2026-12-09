@@ -5,7 +5,9 @@ python manage.py seed_demo_content --reset    # temsili projeleri ve görselleri
 
 Kurallar:
 - Gerçek firma verisi yok: projeler `is_demo=True` (sitede "Temsili" rozeti, noindex, JSON-LD yok),
-  görsellerin üzerinde "TEMSİLİ GÖRSEL" yazar, rakam bloklarında "ÖRNEK VERİ" notu bulunur.
+  görsellerin üzerinde "TEMSİLİ GÖRSEL" yazar.
+- Kurum bilgileri ykmgrup.com'dan alınır (yalnız boş alanlar doldurulur). Firma doğrulanmamış rakam
+  yayınlamadığı için ana sayfada rakam bloğu yoktur.
 - Müşteri yorumu üretilmez (uydurma yorum yayınlanmamalı).
 - DEBUG kapalıyken `--force` olmadan çalışmaz: canlı ortama yanlışlıkla örnek içerik basılmasın.
 """
@@ -22,11 +24,23 @@ from django.db import transaction
 from wagtail.images import get_image_model
 from wagtail.models import Collection
 
+from apps.core.models import OrganizationSettings
 from apps.locations.models import District
 from apps.pages.models import HomePage, ProjectIndexPage, ProjectPage
 
 DEMO_COLLECTION = "Temsili görseller"
-DEMO_NOTE = "ÖRNEK VERİ — yayından önce gerçek rakamla değiştirilecek"
+# ykmgrup.com/iletisim/ ve /hakkimizda/ sayfalarından (2026-12-09). Firma, doğrulanmamış referans,
+# proje sayısı veya faaliyet yılı yayınlamıyor: bu yüzden rakam bloğu YOK, kuruluş yılı boş.
+ORGANIZATION = {
+    "brand_name": "YKM",
+    "legal_name": "YKM",  # ticari unvan henüz yayımlanmadı (şirket kuruluşu sürüyor)
+    "short_description": "YKM Yapı; konut ve ticari yapılarda inşaat, kentsel dönüşüm, tadilat ve dekorasyon "
+    "projelerini planlama, açık iş kapsamı ve uygulama koordinasyonuyla yürütür.",
+    "phone": "+902323263535",
+    "street_address": "Gazi Mustafa Kemal Mahallesi 4130 Sokak No: 22/B, Seyrek",
+    "district": "Menemen",
+    "city": "İzmir",
+}
 
 PROJECTS = [
     {
@@ -53,7 +67,7 @@ PROJECTS = [
             ),
             (
                 "Bugün",
-                "Kaba inşaat 5. katta. Malikler aylık ilerleme raporu ve şantiye fotoğraflarını panel üzerinden takip ediyor.",
+                "Kaba inşaat 5. katta. Malikler aylık ilerleme raporu ve şantiye fotoğraflarıyla süreci takip ediyor.",
             ),
         ],
         "palette": ((196, 214, 232), (120, 113, 108)),
@@ -257,6 +271,7 @@ class Command(BaseCommand):
             if reset:
                 self._reset()
             index = ProjectIndexPage.objects.get()
+            self._organization()
             self._index(index)
             for spec in PROJECTS:
                 self._project(index, spec)
@@ -288,6 +303,18 @@ class Command(BaseCommand):
         home = HomePage.objects.get()
         home.body = []
         home.save_revision().publish()
+
+    def _organization(self):
+        """Yalnız boş alanları doldurur: editörün panelden girdiği bilgiyi ezmez."""
+        org = OrganizationSettings.load()
+        changed = False
+        for field, value in ORGANIZATION.items():
+            default = OrganizationSettings._meta.get_field(field).default
+            if getattr(org, field) in ("", None, default):
+                setattr(org, field, value)
+                changed = True
+        if changed:
+            org.save()
 
     def _index(self, index):
         if index.intro:
@@ -395,15 +422,34 @@ class Command(BaseCommand):
                 },
             ),
             (
-                "stats",
+                "services",
                 {
                     **on,
-                    "heading": "Rakamlarla YKM",
+                    "anchor": "yaklasim",
+                    "heading": "Şeffaf, planlı, takip edilebilir",
+                    "intro": "Her projede aynı üç ilkeyle çalışıyoruz.",
                     "items": [
-                        {"value": "35+", "label": "Dönüştürülen bina", "source_note": DEMO_NOTE},
-                        {"value": "620+", "label": "Teslim edilen bağımsız bölüm", "source_note": DEMO_NOTE},
-                        {"value": "8", "label": "Hizmet verilen ilçe", "source_note": DEMO_NOTE},
-                        {"value": "22 ay", "label": "Ortalama teslim süresi", "source_note": DEMO_NOTE},
+                        {
+                            "title": "Açık iletişim",
+                            "description": "İş kapsamını, takvimi ve beklentileri en baştan "
+                            "netleştirir, her aşamada malikleri bilgilendiririz.",
+                            "href": "",
+                            "link_label": "",
+                        },
+                        {
+                            "title": "Teknik yaklaşım",
+                            "description": "Yetkin ekip, uygun süreç ve ölçülebilir sonuç "
+                            "odaklı çalışırız; proje ve uygulamayı tek elden koordine ederiz.",
+                            "href": "",
+                            "link_label": "",
+                        },
+                        {
+                            "title": "Uzun vadeli iş birliği",
+                            "description": "Teslimle bitmeyen, garanti ve teslim sonrası "
+                            "desteği kapsayan sürdürülebilir bir ilişki kurarız.",
+                            "href": "",
+                            "link_label": "",
+                        },
                     ],
                 },
             ),

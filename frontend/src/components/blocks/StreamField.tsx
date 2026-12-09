@@ -214,7 +214,7 @@ export function StreamField({ blocks, hasH1 = false }: { blocks: StreamBlock[]; 
               <Section key={b.id} anchor={v.anchor}>
                 <H2>{v.heading}</H2>
                 {v.intro ? <p className="-mt-2 mb-8 max-w-3xl text-stone-700">{v.intro}</p> : null}
-                <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                <ul className={`grid gap-5 sm:grid-cols-2 ${v.items.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
                   {v.items.map((it: { title: string; description: string; href?: string; link_label?: string }) => (
                     <li key={it.title} className="flex flex-col rounded-xl border border-stone-200 p-6">
                       <span className="mb-4 block h-1 w-10 rounded bg-brand" aria-hidden="true" />

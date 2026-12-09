@@ -59,3 +59,22 @@ class DemoContentTests(TestCase):
     def test_refuses_without_debug(self):
         with self.assertRaises(CommandError):
             call_command("seed_demo_content", verbosity=0)
+
+    def test_organization_filled_from_firm_site_and_no_fake_stats(self):
+        from apps.core.models import OrganizationSettings
+
+        org = OrganizationSettings.load()
+        self.assertEqual(org.phone, "+902323263535")
+        self.assertEqual(org.as_dict()["address"]["city"], "İzmir")
+        self.assertIsNone(org.founding_year)
+        r = self.client.get("/api/v2/pages/find/", {"html_path": "/"}, follow=True)
+        self.assertNotIn("stats", [b["type"] for b in r.json()["body"]])
+
+    def test_organization_editor_values_kept(self):
+        from apps.core.models import OrganizationSettings
+
+        org = OrganizationSettings.load()
+        org.phone = "+905550000000"
+        org.save()
+        call_command("seed_demo_content", verbosity=0)
+        self.assertEqual(OrganizationSettings.load().phone, "+905550000000")
