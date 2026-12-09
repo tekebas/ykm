@@ -36,10 +36,13 @@ export function SiteFooter({ site }: { site: SiteInfo }) {
           </div>
         ) : null}
         <div>
-          <p className="font-semibold text-stone-900">Yasal</p>
+          <p className="font-semibold text-stone-900">Kurumsal</p>
           <ul className="mt-2 space-y-1">
-            <li><Link href="/kvkk/">KVKK Aydınlatma Metni</Link></li>
+            <li><Link href="/hakkimizda/">Hakkımızda</Link></li>
             <li><Link href="/iletisim/">İletişim</Link></li>
+            <li><Link href="/kvkk/">KVKK Aydınlatma Metni</Link></li>
+            <li><Link href="/gizlilik-politikasi/">Gizlilik Politikası</Link></li>
+            <li><Link href="/cerez-politikasi/">Çerez Politikası</Link></li>
           </ul>
         </div>
       </div>

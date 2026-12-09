@@ -1,17 +1,14 @@
 """Boş bir veritabanında sayfa ağacını kurar (idempotent).
 
-python manage.py bootstrap_site            # sayfa ağacı + ilçeler
-python manage.py bootstrap_site --dev      # + TASLAK hukuki metin, varsayımsal hizmet ilçeleri, ilçe rehber taslakları
+python manage.py bootstrap_site            # sayfa ağacı + ilçeler + Hakkımızda/İletişim/hukuki metinler
+python manage.py bootstrap_site --dev      # + varsayımsal hizmet ilçeleri, ilçe rehber taslakları
 """
 
 from django.core.management import call_command
 from django.core.management.base import BaseCommand
 from django.db import transaction
-from django.utils import timezone
 from wagtail.models import Page, Site
 
-from apps.leads.choices import LegalTextKind
-from apps.leads.models import LegalTextVersion
 from apps.locations.models import District
 from apps.pages.models import DistrictGuidePage, DistrictIndexPage, FlexPage, HomePage, ProjectIndexPage
 
@@ -62,7 +59,6 @@ class Command(BaseCommand):
         _child(home, ProjectIndexPage, "projeler", "Projeler")
         _child(home, FlexPage, "sss", "Sık Sorulan Sorular", schema_type="FAQPage")
         _child(home, FlexPage, "iletisim", "İletişim", schema_type="ContactPage")
-        _child(home, FlexPage, "kvkk", "KVKK Aydınlatma Metni", schema_type="WebPage")
 
         if dev:
             # Rehberler TASLAK açılır: özgün içerik yazılmadan yayınlanmamalı (ince içerik riski).
@@ -77,9 +73,7 @@ class Command(BaseCommand):
                         district=d,
                         answer_summary=f"TASLAK: {d.name} için kısa cevap yazılacak.",
                     )
-            LegalTextVersion.objects.get_or_create(
-                kind=LegalTextKind.AYDINLATMA,
-                version="0-taslak",
-                defaults={"body": "TASLAK — hukukçu onayı bekleniyor.", "published_at": timezone.now()},
-            )
+        # Hakkımızda / İletişim içeriği + hukuki metin sayfaları (KVKK, açık rıza, çerez, gizlilik).
+        # Aydınlatma metni yayınlanınca sürümü açılır; sihirbaz yayında metin olmadan talep almaz.
+        call_command("seed_core_pages", verbosity=0)
         self.stdout.write(self.style.SUCCESS("Site ağacı hazır."))

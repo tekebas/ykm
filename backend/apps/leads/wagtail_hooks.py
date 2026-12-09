@@ -111,14 +111,35 @@ class QuoteRequestViewSet(ModelViewSet):
         return NoCreatePolicy(self.model)
 
 
+class ReadOnlyPolicy(ModelPermissionPolicy):
+    """Onay verilmiş metin sürümü değiştirilemez/silinemez (KVKK ispatı). Yeni sürüm sayfadan doğar."""
+
+    def user_has_permission(self, user, action):
+        if action in {"add", "change", "delete"}:
+            return False
+        return super().user_has_permission(user, action)
+
+    def user_has_any_permission(self, user, actions):
+        return any(self.user_has_permission(user, a) for a in actions)
+
+
 class LegalTextViewSet(ModelViewSet):
+    """Salt okunur arşiv. Metni değiştirmek için: Sayfalar → KVKK Aydınlatma Metni → düzenle → yayınla."""
+
     model = LegalTextVersion
     url_prefix = "leads/legaltext"
     icon = "doc-full"
-    menu_label = "Hukuki metinler"
-    list_display = ["kind", "version", "published_at"]
+    menu_label = "Hukuki metin sürümleri"
+    list_display = ["kind", "version", "published_at", "content_hash"]
+    list_filter = ["kind"]
     form_fields = ["kind", "version", "body", "published_at"]
+    inspect_view_enabled = True
+    inspect_view_fields = ["kind", "version", "published_at", "content_hash", "source_page", "body"]
     copy_view_enabled = False
+
+    @property
+    def permission_policy(self):
+        return ReadOnlyPolicy(self.model)
 
 
 class LeadsGroup(ViewSetGroup):

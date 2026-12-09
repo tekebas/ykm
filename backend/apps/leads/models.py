@@ -1,3 +1,5 @@
+import hashlib
+import re
 import uuid
 
 from django.conf import settings
@@ -8,13 +10,27 @@ from django.utils import timezone
 from . import choices as c
 
 
+def legal_text_hash(body: str) -> str:
+    """Metnin parmak izi: boşluk farkları sürüm sayılmaz, tek harf değişikliği yeni sürümdür."""
+    normalized = re.sub(r"\s+", " ", body or "").strip()
+    return hashlib.sha256(normalized.encode("utf-8")).hexdigest()
+
+
 class LegalTextVersion(models.Model):
-    """Onay hangi metne verildiyse ona bağlanır. Yayınlanan sürüm değiştirilmez, yenisi eklenir."""
+    """Onay hangi metne verildiyse ona bağlanır. Yayınlanan sürüm değiştirilmez, yenisi eklenir.
+
+    Kaynak, paneldeki "Hukuki metin" sayfasıdır (pages.LegalPage): sayfa yayınlanınca metin
+    değiştiyse yeni sürüm otomatik oluşur (bkz. apps.leads.legal.publish_legal_text).
+    """
 
     kind = models.CharField(max_length=30, choices=c.LegalTextKind.choices)
     version = models.CharField(max_length=20)
-    body = models.TextField()
+    body = models.TextField(help_text="Ziyaretçiye gösterilen HTML, olduğu gibi")
+    content_hash = models.CharField("SHA-256", max_length=64, editable=False, db_index=True, default="")
     published_at = models.DateTimeField(null=True, blank=True)
+    source_page = models.ForeignKey(
+        "wagtailcore.Page", null=True, blank=True, on_delete=models.SET_NULL, related_name="+", editable=False
+    )
 
     class Meta:
         constraints = [models.UniqueConstraint(fields=["kind", "version"], name="uniq_legal_text_version")]
@@ -24,6 +40,10 @@ class LegalTextVersion(models.Model):
 
     def __str__(self):
         return f"{self.get_kind_display()} v{self.version}"
+
+    def save(self, *args, **kwargs):
+        self.content_hash = legal_text_hash(self.body)
+        super().save(*args, **kwargs)
 
     @classmethod
     def current(cls, kind: str):
@@ -134,6 +154,9 @@ class ConsentRecord(models.Model):
 
     request = models.ForeignKey(QuoteRequest, on_delete=models.CASCADE, related_name="consents")
     text_version = models.ForeignKey(LegalTextVersion, on_delete=models.PROTECT)
+    text_hash = models.CharField(
+        "Metin parmak izi", max_length=64, blank=True, help_text="Onay anında kullanıcıya gösterilen metnin SHA-256'sı"
+    )
     granted = models.BooleanField()
     granted_at = models.DateTimeField(default=timezone.now)
     ip_hash = models.CharField(max_length=64, blank=True)

@@ -56,6 +56,16 @@ export type DistrictGuidePage = BasePage & {
 };
 export type NeighbourhoodGuidePage = BasePage & { answer_summary: string; body: StreamBlock[] };
 
+/** Onaya bağlı hukuki metnin yayındaki sürümü (SHA-256 parmak izi sihirbazdan geri gönderilir). */
+export type LegalTextVersion = { version: string; content_hash: string; published_at: string | null; path: string | null };
+export type LegalVersions = { aydinlatma: LegalTextVersion | null; acik_riza_pazarlama: LegalTextVersion | null };
+export type LegalPage = BasePage & {
+  legal_kind: "aydinlatma" | "acik_riza_pazarlama" | "cerez" | "gizlilik";
+  intro: string;
+  body: string;
+  text_version: LegalTextVersion | null;
+};
+
 export type AnyPage =
   | HomePage
   | FlexPage
@@ -63,7 +73,8 @@ export type AnyPage =
   | ProjectIndexPage
   | DistrictIndexPage
   | DistrictGuidePage
-  | NeighbourhoodGuidePage;
+  | NeighbourhoodGuidePage
+  | LegalPage;
 
 export type SiteInfo = {
   organization: {

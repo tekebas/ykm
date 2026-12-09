@@ -20,7 +20,7 @@ from apps.leads.scanning import clamav_scan, strip_image_metadata
 from apps.leads.tasks import purge_abandoned_uploads
 from apps.locations.models import District
 
-from .test_api import TOKEN, payload
+from .test_api import NOTICE_BODY, TOKEN, payload
 
 BUCKET = "ykm-test-private"
 S3_SETTINGS = {
@@ -112,7 +112,7 @@ class AttachmentFlowTests(TestCase):
     def setUpTestData(cls):
         District.objects.create(name="Kadıköy", slug="kadikoy", is_served=True)
         LegalTextVersion.objects.create(
-            kind=LegalTextKind.AYDINLATMA, version="1", body=".", published_at=timezone.now()
+            kind=LegalTextKind.AYDINLATMA, version="1", body=NOTICE_BODY, published_at=timezone.now()
         )
 
     def setUp(self):

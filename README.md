@@ -32,7 +32,7 @@ python3.13 -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
 export DJANGO_DEBUG=1            # DATABASE_URL yoksa SQLite, REDIS_URL yoksa görevler senkron
 python manage.py migrate
-python manage.py bootstrap_site --dev   # sayfa ağacı, 39 ilçe, TASLAK hukuki metin
+python manage.py bootstrap_site --dev   # sayfa ağacı, 39 ilçe, Hakkımızda/İletişim, hukuki metinler
 python manage.py createsuperuser
 python manage.py runserver
 
@@ -68,7 +68,7 @@ Tarayıcı ──(imzalı POST, dosyanın kendisi)──► özel S3 bucket
 |---|---|
 | `apps.core` | Kurum bilgileri (Wagtail ayarı → JSON-LD, footer, llms.txt), StreamField blokları, `/api/v1/site/`, `/api/v1/pages/index/`, `bootstrap_site` |
 | `apps.locations` | `District` / `Neighbourhood` — rehberler, sihirbaz ve `areaServed` için **tek kaynak**; `seed_districts` |
-| `apps.pages` | `HomePage`, `FlexPage` (Hakkımızda/Süreç/SSS/İletişim/KVKK), `ProjectIndexPage`/`ProjectPage`, `DistrictIndexPage`/`DistrictGuidePage`/`NeighbourhoodGuidePage`, `Testimonial` |
+| `apps.pages` | `HomePage`, `FlexPage` (Hakkımızda/Süreç/SSS/İletişim), `LegalPage` (KVKK aydınlatma, ticari ileti açık rızası, çerez, gizlilik), `ProjectIndexPage`/`ProjectPage`, `DistrictIndexPage`/`DistrictGuidePage`/`NeighbourhoodGuidePage`, `Testimonial` |
 | `apps.leads` | `QuoteRequest`, `ConsentRecord`, `LegalTextVersion`, `UploadToken`, `Attachment`, `StatusEvent`, `Activity`; `services.transition()` durum makinesi; Wagtail panelinde **Talepler** menüsü |
 
 **Blok yönetimi:** Her bloğun "Yayında" anahtarı var; editör bloğu silmeden pasife alabilir, API pasif blokları göndermez. Sıralama sürükle-bırak.
@@ -107,7 +107,7 @@ cd frontend && npm run lint && npm run typecheck && npm run build
 - **Hizmet ilçeleri:** `bootstrap_site --dev` 8 ilçeyi varsayımsal olarak işaretler (Bakırköy, Bahçelievler, Kadıköy, Kartal, Küçükçekmece, Üsküdar, Maltepe, Avcılar). Gerçek liste panelde **Konumlar → İlçeler**'den güncellenir.
 - **Veri ve dosyaların yurt içinde tutulması (KVKK):** Özel bucket S3 uyumlu herhangi bir sağlayıcıya bağlanabilir; konum kararı bekleniyor. `S3_BUCKET` boşken belge yükleme 503 döner.
 - **CRM:** v1'de yok; talepler Wagtail panelinde. Entegrasyon gerekirse `notify_new_lead` görevinden webhook ile beslenir.
-- **Hukuki metinler:** Panelde **Talepler → Hukuki metinler**'den sürümlü eklenir. Yayında aydınlatma metni yokken sihirbaz talep kabul etmez (503).
+- **Hukuki metinler:** Kaynak, paneldeki **Hukuki metin** sayfalarıdır (`/kvkk/`, `/ticari-ileti-onayi/`, `/cerez-politikasi/`, `/gizlilik-politikasi/`; başlangıç metni `seed_core_pages`, `apps/pages/content/legal.py`). Aydınlatma veya açık rıza sayfası yayınlanınca metin değiştiyse yeni, değiştirilemez bir sürüm (SHA-256 parmak izli) açılır; **Talepler → Hukuki metin sürümleri** salt okunur arşivdir. Sihirbaz gösterdiği sürümün parmak izini gönderir, onay kaydı bu izi saklar; kullanıcı formdayken metin değişirse sunucu 409 döner ve form güncel sürümü onaylatır. Yayında aydınlatma metni yokken sihirbaz talep kabul etmez (503). **Metinler genel şablondur, hukukçu kontrolü yapılmadı** (panelde "Hukukçu kontrolü bekliyor"). Sihirbaza alan eklenirse `test_notice_mentions_every_field_the_wizard_collects` testi aydınlatma metnini güncellemenizi ister.
 - **Mahalle listesi:** UAVT içe aktarma komutu henüz yok.
 
 ## Sıradaki işler

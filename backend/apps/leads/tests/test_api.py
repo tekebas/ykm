@@ -4,10 +4,12 @@ from django.utils import timezone
 from rest_framework.test import APIClient
 
 from apps.leads.choices import LegalTextKind, Status
-from apps.leads.models import ConsentRecord, LegalTextVersion, QuoteRequest, StatusEvent
+from apps.leads.models import ConsentRecord, LegalTextVersion, QuoteRequest, StatusEvent, legal_text_hash
 from apps.locations.models import District, Neighbourhood
 
 TOKEN = "test-service-token"
+NOTICE_BODY = "<p>Aydınlatma metni</p>"
+MARKETING_BODY = "<p>Ticari ileti açık rızası</p>"
 
 
 def payload(**over):
@@ -25,6 +27,7 @@ def payload(**over):
         "full_name": "  Ayşe   Yılmaz ",
         "phone": "0 (532) 123 45 67",
         "kvkk_notice_ack": True,
+        "kvkk_notice_hash": legal_text_hash(NOTICE_BODY),
     }
     data.update(over)
     return data
@@ -38,7 +41,7 @@ class QuoteRequestApiTests(TestCase):
         cls.sisli = District.objects.create(name="Şişli", slug="sisli", is_served=False)
         cls.moda = Neighbourhood.objects.create(district=cls.kadikoy, name="Caferağa", slug="caferaga")
         LegalTextVersion.objects.create(
-            kind=LegalTextKind.AYDINLATMA, version="1", body="...", published_at=timezone.now()
+            kind=LegalTextKind.AYDINLATMA, version="1", body=NOTICE_BODY, published_at=timezone.now()
         )
 
     def setUp(self):
@@ -83,6 +86,60 @@ class QuoteRequestApiTests(TestCase):
         r = self.post(payload(kvkk_notice_ack=False))
         self.assertEqual(r.status_code, 400)
         self.assertIn("kvkk_notice_ack", r.json())
+
+    def test_consent_record_stores_text_hash(self):
+        self.assertEqual(self.post(payload()).status_code, 201)
+        rec = ConsentRecord.objects.get()
+        self.assertEqual(rec.text_hash, legal_text_hash(NOTICE_BODY))
+        self.assertEqual(rec.text_version.content_hash, rec.text_hash)
+
+    def test_notice_hash_required(self):
+        data = payload()
+        del data["kvkk_notice_hash"]
+        r = self.post(data)
+        self.assertEqual(r.status_code, 400)
+        self.assertIn("kvkk_notice_hash", r.json())
+
+    def test_stale_notice_returns_409_with_current_versions(self):
+        LegalTextVersion.objects.create(
+            kind=LegalTextKind.AYDINLATMA, version="2", body="<p>Yeni metin</p>", published_at=timezone.now()
+        )
+        r = self.post(payload())
+        self.assertEqual(r.status_code, 409)
+        body = r.json()
+        self.assertEqual(body["code"], "legal_text_changed")
+        self.assertEqual(body["legal"]["aydinlatma"]["version"], "2")
+        self.assertEqual(body["legal"]["aydinlatma"]["content_hash"], legal_text_hash("<p>Yeni metin</p>"))
+        self.assertFalse(QuoteRequest.objects.exists())
+
+    def test_marketing_consent_recorded_with_matching_hash(self):
+        LegalTextVersion.objects.create(
+            kind=LegalTextKind.ACIK_RIZA_PAZARLAMA, version="1", body=MARKETING_BODY, published_at=timezone.now()
+        )
+        r = self.post(payload(marketing_consent=True, marketing_text_hash=legal_text_hash(MARKETING_BODY)))
+        self.assertEqual(r.status_code, 201, r.content)
+        self.assertEqual(ConsentRecord.objects.count(), 2)
+        self.assertTrue(QuoteRequest.objects.get().marketing_consent)
+
+    def test_marketing_consent_with_stale_hash_rejected(self):
+        LegalTextVersion.objects.create(
+            kind=LegalTextKind.ACIK_RIZA_PAZARLAMA, version="1", body=MARKETING_BODY, published_at=timezone.now()
+        )
+        r = self.post(payload(marketing_consent=True, marketing_text_hash="0" * 64))
+        self.assertEqual(r.status_code, 409)
+
+    def test_marketing_consent_ignored_without_published_text(self):
+        r = self.post(payload(marketing_consent=True))
+        self.assertEqual(r.status_code, 201, r.content)
+        self.assertFalse(QuoteRequest.objects.get().marketing_consent)
+        self.assertEqual(ConsentRecord.objects.count(), 1)
+
+    def test_legal_current_endpoint_is_public(self):
+        self.c.credentials()
+        r = self.c.get("/api/v1/legal/current/")
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual(r.json()["aydinlatma"]["content_hash"], legal_text_hash(NOTICE_BODY))
+        self.assertIsNone(r.json()["acik_riza_pazarlama"])
 
     def test_unserved_district_rejected(self):
         self.assertEqual(self.post(payload(district="sisli")).status_code, 400)
