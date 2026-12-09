@@ -16,7 +16,9 @@ export async function GET() {
     "",
     `> ${o.short_description || "İstanbul'da kentsel dönüşüm ve inşaat hizmetleri."}`,
     "",
-    site.served_districts.length
+    site.serves_all_istanbul
+      ? "Hizmet bölgesi: İstanbul'un tüm ilçeleri."
+      : site.served_districts.length
       ? `Hizmet bölgeleri: ${site.served_districts.map((d) => d.name).join(", ")} (İstanbul).`
       : "",
     o.phone ? `İletişim: ${o.phone}${o.email ? `, ${o.email}` : ""}.` : "",

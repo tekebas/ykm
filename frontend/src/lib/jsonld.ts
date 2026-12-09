@@ -6,7 +6,7 @@ type Json = Record<string, unknown>;
 export const ORG_ID = `${SITE_URL}/#organization`;
 
 /** Organization + GeneralContractor (LocalBusiness alt tipi). areaServed hizmet ilçelerinden gelir. */
-export function organizationLd({ organization: o, served_districts }: SiteInfo): Json {
+export function organizationLd({ organization: o, served_districts, serves_all_istanbul }: SiteInfo): Json {
   return {
     "@context": "https://schema.org",
     "@type": ["Organization", "GeneralContractor"],
@@ -30,10 +30,10 @@ export function organizationLd({ organization: o, served_districts }: SiteInfo):
         }
       : undefined,
     geo: o.geo ? { "@type": "GeoCoordinates", latitude: o.geo.lat, longitude: o.geo.lng } : undefined,
-    areaServed: served_districts.map((d) => ({
-      "@type": "AdministrativeArea",
-      name: `${d.name}, İstanbul`,
-    })),
+    // Tüm ilçeler hizmet bölgesindeyse 39 ilçeyi saymak yerine şehri ver
+    areaServed: serves_all_istanbul
+      ? { "@type": "City", name: "İstanbul", addressCountry: "TR" }
+      : served_districts.map((d) => ({ "@type": "AdministrativeArea", name: `${d.name}, İstanbul` })),
     sameAs: o.same_as.length ? o.same_as : undefined,
   };
 }
@@ -70,7 +70,24 @@ export function faqLd(blocks: StreamBlock[]): Json | null {
   };
 }
 
-export function serviceLd(opts: { name: string; description?: string; path: string; areaName?: string }): Json {
+/** İlçe rehberinin konusu olan yer: AdministrativeArea (Place alt tipi), İstanbul'un içinde. */
+export function placeLd(opts: { district: string; path: string }): Json {
+  return {
+    "@context": "https://schema.org",
+    "@type": "AdministrativeArea",
+    "@id": `${absoluteUrl(opts.path)}#yer`,
+    name: `${opts.district}, İstanbul`,
+    containedInPlace: { "@type": "City", name: "İstanbul", addressCountry: "TR" },
+  };
+}
+
+export function serviceLd(opts: {
+  name: string;
+  description?: string;
+  path: string;
+  areaName?: string;
+  areaId?: string;
+}): Json {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -79,15 +96,28 @@ export function serviceLd(opts: { name: string; description?: string; path: stri
     description: opts.description,
     url: absoluteUrl(opts.path),
     provider: { "@id": ORG_ID },
-    areaServed: opts.areaName ? { "@type": "AdministrativeArea", name: opts.areaName } : undefined,
+    areaServed: opts.areaId
+      ? { "@id": opts.areaId }
+      : opts.areaName
+        ? { "@type": "AdministrativeArea", name: opts.areaName }
+        : undefined,
   };
 }
 
-export function articleLd(opts: { headline: string; path: string; dateModified?: string | null; datePublished?: string | null }): Json {
+export function articleLd(opts: {
+  headline: string;
+  path: string;
+  dateModified?: string | null;
+  datePublished?: string | null;
+  description?: string;
+  aboutId?: string;
+}): Json {
   return {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: opts.headline,
+    description: opts.description,
+    about: opts.aboutId ? { "@id": opts.aboutId } : undefined,
     mainEntityOfPage: absoluteUrl(opts.path),
     datePublished: opts.datePublished ?? undefined,
     dateModified: opts.dateModified ?? opts.datePublished ?? undefined,
