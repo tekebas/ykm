@@ -1,0 +1,32 @@
+{% load wagtailadmin_tags %}
+{% if attachments %}
+<table class="listing">
+  <thead><tr><th>Dosya</th><th>Tür</th><th>Boyut</th><th>Tarama</th><th></th></tr></thead>
+  <tbody>
+  {% for a in attachments %}
+    <tr>
+      <td>{{ a.original_name }}</td>
+      <td>{{ a.get_kind_display }}</td>
+      <td>{% if a.size %}{{ a.size|filesizeformat }}{% else %}—{% endif %}</td>
+      <td>
+        {% if a.scan_status == "clean" %}{% status a.get_scan_status_display classname="w-status--primary" %}
+        {% elif a.scan_status == "pending" %}{% status "Taranıyor" %}
+        {% else %}{% status a.get_scan_status_display classname="w-status--label" %}{% endif %}
+        {% if a.scan_detail %}<div class="help">{{ a.scan_detail }}</div>{% endif %}
+      </td>
+      <td>
+        {% if a.is_downloadable %}
+          <a class="button button-small button-secondary" href="{% url 'leads_attachment_download' a.pk %}" rel="noopener">İndir</a>
+        {% elif a.scan_status == "pending" %}
+          <span class="help">Tarama bitmeden açılamaz</span>
+        {% else %}
+          <span class="help">Dosya güvenlik nedeniyle silindi</span>
+        {% endif %}
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="help">Başvuru sahibi henüz belge yüklemedi.</p>
+{% endif %}

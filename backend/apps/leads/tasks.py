@@ -1,3 +1,4 @@
+import hashlib
 import logging
 from datetime import timedelta
 
@@ -63,19 +64,100 @@ def flag_possible_duplicate(request_id: str):
         qr.save(update_fields=["duplicate_of"])  # durum değişmez; satış ekibi karar verir
 
 
-@db_task(retries=3, retry_delay=60)
+@db_task(retries=5, retry_delay=120)
 def scan_attachment(attachment_id: str):
-    """Sihirli bayt kontrolü. TODO(v1.1): ClamAV (clamd) taraması + Pillow ile EXIF/GPS temizliği."""
-    from .storage import read_head_bytes
+    """Sihirli bayt → ClamAV → (görselse) EXIF/GPS temizliği → `clean`.
 
-    att = Attachment.objects.get(pk=attachment_id)
-    detected = sniff_mime(read_head_bytes(att.storage_key))
-    att.detected_mime = detected
-    if detected != att.declared_mime:
-        att.scan_status = c.ScanStatus.REJECTED
-    else:
-        att.scan_status = c.ScanStatus.PENDING  # ClamAV gelene kadar panelde indirilemez
-    att.save(update_fields=["detected_mime", "scan_status"])
+    Yalnız `clean` olan ek panelde indirilebilir. Tarayıcıya ulaşılamazsa görev yeniden denenir;
+    denemeler biterse ek `pending` kalır ve `rescan_pending_attachments` tekrar kuyruğa alır.
+    """
+    from . import scanning, storage
+
+    att = Attachment.objects.filter(pk=attachment_id, uploaded_at__isnull=False).first()
+    if att is None or att.scan_status != c.ScanStatus.PENDING:
+        return
+
+    data = storage.get_bytes(att.storage_key)
+    att.detected_mime = sniff_mime(data[:64])
+    if att.detected_mime != att.declared_mime:
+        _reject(att, c.ScanStatus.REJECTED, f"Dosya türü uyuşmuyor ({att.detected_mime})")
+        return
+
+    if not scanning.clamav_configured():
+        log.warning("ClamAV yapılandırılmamış; ek %s taranamadı, panelde kilitli kalacak", att.pk)
+        att.save(update_fields=["detected_mime"])
+        return
+    result = scanning.clamav_scan(data)  # ScannerUnavailable → Huey yeniden dener
+    if not result.clean:
+        log.warning("Zararlı ek silindi: %s (%s)", att.pk, result.signature)
+        _reject(att, c.ScanStatus.INFECTED, result.signature)
+        return
+
+    detail = ""
+    if att.detected_mime in scanning.STRIPPABLE:
+        try:
+            cleaned = scanning.strip_image_metadata(data, att.detected_mime)
+        except scanning.ImageRejected:
+            _reject(att, c.ScanStatus.REJECTED, "Görsel açılamadı")
+            return
+        storage.put_bytes(att.storage_key, cleaned, att.detected_mime)
+        data = cleaned
+        detail = "EXIF temizlendi"
+    elif att.detected_mime == "image/heic":
+        detail = "HEIC: konum bilgisi temizlenmedi"  # VARSAYIM: pillow-heif eklenene kadar
+
+    att.size = len(data)
+    att.sha256 = hashlib.sha256(data).hexdigest()
+    att.scan_status = c.ScanStatus.CLEAN
+    att.scan_detail = detail
+    att.scanned_at = timezone.now()
+    att.save(update_fields=["detected_mime", "size", "sha256", "scan_status", "scan_detail", "scanned_at"])
+
+
+def _reject(att: Attachment, status: str, detail: str):
+    """Reddedilen/zararlı dosya depoda tutulmaz (veri minimizasyonu); kayıt denetim için kalır."""
+    from . import storage
+
+    try:
+        storage.delete(att.storage_key)
+    except Exception:
+        log.exception("Ek silinemedi: %s", att.pk)
+    att.scan_status = status
+    att.scan_detail = detail[:200]
+    att.scanned_at = timezone.now()
+    att.save(update_fields=["detected_mime", "scan_status", "scan_detail", "scanned_at"])
+
+
+@db_periodic_task(crontab(minute="*/30"))
+def rescan_pending_attachments():
+    """clamd kesintisinden sonra takılı kalan ekleri yeniden kuyruğa al."""
+    from .scanning import clamav_configured
+
+    if not clamav_configured():
+        return
+    cutoff = timezone.now() - timedelta(minutes=15)
+    ids = Attachment.objects.filter(
+        scan_status=c.ScanStatus.PENDING, uploaded_at__isnull=False, uploaded_at__lt=cutoff
+    ).values_list("pk", flat=True)[:200]
+    for pk in ids:
+        scan_attachment(str(pk))
+
+
+@db_periodic_task(crontab(minute="7"))
+def purge_abandoned_uploads():
+    """İmza alınıp hiç tamamlanmayan yüklemeleri (yarım kalan dosyalar) depodan ve veritabanından sil."""
+    from . import storage
+
+    cutoff = timezone.now() - timedelta(hours=2)
+    for att in Attachment.objects.filter(uploaded_at__isnull=True, created_at__lt=cutoff)[:500]:
+        try:
+            storage.delete(att.storage_key)
+        except storage.StorageNotConfigured:
+            return
+        except Exception:
+            log.exception("Yarım ek silinemedi: %s", att.pk)
+            continue
+        att.delete()
 
 
 @db_periodic_task(crontab(minute="*/15"))

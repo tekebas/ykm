@@ -43,3 +43,10 @@ export const CHANNELS = [
   ["whatsapp", "WhatsApp"],
   ["email", "E-posta"],
 ] as const;
+export const ATTACHMENT_KINDS = [
+  ["photo", "Fotoğraf"],
+  ["tapu", "Tapu"],
+  ["risk_report", "Riskli yapı raporu"],
+  ["permit", "Ruhsat / proje"],
+  ["other", "Diğer"],
+] as const;

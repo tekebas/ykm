@@ -24,13 +24,45 @@ export function clientIpFrom(req: Request): string {
   return xff.split(",")[0]?.trim() || req.headers.get("x-real-ip") || "";
 }
 
-export async function verifyTurnstile(token: string | undefined, ip: string): Promise<boolean> {
+export const TURNSTILE_ACTION = "quote_submit";
+
+type SiteverifyResult = { success?: boolean; action?: string; hostname?: string; "error-codes"?: string[] };
+
+/**
+ * Cloudflare Turnstile sunucu doğrulaması. Belirteç tek kullanımlıktır ve 300 sn geçerlidir.
+ * Canlıda ek olarak hostname ve action eşleşmesi aranır (başka siteden/formdan alınmış belirteç geçmez).
+ * Cloudflare'e ulaşılamazsa kapalı başarısız olur (fail-closed); kullanıcı yeniden dener.
+ */
+export async function verifyTurnstile(token: string | undefined, ip: string, idempotencyKey?: string): Promise<boolean> {
   const secret = process.env.TURNSTILE_SECRET_KEY;
+  const production = process.env.SITE_ENV === "production";
   // Anahtar yoksa yalnız canlı OLMAYAN ortamda atlanır; canlıda Turnstile zorunlu
-  if (!secret) return process.env.SITE_ENV !== "production";
-  if (!token) return false;
-  const body = new URLSearchParams({ secret, response: token, remoteip: ip });
-  const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body });
-  const data = (await res.json().catch(() => ({}))) as { success?: boolean };
-  return data.success === true;
+  if (!secret) return !production;
+  if (!token || token.length > 2048) return false;
+  const body = new URLSearchParams({ secret, response: token });
+  if (ip) body.set("remoteip", ip);
+  // Ağ hatasında aynı belirteçle güvenli yeniden deneme için (Cloudflare idempotency_key, UUID biçimi)
+  if (idempotencyKey && /^[0-9a-f]{32}$/.test(idempotencyKey)) {
+    const k = idempotencyKey;
+    body.set("idempotency_key", `${k.slice(0, 8)}-${k.slice(8, 12)}-${k.slice(12, 16)}-${k.slice(16, 20)}-${k.slice(20)}`);
+  }
+  let data: SiteverifyResult;
+  try {
+    const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+      method: "POST",
+      body,
+      cache: "no-store",
+      signal: AbortSignal.timeout(5000),
+    });
+    data = (await res.json()) as SiteverifyResult;
+  } catch {
+    return false;
+  }
+  if (data.success !== true) return false;
+  if (data.action && data.action !== TURNSTILE_ACTION) return false;
+  if (production) {
+    const expected = process.env.NEXT_PUBLIC_SITE_URL ? new URL(process.env.NEXT_PUBLIC_SITE_URL).hostname : "";
+    if (expected && data.hostname !== expected) return false;
+  }
+  return true;
 }

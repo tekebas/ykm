@@ -50,10 +50,13 @@ Tarayıcı ──► Next.js (Server Components, ISR)
                │  GET  /api/v2/pages/find/?html_path=…   (Wagtail içerik, önbellekli)
                │  GET  /api/v1/site/ · /api/v1/pages/index/
                │  POST /api/quote/  ──(Turnstile + servis anahtarı)──► DRF /api/v1/quote-requests/
+               │  POST /api/quote/<ref>/attachments/presign|<id>/complete/ ──► DRF (yükleme belirteciyle)
+Tarayıcı ──(imzalı POST, dosyanın kendisi)──► özel S3 bucket
                ▼
            Django + Wagtail ──► PostgreSQL
                │  yayın sinyali ──► Huey ──► POST Next.js /api/revalidate/ (hedefli ISR yenileme)
-               └─ yeni talep ──► Huey ──► e-posta bildirimi (kişisel veri içermez)
+               ├─ yeni talep ──► Huey ──► e-posta bildirimi (kişisel veri içermez)
+               └─ ek tamamlandı ──► Huey ──► sihirli bayt → ClamAV → EXIF/GPS temizliği → "temiz"
 ```
 
 * Tarayıcı DRF'ye hiç doğrudan konuşmaz: Next.js Route Handler servis anahtarını ve Turnstile sırrını sunucuda tutar.
@@ -72,6 +75,15 @@ Tarayıcı ──► Next.js (Server Components, ISR)
 
 **Talep durum akışı:** `new → contacted → qualified → site_visit → proposal → won/lost`; `spam`/`duplicate` ayıklama; kapatmada neden zorunlu; kapalı talebi yeniden açmak `leads.reopen_quoterequest` yetkisi ister. Her geçiş `StatusEvent` yazar.
 
+## Dosya yükleme ve spam koruması
+
+* **Turnstile:** Betik yalnız sihirbazın 5. adımında yüklenir (`appearance: interaction-only`, çoğu kullanıcı kutu görmez). Sunucu `siteverify` ile doğrular; canlıda `action=quote_submit` ve alan adı eşleşmesi aranır, Cloudflare'e ulaşılamazsa istek reddedilir. Belirteç her denemeden sonra yenilenir. Honeypot alanı ve IP başına hız sınırı da devrede.
+* **Belgeler:** Talep oluşunca 24 saat geçerli, en fazla 10 dosyalık yükleme belirteci döner. Teşekkür ekranında tür seçilip (tapu, rapor, ruhsat, fotoğraf, diğer) PDF/JPG/PNG/WEBP/HEIC, en fazla 15 MB yüklenir. Dosya Next.js'ten geçmez: tarayıcı imzalı POST ile özel bucket'a yükler.
+* **Tarama:** `scan_attachment` içeriği sihirli baytlarla doğrular, ClamAV (`clamd`, `CLAMAV_HOST`) ile tarar, JPG/PNG/WEBP'yi yeniden kodlayıp EXIF/GPS'i siler. Zararlı veya türü tutmayan dosya depodan silinir. `CLAMAV_HOST` boşsa ya da clamd kapalıysa ek **bekliyor** kalır; her 30 dakikada yeniden denenir. Yarım kalan yüklemeler saatlik görevle temizlenir.
+* **Panel:** Talep düzenleme ekranında **Belgeler** bölümü. Yalnız **temiz** ek, 5 dakikalık imzalı linkle indirilir; her indirme talebin aktivitesine yazılır.
+* **Bucket CORS (zorunlu):** Özel bucket sitenin origin'inden `POST`'a izin vermeli, uç nokta tarayıcıdan erişilebilir olmalı. Örnek: `[{"AllowedOrigins":["https://ALANADI"],"AllowedMethods":["POST"],"AllowedHeaders":["*"],"MaxAgeSeconds":3600}]`
+* **Yerelde ClamAV:** `docker compose --profile files up` (ilk açılışta imzaları indirir, ~2 GB RAM).
+
 ## Frontend
 
 | Yol | Açıklama |
@@ -86,7 +98,7 @@ Tarayıcı ──► Next.js (Server Components, ISR)
 ## Testler
 
 ```bash
-cd backend && DJANGO_DEBUG=1 python manage.py test   # API, KVKK onayı, idempotency, durum geçişleri, sayfa API
+cd backend && pip install -r requirements-dev.txt && DJANGO_DEBUG=1 python manage.py test   # API, KVKK, idempotency, durum geçişleri, ek yükleme/tarama (moto + sahte clamd), sayfa API
 cd frontend && npm run lint && npm run typecheck && npm run build
 ```
 
@@ -100,8 +112,7 @@ cd frontend && npm run lint && npm run typecheck && npm run build
 
 ## Sıradaki işler
 
-1. Belge yükleme arayüzü + ClamAV taraması + EXIF temizliği (`scan_attachment` görevi şimdilik yalnız sihirli bayt kontrolü yapıyor)
-2. Turnstile widget'ı (sunucu doğrulaması hazır; `TURNSTILE_SECRET_KEY` canlıda zorunlu)
-3. Wagtail headless önizleme (`wagtail-headless-preview`)
-4. UAVT mahalle içe aktarma, SLA için iş saati takvimi
-5. Üretim altyapısı (barındırma, CDN, yedekleme) — veri konumu kararından sonra
+1. HEIC dosyalarında konum temizliği (`pillow-heif`), PDF meta verisi temizliği
+2. Wagtail headless önizleme (`wagtail-headless-preview`)
+3. UAVT mahalle içe aktarma, SLA için iş saati takvimi
+4. Üretim altyapısı (barındırma, CDN, yedekleme) — veri konumu kararından sonra

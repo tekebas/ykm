@@ -103,7 +103,10 @@ class AttachmentCompleteView(_UploadBase):
             return Response({"detail": str(e)}, status=status.HTTP_503_SERVICE_UNAVAILABLE)
         except Exception:
             raise ValidationError({"detail": "Dosya depoda bulunamadı."}) from None
-        att.size = meta.get("ContentLength")
+        size = meta.get("ContentLength") or 0
+        if size > MAX_FILE_BYTES or meta.get("ContentType", "") != att.declared_mime:
+            raise ValidationError({"detail": "Dosya beklenen türde veya boyutta değil."})
+        att.size = size
         att.uploaded_at = timezone.now()
         att.save(update_fields=["size", "uploaded_at"])
 

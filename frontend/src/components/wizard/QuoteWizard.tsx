@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { useEffect, useReducer, useRef, useState } from "react";
 
+import { AttachmentUploader } from "./AttachmentUploader";
 import * as O from "./options";
+import { Turnstile, TURNSTILE_SITE_KEY } from "./Turnstile";
 
 type District = { name: string; slug: string };
 type Form = {
@@ -39,12 +41,18 @@ const EMPTY: Form = {
 
 const STEPS = ["Talep türü", "Konum", "Yapı", "Malik durumu", "İletişim"] as const;
 const STORAGE_KEY = "ykm:wizard:v1"; // yalnız sessionStorage; kişisel veri sunucuya onaysız gitmez
+// Gönderim sonrası: talep no + 24 saatlik yükleme belirteci. Sekme yenilense de belge eklenebilsin diye
+// yalnız bu sekmenin sessionStorage'ında tutulur; sekme kapanınca silinir.
+const DONE_KEY = "ykm:wizard:done:v1";
+const UPLOAD_WINDOW_MS = 24 * 60 * 60 * 1000;
+type Done = { public_ref: string; upload_token: string | null; at: number };
 
-type State = { step: number; form: Form; idempotencyKey: string };
+type State = { step: number; form: Form; idempotencyKey: string; done?: Done | null };
 type Action =
   | { type: "set"; field: keyof Form; value: Form[keyof Form] }
   | { type: "go"; step: number }
-  | { type: "hydrate"; state: Partial<State> };
+  | { type: "hydrate"; state: Partial<State> }
+  | { type: "done"; done: Done };
 
 function reducer(s: State, a: Action): State {
   switch (a.type) {
@@ -54,6 +62,8 @@ function reducer(s: State, a: Action): State {
       return { ...s, step: Math.max(0, Math.min(STEPS.length - 1, a.step)) };
     case "hydrate":
       return { ...s, ...a.state, form: { ...s.form, ...(a.state.form ?? {}) } };
+    case "done":
+      return { ...s, done: a.done };
   }
 }
 
@@ -118,14 +128,21 @@ export function QuoteWizard({ districts }: { districts: District[] }) {
   const [nb, setNb] = useState<{ district: string; items: District[] }>({ district: "", items: [] });
   const [submitting, setSubmitting] = useState(false);
   const [serverError, setServerError] = useState("");
-  const [done, setDone] = useState<{ public_ref: string } | null>(null);
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+  const [turnstileReset, setTurnstileReset] = useState(0);
   const started = useRef(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const f = s.form;
+  const done = s.done ?? null;
   const set = <K extends keyof Form>(field: K, value: Form[K]) => dispatch({ type: "set", field, value });
 
   // Taslağı geri yükle + rehber linklerinden ön doldurma (?ilce=kadikoy&tur=kat_karsiligi)
   useEffect(() => {
+    try {
+      const d = JSON.parse(sessionStorage.getItem(DONE_KEY) ?? "null") as Done | null;
+      if (d?.public_ref && Date.now() - d.at < UPLOAD_WINDOW_MS) { dispatch({ type: "done", done: d }); return; }
+      sessionStorage.removeItem(DONE_KEY);
+    } catch {}
     let saved: Partial<State> = {};
     try { saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY) ?? "{}"); } catch {}
     const qs = new URLSearchParams(window.location.search);
@@ -137,8 +154,8 @@ export function QuoteWizard({ districts }: { districts: District[] }) {
   }, [districts]);
 
   useEffect(() => {
-    if (s.idempotencyKey && !done) sessionStorage.setItem(STORAGE_KEY, JSON.stringify(s));
-  }, [s, done]);
+    if (s.idempotencyKey && !s.done) sessionStorage.setItem(STORAGE_KEY, JSON.stringify(s));
+  }, [s]);
 
   // Mahalleler yalnız ilçe seçilince çekilir; eski ilçenin listesi türetilerek gizlenir
   const neighbourhoods = nb.district === f.district ? nb.items : [];
@@ -182,6 +199,10 @@ export function QuoteWizard({ districts }: { districts: District[] }) {
     const e = stepErrors(4, f);
     setErrors(e);
     if (Object.keys(e).length) return;
+    if (TURNSTILE_SITE_KEY && !turnstileToken) {
+      setServerError("Güvenlik doğrulaması tamamlanıyor, birkaç saniye sonra tekrar deneyin.");
+      return;
+    }
     setSubmitting(true);
     setServerError("");
     const qs = new URLSearchParams(window.location.search);
@@ -199,12 +220,13 @@ export function QuoteWizard({ districts }: { districts: District[] }) {
       referrer: document.referrer.slice(0, 300),
       entry_district: qs.get("ilce") ?? "",
       idempotencyKey: s.idempotencyKey,
-      turnstileToken: undefined as string | undefined, // TODO: Turnstile widget adım 5'te yüklenecek
+      turnstileToken: turnstileToken ?? undefined,
     };
     try {
       const res = await fetch("/api/quote/", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
       const data = await res.json();
       if (!res.ok) {
+        setTurnstileReset((n) => n + 1); // belirteç tek kullanımlık: yeni deneme için yenile
         const fieldErrors: Partial<Record<keyof Form, string>> = {};
         for (const [k, v] of Object.entries(data)) if (k in EMPTY) fieldErrors[k as keyof Form] = String(Array.isArray(v) ? v[0] : v);
         setErrors(fieldErrors);
@@ -212,9 +234,12 @@ export function QuoteWizard({ districts }: { districts: District[] }) {
         return;
       }
       sessionStorage.removeItem(STORAGE_KEY);
+      const d: Done = { public_ref: data.public_ref, upload_token: data.upload_token ?? null, at: Date.now() };
+      sessionStorage.setItem(DONE_KEY, JSON.stringify(d));
       track("generate_lead", { primary_type: f.primary_type, district: f.district });
-      setDone({ public_ref: data.public_ref });
+      dispatch({ type: "done", done: d });
     } catch {
+      setTurnstileReset((n) => n + 1);
       setServerError("Bağlantı hatası. Bilgileriniz kaybolmadı, lütfen tekrar deneyin.");
     } finally {
       setSubmitting(false);
@@ -226,7 +251,14 @@ export function QuoteWizard({ districts }: { districts: District[] }) {
       <div role="status" className="rounded-xl border border-green-200 bg-green-50 p-6">
         <h2 className="text-xl font-bold">Talebiniz alındı</h2>
         <p className="mt-2">Talep numaranız: <strong>{done.public_ref}</strong>. Ekibimiz en kısa sürede sizinle iletişime geçecek.</p>
-        <p className="mt-2 text-sm text-stone-600">Tapu, riskli yapı raporu veya fotoğraf eklemek isterseniz birazdan bu ekrandan yükleyebileceksiniz.</p>
+        <AttachmentUploader publicRef={done.public_ref} uploadToken={done.upload_token} />
+        <button
+          type="button"
+          onClick={() => { sessionStorage.removeItem(DONE_KEY); window.location.reload(); }}
+          className="mt-6 text-sm text-stone-600 underline"
+        >
+          Başka bir bina için yeni talep oluştur
+        </button>
       </div>
     );
   }
@@ -330,6 +362,7 @@ export function QuoteWizard({ districts }: { districts: District[] }) {
             <input type="checkbox" checked={f.marketing_consent} onChange={(e) => set("marketing_consent", e.target.checked)} className="mt-1 accent-brand" />
             <span>Kampanya ve bilgilendirme iletileri almak istiyorum (isteğe bağlı açık rıza).</span>
           </label>
+          <Turnstile action="quote_submit" onToken={setTurnstileToken} onError={setServerError} resetSignal={turnstileReset} />
         </div>
       )}
 
