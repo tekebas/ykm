@@ -33,6 +33,8 @@ pip install -r requirements.txt
 export DJANGO_DEBUG=1            # DATABASE_URL yoksa SQLite, REDIS_URL yoksa görevler senkron
 python manage.py migrate
 python manage.py bootstrap_site --dev   # sayfa ağacı, 39 ilçe, TASLAK hukuki metin
+python manage.py seed_demo_content      # ana sayfa + TEMSİLİ projeler (yalnız demo)
+python manage.py seed_guide_content     # süreç, SSS ve 8 ilçe rehberi (taslak; yayın için --publish)
 python manage.py createsuperuser
 python manage.py runserver
 
@@ -109,6 +111,7 @@ cd frontend && npm run lint && npm run typecheck && npm run build
 - **CRM:** v1'de yok; talepler Wagtail panelinde. Entegrasyon gerekirse `notify_new_lead` görevinden webhook ile beslenir.
 - **Hukuki metinler:** Panelde **Talepler → Hukuki metinler**'den sürümlü eklenir. Yayında aydınlatma metni yokken sihirbaz talep kabul etmez (503).
 - **Mahalle listesi:** UAVT içe aktarma komutu henüz yok.
+- **Süreç / SSS / ilçe rehberi metinleri:** `seed_guide_content` içeriği `apps/pages/content/guides.py`'dedir ve 6306 sayılı Kanun'un 7471 sayılı Kanunla (RG 9.11.2023) değişmiş hâline göre yazıldı. **Hukukçu kontrolü bekliyor:** varsayılan çalıştırma yalnız taslak revizyon kaydeder; kontrol sonrası `--publish` ile yayınlanır ve panelde "Son içerik kontrolü" tarihi girilir. İlçe notları geneldir; firmanın gerçek hizmet ilçeleri onaylanınca liste güncellenmeli.
 
 ## Sıradaki işler
 

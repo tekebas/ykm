@@ -70,7 +70,24 @@ export function faqLd(blocks: StreamBlock[]): Json | null {
   };
 }
 
-export function serviceLd(opts: { name: string; description?: string; path: string; areaName?: string }): Json {
+/** İlçe rehberinin konusu olan yer: AdministrativeArea (Place alt tipi), İstanbul'un içinde. */
+export function placeLd(opts: { district: string; path: string }): Json {
+  return {
+    "@context": "https://schema.org",
+    "@type": "AdministrativeArea",
+    "@id": `${absoluteUrl(opts.path)}#yer`,
+    name: `${opts.district}, İstanbul`,
+    containedInPlace: { "@type": "City", name: "İstanbul", addressCountry: "TR" },
+  };
+}
+
+export function serviceLd(opts: {
+  name: string;
+  description?: string;
+  path: string;
+  areaName?: string;
+  areaId?: string;
+}): Json {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -79,15 +96,28 @@ export function serviceLd(opts: { name: string; description?: string; path: stri
     description: opts.description,
     url: absoluteUrl(opts.path),
     provider: { "@id": ORG_ID },
-    areaServed: opts.areaName ? { "@type": "AdministrativeArea", name: opts.areaName } : undefined,
+    areaServed: opts.areaId
+      ? { "@id": opts.areaId }
+      : opts.areaName
+        ? { "@type": "AdministrativeArea", name: opts.areaName }
+        : undefined,
   };
 }
 
-export function articleLd(opts: { headline: string; path: string; dateModified?: string | null; datePublished?: string | null }): Json {
+export function articleLd(opts: {
+  headline: string;
+  path: string;
+  dateModified?: string | null;
+  datePublished?: string | null;
+  description?: string;
+  aboutId?: string;
+}): Json {
   return {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: opts.headline,
+    description: opts.description,
+    about: opts.aboutId ? { "@id": opts.aboutId } : undefined,
     mainEntityOfPage: absoluteUrl(opts.path),
     datePublished: opts.datePublished ?? undefined,
     dateModified: opts.dateModified ?? opts.datePublished ?? undefined,

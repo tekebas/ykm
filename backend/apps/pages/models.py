@@ -223,7 +223,10 @@ class DistrictGuidePage(BasePage):
     body = StreamField(PAGE_BLOCKS, blank=True, use_json_field=True)
     faq = StreamField([("faq", FAQBlock())], blank=True, use_json_field=True, max_num=1)
     sources = RichTextField(
-        "Kaynaklar", blank=True, features=["link", "ul"], help_text="Bakanlık, belediye, AFAD vb. resmi kaynak linkleri"
+        "Kaynaklar",
+        blank=True,
+        features=["link", "ul", "italic"],
+        help_text="Bakanlık, belediye, AFAD vb. resmi kaynak linkleri",
     )
 
     search_fields = Page.search_fields + [index.SearchField("answer_summary"), index.SearchField("body")]
