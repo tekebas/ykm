@@ -58,6 +58,8 @@ class ProjectChooserBlock(blocks.PageChooserBlock):
             "summary": getattr(p, "summary", ""),
             "status": getattr(p, "status", ""),
             "district": getattr(getattr(p, "district", None), "name", None),
+            "unit_count": getattr(p, "unit_count", None),
+            "is_demo": getattr(p, "is_demo", False),
             "thumb": image_rep(getattr(p, "cover_image", None), "fill-640x400"),
         }
 
@@ -79,6 +81,13 @@ class HeroBlock(BaseSectionBlock):
     eyebrow = blocks.CharBlock(required=False, max_length=60)
     heading = blocks.CharBlock(max_length=120, help_text="Sayfanın H1'i yalnız ilk hero'da kullanılır.")
     subheading = blocks.TextBlock(required=False, max_length=300)
+    highlights = blocks.ListBlock(
+        blocks.CharBlock(max_length=60),
+        max_num=4,
+        required=False,
+        label="Güven maddeleri",
+        help_text="CTA altında kısa maddeler, ör. 'Ücretsiz ön analiz'",
+    )
     image = ImageChooserBlock(required=False)
     ctas = blocks.ListBlock(CTAButtonBlock(), max_num=2, required=False)
     show_3d_scene = blocks.BooleanBlock(
@@ -193,6 +202,25 @@ class DocumentListBlock(BaseSectionBlock):
         label = "Doküman listesi"
 
 
+class ServiceItemBlock(blocks.StructBlock):
+    title = blocks.CharBlock(max_length=80)
+    description = blocks.TextBlock(max_length=300)
+    href = blocks.CharBlock(required=False, max_length=300, help_text="İsteğe bağlı: /teklif-al/?talep=kat_karsiligi")
+    link_label = blocks.CharBlock(required=False, max_length=40, default="Detaylı bilgi")
+
+
+class ServicesBlock(BaseSectionBlock):
+    """Hizmet kartları (kat karşılığı, anahtar teslim, riskli yapı tespiti, destek danışmanlığı)."""
+
+    heading = blocks.CharBlock(max_length=120)
+    intro = blocks.TextBlock(required=False, max_length=400)
+    items = blocks.ListBlock(ServiceItemBlock(), min_num=1, max_num=6)
+
+    class Meta:
+        icon = "list-ul"
+        label = "Hizmetler"
+
+
 class TestimonialBlock(BaseSectionBlock):
     testimonial = SnippetChooserBlock("pages.Testimonial")
 
@@ -205,6 +233,7 @@ PAGE_BLOCKS = [
     ("hero", HeroBlock()),
     ("rich_text", RichTextSectionBlock()),
     ("stats", StatsBlock()),
+    ("services", ServicesBlock()),
     ("process_steps", ProcessStepsBlock()),
     ("faq", FAQBlock()),
     ("gallery", GalleryBlock()),

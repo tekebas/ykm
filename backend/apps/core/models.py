@@ -20,6 +20,7 @@ class OrganizationSettings(BaseGenericSetting):
     email = models.EmailField("E-posta", blank=True)
     street_address = models.CharField("Adres", max_length=255, blank=True)
     district = models.CharField("İlçe", max_length=80, blank=True)
+    city = models.CharField("İl", max_length=80, default="İstanbul")
     postal_code = models.CharField("Posta kodu", max_length=10, blank=True)
     latitude = models.DecimalField(max_digits=9, decimal_places=6, null=True, blank=True)
     longitude = models.DecimalField(max_digits=9, decimal_places=6, null=True, blank=True)
@@ -50,6 +51,7 @@ class OrganizationSettings(BaseGenericSetting):
             [
                 FieldPanel("street_address"),
                 FieldPanel("district"),
+                FieldPanel("city"),
                 FieldPanel("postal_code"),
                 FieldPanel("latitude"),
                 FieldPanel("longitude"),
@@ -74,7 +76,7 @@ class OrganizationSettings(BaseGenericSetting):
             "address": {
                 "street_address": self.street_address,
                 "district": self.district,
-                "city": "İstanbul",
+                "city": self.city,
                 "postal_code": self.postal_code,
                 "country": "TR",
             },

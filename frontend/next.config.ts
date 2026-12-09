@@ -15,6 +15,9 @@ const config: NextConfig = {
   trailingSlash: true, // Wagtail url_path ile birebir: /kentsel-donusum/istanbul/kadikoy/
   images: {
     formats: ["image/avif", "image/webp"],
+    // Next 16, özel IP'ye çözülen görsel kaynaklarını (SSRF koruması) reddeder. Yerel geliştirmede
+    // CMS localhost'ta olduğu için açıkça izin verilir; canlıda medya genel bir CDN/S3 hostundan gelir.
+    dangerouslyAllowLocalIP: process.env.NEXT_IMAGE_ALLOW_LOCAL_IP === "1",
     remotePatterns: [
       { protocol: "http", hostname: "localhost", port: "8000", pathname: "/media/**" },
       ...(cmsMedia

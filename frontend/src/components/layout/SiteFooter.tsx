@@ -2,6 +2,12 @@ import Link from "next/link";
 
 import type { SiteInfo } from "@/lib/types";
 
+/** +902323263535 → 0232 326 35 35 (TR sabit/mobil); diğerleri olduğu gibi. */
+export function displayPhone(e164: string) {
+  const m = e164.replace(/\s/g, "").match(/^\+90(\d{3})(\d{3})(\d{2})(\d{2})$/);
+  return m ? `0${m[1]} ${m[2]} ${m[3]} ${m[4]}` : e164;
+}
+
 export function SiteFooter({ site }: { site: SiteInfo }) {
   const o = site.organization;
   return (
@@ -14,7 +20,7 @@ export function SiteFooter({ site }: { site: SiteInfo }) {
               {o.address.street_address}, {o.address.district}/{o.address.city}
             </address>
           ) : null}
-          {o.phone ? <p className="mt-1"><a href={`tel:${o.phone}`}>{o.phone}</a></p> : null}
+          {o.phone ? <p className="mt-1"><a href={`tel:${o.phone}`}>{displayPhone(o.phone)}</a></p> : null}
           {o.email ? <p><a href={`mailto:${o.email}`}>{o.email}</a></p> : null}
         </div>
         {site.served_districts.length ? (

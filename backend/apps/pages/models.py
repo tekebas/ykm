@@ -9,7 +9,13 @@ from wagtail.snippets.models import register_snippet
 
 from apps.core.blocks import PAGE_BLOCKS, FAQBlock, GalleryBlock
 
-from .serializers import ActiveStreamField, DistrictRefField, ImageRenditionField, RichTextAPIField
+from .serializers import (
+    ActiveStreamField,
+    DistrictRefField,
+    ImageRenditionField,
+    NeighbourhoodRefField,
+    RichTextAPIField,
+)
 
 
 # --- Ortak SEO alanları -----------------------------------------------------------
@@ -131,6 +137,11 @@ class ProjectPage(BasePage):
     )
     gallery = StreamField([("gallery", GalleryBlock())], blank=True, use_json_field=True, max_num=1)
     body = StreamField(PAGE_BLOCKS, blank=True, use_json_field=True)
+    is_demo = models.BooleanField(
+        "Temsili/örnek içerik",
+        default=False,
+        help_text="Gerçek proje değil. Sitede 'Temsili' rozetiyle görünür, indekslenmez ve JSON-LD üretmez.",
+    )
 
     search_fields = Page.search_fields + [index.SearchField("summary"), index.FilterField("status")]
     content_panels = Page.content_panels + [
@@ -151,10 +162,13 @@ class ProjectPage(BasePage):
         FieldPanel("cover_image"),
         FieldPanel("gallery"),
         FieldPanel("body"),
+        FieldPanel("is_demo"),
     ]
     api_fields = [
         APIField("status"),
+        APIField("is_demo"),
         APIField("district", serializer=DistrictRefField()),
+        APIField("neighbourhood", serializer=NeighbourhoodRefField()),
         APIField("summary"),
         APIField("cover_image", serializer=ImageRenditionField("fill-1600x900")),
         APIField("cover_thumb", serializer=ImageRenditionField("fill-640x400", source="cover_image")),
@@ -167,6 +181,11 @@ class ProjectPage(BasePage):
         APIField("body", serializer=ActiveStreamField()),
     ] + SeoMixin.seo_api_fields
     parent_page_types = ["pages.ProjectIndexPage"]
+
+    def save(self, *args, **kwargs):
+        if self.is_demo:
+            self.noindex = True  # temsili içerik asla indekslenmez (sitemap/llms.txt dışı)
+        super().save(*args, **kwargs)
 
     def clean(self):
         super().clean()

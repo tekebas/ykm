@@ -1,0 +1,595 @@
+"""Ana sayfa ve proje vitrinini TEMSİLİ içerikle doldurur (yalnız geliştirme/demo).
+
+python manage.py seed_demo_content            # idempotent: eksik olanı ekler
+python manage.py seed_demo_content --reset    # temsili projeleri ve görselleri silip yeniden kurar
+
+Kurallar:
+- Gerçek firma verisi yok: projeler `is_demo=True` (sitede "Temsili" rozeti, noindex, JSON-LD yok),
+  görsellerin üzerinde "TEMSİLİ GÖRSEL" yazar.
+- Kurum bilgileri ykmgrup.com'dan alınır (yalnız boş alanlar doldurulur). Firma doğrulanmamış rakam
+  yayınlamadığı için ana sayfada rakam bloğu yoktur.
+- Müşteri yorumu üretilmez (uydurma yorum yayınlanmamalı).
+- DEBUG kapalıyken `--force` olmadan çalışmaz: canlı ortama yanlışlıkla örnek içerik basılmasın.
+"""
+
+import io
+import random
+from datetime import date
+
+from django.conf import settings
+from django.core.files.images import ImageFile
+from django.core.management import call_command
+from django.core.management.base import BaseCommand, CommandError
+from django.db import transaction
+from wagtail.images import get_image_model
+from wagtail.models import Collection
+
+from apps.core.models import OrganizationSettings
+from apps.locations.models import District
+from apps.pages.models import HomePage, ProjectIndexPage, ProjectPage
+
+DEMO_COLLECTION = "Temsili görseller"
+# ykmgrup.com/iletisim/ ve /hakkimizda/ sayfalarından (2026-12-09). Firma, doğrulanmamış referans,
+# proje sayısı veya faaliyet yılı yayınlamıyor: bu yüzden rakam bloğu YOK, kuruluş yılı boş.
+ORGANIZATION = {
+    "brand_name": "YKM",
+    "legal_name": "YKM",  # ticari unvan henüz yayımlanmadı (şirket kuruluşu sürüyor)
+    "short_description": "YKM Yapı; konut ve ticari yapılarda inşaat, kentsel dönüşüm, tadilat ve dekorasyon "
+    "projelerini planlama, açık iş kapsamı ve uygulama koordinasyonuyla yürütür.",
+    "phone": "+902323263535",
+    "street_address": "Gazi Mustafa Kemal Mahallesi 4130 Sokak No: 22/B, Seyrek",
+    "district": "Menemen",
+    "city": "İzmir",
+}
+
+PROJECTS = [
+    {
+        "slug": "kadikoy-cinar-apartmani",
+        "title": "Kadıköy Çınar Apartmanı",
+        "district": "Kadıköy",
+        "status": "ongoing",
+        "delivery_type": "kat_karsiligi",
+        "unit_count": 24,
+        "floor_count": 8,
+        "started_on": date(2025, 9, 15),
+        "summary": "1978 yapımı, riskli yapı tespiti almış 18 daireli apartman; kat karşılığı modelle "
+        "24 bağımsız bölümlü, otoparklı ve deprem yönetmeliğine uygun yeni binaya dönüşüyor.",
+        "story": [
+            (
+                "Başlangıç noktası",
+                "Bina 1978 yılında, o dönemin yönetmeliğine göre inşa edilmişti. Lisanslı kuruluşun "
+                "yaptığı riskli yapı tespiti sonrası malikler kat karşılığı dönüşüm için bir araya geldi.",
+            ),
+            (
+                "Uzlaşma süreci",
+                "Üç malik toplantısında daire paylaşımı, kira yardımı başvuruları ve teslim takvimi "
+                "konuşuldu. Sözleşme noterde, kanunda öngörülen çoğunlukla imzalandı.",
+            ),
+            (
+                "Bugün",
+                "Kaba inşaat 5. katta. Malikler aylık ilerleme raporu ve şantiye fotoğraflarıyla süreci takip ediyor.",
+            ),
+        ],
+        "palette": ((196, 214, 232), (120, 113, 108)),
+    },
+    {
+        "slug": "uskudar-lale-konutlari",
+        "title": "Üsküdar Lale Konutları",
+        "district": "Üsküdar",
+        "status": "ongoing",
+        "delivery_type": "anahtar_teslim",
+        "unit_count": 16,
+        "floor_count": 6,
+        "started_on": date(2026, 2, 1),
+        "summary": "Maliklerin finansmanı kendilerinin sağladığı anahtar teslim dönüşüm: 12 daireli eski "
+        "yapının yerine ısı yalıtımlı, asansörlü 16 bağımsız bölüm.",
+        "story": [
+            (
+                "Neden anahtar teslim?",
+                "Malikler arsa payından ödün vermeden, maliyeti ortak üstlenerek yeni bina "
+                "istedi. Sabit fiyatlı sözleşme ve hakediş takvimiyle bütçe sürprizleri önlendi.",
+            ),
+            (
+                "Tasarım",
+                "Mevcut parsel sınırları korunarak daire planları genişletildi; sığınak ve otopark imar "
+                "planına uygun şekilde bodrum katta çözüldü.",
+            ),
+            ("Bugün", "Temel ve bodrum perdeleri tamamlandı, kat betonlarına geçildi."),
+        ],
+        "palette": ((214, 222, 230), (87, 83, 78)),
+    },
+    {
+        "slug": "kartal-yildiz-sitesi",
+        "title": "Kartal Yıldız Sitesi",
+        "district": "Kartal",
+        "status": "planned",
+        "delivery_type": "kat_karsiligi",
+        "unit_count": 72,
+        "floor_count": 10,
+        "summary": "Üç bloklu, 54 daireli sitenin ada bazında dönüşümü. Malik uzlaşması tamamlandı, "
+        "proje ve ruhsat aşamasında.",
+        "story": [
+            (
+                "Ada bazında dönüşüm",
+                "Üç ayrı parsel birleştirilerek ortak yeşil alan ve tek otopark girişi "
+                "planlandı. Bu yaklaşım bina başına maliyeti düşürüp yaşam alanını büyütüyor.",
+            ),
+            (
+                "Sıradaki adım",
+                "Mimari proje belediyeye sunuldu; ruhsat sonrası tahliye takvimi maliklerle paylaşılacak.",
+            ),
+        ],
+        "palette": ((226, 232, 240), (68, 64, 60)),
+    },
+    {
+        "slug": "bakirkoy-akasya-apartmani",
+        "title": "Bakırköy Akasya Apartmanı",
+        "district": "Bakırköy",
+        "status": "completed",
+        "delivery_type": "kat_karsiligi",
+        "unit_count": 20,
+        "floor_count": 7,
+        "started_on": date(2023, 4, 10),
+        "delivered_on": date(2025, 2, 20),
+        "summary": "16 daireli 1974 yapımı bina, kat karşılığı modelle 22 ayda yenilendi. Malikler "
+        "daha geniş dairelerine iskân alınmış olarak taşındı.",
+        "story": [
+            (
+                "Süreç",
+                "Riskli yapı tespitinden anahtar teslimine 22 ay sürdü. Kira yardımı başvuruları "
+                "malikler adına hazırlandı ve takip edildi.",
+            ),
+            (
+                "Teslim",
+                "Bağımsız bölümler iskân belgesiyle teslim edildi; tapular yeni kat irtifakına göre düzenlendi.",
+            ),
+        ],
+        "palette": ((191, 219, 254), (120, 113, 108)),
+    },
+    {
+        "slug": "maltepe-deniz-apartmani",
+        "title": "Maltepe Deniz Apartmanı",
+        "district": "Maltepe",
+        "status": "completed",
+        "delivery_type": "anahtar_teslim",
+        "unit_count": 12,
+        "floor_count": 5,
+        "started_on": date(2023, 10, 2),
+        "delivered_on": date(2025, 6, 30),
+        "summary": "Küçük ölçekli, anahtar teslim dönüşüm: 10 daireli yapı yerine enerji verimliliği "
+        "yüksek, 12 bağımsız bölümlü yeni bina.",
+        "story": [
+            (
+                "Hedef",
+                "Malikler kat sayısını artırmak yerine enerji sınıfı yüksek, bakım maliyeti düşük bir bina istedi.",
+            ),
+            ("Sonuç", "Isı pompası altyapısı, mantolama ve ortak alan aydınlatmasıyla aidat giderleri düşürüldü."),
+        ],
+        "palette": ((186, 230, 253), (87, 83, 78)),
+    },
+    {
+        "slug": "kucukcekmece-gol-evleri",
+        "title": "Küçükçekmece Göl Evleri",
+        "district": "Küçükçekmece",
+        "status": "completed",
+        "delivery_type": "kat_karsiligi",
+        "unit_count": 32,
+        "floor_count": 8,
+        "started_on": date(2022, 11, 1),
+        "delivered_on": date(2024, 12, 15),
+        "summary": "İki komşu apartmanın birlikte dönüşümü: 24 daire yerine ortak otoparklı, 32 bağımsız "
+        "bölümlü tek blok.",
+        "story": [
+            (
+                "İki bina, tek proje",
+                "Komşu iki apartmanın malikleri parselleri birleştirmeye karar verdi; "
+                "böylece otopark ve sığınak tek bodrumda çözüldü.",
+            ),
+            ("Teslim", "Proje takvimden 1 ay önce, iskân belgesiyle teslim edildi."),
+        ],
+        "palette": ((203, 213, 225), (68, 64, 60)),
+    },
+]
+
+FONT_CANDIDATES = [
+    "DejaVuSans-Bold.ttf",
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+    "/usr/share/fonts/dejavu/DejaVuSans-Bold.ttf",
+    "/Library/Fonts/Arial.ttf",
+    "C:/Windows/Fonts/arialbd.ttf",
+]
+
+FEATURED = ["kadikoy-cinar-apartmani", "bakirkoy-akasya-apartmani", "uskudar-lale-konutlari"]
+
+
+def placeholder_jpeg(seed: str, sky, building, size=(1600, 900)) -> bytes:
+    """Gökyüzü + bina silüetleri; köşede 'TEMSİLİ GÖRSEL' etiketi. Pillow (Wagtail bağımlılığı) yeterli."""
+    from PIL import Image, ImageDraw, ImageFont
+
+    rnd = random.Random(seed)
+    w, h = size
+    img = Image.new("RGB", size, sky)
+    d = ImageDraw.Draw(img)
+    ground = int(h * 0.82)
+    for y in range(ground):  # dikey degrade
+        t = y / ground
+        d.line([(0, y), (w, y)], fill=tuple(int(c * (1 - 0.25 * t) + 255 * 0.25 * t) for c in sky))
+    d.rectangle([0, ground, w, h], fill=(214, 211, 209))
+    x = -40
+    while x < w:
+        bw = rnd.randint(140, 260)
+        bh = rnd.randint(int(h * 0.25), int(h * 0.62))
+        hero = rnd.random() < 0.18
+        shade = rnd.randint(-18, 18)
+        color = (194, 65, 12) if hero else tuple(max(0, min(255, c + shade)) for c in building)
+        d.rectangle([x, ground - bh, x + bw, ground], fill=color)
+        for wy in range(ground - bh + 24, ground - 30, 46):  # pencereler
+            for wx in range(x + 18, x + bw - 30, 40):
+                d.rectangle([wx, wy, wx + 20, wy + 26], fill=(245, 245, 244) if rnd.random() > 0.3 else (168, 162, 158))
+        x += bw + rnd.randint(8, 30)
+    label, font = "TEMSİLİ GÖRSEL", None
+    for path in FONT_CANDIDATES:  # Türkçe glif içeren bir sistem fontu
+        try:
+            font = ImageFont.truetype(path, 40)
+            break
+        except OSError:
+            continue
+    if font is None:  # gömülü font İ/Ö içermiyor: ASCII'ye düş
+        label = "TEMSILI GORSEL"
+        try:
+            font = ImageFont.load_default(size=40)
+        except TypeError:  # Pillow < 10.1
+            font = ImageFont.load_default()
+    bbox = d.textbbox((0, 0), label, font=font)
+    pad = 18
+    tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
+    m = (w - tw) // 2 - pad  # yatayda ortalı: 16:10 / 4:3 merkez kırpmalarında kesilmez
+    d.rectangle([m, h - 32 - th - 2 * pad, m + tw + 2 * pad, h - 32], fill=(28, 25, 23))
+    d.text((m + pad, h - 32 - pad - th - bbox[1]), label, font=font, fill=(255, 255, 255))
+    buf = io.BytesIO()
+    img.save(buf, "JPEG", quality=82, optimize=True)
+    return buf.getvalue()
+
+
+def rt(paragraphs):
+    return "".join(f"<h3>{t}</h3><p>{p}</p>" for t, p in paragraphs)
+
+
+class Command(BaseCommand):
+    help = "Ana sayfa + proje vitrini için TEMSİLİ içerik (yalnız geliştirme/demo)."
+
+    def add_arguments(self, parser):
+        parser.add_argument("--reset", action="store_true", help="Temsili projeleri ve görselleri silip yeniden kur")
+        parser.add_argument("--force", action="store_true", help="DEBUG kapalıyken de çalıştır (staging demo)")
+
+    def handle(self, *args, reset=False, force=False, **opts):
+        if not settings.DEBUG and not force:
+            raise CommandError("DEBUG kapalı: canlıya örnek içerik basmamak için --force gerekli.")
+        if not HomePage.objects.exists():
+            call_command("bootstrap_site", "--dev", verbosity=0)
+        with transaction.atomic():
+            if reset:
+                self._reset()
+            index = ProjectIndexPage.objects.get()
+            self._organization()
+            self._index(index)
+            for spec in PROJECTS:
+                self._project(index, spec)
+            self._home()
+        self.stdout.write(self.style.SUCCESS(f"Temsili içerik hazır: {len(PROJECTS)} proje + ana sayfa."))
+
+    # --- yardımcılar -------------------------------------------------------------
+    def _collection(self):
+        root = Collection.get_first_root_node()
+        found = root.get_children().filter(name=DEMO_COLLECTION).first()
+        return found or root.add_child(name=DEMO_COLLECTION)
+
+    def _image(self, key, title, palette):
+        Image = get_image_model()
+        full_title = f"{title} (temsili görsel)"
+        existing = Image.objects.filter(title=full_title, collection__name=DEMO_COLLECTION).first()
+        if existing:
+            return existing
+        data = placeholder_jpeg(key, *palette)
+        img = Image(title=full_title, collection=self._collection())
+        img.file = ImageFile(io.BytesIO(data), name=f"temsili-{key}.jpg")
+        img.save()
+        return img
+
+    def _reset(self):
+        for p in ProjectPage.objects.filter(is_demo=True):
+            p.delete()
+        get_image_model().objects.filter(collection__name=DEMO_COLLECTION).delete()
+        home = HomePage.objects.get()
+        home.body = []
+        home.save_revision().publish()
+
+    def _organization(self):
+        """Yalnız boş alanları doldurur: editörün panelden girdiği bilgiyi ezmez."""
+        org = OrganizationSettings.load()
+        changed = False
+        for field, value in ORGANIZATION.items():
+            default = OrganizationSettings._meta.get_field(field).default
+            if getattr(org, field) in ("", None, default):
+                setattr(org, field, value)
+                changed = True
+        if changed:
+            org.save()
+
+    def _index(self, index):
+        if index.intro:
+            return
+        index.intro = (
+            "<p>İstanbul'un farklı ilçelerinde yürüttüğümüz kentsel dönüşüm projeleri. Her projede riskli yapı "
+            "tespitinden iskâna kadar süreci malikler adına yönetiyoruz.</p>"
+        )
+        index.seo_title = "Kentsel Dönüşüm Projeleri: Devam Eden ve Tamamlanan"
+        index.search_description = (
+            "İstanbul'da devam eden ve tamamlanan kentsel dönüşüm projelerimiz: ilçe, bağımsız bölüm sayısı, "
+            "teslim modeli ve süreç detaylarıyla."
+        )
+        index.save_revision().publish()
+
+    def _project(self, index, spec):
+        existing = index.get_children().filter(slug=spec["slug"]).first()
+        if existing:
+            return existing.specific
+        cover = self._image(spec["slug"], spec["title"], spec["palette"])
+        gallery_imgs = [self._image(f"{spec['slug']}-{i}", f"{spec['title']} {i}", spec["palette"]) for i in (1, 2, 3)]
+        district = District.objects.filter(name=spec["district"]).first()
+        page = ProjectPage(
+            slug=spec["slug"],
+            title=spec["title"],
+            is_demo=True,
+            status=spec["status"],
+            district=district,
+            summary=spec["summary"],
+            cover_image=cover,
+            unit_count=spec["unit_count"],
+            floor_count=spec["floor_count"],
+            started_on=spec.get("started_on"),
+            delivered_on=spec.get("delivered_on"),
+            delivery_type=spec["delivery_type"],
+            seo_title=f"{spec['title']} — {spec['district']} kentsel dönüşüm projesi",
+            search_description=spec["summary"][:160],
+            gallery=[
+                (
+                    "gallery",
+                    {
+                        "is_active": True,
+                        "anchor": "galeri",
+                        "heading": "Proje görselleri",
+                        "images": [{"image": im, "caption": "Temsili görsel", "alt": ""} for im in gallery_imgs],
+                    },
+                )
+            ],
+            body=[
+                (
+                    "rich_text",
+                    {"is_active": True, "anchor": "hikaye", "heading": "Proje hikâyesi", "body": rt(spec["story"])},
+                ),
+                (
+                    "cta_banner",
+                    {
+                        "is_active": True,
+                        "anchor": "",
+                        "heading": f"{spec['district']}'de binanız için ön analiz",
+                        "text": "Bina bilgilerinizi paylaşın, uzmanımız 2 iş günü içinde size dönsün.",
+                        "cta": {
+                            "label": "Ücretsiz ön analiz",
+                            "href": f"/teklif-al/?ilce={district.slug}" if district else "/teklif-al/",
+                            "variant": "primary",
+                        },
+                    },
+                ),
+            ],
+        )
+        index.add_child(instance=page)
+        page.save_revision().publish()
+        return page
+
+    def _home(self):
+        home = HomePage.objects.get()
+        if home.body:  # editör içerik girdiyse dokunma
+            return
+        featured = [ProjectPage.objects.get(slug=s) for s in FEATURED]
+        home.seo_title = "İstanbul Kentsel Dönüşüm ve İnşaat | YKM"
+        home.search_description = (
+            "İstanbul'da riskli yapı tespitinden anahtar teslime kentsel dönüşüm: kat karşılığı, anahtar teslim "
+            "müteahhitlik ve kira/devlet desteği danışmanlığı. Ücretsiz ön analiz alın."
+        )
+        on = {"is_active": True, "anchor": ""}
+        home.body = [
+            (
+                "hero",
+                {
+                    **on,
+                    "eyebrow": "İstanbul'da kentsel dönüşüm",
+                    "heading": "Binanızı riskli yapı tespitinden anahtar teslime kadar tek elden yeniliyoruz",
+                    "subheading": "Malik toplantısından ruhsata, kira yardımından iskâna kadar her adımı şeffaf "
+                    "bir takvimle yönetiyoruz. Binanız için ücretsiz ön analizle başlayın.",
+                    "highlights": [
+                        "Ücretsiz ön analiz",
+                        "Malik toplantılarında yanınızda",
+                        "Kira ve kredi desteği danışmanlığı",
+                    ],
+                    "image": None,
+                    "ctas": [
+                        {"label": "Ücretsiz ön analiz al", "href": "/teklif-al/", "variant": "primary"},
+                        {"label": "Projelerimizi inceleyin", "href": "/projeler/", "variant": "secondary"},
+                    ],
+                    "show_3d_scene": True,
+                },
+            ),
+            (
+                "services",
+                {
+                    **on,
+                    "anchor": "yaklasim",
+                    "heading": "Şeffaf, planlı, takip edilebilir",
+                    "intro": "Her projede aynı üç ilkeyle çalışıyoruz.",
+                    "items": [
+                        {
+                            "title": "Açık iletişim",
+                            "description": "İş kapsamını, takvimi ve beklentileri en baştan "
+                            "netleştirir, her aşamada malikleri bilgilendiririz.",
+                            "href": "",
+                            "link_label": "",
+                        },
+                        {
+                            "title": "Teknik yaklaşım",
+                            "description": "Yetkin ekip, uygun süreç ve ölçülebilir sonuç "
+                            "odaklı çalışırız; proje ve uygulamayı tek elden koordine ederiz.",
+                            "href": "",
+                            "link_label": "",
+                        },
+                        {
+                            "title": "Uzun vadeli iş birliği",
+                            "description": "Teslimle bitmeyen, garanti ve teslim sonrası "
+                            "desteği kapsayan sürdürülebilir bir ilişki kurarız.",
+                            "href": "",
+                            "link_label": "",
+                        },
+                    ],
+                },
+            ),
+            (
+                "services",
+                {
+                    **on,
+                    "anchor": "hizmetler",
+                    "heading": "Binanıza uygun dönüşüm modelini birlikte seçelim",
+                    "intro": "Her binanın arsa payı, malik yapısı ve bütçesi farklı. Ön analizde size en uygun modeli "
+                    "artıları ve riskleriyle anlatıyoruz.",
+                    "items": [
+                        {
+                            "title": "Kat karşılığı dönüşüm",
+                            "description": "Maliklerden nakit talep etmeden, arsa payı karşılığında yeni bina. "
+                            "Paylaşım oranı ve teslim takvimi sözleşmede netleşir.",
+                            "href": "/teklif-al/?tur=kat_karsiligi",
+                            "link_label": "Ön analiz iste",
+                        },
+                        {
+                            "title": "Anahtar teslim müteahhitlik",
+                            "description": "Arsanın tamamı maliklerde kalır; maliyeti siz üstlenir, inşaatı "
+                            "sabit fiyatlı sözleşme ve hakediş takvimiyle biz yürütürüz.",
+                            "href": "/teklif-al/?tur=anahtar_teslim",
+                            "link_label": "Teklif iste",
+                        },
+                        {
+                            "title": "Riskli yapı tespiti",
+                            "description": "Bakanlıkça lisanslı kuruluşlarla tespit başvurusunu, belge "
+                            "hazırlığını ve tapu şerhi sürecini sizin adınıza takip ederiz.",
+                            "href": "/teklif-al/?tur=riskli_yapi_tespiti",
+                            "link_label": "Süreci başlat",
+                        },
+                        {
+                            "title": "Kira ve devlet desteği danışmanlığı",
+                            "description": "Kira yardımı, faiz destekli kredi ve hibe başvurularında "
+                            "uygunluk kontrolü ve evrak takibi.",
+                            "href": "/teklif-al/?tur=kira_destek_danismanlik",
+                            "link_label": "Danışmanlık al",
+                        },
+                    ],
+                },
+            ),
+            (
+                "process_steps",
+                {
+                    **on,
+                    "anchor": "surec",
+                    "heading": "Kentsel dönüşüm adım adım nasıl ilerler?",
+                    "intro": "Süreler binaya, malik sayısına ve belediyeye göre değişir; aşağıdakiler tipik aralıklardır.",
+                    "steps": [
+                        {
+                            "title": "Ücretsiz ön analiz",
+                            "description": "Bina yaşı, kat ve bağımsız bölüm sayısı, imar "
+                            "durumu ve malik yapısına göre uygun dönüşüm modelini çıkarırız.",
+                            "duration": "2-5 iş günü",
+                        },
+                        {
+                            "title": "Riskli yapı tespiti",
+                            "description": "Lisanslı kuruluş binadan karot numunesi alır, "
+                            "rapor Müdürlük onayıyla kesinleşir ve tapuya şerh düşülür.",
+                            "duration": "4-8 hafta",
+                        },
+                        {
+                            "title": "Malik uzlaşması ve sözleşme",
+                            "description": "Malik toplantılarında paylaşım, takvim ve "
+                            "kira yardımı konuşulur; sözleşme kanunda öngörülen çoğunlukla noterde imzalanır.",
+                            "duration": "1-3 ay",
+                        },
+                        {
+                            "title": "Proje ve ruhsat",
+                            "description": "Mimari, statik ve tesisat projeleri hazırlanır, "
+                            "belediyeden yapı ruhsatı alınır.",
+                            "duration": "2-4 ay",
+                        },
+                        {
+                            "title": "Tahliye, yıkım ve inşaat",
+                            "description": "Tahliye ve yıkımın ardından inşaat başlar. "
+                            "Malikler aylık ilerleme raporu ve fotoğraflarla süreci izler.",
+                            "duration": "14-20 ay",
+                        },
+                        {
+                            "title": "İskân ve teslim",
+                            "description": "Yapı kullanma izin belgesi alınır, bağımsız bölümler "
+                            "teslim edilir ve tapular yeni kat irtifakına göre düzenlenir.",
+                            "duration": "1-2 ay",
+                        },
+                    ],
+                },
+            ),
+            (
+                "featured_projects",
+                {**on, "anchor": "projeler", "heading": "Öne çıkan projelerimiz", "projects": featured},
+            ),
+            (
+                "faq",
+                {
+                    **on,
+                    "anchor": "sss",
+                    "heading": "Kentsel dönüşüm hakkında sık sorulan sorular",
+                    "items": [
+                        {
+                            "question": "Kentsel dönüşüm süreci ne kadar sürer?",
+                            "answer": "<p>Riskli yapı tespitinden "
+                            "anahtar teslimine kadar tipik olarak 20-30 ay sürer. Malik uzlaşması ve ruhsat süreleri "
+                            "toplam süreyi en çok etkileyen adımlardır.</p>",
+                        },
+                        {
+                            "question": "Kat karşılığı ile anahtar teslim arasındaki fark nedir?",
+                            "answer": "<p>Kat "
+                            "karşılığında malikler nakit ödemez, müteahhit arsa payının bir kısmı karşılığında inşaatı "
+                            "üstlenir. Anahtar teslimde arsanın tamamı maliklerde kalır, inşaat bedelini malikler öder.</p>",
+                        },
+                        {
+                            "question": "Tüm maliklerin onayı gerekiyor mu?",
+                            "answer": "<p>Hayır. Riskli yapı olarak "
+                            "tespit edilen binalarda kararlar 6306 sayılı Kanun'da öngörülen çoğunlukla alınabilir. "
+                            "Güncel oranları ön analizde binanıza göre birlikte değerlendiririz.</p>",
+                        },
+                        {
+                            "question": "İnşaat süresince kira yardımı alabilir miyim?",
+                            "answer": "<p>Riskli yapı tespiti "
+                            "yapılmış binalarda malikler ve kiracılar, Bakanlığın belirlediği koşullarla kira yardımına "
+                            "başvurabilir. Başvuru evraklarını sizin adınıza hazırlıyoruz.</p>",
+                        },
+                        {
+                            "question": "Ön analiz ücretli mi?",
+                            "answer": "<p>Hayır. Ön analiz ücretsizdir ve sizi herhangi bir sözleşmeye bağlamaz.</p>",
+                        },
+                    ],
+                },
+            ),
+            (
+                "cta_banner",
+                {
+                    **on,
+                    "heading": "Binanız için ilk adımı bugün atın",
+                    "text": "Birkaç dakikalık formu doldurun, uzmanımız 2 iş günü içinde size dönsün.",
+                    "cta": {"label": "Ücretsiz ön analiz al", "href": "/teklif-al/", "variant": "primary"},
+                },
+            ),
+        ]
+        home.save_revision().publish()

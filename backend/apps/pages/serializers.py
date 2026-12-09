@@ -25,8 +25,19 @@ class ImageRenditionField(serializers.Field):
 
 
 class DistrictRefField(serializers.Field):
+    """İlçe + (yayındaysa) rehber yolu: proje sayfası rehbere iç link verebilsin."""
+
     def to_representation(self, d):
-        return {"name": d.name, "slug": d.slug} if d else None
+        if not d:
+            return None
+        guide = getattr(d, "guide_page", None)  # RelatedObjectDoesNotExist bir AttributeError
+        parts = guide.get_url_parts() if guide is not None and guide.live else None
+        return {"name": d.name, "slug": d.slug, "guide_path": parts[2] if parts else None}
+
+
+class NeighbourhoodRefField(serializers.Field):
+    def to_representation(self, n):
+        return {"name": n.name, "slug": n.slug} if n else None
 
 
 class RichTextAPIField(serializers.CharField):

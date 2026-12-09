@@ -1,7 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { ProjectCard, type ProjectCardData } from "@/components/projects/ProjectCard";
 import { LazyHeroScene } from "@/components/three/LazyHeroScene";
+import { SkylineArt } from "@/components/three/SkylineArt";
 import type { Image as Img, StreamBlock } from "@/lib/types";
 
 import { RichText } from "./RichText";
@@ -28,32 +30,48 @@ function CtaLink({ cta }: { cta: Cta }) {
 function Hero({ v, isFirst }: { v: Record<string, unknown>; isFirst: boolean }) {
   const H = isFirst ? "h1" : "h2"; // sayfada tek H1
   const image = v.image as Img;
+  const highlights = (v.highlights as string[] | undefined) ?? [];
+  // Statik görsel: editör görseli varsa o, yoksa hafif SVG silüet. 3D açıksa bunun üstüne tembel yüklenir.
+  const still = image ? (
+    <Image
+      src={image.url}
+      alt={image.alt}
+      fill
+      priority={isFirst}
+      sizes="(min-width: 768px) 50vw, 100vw"
+      className="object-cover"
+    />
+  ) : (
+    <SkylineArt className="h-full w-full" />
+  );
   return (
-    <section className="relative overflow-hidden bg-stone-50">
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-16 md:grid-cols-2 md:py-24">
+    <section className="relative overflow-hidden bg-gradient-to-b from-stone-50 to-white">
+      <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 md:grid-cols-[1.1fr_1fr] md:py-20">
         <div className="relative z-10">
           {v.eyebrow ? <p className="mb-3 text-sm font-semibold uppercase tracking-wide text-brand">{String(v.eyebrow)}</p> : null}
-          <H className="text-4xl font-bold leading-tight text-stone-900 md:text-5xl">{String(v.heading)}</H>
-          {v.subheading ? <p className="mt-4 text-lg text-stone-700">{String(v.subheading)}</p> : null}
+          <H className="text-balance text-4xl font-bold leading-tight text-stone-900 md:text-5xl">{String(v.heading)}</H>
+          {v.subheading ? <p className="mt-5 max-w-xl text-lg text-stone-700">{String(v.subheading)}</p> : null}
           <div className="mt-8 flex flex-wrap gap-3">
             {((v.ctas as Cta[]) ?? []).map((c) => (
               <CtaLink key={c.href + c.label} cta={c} />
             ))}
           </div>
-        </div>
-        {/* Sabit oranlı kutu: 3D/görsel gelince CLS oluşmaz */}
-        <div className="relative aspect-[4/3] w-full">
-          {image ? (
-            <Image
-              src={image.url}
-              alt={image.alt}
-              fill
-              priority={isFirst}
-              sizes="(min-width: 768px) 50vw, 100vw"
-              className="rounded-xl object-cover"
-            />
+          {highlights.length ? (
+            <ul className="mt-8 grid gap-2 text-sm text-stone-700 sm:grid-cols-2">
+              {highlights.map((h) => (
+                <li key={h} className="flex items-center gap-2">
+                  <svg viewBox="0 0 20 20" className="h-5 w-5 shrink-0 text-brand" aria-hidden="true">
+                    <path fill="currentColor" d="M8.2 13.4 4.8 10l-1.2 1.2 4.6 4.6 8.2-8.2-1.2-1.2z" />
+                  </svg>
+                  {h}
+                </li>
+              ))}
+            </ul>
           ) : null}
-          {v.show_3d_scene ? <LazyHeroScene className="absolute inset-0" /> : null}
+        </div>
+        {/* Sabit oranlı kutu: görsel/3D gelince CLS oluşmaz */}
+        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-stone-100 shadow-sm ring-1 ring-stone-200">
+          {v.show_3d_scene ? <LazyHeroScene className="h-full w-full">{still}</LazyHeroScene> : still}
         </div>
       </div>
     </section>
@@ -167,27 +185,48 @@ export function StreamField({ blocks, hasH1 = false }: { blocks: StreamBlock[]; 
                 </div>
               </Section>
             );
-          case "featured_projects":
+          case "featured_projects": {
+            type Chosen = { id: number; title: string; path: string; summary: string; status: ProjectCardData["status"]; district: string | null; unit_count?: number | null; is_demo?: boolean; thumb: Img };
+            const items = (v.projects as (Chosen | null)[]).filter((p): p is Chosen => Boolean(p));
+            if (!items.length) return null;
+            return (
+              <Section key={b.id} anchor={v.anchor}>
+                <div className="mb-6 flex items-end justify-between gap-4">
+                  <h2 className="text-2xl font-bold text-stone-900 md:text-3xl">{v.heading}</h2>
+                  <Link href="/projeler/" className="shrink-0 text-sm font-semibold text-brand hover:underline">
+                    Tüm projeler →
+                  </Link>
+                </div>
+                <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                  {items.map((p) => (
+                    <li key={p.id}>
+                      <ProjectCard
+                        p={{ id: p.id, title: p.title, path: p.path, summary: p.summary, status: p.status, district: p.district, unitCount: p.unit_count, isDemo: p.is_demo, thumb: p.thumb }}
+                      />
+                    </li>
+                  ))}
+                </ul>
+              </Section>
+            );
+          }
+          case "services":
             return (
               <Section key={b.id} anchor={v.anchor}>
                 <H2>{v.heading}</H2>
-                <ul className="grid gap-6 md:grid-cols-3">
-                  {(v.projects as ({ id: number; title: string; path: string; summary: string; district: string | null; thumb: Img } | null)[])
-                    .filter((p): p is NonNullable<typeof p> => Boolean(p))
-                    .map((p) => (
-                      <li key={p.id} className="overflow-hidden rounded-lg border border-stone-200">
-                        <Link href={p.path}>
-                          {p.thumb ? (
-                            <Image src={p.thumb.url} alt={p.thumb.alt} width={p.thumb.width} height={p.thumb.height} className="aspect-[16/10] object-cover" />
-                          ) : null}
-                          <div className="p-4">
-                            <h3 className="font-semibold">{p.title}</h3>
-                            {p.district ? <p className="text-sm text-stone-500">{p.district}</p> : null}
-                            <p className="mt-2 text-sm text-stone-700">{p.summary}</p>
-                          </div>
+                {v.intro ? <p className="-mt-2 mb-8 max-w-3xl text-stone-700">{v.intro}</p> : null}
+                <ul className={`grid gap-5 sm:grid-cols-2 ${v.items.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
+                  {v.items.map((it: { title: string; description: string; href?: string; link_label?: string }) => (
+                    <li key={it.title} className="flex flex-col rounded-xl border border-stone-200 p-6">
+                      <span className="mb-4 block h-1 w-10 rounded bg-brand" aria-hidden="true" />
+                      <h3 className="text-lg font-semibold text-stone-900">{it.title}</h3>
+                      <p className="mt-2 flex-1 text-sm text-stone-700">{it.description}</p>
+                      {it.href ? (
+                        <Link href={it.href} className="mt-4 text-sm font-semibold text-brand hover:underline">
+                          {it.link_label || "Detaylı bilgi"} →
                         </Link>
-                      </li>
-                    ))}
+                      ) : null}
+                    </li>
+                  ))}
                 </ul>
               </Section>
             );
