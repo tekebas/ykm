@@ -80,4 +80,5 @@ export type SiteInfo = {
     same_as: string[];
   };
   served_districts: { name: string; slug: string; guide_path: string | null }[];
+  serves_all_istanbul?: boolean;
 };

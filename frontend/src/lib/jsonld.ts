@@ -6,7 +6,7 @@ type Json = Record<string, unknown>;
 export const ORG_ID = `${SITE_URL}/#organization`;
 
 /** Organization + GeneralContractor (LocalBusiness alt tipi). areaServed hizmet ilçelerinden gelir. */
-export function organizationLd({ organization: o, served_districts }: SiteInfo): Json {
+export function organizationLd({ organization: o, served_districts, serves_all_istanbul }: SiteInfo): Json {
   return {
     "@context": "https://schema.org",
     "@type": ["Organization", "GeneralContractor"],
@@ -30,10 +30,10 @@ export function organizationLd({ organization: o, served_districts }: SiteInfo):
         }
       : undefined,
     geo: o.geo ? { "@type": "GeoCoordinates", latitude: o.geo.lat, longitude: o.geo.lng } : undefined,
-    areaServed: served_districts.map((d) => ({
-      "@type": "AdministrativeArea",
-      name: `${d.name}, İstanbul`,
-    })),
+    // Tüm ilçeler hizmet bölgesindeyse 39 ilçeyi saymak yerine şehri ver
+    areaServed: serves_all_istanbul
+      ? { "@type": "City", name: "İstanbul", addressCountry: "TR" }
+      : served_districts.map((d) => ({ "@type": "AdministrativeArea", name: `${d.name}, İstanbul` })),
     sameAs: o.same_as.length ? o.same_as : undefined,
   };
 }

@@ -7,8 +7,8 @@ python manage.py seed_guide_content --overwrite  # editörün doldurduğu sayfal
 - Gerçek, doğrulanabilir genel bilgi içerir (temsili değil); bu yüzden DEBUG şartı yoktur. Ama metinler
   HUKUKÇU KONTROLÜ BEKLER: varsayılan davranış taslaktır, yayın bilinçli bir `--publish` ister.
 - Editörün içerik girdiği sayfalara dokunmaz (`--overwrite` hariç). Boş/TASLAK sayfalar doldurulur.
-- `last_reviewed` boş bırakılır: hukuk/teknik kontrol yapan kişi panelden tarihi girer.
-- İlçelerin `is_served` (hizmet bölgesi) işaretine dokunmaz; o karar firmaya aittir.
+- `last_reviewed` boş bırakılır: içerik kontrolünü yapan kişi panelden tarihi girer.
+- İlçelerin `is_served` (hizmet bölgesi) işaretine dokunmaz.
 """
 
 from django.core.management import call_command

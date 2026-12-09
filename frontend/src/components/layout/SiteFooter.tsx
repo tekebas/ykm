@@ -25,9 +25,17 @@ export function SiteFooter({ site }: { site: SiteInfo }) {
         </div>
         {site.served_districts.length ? (
           <div>
-            <p className="font-semibold text-stone-900">Hizmet bölgeleri</p>
+            <p className="font-semibold text-stone-900">
+              {site.serves_all_istanbul ? "İstanbul'un tüm ilçeleri" : "Hizmet bölgeleri"}
+            </p>
+            {site.serves_all_istanbul ? (
+              <p className="mt-2">
+                <Link href="/kentsel-donusum/istanbul/">İlçe rehberleri</Link>
+              </p>
+            ) : null}
             <ul className="mt-2 grid grid-cols-2 gap-1">
-              {site.served_districts.map((d) => (
+              {/* Hepsi hizmet bölgesindeyse yalnız yayında rehberi olan ilçeler listelenir */}
+              {site.served_districts.filter((d) => !site.serves_all_istanbul || d.guide_path).map((d) => (
                 <li key={d.slug}>
                   {d.guide_path ? <Link href={d.guide_path}>{d.name}</Link> : d.name}
                 </li>

@@ -29,7 +29,8 @@ class PagesApiTests(TestCase):
     def test_site_info(self):
         r = self.client.get("/api/v1/site/")
         self.assertEqual(r.status_code, 200)
-        self.assertEqual(len(r.json()["served_districts"]), 8)
+        self.assertEqual(len(r.json()["served_districts"]), 39)  # karar: İstanbul'un tamamı
+        self.assertTrue(r.json()["serves_all_istanbul"])
 
     def test_page_index_excludes_drafts(self):
         r = self.client.get("/api/v1/pages/index/")

@@ -1,7 +1,8 @@
 """Boş bir veritabanında sayfa ağacını kurar (idempotent).
 
 python manage.py bootstrap_site            # sayfa ağacı + ilçeler
-python manage.py bootstrap_site --dev      # + TASLAK hukuki metin, varsayımsal hizmet ilçeleri, ilçe rehber taslakları
+python manage.py bootstrap_site --dev      # + TASLAK hukuki metin
+İlçe rehberlerinin içeriği `seed_guide_content` ile gelir.
 """
 
 from django.core.management import call_command
@@ -12,8 +13,7 @@ from wagtail.models import Page, Site
 
 from apps.leads.choices import LegalTextKind
 from apps.leads.models import LegalTextVersion
-from apps.locations.models import District
-from apps.pages.models import DistrictGuidePage, DistrictIndexPage, FlexPage, HomePage, ProjectIndexPage
+from apps.pages.models import DistrictIndexPage, FlexPage, HomePage, ProjectIndexPage
 
 
 def _child(parent, cls, slug, title, publish=True, **fields):
@@ -36,7 +36,7 @@ class Command(BaseCommand):
 
     @transaction.atomic
     def handle(self, *args, dev=False, **opts):
-        call_command("seed_districts", *(["--mark-assumed-served"] if dev else []))
+        call_command("seed_districts")
 
         root = Page.get_first_root_node()
         home = HomePage.objects.first()
@@ -58,25 +58,13 @@ class Command(BaseCommand):
 
         _child(home, FlexPage, "hakkimizda", "Hakkımızda", schema_type="AboutPage")
         kd = _child(home, FlexPage, "kentsel-donusum", "Kentsel Dönüşüm Süreci", schema_type="Service")
-        istanbul = _child(kd, DistrictIndexPage, "istanbul", "İstanbul İlçe Rehberleri")
+        _child(kd, DistrictIndexPage, "istanbul", "İstanbul İlçe Rehberleri")
         _child(home, ProjectIndexPage, "projeler", "Projeler")
         _child(home, FlexPage, "sss", "Sık Sorulan Sorular", schema_type="FAQPage")
         _child(home, FlexPage, "iletisim", "İletişim", schema_type="ContactPage")
         _child(home, FlexPage, "kvkk", "KVKK Aydınlatma Metni", schema_type="WebPage")
 
         if dev:
-            # Rehberler TASLAK açılır: özgün içerik yazılmadan yayınlanmamalı (ince içerik riski).
-            for d in District.objects.filter(is_served=True):
-                if not DistrictGuidePage.objects.filter(district=d).exists():
-                    _child(
-                        istanbul,
-                        DistrictGuidePage,
-                        d.slug,
-                        f"{d.name} Kentsel Dönüşüm Rehberi",
-                        publish=False,
-                        district=d,
-                        answer_summary=f"TASLAK: {d.name} için kısa cevap yazılacak.",
-                    )
             LegalTextVersion.objects.get_or_create(
                 kind=LegalTextKind.AYDINLATMA,
                 version="0-taslak",
