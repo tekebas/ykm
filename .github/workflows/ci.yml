@@ -48,6 +48,7 @@ jobs:
           python manage.py migrate --noinput
           python manage.py bootstrap_site --dev
           python manage.py seed_demo_content
+          python manage.py seed_guide_content --publish
           python manage.py runserver 8000 &
           sleep 5 && curl -sf http://localhost:8000/healthz
       - run: npm ci

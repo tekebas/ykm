@@ -9,7 +9,7 @@ import { Breadcrumbs, PageHeader } from "@/components/PageChrome";
 import { ProjectDetail } from "@/components/projects/ProjectDetail";
 import { ProjectIndex } from "@/components/projects/ProjectIndex";
 import { getPageByPath, getSiteInfo, listPages, pageType, toPath } from "@/lib/cms";
-import { articleLd, faqLd, serviceLd, webPageLd } from "@/lib/jsonld";
+import { articleLd, faqLd, itemListLd, placeLd, serviceLd, webPageLd } from "@/lib/jsonld";
 import type {
   AnyPage,
   DistrictGuidePage,
@@ -114,12 +114,22 @@ export async function CmsPage({ path, page: given }: { path: string; page?: AnyP
             ))}
           </ul>
           <StreamField blocks={p.body} hasH1 />
+          <JsonLd
+            data={[
+              itemListLd(
+                p.title,
+                (guides?.items ?? []).map((g) => ({ name: g.title, path: toPath(g.meta.html_url) ?? "" })).filter((g) => g.path),
+              ),
+              faqLd(p.body),
+            ]}
+          />
         </>
       );
     }
     case "DistrictGuidePage": {
       const p = page as DistrictGuidePage;
-      const area = p.district ? `${p.district.name}, İstanbul` : undefined;
+      const place = p.district ? placeLd({ district: p.district.name, path }) : null;
+      const placeId = place ? String(place["@id"]) : undefined;
       return (
         <>
           <Breadcrumbs page={p} path={path} />
@@ -143,8 +153,16 @@ export async function CmsPage({ path, page: given }: { path: string; page?: AnyP
           ) : null}
           <JsonLd
             data={[
-              articleLd({ headline: p.title, path, dateModified: p.last_reviewed ?? p.meta.last_published_at, datePublished: p.meta.first_published_at }),
-              serviceLd({ name: `${p.district?.name ?? ""} kentsel dönüşüm`, description: p.answer_summary, path, areaName: area }),
+              place,
+              articleLd({
+                headline: p.title,
+                path,
+                description: p.answer_summary,
+                aboutId: placeId,
+                dateModified: p.last_reviewed ?? p.meta.last_published_at,
+                datePublished: p.meta.first_published_at,
+              }),
+              serviceLd({ name: `${p.district?.name ?? ""} kentsel dönüşüm`, description: p.answer_summary, path, areaId: placeId }),
               faqLd(p.faq),
             ]}
           />

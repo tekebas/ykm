@@ -18,7 +18,8 @@ class SiteInfoView(APIView):
             parts = guide.get_url_parts() if guide is not None and guide.live else None
             # guide_path yalnız yayındaki rehber için dolu (taslak rehbere link verilmez)
             served.append({"name": d.name, "slug": d.slug, "guide_path": parts[2] if parts else None})
-        resp = Response({"organization": org.as_dict(), "served_districts": served})
+        serves_all = bool(served) and not District.objects.filter(is_served=False).exists()
+        resp = Response({"organization": org.as_dict(), "served_districts": served, "serves_all_istanbul": serves_all})
         resp["Cache-Control"] = "public, max-age=300, stale-while-revalidate=3600"
         return resp
 

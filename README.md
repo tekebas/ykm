@@ -33,6 +33,8 @@ pip install -r requirements.txt
 export DJANGO_DEBUG=1            # DATABASE_URL yoksa SQLite, REDIS_URL yoksa görevler senkron
 python manage.py migrate
 python manage.py bootstrap_site --dev   # sayfa ağacı, 39 ilçe, Hakkımızda/İletişim, hukuki metinler
+python manage.py seed_demo_content      # ana sayfa + TEMSİLİ projeler (yalnız demo)
+python manage.py seed_guide_content     # süreç, SSS ve ilçe rehberleri (taslak; yayın için --publish)
 python manage.py createsuperuser
 python manage.py runserver
 
@@ -104,11 +106,12 @@ cd frontend && npm run lint && npm run typecheck && npm run build
 
 ## Açık noktalar (VARSAYIM olarak işaretli)
 
-- **Hizmet ilçeleri:** `bootstrap_site --dev` 8 ilçeyi varsayımsal olarak işaretler (Bakırköy, Bahçelievler, Kadıköy, Kartal, Küçükçekmece, Üsküdar, Maltepe, Avcılar). Gerçek liste panelde **Konumlar → İlçeler**'den güncellenir.
+- **Hizmet bölgesi:** Firma kararıyla İstanbul'un tamamı; `seed_districts` 39 ilçeyi hizmet bölgesi olarak yükler. Tümü açıkken JSON-LD `areaServed` = İstanbul (City), llms.txt "İstanbul'un tüm ilçeleri" der. Bir ilçe panelde (**Konumlar → İlçeler**) kapatılırsa ilçe listesine geri dönülür.
 - **Veri ve dosyaların yurt içinde tutulması (KVKK):** Özel bucket S3 uyumlu herhangi bir sağlayıcıya bağlanabilir; konum kararı bekleniyor. `S3_BUCKET` boşken belge yükleme 503 döner.
 - **CRM:** v1'de yok; talepler Wagtail panelinde. Entegrasyon gerekirse `notify_new_lead` görevinden webhook ile beslenir.
 - **Hukuki metinler:** Kaynak, paneldeki **Hukuki metin** sayfalarıdır (`/kvkk/`, `/ticari-ileti-onayi/`, `/cerez-politikasi/`, `/gizlilik-politikasi/`; başlangıç metni `seed_core_pages`, `apps/pages/content/legal.py`). Aydınlatma veya açık rıza sayfası yayınlanınca metin değiştiyse yeni, değiştirilemez bir sürüm (SHA-256 parmak izli) açılır; **Talepler → Hukuki metin sürümleri** salt okunur arşivdir. Sihirbaz gösterdiği sürümün parmak izini gönderir, onay kaydı bu izi saklar; kullanıcı formdayken metin değişirse sunucu 409 döner ve form güncel sürümü onaylatır. Yayında aydınlatma metni yokken sihirbaz talep kabul etmez (503). **Metinler genel şablondur, hukukçu kontrolü yapılmadı** (panelde "Hukukçu kontrolü bekliyor"). Sihirbaza alan eklenirse `test_notice_mentions_every_field_the_wizard_collects` testi aydınlatma metnini güncellemenizi ister.
 - **Mahalle listesi:** UAVT içe aktarma komutu henüz yok.
+- **Süreç / SSS / ilçe rehberi metinleri:** `seed_guide_content` içeriği `apps/pages/content/guides.py`'dedir ve 6306 sayılı Kanun'un 7471 sayılı Kanunla (RG 9.11.2023) değişmiş hâline göre yazıldı. Hukukçu kontrolü önerilir (firma şimdilik erteledi). Varsayılan çalıştırma yalnız taslak revizyon kaydeder; `--publish` ile yayınlanır ve panelde "Son içerik kontrolü" tarihi girilir. İlçe notları geneldir; yeni ilçe rehberi `apps/pages/content/guides.py`'deki `DISTRICTS` listesine eklenir.
 
 ## Sıradaki işler
 

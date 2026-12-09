@@ -1,7 +1,7 @@
 """Boş bir veritabanında sayfa ağacını kurar (idempotent).
 
 python manage.py bootstrap_site            # sayfa ağacı + ilçeler + Hakkımızda/İletişim/hukuki metinler
-python manage.py bootstrap_site --dev      # + varsayımsal hizmet ilçeleri, ilçe rehber taslakları
+İlçe rehberlerinin içeriği `seed_guide_content` ile gelir.
 """
 
 from django.core.management import call_command
@@ -9,8 +9,7 @@ from django.core.management.base import BaseCommand
 from django.db import transaction
 from wagtail.models import Page, Site
 
-from apps.locations.models import District
-from apps.pages.models import DistrictGuidePage, DistrictIndexPage, FlexPage, HomePage, ProjectIndexPage
+from apps.pages.models import DistrictIndexPage, FlexPage, HomePage, ProjectIndexPage
 
 
 def _child(parent, cls, slug, title, publish=True, **fields):
@@ -29,11 +28,11 @@ class Command(BaseCommand):
     help = "Sayfa ağacını ve temel verileri kurar."
 
     def add_arguments(self, parser):
-        parser.add_argument("--dev", action="store_true")
+        parser.add_argument("--dev", action="store_true", help="Geriye dönük uyumluluk; etkisiz")
 
     @transaction.atomic
     def handle(self, *args, dev=False, **opts):
-        call_command("seed_districts", *(["--mark-assumed-served"] if dev else []))
+        call_command("seed_districts")
 
         root = Page.get_first_root_node()
         home = HomePage.objects.first()
@@ -55,25 +54,13 @@ class Command(BaseCommand):
 
         _child(home, FlexPage, "hakkimizda", "Hakkımızda", schema_type="AboutPage")
         kd = _child(home, FlexPage, "kentsel-donusum", "Kentsel Dönüşüm Süreci", schema_type="Service")
-        istanbul = _child(kd, DistrictIndexPage, "istanbul", "İstanbul İlçe Rehberleri")
+        _child(kd, DistrictIndexPage, "istanbul", "İstanbul İlçe Rehberleri")
         _child(home, ProjectIndexPage, "projeler", "Projeler")
         _child(home, FlexPage, "sss", "Sık Sorulan Sorular", schema_type="FAQPage")
         _child(home, FlexPage, "iletisim", "İletişim", schema_type="ContactPage")
 
-        if dev:
-            # Rehberler TASLAK açılır: özgün içerik yazılmadan yayınlanmamalı (ince içerik riski).
-            for d in District.objects.filter(is_served=True):
-                if not DistrictGuidePage.objects.filter(district=d).exists():
-                    _child(
-                        istanbul,
-                        DistrictGuidePage,
-                        d.slug,
-                        f"{d.name} Kentsel Dönüşüm Rehberi",
-                        publish=False,
-                        district=d,
-                        answer_summary=f"TASLAK: {d.name} için kısa cevap yazılacak.",
-                    )
         # Hakkımızda / İletişim içeriği + hukuki metin sayfaları (KVKK, açık rıza, çerez, gizlilik).
         # Aydınlatma metni yayınlanınca sürümü açılır; sihirbaz yayında metin olmadan talep almaz.
+        # --dev geriye dönük uyumluluk için kabul edilir; artık ek bir şey yapmaz.
         call_command("seed_core_pages", verbosity=0)
         self.stdout.write(self.style.SUCCESS("Site ağacı hazır."))
