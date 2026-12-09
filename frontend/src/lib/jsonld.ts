@@ -1,0 +1,97 @@
+import { absoluteUrl, SITE_URL } from "./site";
+import type { SiteInfo, StreamBlock } from "./types";
+
+type Json = Record<string, unknown>;
+
+export const ORG_ID = `${SITE_URL}/#organization`;
+
+/** Organization + GeneralContractor (LocalBusiness alt tipi). areaServed hizmet ilçelerinden gelir. */
+export function organizationLd({ organization: o, served_districts }: SiteInfo): Json {
+  return {
+    "@context": "https://schema.org",
+    "@type": ["Organization", "GeneralContractor"],
+    "@id": ORG_ID,
+    name: o.brand_name,
+    legalName: o.legal_name,
+    url: SITE_URL,
+    description: o.short_description || undefined,
+    telephone: o.phone || undefined,
+    email: o.email || undefined,
+    foundingDate: o.founding_year ? String(o.founding_year) : undefined,
+    openingHours: o.opening_hours || undefined,
+    address: o.address.street_address
+      ? {
+          "@type": "PostalAddress",
+          streetAddress: o.address.street_address,
+          addressLocality: o.address.district,
+          addressRegion: o.address.city,
+          postalCode: o.address.postal_code,
+          addressCountry: o.address.country,
+        }
+      : undefined,
+    geo: o.geo ? { "@type": "GeoCoordinates", latitude: o.geo.lat, longitude: o.geo.lng } : undefined,
+    areaServed: served_districts.map((d) => ({
+      "@type": "AdministrativeArea",
+      name: `${d.name}, İstanbul`,
+    })),
+    sameAs: o.same_as.length ? o.same_as : undefined,
+  };
+}
+
+export function breadcrumbLd(items: { name: string; path: string }[]): Json {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((it, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: it.name,
+      item: absoluteUrl(it.path),
+    })),
+  };
+}
+
+const stripHtml = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+
+/** FAQPage yalnız sayfada GÖRÜNEN SSS bloklarından üretilir. */
+export function faqLd(blocks: StreamBlock[]): Json | null {
+  const items = blocks
+    .filter((b) => b.type === "faq")
+    .flatMap((b) => (b.value as { items: { question: string; answer: string }[] }).items ?? []);
+  if (!items.length) return null;
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((q) => ({
+      "@type": "Question",
+      name: q.question,
+      acceptedAnswer: { "@type": "Answer", text: stripHtml(q.answer) },
+    })),
+  };
+}
+
+export function serviceLd(opts: { name: string; description?: string; path: string; areaName?: string }): Json {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    serviceType: "Kentsel dönüşüm",
+    name: opts.name,
+    description: opts.description,
+    url: absoluteUrl(opts.path),
+    provider: { "@id": ORG_ID },
+    areaServed: opts.areaName ? { "@type": "AdministrativeArea", name: opts.areaName } : undefined,
+  };
+}
+
+export function articleLd(opts: { headline: string; path: string; dateModified?: string | null; datePublished?: string | null }): Json {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: opts.headline,
+    mainEntityOfPage: absoluteUrl(opts.path),
+    datePublished: opts.datePublished ?? undefined,
+    dateModified: opts.dateModified ?? opts.datePublished ?? undefined,
+    author: { "@id": ORG_ID },
+    publisher: { "@id": ORG_ID },
+  };
+}

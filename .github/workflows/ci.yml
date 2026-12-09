@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: backend } }
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env: { POSTGRES_DB: biy, POSTGRES_USER: biy, POSTGRES_PASSWORD: biy }
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U biy" --health-interval 5s --health-retries 10
+    env:
+      DJANGO_DEBUG: "1"
+      DATABASE_URL: postgres://biy:biy@localhost:5432/biy
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13", cache: pip, cache-dependency-path: backend/requirements.txt }
+      - run: pip install -r requirements.txt ruff
+      - run: ruff check . && ruff format --check .
+      - run: python manage.py makemigrations --check --dry-run
+      - run: python manage.py check --deploy --fail-level ERROR
+        env: { DJANGO_DEBUG: "0", DJANGO_SECRET_KEY: ci-only-not-secret-ci-only-not-secret-xx, LEADS_SERVICE_TOKEN: x, IP_HASH_SALT: x }
+      - run: python manage.py test
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: frontend } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13", cache: pip, cache-dependency-path: backend/requirements.txt }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: frontend/package-lock.json }
+      # Build, sayfaları CMS'ten önceden ürettiği için örnek veriyle bir backend ayağa kaldırılır
+      - name: Start CMS (SQLite, örnek ağaç)
+        working-directory: backend
+        env: { DJANGO_DEBUG: "1" }
+        run: |
+          pip install -r requirements.txt
+          python manage.py migrate --noinput
+          python manage.py bootstrap_site --dev
+          python manage.py runserver 8000 &
+          sleep 5 && curl -sf http://localhost:8000/healthz
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build
+        env: { CMS_API_URL: "http://localhost:8000", NEXT_TELEMETRY_DISABLED: "1" }

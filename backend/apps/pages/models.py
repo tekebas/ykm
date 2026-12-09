@@ -1,0 +1,281 @@
+from django.core.exceptions import ValidationError
+from django.db import models
+from wagtail.admin.panels import FieldPanel, MultiFieldPanel
+from wagtail.api import APIField
+from wagtail.fields import RichTextField, StreamField
+from wagtail.models import Page
+from wagtail.search import index
+from wagtail.snippets.models import register_snippet
+
+from apps.core.blocks import PAGE_BLOCKS, FAQBlock, GalleryBlock
+
+from .serializers import ActiveStreamField, DistrictRefField, ImageRenditionField, RichTextAPIField
+
+
+# --- Ortak SEO alanları -----------------------------------------------------------
+class SeoMixin(models.Model):
+    """Wagtail'in seo_title + search_description alanlarına ek olarak."""
+
+    og_image = models.ForeignKey(
+        "wagtailimages.Image", null=True, blank=True, on_delete=models.SET_NULL, related_name="+"
+    )
+    noindex = models.BooleanField(default=False, help_text="Arama motorlarından gizle (sitemap dışı)")
+    last_reviewed = models.DateField(
+        "Son içerik kontrolü", null=True, blank=True, help_text="GEO: 'güncellendi' tarihi olarak gösterilir"
+    )
+
+    seo_panels = [
+        MultiFieldPanel(
+            [
+                FieldPanel("slug"),
+                FieldPanel("seo_title"),
+                FieldPanel("search_description"),
+                FieldPanel("og_image"),
+                FieldPanel("noindex"),
+                FieldPanel("last_reviewed"),
+            ],
+            "SEO",
+        )
+    ]
+    seo_api_fields = [
+        APIField("og_image", serializer=ImageRenditionField("fill-1200x630")),
+        APIField("noindex"),
+        APIField("last_reviewed"),
+        APIField("search_description"),
+    ]
+
+    class Meta:
+        abstract = True
+
+
+class BasePage(SeoMixin, Page):
+    promote_panels = SeoMixin.seo_panels + [FieldPanel("show_in_menus")]
+
+    class Meta:
+        abstract = True
+
+
+# --- Sayfa tipleri ------------------------------------------------------------------
+class HomePage(BasePage):
+    body = StreamField(PAGE_BLOCKS, blank=True, use_json_field=True)
+
+    content_panels = Page.content_panels + [FieldPanel("body")]
+    api_fields = [APIField("body", serializer=ActiveStreamField())] + SeoMixin.seo_api_fields
+    parent_page_types = ["wagtailcore.Page"]
+    max_count = 1
+
+    class Meta:
+        verbose_name = "Ana sayfa"
+
+
+class FlexPage(BasePage):
+    """Hakkımızda, Kentsel Dönüşüm Süreci, İletişim, SSS, KVKK vb. bloklu sayfa."""
+
+    SCHEMA_CHOICES = [
+        ("WebPage", "Genel sayfa"),
+        ("AboutPage", "Hakkımızda"),
+        ("ContactPage", "İletişim"),
+        ("FAQPage", "SSS sayfası"),
+        ("Service", "Hizmet sayfası"),
+    ]
+    schema_type = models.CharField(max_length=20, choices=SCHEMA_CHOICES, default="WebPage")
+    intro = models.TextField(blank=True, max_length=500)
+    body = StreamField(PAGE_BLOCKS, blank=True, use_json_field=True)
+
+    search_fields = Page.search_fields + [index.SearchField("intro"), index.SearchField("body")]
+    content_panels = Page.content_panels + [FieldPanel("schema_type"), FieldPanel("intro"), FieldPanel("body")]
+    api_fields = [
+        APIField("schema_type"),
+        APIField("intro"),
+        APIField("body", serializer=ActiveStreamField()),
+    ] + SeoMixin.seo_api_fields
+
+    class Meta:
+        verbose_name = "Esnek sayfa"
+
+
+class ProjectIndexPage(BasePage):
+    intro = RichTextField(blank=True, features=["bold", "italic", "link"])
+
+    content_panels = Page.content_panels + [FieldPanel("intro")]
+    api_fields = [APIField("intro", serializer=RichTextAPIField())] + SeoMixin.seo_api_fields
+    subpage_types = ["pages.ProjectPage"]
+    max_count = 1
+
+    class Meta:
+        verbose_name = "Projeler listesi"
+
+
+class ProjectPage(BasePage):
+    STATUS_CHOICES = [("ongoing", "Devam ediyor"), ("completed", "Tamamlandı"), ("planned", "Planlanıyor")]
+
+    status = models.CharField(max_length=12, choices=STATUS_CHOICES, default="ongoing")
+    district = models.ForeignKey(
+        "locations.District", null=True, blank=True, on_delete=models.SET_NULL, related_name="projects"
+    )
+    neighbourhood = models.ForeignKey(
+        "locations.Neighbourhood", null=True, blank=True, on_delete=models.SET_NULL, related_name="projects"
+    )
+    summary = models.TextField(max_length=400)
+    cover_image = models.ForeignKey(
+        "wagtailimages.Image", null=True, blank=True, on_delete=models.SET_NULL, related_name="+"
+    )
+    unit_count = models.PositiveIntegerField("Bağımsız bölüm sayısı", null=True, blank=True)
+    floor_count = models.PositiveSmallIntegerField("Kat sayısı", null=True, blank=True)
+    started_on = models.DateField("Başlangıç", null=True, blank=True)
+    delivered_on = models.DateField("Teslim", null=True, blank=True)
+    delivery_type = models.CharField(
+        max_length=20,
+        blank=True,
+        choices=[("kat_karsiligi", "Kat karşılığı"), ("anahtar_teslim", "Anahtar teslim")],
+    )
+    gallery = StreamField([("gallery", GalleryBlock())], blank=True, use_json_field=True, max_num=1)
+    body = StreamField(PAGE_BLOCKS, blank=True, use_json_field=True)
+
+    search_fields = Page.search_fields + [index.SearchField("summary"), index.FilterField("status")]
+    content_panels = Page.content_panels + [
+        MultiFieldPanel(
+            [
+                FieldPanel("status"),
+                FieldPanel("district"),
+                FieldPanel("neighbourhood"),
+                FieldPanel("delivery_type"),
+                FieldPanel("unit_count"),
+                FieldPanel("floor_count"),
+                FieldPanel("started_on"),
+                FieldPanel("delivered_on"),
+            ],
+            "Proje künyesi",
+        ),
+        FieldPanel("summary"),
+        FieldPanel("cover_image"),
+        FieldPanel("gallery"),
+        FieldPanel("body"),
+    ]
+    api_fields = [
+        APIField("status"),
+        APIField("district", serializer=DistrictRefField()),
+        APIField("summary"),
+        APIField("cover_image", serializer=ImageRenditionField("fill-1600x900")),
+        APIField("cover_thumb", serializer=ImageRenditionField("fill-640x400", source="cover_image")),
+        APIField("unit_count"),
+        APIField("floor_count"),
+        APIField("started_on"),
+        APIField("delivered_on"),
+        APIField("delivery_type"),
+        APIField("gallery", serializer=ActiveStreamField()),
+        APIField("body", serializer=ActiveStreamField()),
+    ] + SeoMixin.seo_api_fields
+    parent_page_types = ["pages.ProjectIndexPage"]
+
+    def clean(self):
+        super().clean()
+        if self.neighbourhood_id and self.neighbourhood.district_id != self.district_id:
+            raise ValidationError({"neighbourhood": "Mahalle seçilen ilçeye ait değil."})
+
+    class Meta:
+        verbose_name = "Proje"
+
+
+class DistrictIndexPage(BasePage):
+    """/kentsel-donusum/istanbul — ilçe rehberlerinin listesi."""
+
+    intro = models.TextField(blank=True, max_length=600)
+    body = StreamField(PAGE_BLOCKS, blank=True, use_json_field=True)
+
+    content_panels = Page.content_panels + [FieldPanel("intro"), FieldPanel("body")]
+    api_fields = [APIField("intro"), APIField("body", serializer=ActiveStreamField())] + SeoMixin.seo_api_fields
+    subpage_types = ["pages.DistrictGuidePage"]
+    max_count = 1
+
+    class Meta:
+        verbose_name = "İlçe rehberleri listesi"
+
+
+class DistrictGuidePage(BasePage):
+    """/kentsel-donusum/istanbul/{ilce} — GEO odaklı, soru-cevap yapılı ilçe rehberi."""
+
+    district = models.OneToOneField("locations.District", on_delete=models.PROTECT, related_name="guide_page")
+    answer_summary = models.TextField(
+        "Kısa cevap",
+        max_length=600,
+        help_text="İlk paragraf: '<İlçe>'de kentsel dönüşüm nasıl işler?' sorusuna 2-4 cümlelik doğrudan cevap.",
+    )
+    body = StreamField(PAGE_BLOCKS, blank=True, use_json_field=True)
+    faq = StreamField([("faq", FAQBlock())], blank=True, use_json_field=True, max_num=1)
+    sources = RichTextField(
+        "Kaynaklar", blank=True, features=["link", "ul"], help_text="Bakanlık, belediye, AFAD vb. resmi kaynak linkleri"
+    )
+
+    search_fields = Page.search_fields + [index.SearchField("answer_summary"), index.SearchField("body")]
+    content_panels = Page.content_panels + [
+        FieldPanel("district"),
+        FieldPanel("answer_summary"),
+        FieldPanel("body"),
+        FieldPanel("faq"),
+        FieldPanel("sources"),
+    ]
+    api_fields = [
+        APIField("district", serializer=DistrictRefField()),
+        APIField("answer_summary"),
+        APIField("body", serializer=ActiveStreamField()),
+        APIField("faq", serializer=ActiveStreamField()),
+        APIField("sources", serializer=RichTextAPIField()),
+    ] + SeoMixin.seo_api_fields
+    parent_page_types = ["pages.DistrictIndexPage"]
+    subpage_types = ["pages.NeighbourhoodGuidePage"]
+
+    class Meta:
+        verbose_name = "İlçe rehberi"
+
+
+class NeighbourhoodGuidePage(BasePage):
+    """Yalnız proje veya özgün içerik varsa açılır (ince içerik/doorway riskine karşı)."""
+
+    neighbourhood = models.OneToOneField("locations.Neighbourhood", on_delete=models.PROTECT, related_name="guide_page")
+    answer_summary = models.TextField("Kısa cevap", max_length=600)
+    body = StreamField(PAGE_BLOCKS, blank=True, use_json_field=True)
+
+    content_panels = Page.content_panels + [
+        FieldPanel("neighbourhood"),
+        FieldPanel("answer_summary"),
+        FieldPanel("body"),
+    ]
+    api_fields = [
+        APIField("answer_summary"),
+        APIField("body", serializer=ActiveStreamField()),
+    ] + SeoMixin.seo_api_fields
+    parent_page_types = ["pages.DistrictGuidePage"]
+
+    def clean(self):
+        super().clean()
+        parent = self.get_parent()
+        if parent and self.neighbourhood_id:
+            parent = parent.specific
+            if isinstance(parent, DistrictGuidePage) and self.neighbourhood.district_id != parent.district_id:
+                raise ValidationError({"neighbourhood": "Mahalle üst rehberin ilçesine ait olmalı."})
+
+    class Meta:
+        verbose_name = "Mahalle rehberi"
+
+
+# --- Snippet'ler --------------------------------------------------------------------
+@register_snippet
+class Testimonial(models.Model):
+    author_name = models.CharField(max_length=80)
+    context = models.CharField(max_length=120, blank=True, help_text="ör. Kadıköy, 24 daireli apartman")
+    quote = models.TextField(max_length=600)
+    consent_on_file = models.BooleanField(
+        "Yayın izni alındı", default=False, help_text="KVKK: yayın izni olmadan API'de görünmez"
+    )
+
+    panels = [FieldPanel("author_name"), FieldPanel("context"), FieldPanel("quote"), FieldPanel("consent_on_file")]
+
+    def __str__(self):
+        return f"{self.author_name} — {self.context}"
+
+    def get_api_representation(self):
+        return {"author_name": self.author_name, "context": self.context, "quote": self.quote}
+
+    class Meta:
+        verbose_name = "Müşteri yorumu"

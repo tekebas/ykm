@@ -1,0 +1,80 @@
+export type Image = { url: string; width: number; height: number; alt: string } | null;
+
+export type StreamBlock<T = Record<string, unknown>> = { type: string; id: string; value: T };
+
+export type PageMeta = {
+  type: string;
+  html_url: string | null;
+  slug: string;
+  first_published_at: string | null;
+  last_published_at?: string | null;
+  parent?: { id: number; meta: { type: string }; title: string } | null;
+};
+
+export type BasePage = {
+  id: number;
+  title: string;
+  meta: PageMeta & { seo_title: string; search_description: string };
+  og_image: Image;
+  noindex: boolean;
+  last_reviewed: string | null;
+  search_description: string;
+};
+
+export type HomePage = BasePage & { body: StreamBlock[] };
+export type FlexPage = BasePage & {
+  schema_type: "WebPage" | "AboutPage" | "ContactPage" | "FAQPage" | "Service";
+  intro: string;
+  body: StreamBlock[];
+};
+export type DistrictRef = { name: string; slug: string } | null;
+export type ProjectPage = BasePage & {
+  status: "ongoing" | "completed" | "planned";
+  district: DistrictRef;
+  summary: string;
+  cover_image: Image;
+  cover_thumb: Image;
+  unit_count: number | null;
+  floor_count: number | null;
+  started_on: string | null;
+  delivered_on: string | null;
+  delivery_type: string;
+  gallery: StreamBlock[];
+  body: StreamBlock[];
+};
+export type ProjectIndexPage = BasePage & { intro: string };
+export type DistrictIndexPage = BasePage & { intro: string; body: StreamBlock[] };
+export type DistrictGuidePage = BasePage & {
+  district: DistrictRef;
+  answer_summary: string;
+  body: StreamBlock[];
+  faq: StreamBlock[];
+  sources: string;
+};
+export type NeighbourhoodGuidePage = BasePage & { answer_summary: string; body: StreamBlock[] };
+
+export type AnyPage =
+  | HomePage
+  | FlexPage
+  | ProjectPage
+  | ProjectIndexPage
+  | DistrictIndexPage
+  | DistrictGuidePage
+  | NeighbourhoodGuidePage;
+
+export type SiteInfo = {
+  organization: {
+    legal_name: string;
+    brand_name: string;
+    short_description: string;
+    phone: string;
+    whatsapp: string;
+    email: string;
+    address: { street_address: string; district: string; city: string; postal_code: string; country: string };
+    geo: { lat: number; lng: number } | null;
+    founding_year: number | null;
+    opening_hours: string;
+    same_as: string[];
+  };
+  served_districts: { name: string; slug: string; guide_path: string | null }[];
+};
