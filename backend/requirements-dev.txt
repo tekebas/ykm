@@ -1,0 +1,4 @@
+# Yalnız test/CI
+-r requirements.txt
+ruff
+moto[s3]>=5.1,<6

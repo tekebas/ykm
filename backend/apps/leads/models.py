@@ -164,13 +164,25 @@ class Attachment(models.Model):
     detected_mime = models.CharField(max_length=60, blank=True)
     size = models.PositiveIntegerField(null=True, blank=True)
     sha256 = models.CharField(max_length=64, blank=True)
-    scan_status = models.CharField(max_length=10, choices=c.ScanStatus.choices, default=c.ScanStatus.PENDING)
+    scan_status = models.CharField(
+        "Tarama", max_length=10, choices=c.ScanStatus.choices, default=c.ScanStatus.PENDING, db_index=True
+    )
+    scan_detail = models.CharField("Tarama notu", max_length=200, blank=True)
+    scanned_at = models.DateTimeField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     uploaded_at = models.DateTimeField(null=True, blank=True)
 
     class Meta:
+        ordering = ["created_at"]
         verbose_name = "Ek"
         verbose_name_plural = "Ekler"
+
+    def __str__(self):
+        return self.original_name
+
+    @property
+    def is_downloadable(self) -> bool:
+        return self.uploaded_at is not None and self.scan_status == c.ScanStatus.CLEAN
 
 
 class StatusEvent(models.Model):

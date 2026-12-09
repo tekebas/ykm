@@ -1,9 +1,11 @@
+from django.urls import path
 from wagtail import hooks
-from wagtail.admin.panels import FieldPanel, FieldRowPanel, MultiFieldPanel, ObjectList
+from wagtail.admin.panels import FieldPanel, FieldRowPanel, MultiFieldPanel, ObjectList, Panel
 from wagtail.admin.viewsets.base import ViewSetGroup
 from wagtail.admin.viewsets.model import ModelViewSet
 from wagtail.permission_policies import ModelPermissionPolicy
 
+from .admin_views import attachment_download
 from .forms import QuoteRequestAdminForm
 from .models import LegalTextVersion, QuoteRequest
 
@@ -22,6 +24,19 @@ class NoCreatePolicy(ModelPermissionPolicy):
 
 def ro(name, **kw):
     return FieldPanel(name, read_only=True, **kw)
+
+
+class AttachmentsPanel(Panel):
+    """Başvuru sahibinin yüklediği belgeler; tarama bitmeden indirme linki gösterilmez."""
+
+    class BoundPanel(Panel.BoundPanel):
+        template_name = "leads/panels/attachments.html"
+
+        def get_context_data(self, parent_context=None):
+            ctx = super().get_context_data(parent_context)
+            inst = self.instance
+            ctx["attachments"] = inst.attachments.filter(uploaded_at__isnull=False) if inst and inst.pk else []
+            return ctx
 
 
 class QuoteRequestViewSet(ModelViewSet):
@@ -81,6 +96,7 @@ class QuoteRequestViewSet(ModelViewSet):
                 ],
                 "İletişim",
             ),
+            MultiFieldPanel([AttachmentsPanel()], "Belgeler"),
             MultiFieldPanel(
                 [ro("utm_source"), ro("utm_medium"), ro("utm_campaign"), ro("landing_path"), ro("entry_district")],
                 "Kaynak",
@@ -115,3 +131,8 @@ class LeadsGroup(ViewSetGroup):
 @hooks.register("register_admin_viewset")
 def register_viewset():
     return LeadsGroup()
+
+
+@hooks.register("register_admin_urls")
+def register_admin_urls():
+    return [path("leads/attachments/<uuid:pk>/download/", attachment_download, name="leads_attachment_download")]

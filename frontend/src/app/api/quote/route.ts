@@ -20,8 +20,11 @@ export async function POST(req: NextRequest) {
     idempotencyKey?: string;
   } & Record<string, unknown>;
 
-  if (!(await verifyTurnstile(turnstileToken, ip))) {
-    return NextResponse.json({ detail: "Doğrulama başarısız, lütfen tekrar deneyin." }, { status: 400 });
+  if (!(await verifyTurnstile(turnstileToken, ip, String(idempotencyKey ?? "")))) {
+    return NextResponse.json(
+      { detail: "Güvenlik doğrulaması başarısız oldu, lütfen tekrar deneyin.", code: "turnstile" },
+      { status: 400 },
+    );
   }
 
   const res = await leadsApi("quote-requests/", {

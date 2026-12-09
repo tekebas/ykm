@@ -186,6 +186,11 @@ IP_HASH_SALT = env("IP_HASH_SALT", "dev-salt" if DEBUG else "")
 LEADS_NOTIFY_EMAILS = env_list("LEADS_NOTIFY_EMAILS")  # VARSAYIM: bildirim kanalı e-posta
 LEADS_SLA_HOURS = int(env("LEADS_SLA_HOURS", "2"))
 
+# Ek taraması (clamd). Boşsa ekler "bekliyor" kalır ve panelde indirilemez (güvenli varsayılan).
+CLAMAV_HOST = env("CLAMAV_HOST")
+CLAMAV_PORT = int(env("CLAMAV_PORT", "3310"))
+CLAMAV_TIMEOUT = int(env("CLAMAV_TIMEOUT", "60"))
+
 # --- Huey (arka plan görevleri) -----------------------------------------------
 REDIS_URL = env("REDIS_URL")
 HUEY = {

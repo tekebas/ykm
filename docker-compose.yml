@@ -40,6 +40,8 @@ services:
     command: python manage.py run_huey
     env_file: ./backend/.env.example
     environment:
+      # clamav servisi yalnız `docker compose --profile files up` ile kalkar; yoksa ekler panelde kilitli kalır
+      CLAMAV_HOST: clamav
       DATABASE_URL: postgres://ykm:ykm@db:5432/ykm
       REDIS_URL: redis://redis:6379/0
       FRONTEND_URL: http://frontend:3000
@@ -62,6 +64,12 @@ services:
       SITE_ENV: development
     ports: ["3000:3000"]
     depends_on: [backend]
+
+  # Virüs taraması: ~1,5-2 GB RAM ister, ilk açılışta imza veritabanını indirir (birkaç dakika)
+  clamav:
+    image: clamav/clamav:stable
+    profiles: ["files"]
+    ports: ["3310:3310"]
 
 volumes:
   pgdata:
