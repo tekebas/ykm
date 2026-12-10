@@ -68,7 +68,7 @@ Tarayıcı ──(imzalı POST, dosyanın kendisi)──► özel S3 bucket
 
 | Uygulama | İçerik |
 |---|---|
-| `apps.core` | Kurum bilgileri (Wagtail ayarı → JSON-LD, footer, llms.txt), StreamField blokları, `/api/v1/site/`, `/api/v1/pages/index/`, `bootstrap_site` |
+| `apps.core` | Kurum bilgileri (Wagtail ayarı → JSON-LD, footer, llms.txt), StreamField blokları, `/api/v1/site/`, `/api/v1/pages/index/`, `/api/v1/pages/llms-full/`, `bootstrap_site` |
 | `apps.locations` | `District` / `Neighbourhood` — rehberler, sihirbaz ve `areaServed` için **tek kaynak**; `seed_districts` |
 | `apps.pages` | `HomePage`, `FlexPage` (Hakkımızda/Süreç/SSS/İletişim), `LegalPage` (KVKK aydınlatma, ticari ileti açık rızası, çerez, gizlilik), `ProjectIndexPage`/`ProjectPage`, `DistrictIndexPage`/`DistrictGuidePage`/`NeighbourhoodGuidePage`, `Testimonial` |
 | `apps.leads` | `QuoteRequest`, `ConsentRecord`, `LegalTextVersion`, `UploadToken`, `Attachment`, `StatusEvent`, `Activity`; `services.transition()` durum makinesi; Wagtail panelinde **Talepler** menüsü |
@@ -92,7 +92,17 @@ Tarayıcı ──(imzalı POST, dosyanın kendisi)──► özel S3 bucket
 |---|---|
 | `/` , `/[...slug]/` | Wagtail sayfaları, tipine göre render (`components/CmsPage.tsx`), breadcrumb + JSON-LD |
 | `/teklif-al/` | Tek indekslenebilir URL; 5 adım istemci durumu (`?step=` yok), taslak yalnız `sessionStorage` |
-| `/sitemap.xml`, `/robots.txt`, `/llms.txt` | CMS'ten otomatik; staging'de robots her şeyi kapatır (`SITE_ENV`) |
+| `/sitemap.xml`, `/robots.txt`, `/llms.txt`, `/llms-full.txt` | CMS'ten otomatik (yalnız yayında + indekslenebilir sayfalar); staging'de robots her şeyi kapatır (`SITE_ENV`, istek anında okunur) |
+| `/og-default.png` | Kurum bilgilerinde paylaşım görseli yoksa kullanılan otomatik OG görseli |
+
+**SEO/GEO kuralları (tek karar noktası `effective_noindex`):**
+
+* Sayfanın noindex kararı backend'de verilir; sitemap, llms.txt, llms-full.txt ve `<meta robots>` aynı alanı okur. Temsili projeler hep noindex; **Projeler** listesi yayında gerçek (temsili olmayan) proje olana kadar noindex kalır ve ilk gerçek proje yayınlanınca kendiliğinden açılır.
+* Başlık: editör SEO başlığına "… | Marka" yazdıysa şablon markayı ikinci kez eklemez.
+* OG görseli sırası: sayfanın OG görseli → Kurum bilgileri › Varsayılan paylaşım görseli → `/og-default.png`. Twitter kartı `summary_large_image`; rehber/proje/hukuki sayfalar `og:type=article`.
+* JSON-LD: her sayfada `Organization+GeneralContractor` ve `WebSite` (`@id` ile bağlı); sayfa tipine göre `BreadcrumbList`, `FAQPage` (yalnız görünen SSS), `Service`, `Article`, `AdministrativeArea` (ilçe), `AboutPage`/`ContactPage`, `ItemList`. Temsili projeye şema üretilmez. Logo: `frontend/public/brand/` (ykmgrup.com resmi logosu; koyu sürüm beyaz zemin için türetildi), Kurum bilgileri › Görseller › Logo seçilirse o kullanılır.
+* `/llms-full.txt`: backend `/api/v1/pages/llms-full/` her sayfanın görünen içeriğini Markdown'a çevirir (`apps/pages/llm_text.py`); pasif bloklar, temsili projeler, noindex sayfalar yazılmaz. Her bölüm kaynak URL ve tarih taşır. İki metin dosyası `X-Robots-Tag: noindex` döner (arama sonucunda sayfalarla yarışmasın).
+* Sihirbaz: adımlar URL'ye yazılmaz, teşekkür ekranı aynı URL'de; `?ilce=`, `?talep=`, `utm_*` canonical ile `/teklif-al/`'a toplanır.
 | `/api/quote/`, `/api/locations/[slug]/`, `/api/revalidate/` | Sunucu tarafı proxy ve ISR yenileme |
 
 **Three.js:** `LazyHeroScene` → `dynamic(..., { ssr: false })` + IntersectionObserver + `requestIdleCallback`; mobil, `prefers-reduced-motion`, Save-Data, düşük bellek ve WebGL yokluğunda hiç yüklenmez. `dpr ≤ 1.5`, gölge yok. Teklif sayfasında 3D yok.

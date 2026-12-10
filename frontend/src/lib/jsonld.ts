@@ -1,9 +1,10 @@
-import { absoluteUrl, SITE_URL } from "./site";
+import { absoluteUrl, BRAND_LOGO, SITE_URL } from "./site";
 import type { SiteInfo, StreamBlock } from "./types";
 
 type Json = Record<string, unknown>;
 
 export const ORG_ID = `${SITE_URL}/#organization`;
+export const WEBSITE_ID = `${SITE_URL}/#website`;
 
 /**
  * Adres/koordinat → harita bağlantısı (Google Haritalar arama URL'si). Sayfaya harita gömülmez:
@@ -26,6 +27,11 @@ export function organizationLd({ organization: o, served_districts, serves_all_i
     legalName: o.legal_name,
     url: SITE_URL,
     description: o.short_description || undefined,
+    logo: o.logo
+      ? { "@type": "ImageObject", url: o.logo.url, width: o.logo.width, height: o.logo.height }
+      : { "@type": "ImageObject", url: absoluteUrl(BRAND_LOGO.dark), width: BRAND_LOGO.width, height: BRAND_LOGO.height },
+    // LocalBusiness alt tipleri için önerilen alan: paylaşım görseli yoksa logo
+    image: o.share_image?.url ?? o.logo?.url ?? absoluteUrl(BRAND_LOGO.dark),
     telephone: o.phone || undefined,
     email: o.email || undefined,
     foundingDate: o.founding_year ? String(o.founding_year) : undefined,
@@ -56,6 +62,20 @@ export function organizationLd({ organization: o, served_districts, serves_all_i
           areaServed: { "@type": "City", name: "İstanbul" },
         }
       : undefined,
+  };
+}
+
+/** WebSite: site adı (Google "site name") ve yayıncı. Site içi arama olmadığı için SearchAction yok. */
+export function websiteLd({ organization: o }: SiteInfo): Json {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": WEBSITE_ID,
+    name: o.brand_name,
+    alternateName: o.legal_name && o.legal_name !== o.brand_name ? o.legal_name : undefined,
+    url: `${SITE_URL}/`,
+    inLanguage: "tr-TR",
+    publisher: { "@id": ORG_ID },
   };
 }
 
@@ -192,7 +212,7 @@ export function webPageLd(opts: { type: "AboutPage" | "ContactPage" | "WebPage";
     url: absoluteUrl(opts.path),
     inLanguage: "tr-TR",
     dateModified: opts.dateModified ?? undefined,
-    isPartOf: { "@type": "WebSite", url: SITE_URL },
+    isPartOf: { "@id": WEBSITE_ID },
     mainEntity: opts.type === "WebPage" ? undefined : { "@id": ORG_ID },
     about: opts.type === "WebPage" ? undefined : { "@id": ORG_ID },
   };

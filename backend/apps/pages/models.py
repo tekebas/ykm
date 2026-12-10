@@ -1,5 +1,6 @@
 from django.core.exceptions import ValidationError
 from django.db import models
+from rest_framework import serializers
 from wagtail.admin.panels import FieldPanel, MultiFieldPanel
 from wagtail.api import APIField
 from wagtail.fields import RichTextField, StreamField
@@ -45,10 +46,16 @@ class SeoMixin(models.Model):
     ]
     seo_api_fields = [
         APIField("og_image", serializer=ImageRenditionField("fill-1200x630")),
-        APIField("noindex"),
+        # Sayfanın kendi bayrağı + türetilmiş kurallar (ör. gerçek projesi olmayan proje listesi)
+        APIField("noindex", serializer=serializers.BooleanField(source="effective_noindex", read_only=True)),
         APIField("last_reviewed"),
         APIField("search_description"),
     ]
+
+    @property
+    def effective_noindex(self) -> bool:
+        """Sitemap, llms.txt ve <meta robots> için tek karar noktası."""
+        return bool(self.noindex)
 
     class Meta:
         abstract = True
@@ -168,6 +175,14 @@ class ProjectIndexPage(BasePage):
     api_fields = [APIField("intro", serializer=RichTextAPIField())] + SeoMixin.seo_api_fields
     subpage_types = ["pages.ProjectPage"]
     max_count = 1
+
+    @property
+    def effective_noindex(self) -> bool:
+        """Yayında gerçek (temsili olmayan, indekslenebilir) proje yoksa liste de indekslenmez:
+        yalnız temsili örneklerden oluşan bir "Projelerimiz" sayfası arama sonucunda yanıltıcı olur."""
+        if self.noindex:
+            return True
+        return not (ProjectPage.objects.child_of(self).live().public().filter(is_demo=False, noindex=False).exists())
 
     class Meta:
         verbose_name = "Projeler listesi"

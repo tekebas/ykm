@@ -5,6 +5,13 @@ from wagtail.admin.panels import FieldPanel, MultiFieldPanel
 from wagtail.contrib.settings.models import BaseGenericSetting, register_setting
 
 
+def _rendition(image, spec: str) -> dict | None:
+    if not image:
+        return None
+    r = image.get_rendition(spec)
+    return {"url": r.full_url, "width": r.width, "height": r.height, "alt": image.title}
+
+
 @register_setting(icon="site")
 class OrganizationSettings(BaseGenericSetting):
     legal_name = models.CharField("Ticari unvan", max_length=200, default="YKM")
@@ -28,6 +35,23 @@ class OrganizationSettings(BaseGenericSetting):
     tax_office_and_number = models.CharField("Vergi dairesi / no", max_length=120, blank=True)
     opening_hours = models.CharField(
         "Çalışma saatleri", max_length=120, blank=True, help_text="schema.org biçimi, ör. Mo-Fr 09:00-18:00"
+    )
+    logo = models.ForeignKey(
+        "wagtailimages.Image",
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="+",
+        help_text="JSON-LD logo. Beyaz zeminde okunur, kare ya da yatay PNG/SVG olmayan raster (en az 112×112).",
+    )
+    share_image = models.ForeignKey(
+        "wagtailimages.Image",
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="+",
+        verbose_name="Varsayılan paylaşım görseli",
+        help_text="Kendi OG görseli olmayan sayfalarda kullanılır (1200×630'a kırpılır). Boşsa otomatik üretilir.",
     )
     same_as = models.TextField(
         "Resmi profiller", blank=True, help_text="Her satıra bir URL (Google Business, LinkedIn, Instagram...)"
@@ -59,6 +83,7 @@ class OrganizationSettings(BaseGenericSetting):
             ],
             "Adres",
         ),
+        MultiFieldPanel([FieldPanel("logo"), FieldPanel("share_image")], "Görseller"),
         FieldPanel("same_as"),
     ]
 
@@ -88,4 +113,6 @@ class OrganizationSettings(BaseGenericSetting):
             "founding_year": self.founding_year,
             "opening_hours": self.opening_hours,
             "same_as": [u.strip() for u in self.same_as.splitlines() if u.strip()],
+            "logo": _rendition(self.logo, "max-512x512"),
+            "share_image": _rendition(self.share_image, "fill-1200x630"),
         }

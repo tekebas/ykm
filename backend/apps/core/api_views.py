@@ -24,32 +24,73 @@ class SiteInfoView(APIView):
         return resp
 
 
+def _live_pages(request):
+    """Sitedeki yayında ve herkese açık sayfalar (ağaç sırasıyla), her biri için Next.js yolu."""
+    from wagtail.models import Page, Site
+
+    site = Site.find_for_request(request) or Site.objects.filter(is_default_site=True).first()
+    if site is None:
+        return
+    pages = Page.objects.live().public().descendant_of(site.root_page, inclusive=True).specific().order_by("path")
+    for p in pages:
+        parts = p.get_url_parts(request=request)
+        if parts:
+            yield p, parts[2]
+
+
+def _noindex(p) -> bool:
+    return bool(getattr(p, "effective_noindex", getattr(p, "noindex", False)))
+
+
+def _lastmod(p):
+    return getattr(p, "last_reviewed", None) or p.last_published_at or p.first_published_at
+
+
 class PageIndexView(APIView):
-    """Yayındaki tüm sayfaların düz listesi: sitemap.xml, llms.txt ve generateStaticParams için tek çağrı."""
+    """Yayındaki tüm sayfaların düz listesi: sitemap.xml, llms.txt ve generateStaticParams için tek çağrı.
+
+    noindex sayfalar da listelenir (generateStaticParams onları da üretir); sitemap/llms.txt süzer.
+    """
 
     def get(self, request):
-        from wagtail.models import Page, Site
+        out = [
+            {
+                "id": p.pk,
+                "title": p.title,
+                "type": p.specific_class.__name__,
+                "path": path,
+                "noindex": _noindex(p),
+                "search_description": p.search_description,
+                "lastmod": _lastmod(p),
+            }
+            for p, path in _live_pages(request)
+        ]
+        resp = Response(out)
+        resp["Cache-Control"] = "public, max-age=300"
+        return resp
 
-        site = Site.find_for_request(request) or Site.objects.filter(is_default_site=True).first()
-        if site is None:
-            return Response([])
-        pages = Page.objects.live().public().descendant_of(site.root_page, inclusive=True).specific().order_by("path")
-        out = []
-        for p in pages:
-            parts = p.get_url_parts(request=request)
-            if not parts:
-                continue
-            out.append(
-                {
-                    "id": p.pk,
-                    "title": p.title,
-                    "type": p.specific_class.__name__,
-                    "path": parts[2],
-                    "noindex": bool(getattr(p, "noindex", False)),
-                    "search_description": p.search_description,
-                    "lastmod": (getattr(p, "last_reviewed", None) or p.last_published_at or p.first_published_at),
-                }
-            )
+
+class LlmsFullView(APIView):
+    """/llms-full.txt için: indekslenebilir her sayfanın görünen içeriği Markdown olarak.
+
+    Temsili projeler ve noindex sayfalar hiç gönderilmez (uydurma içerik yapay zekâ yanıtlarına sızmasın).
+    """
+
+    def get(self, request):
+        from apps.pages.llm_text import page_markdown
+
+        out = [
+            {
+                "title": p.title,
+                "type": p.specific_class.__name__,
+                "path": path,
+                "description": p.search_description,
+                "lastmod": _lastmod(p),
+                "markdown": page_markdown(p),
+            }
+            for p, path in _live_pages(request)
+            if not _noindex(p) and not getattr(p, "is_demo", False)
+        ]
         resp = Response(out)
         resp["Cache-Control"] = "public, max-age=300"
         return resp
