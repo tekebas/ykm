@@ -1,4 +1,4 @@
-import { absoluteUrl, SITE_URL } from "./site";
+import { absoluteUrl, BRAND_LOGO, SITE_URL } from "./site";
 import type { SiteInfo, StreamBlock } from "./types";
 
 type Json = Record<string, unknown>;
@@ -27,9 +27,11 @@ export function organizationLd({ organization: o, served_districts, serves_all_i
     legalName: o.legal_name,
     url: SITE_URL,
     description: o.short_description || undefined,
-    logo: o.logo ? { "@type": "ImageObject", url: o.logo.url, width: o.logo.width, height: o.logo.height } : undefined,
-    // LocalBusiness alt tipleri için önerilen alan: gerçek görsel yoksa logo, o da yoksa hiç verilmez
-    image: o.share_image?.url ?? o.logo?.url ?? undefined,
+    logo: o.logo
+      ? { "@type": "ImageObject", url: o.logo.url, width: o.logo.width, height: o.logo.height }
+      : { "@type": "ImageObject", url: absoluteUrl(BRAND_LOGO.dark), width: BRAND_LOGO.width, height: BRAND_LOGO.height },
+    // LocalBusiness alt tipleri için önerilen alan: paylaşım görseli yoksa logo
+    image: o.share_image?.url ?? o.logo?.url ?? absoluteUrl(BRAND_LOGO.dark),
     telephone: o.phone || undefined,
     email: o.email || undefined,
     foundingDate: o.founding_year ? String(o.founding_year) : undefined,

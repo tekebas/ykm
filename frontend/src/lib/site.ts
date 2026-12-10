@@ -20,3 +20,14 @@ export function displayPhone(e164: string) {
   const m = e164.replace(/\s/g, "").match(/^\+90(\d{3})(\d{3})(\d{2})(\d{2})$/);
   return m ? `0${m[1]} ${m[2]} ${m[3]} ${m[4]}` : e164;
 }
+
+/**
+ * Marka logosu (ykmgrup.com'daki resmi logodan; koyu sürüm beyaz zemin için türetildi). 808×338 PNG.
+ * Kurum bilgilerinde Logo seçilirse JSON-LD onu kullanır, yoksa bunu.
+ */
+export const BRAND_LOGO = {
+  dark: "/brand/logo-dark.png",
+  white: "/brand/logo-white.png",
+  width: 808,
+  height: 338,
+};

@@ -1,3 +1,6 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+
 import { ImageResponse } from "next/og";
 
 import { getSiteInfo } from "@/lib/cms";
@@ -10,6 +13,10 @@ export const revalidate = 86400;
  */
 export async function GET() {
   const { organization: o } = await getSiteInfo();
+  // Beyaz logo koyu zeminde; dosya okunamazsa marka adı metin olarak yazılır
+  const logo = await readFile(path.join(process.cwd(), "public/brand/logo-white.png"))
+    .then((b) => `data:image/png;base64,${b.toString("base64")}`)
+    .catch(() => null);
   return new ImageResponse(
     (
       <div
@@ -25,7 +32,12 @@ export async function GET() {
           fontFamily: "sans-serif",
         }}
       >
-        <div style={{ display: "flex", fontSize: 44, fontWeight: 700, letterSpacing: 4 }}>{o.brand_name}</div>
+        {logo ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={logo} width={287} height={120} alt="" />
+        ) : (
+          <div style={{ display: "flex", fontSize: 44, fontWeight: 700, letterSpacing: 4 }}>{o.brand_name}</div>
+        )}
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", fontSize: 72, fontWeight: 700, lineHeight: 1.1 }}>Kentsel Dönüşüm ve İnşaat</div>
           <div style={{ display: "flex", fontSize: 36, marginTop: 24, color: "#fdba74" }}>

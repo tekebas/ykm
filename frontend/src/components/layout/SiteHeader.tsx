@@ -1,4 +1,7 @@
+import Image from "next/image";
 import Link from "next/link";
+
+import { BRAND_LOGO } from "@/lib/site";
 
 const NAV = [
   { href: "/kentsel-donusum/", label: "Kentsel Dönüşüm" },
@@ -13,8 +16,9 @@ export function SiteHeader({ brand }: { brand: string }) {
   return (
     <header className="border-b border-stone-200 bg-white">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4">
-        <Link href="/" className="text-lg font-bold text-stone-900">
-          {brand}
+        <Link href="/" className="shrink-0" aria-label={`${brand} ana sayfa`}>
+          {/* Sabit boyut: CLS yok; LCP adayı değil (küçük), bu yüzden priority yerine eager yeterli */}
+          <Image src={BRAND_LOGO.dark} alt={brand} width={115} height={48} loading="eager" className="h-10 w-auto md:h-12" />
         </Link>
         <nav aria-label="Ana menü" className="hidden gap-5 text-sm text-stone-700 md:flex">
           {NAV.map((n) => (
