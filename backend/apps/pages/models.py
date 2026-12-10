@@ -191,7 +191,13 @@ class ProjectIndexPage(BasePage):
 class ProjectPage(BasePage):
     STATUS_CHOICES = [("ongoing", "Devam ediyor"), ("completed", "Tamamlandı"), ("planned", "Planlanıyor")]
 
-    status = models.CharField(max_length=12, choices=STATUS_CHOICES, default="ongoing")
+    status = models.CharField(
+        max_length=12,
+        choices=STATUS_CHOICES,
+        default="ongoing",
+        blank=True,
+        help_text="Durumu doğrulanmamış projede boş bırakın: sitede 'Projelerimiz' altında, etiketsiz görünür.",
+    )
     district = models.ForeignKey(
         "locations.District", null=True, blank=True, on_delete=models.SET_NULL, related_name="projects"
     )

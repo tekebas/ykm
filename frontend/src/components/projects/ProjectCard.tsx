@@ -8,6 +8,7 @@ export const STATUS_LABEL: Record<ProjectStatus, string> = {
   ongoing: "Devam ediyor",
   completed: "Tamamlandı",
   planned: "Planlanıyor",
+  "": "",
 };
 
 export const DELIVERY_LABEL: Record<string, string> = {
@@ -16,6 +17,7 @@ export const DELIVERY_LABEL: Record<string, string> = {
 };
 
 export function StatusBadge({ status }: { status: ProjectStatus }) {
+  if (!status) return null; // durum doğrulanmamış: etiket yok
   return <span className="eyebrow">{STATUS_LABEL[status] ?? status}</span>;
 }
 
