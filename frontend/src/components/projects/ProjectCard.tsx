@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { withBase } from "@/lib/site";
 import type { Image as Img, ProjectStatus } from "@/lib/types";
 
 export const STATUS_LABEL: Record<ProjectStatus, string> = {
@@ -59,7 +60,7 @@ export function ProjectCard({ p, headingLevel = "h3" }: { p: ProjectCardData; he
       <div className="relative aspect-[16/10] bg-stone-100">
         {p.thumb ? (
           <Image
-            src={p.thumb.url}
+            src={withBase(p.thumb.url)}
             alt={p.thumb.alt}
             fill
             sizes="(min-width: 1024px) 360px, (min-width: 768px) 50vw, 100vw"

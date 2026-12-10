@@ -5,6 +5,7 @@ import { StreamField } from "@/components/blocks/StreamField";
 import { JsonLd } from "@/components/JsonLd";
 import { Breadcrumbs, fmtDate } from "@/components/PageChrome";
 import { projectLd } from "@/lib/jsonld";
+import { withBase } from "@/lib/site";
 import type { ProjectPage } from "@/lib/types";
 
 import { listProjects } from "./data";
@@ -57,7 +58,7 @@ export async function ProjectDetail({ page: p, path }: { page: ProjectPage; path
         <div>
           {p.cover_image ? (
             <Image
-              src={p.cover_image.url}
+              src={withBase(p.cover_image.url)}
               alt={p.cover_image.alt}
               width={p.cover_image.width}
               height={p.cover_image.height}

@@ -1,0 +1,43 @@
+# Geçici IP + alt yol yayını (alan adı yokken). Üretim dosyasının üstüne eklenir:
+#   docker compose -f docker-compose.prod.yml -f docker-compose.ip.yml --env-file .env.prod up -d --build
+# .env.prod'da: SERVER_IP, BASE_PATH (/ykm) ve zorunlu alanlar için SITE_DOMAIN=CMS_DOMAIN=SERVER_IP.
+# Site noindex (SITE_ENV=staging), HTTPS yok, panel http://SERVER_IP:8080/cms/. Docker Compose ≥ 2.24 gerekir (!override).
+x-ip-env: &ip-env
+  FRONTEND_URL: http://${SERVER_IP:?SERVER_IP gerekli}${BASE_PATH:-/ykm}
+  FRONTEND_INTERNAL_URL: http://frontend:3000${BASE_PATH:-/ykm}
+  WAGTAILADMIN_BASE_URL: http://${SERVER_IP}:8080
+  DJANGO_ALLOWED_HOSTS: ${SERVER_IP},backend
+  DJANGO_CSRF_TRUSTED_ORIGINS: http://${SERVER_IP}:8080
+  CORS_ALLOWED_ORIGINS: http://${SERVER_IP}
+  SECURE_SSL_REDIRECT: "0"
+  SECURE_COOKIES: "0"
+  SECURE_HSTS_SECONDS: "0"
+
+services:
+  caddy:
+    ports: !override ["80:80", "8080:8080"]
+    environment:
+      BASE_PATH: ${BASE_PATH:-/ykm}
+    volumes: !override
+      - ./Caddyfile.ip:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+  frontend:
+    build:
+      args:
+        NEXT_PUBLIC_SITE_URL: http://${SERVER_IP}${BASE_PATH:-/ykm}
+        NEXT_PUBLIC_BASE_PATH: ${BASE_PATH:-/ykm}
+        SITE_ENV: staging
+    environment:
+      NEXT_PUBLIC_SITE_URL: http://${SERVER_IP}${BASE_PATH:-/ykm}
+      SITE_ENV: staging
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000${BASE_PATH:-/ykm}/api/health/"]
+
+  migrate:
+    environment: *ip-env
+  backend:
+    environment: *ip-env
+  worker:
+    environment: *ip-env

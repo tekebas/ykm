@@ -1,3 +1,17 @@
+/**
+ * Alt yolda yayın (ör. http://IP/ykm): next.config `basePath`. Next `<Link>` ve rewrite'lar bunu kendisi ekler;
+ * düz `<a>`, `fetch`, `next/image` src ve CMS HTML'indeki linkler için `withBase` kullanılır.
+ * Alan adına taşınınca boş bırakılır.
+ */
+export const BASE_PATH = (process.env.NEXT_PUBLIC_BASE_PATH ?? "").replace(/\/$/, "");
+
+/** Kök-göreli site içi yol → basePath'li yol. Mutlak URL, `//`, `#`, `tel:` vb. olduğu gibi kalır. */
+export const withBase = (url: string) =>
+  BASE_PATH && url.startsWith("/") && !url.startsWith("//") && url !== BASE_PATH && !url.startsWith(`${BASE_PATH}/`)
+    ? `${BASE_PATH}${url}`
+    : url;
+
+/** Tam site adresi; basePath'i içerir (ör. http://104.238.21.247/ykm). */
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
 
 /** Mutlak URL. Türkçe karakterli yol (Wagtail unicode slug) sitemap/canonical için yüzde-kodlanır; zaten kodluysa tekrar kodlanmaz. */

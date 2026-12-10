@@ -1,0 +1,45 @@
+# Alan adı yokken geçici yayın: http://SUNUCU_IP/ykm (site) ve http://SUNUCU_IP:8080/cms/ (panel).
+# HTTPS yok (IP'ye Let's Encrypt sertifikası verilmez). Alan adına geçince Caddyfile'a dönün.
+{
+	auto_https off
+}
+
+(common) {
+	encode zstd gzip
+	header -Server
+	log {
+		output stdout
+		format console
+	}
+}
+
+:80 {
+	import common
+	request_body {
+		max_size 2MB
+	}
+	@site path {$BASE_PATH} {$BASE_PATH}/*
+	handle @site {
+		reverse_proxy frontend:3000
+	}
+	handle / {
+		redir {$BASE_PATH}/ 302
+	}
+	handle {
+		respond "Not found" 404
+	}
+}
+
+:8080 {
+	import common
+	request_body {
+		max_size 25MB
+	}
+	@panel path /cms /cms/* /static/* /media/images/* /documents/* /healthz /robots.txt
+	handle @panel {
+		reverse_proxy backend:8000
+	}
+	handle {
+		redir /cms/ 302
+	}
+}
