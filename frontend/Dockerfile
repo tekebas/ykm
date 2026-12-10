@@ -7,7 +7,7 @@ FROM node:22-alpine AS build
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
-# CMS build sırasında erişilemezse sayfalar ilk istekte üretilir (ISR)
+# CMS build sırasında erişilemezse CMS'e bağlı rotalar dinamik derlenir ve ilk istekte üretilir (lib/cms.ts)
 # next.config.ts (CSP/HSTS, görsel host'ları, /media proxy hedefi) ve NEXT_PUBLIC_* derleme anında gömülür
 ARG CMS_API_URL=http://backend:8000
 ARG NEXT_PUBLIC_SITE_URL=http://localhost:3000

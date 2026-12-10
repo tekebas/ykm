@@ -92,3 +92,19 @@ KVKK m.9 (7499 sayılı Kanunla 1.6.2024'ten beri): yurt dışına aktarım yete
 | **C. Karma:** site ve CMS AB'de, teklif verisi + ekler Türkiye'de | Kişisel veri yurt içinde | İki ortam, daha fazla bakım; v1 için gereksiz karmaşık |
 
 **Öneri:** v1 için **A** (her şey tek sunucuda, yurt içinde). Kodda değişiklik gerektirmez; ileride B'ye geçiş yalnız `.env.prod` ve DNS işi. Turnstile (Cloudflare) her durumda yurt dışı aktarımdır; aydınlatma metninde zaten yazıyor.
+
+## 7. Alan adı yokken: IP + `/ykm` önizlemesi (sunucuda başka siteler varsa)
+
+Sunucuda 80/443'ü zaten bir nginx kullanıyorsa Caddy kapatılır ve YKM yalnız `127.0.0.1:8200` (site) ile `127.0.0.1:8201` (panel) adreslerinde yayın yapar:
+
+```bash
+cd /opt/ykm/deploy   # .env.prod: SERVER_IP, BASE_PATH=/ykm, SITE_DOMAIN=CMS_DOMAIN=SERVER_IP, SITE_ENV=staging
+C="docker compose -p ykm -f docker-compose.prod.yml -f docker-compose.ip.yml -f docker-compose.hostnginx.yml --env-file .env.prod"
+$C up -d --build
+sudo cp nginx-ip.conf /etc/nginx/sites-available/ykm-ip   # IP'yi düzenleyin
+sudo ln -s /etc/nginx/sites-available/ykm-ip /etc/nginx/sites-enabled/ && sudo nginx -t && sudo systemctl reload nginx
+```
+
+* Site `http://IP/ykm/` (staging: robots.txt ve `X-Robots-Tag` ile noindex), panel `http://IP:8080/cms/` (güvenlik duvarında 8080 açılmalı; HTTPS yok).
+* Geri alma: `rm /etc/nginx/sites-enabled/ykm-ip && nginx -t && systemctl reload nginx` ve `$C down`.
+* Alan adına geçiş: `.env.prod`'da alan adları + `SITE_ENV=production`, `BASE_PATH`'i boşaltın, `docker-compose.ip.yml`'i bırakın; nginx'te alan adı için server bloğu + certbot (ya da Caddy).

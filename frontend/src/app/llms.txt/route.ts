@@ -1,4 +1,4 @@
-import { getSiteInfo, listAllPages, type IndexedPage } from "@/lib/cms";
+import { emptyOnError, getSiteInfo, listAllPages, type IndexedPage } from "@/lib/cms";
 import { indexable, joinLines, llmsHeader, LLMS_HEADERS } from "@/lib/llms";
 import { absoluteUrl } from "@/lib/site";
 
@@ -18,7 +18,7 @@ const line = (p: IndexedPage) =>
  * temsili projeler (noindex) ve boş bölümler yazılmaz. Google için gerekli değil, zararsız bir ek.
  */
 export async function GET() {
-  const [site, pages] = await Promise.all([getSiteInfo(), listAllPages().catch(() => [] as IndexedPage[])]);
+  const [site, pages] = await Promise.all([getSiteInfo(), listAllPages().catch(emptyOnError<IndexedPage>)]);
   const visible = indexable(pages);
   const sections = SECTIONS.flatMap(({ title, types }) => {
     const items = visible.filter((p) => types.includes(p.type)).map(line);
