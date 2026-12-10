@@ -1,4 +1,4 @@
-import { getSiteInfo, listLlmsFull, type LlmsFullPage } from "@/lib/cms";
+import { emptyOnError, getSiteInfo, listLlmsFull, type LlmsFullPage } from "@/lib/cms";
 import { absolutizeLinks, joinLines, llmsHeader, LLMS_HEADERS } from "@/lib/llms";
 import { absoluteUrl } from "@/lib/site";
 
@@ -12,7 +12,7 @@ const date = (d: string | null) => (d ? d.slice(0, 10) : null);
  * Her bölüm kaynak URL'si ve son güncelleme tarihiyle başlar: yapay zekâ yanıtında atıf yapılabilsin.
  */
 export async function GET() {
-  const [site, pages] = await Promise.all([getSiteInfo(), listLlmsFull().catch(() => [] as LlmsFullPage[])]);
+  const [site, pages] = await Promise.all([getSiteInfo(), listLlmsFull().catch(emptyOnError<LlmsFullPage>)]);
   const sections = pages.flatMap((p) => [
     "",
     "---",

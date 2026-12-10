@@ -1,5 +1,8 @@
 import "server-only";
 
+import { unstable_rethrow } from "next/navigation";
+import { connection } from "next/server";
+
 import type { AnyPage, LegalVersions, SiteInfo } from "./types";
 
 const CMS = (process.env.CMS_API_URL ?? "http://localhost:8000").replace(/\/$/, "");
@@ -7,8 +10,31 @@ const DEFAULT_REVALIDATE = 3600; // yayın sinyali gelmese bile 1 saatte bir taz
 
 type FetchOpts = { tags?: string[]; revalidate?: number };
 
+const IS_BUILD = process.env.NEXT_PHASE === "phase-production-build";
+
+/**
+ * CMS'e ağ düzeyinde ulaşılamadı (DNS/bağlantı). `next build` sırasında bu olursa (ör. Docker imajı CMS
+ * ayakta değilken derleniyor) sayfa boş/yedek veriyle önceden üretilip önbelleğe yazılmasın diye rota
+ * dinamiğe çevrilir (`connection()`): sayfa ilk istekte CMS'ten üretilir, veri önbelleği yine etiketlerle
+ * çalışır. Çalışma anında hata olduğu gibi fırlar.
+ */
+async function cmsRequest(url: string, init: RequestInit): Promise<Response> {
+  try {
+    return await fetch(url, init);
+  } catch (err) {
+    if (IS_BUILD) await connection();
+    throw err;
+  }
+}
+
+/** Liste çağrıları için `.catch(emptyOnError)`: çalışma anında boş liste, derlemede dinamik işareti geçer. */
+export function emptyOnError<T>(err: unknown): T[] {
+  unstable_rethrow(err);
+  return [];
+}
+
 async function cmsFetch<T>(path: string, { tags = [], revalidate = DEFAULT_REVALIDATE }: FetchOpts = {}) {
-  const res = await fetch(`${CMS}${path}`, {
+  const res = await cmsRequest(`${CMS}${path}`, {
     headers: { Accept: "application/json" },
     next: { revalidate, tags: ["cms", ...tags] },
   });
@@ -23,7 +49,7 @@ export async function getPageByPath(path: string): Promise<AnyPage | null> {
   const tags = ["cms", `path:${normalized}`];
   // `find` detay ucuna yönlendirir; Location'daki host, iç ağ adresiyle uyuşmayabilir
   // (Docker/K8s). Bu yüzden yönlendirmeyi elle izleyip yalnız yolunu kullanırız.
-  const res = await fetch(`${CMS}/api/v2/pages/find/?html_path=${encodeURIComponent(normalized)}`, {
+  const res = await cmsRequest(`${CMS}/api/v2/pages/find/?html_path=${encodeURIComponent(normalized)}`, {
     redirect: "manual",
     next: { revalidate: DEFAULT_REVALIDATE, tags },
   });
@@ -100,7 +126,8 @@ export async function getSiteInfo(): Promise<SiteInfo> {
   };
   try {
     return (await cmsFetch<SiteInfo>("/api/v1/site/", { tags: ["site"], revalidate: 600 })) ?? fallback;
-  } catch {
+  } catch (err) {
+    unstable_rethrow(err); // derlemede "dinamik render" işareti yutulmasın
     return fallback; // CMS kısa süre erişilemezse site yine render edilir
   }
 }
@@ -117,7 +144,8 @@ export async function getLegalVersions(): Promise<LegalVersions> {
         acik_riza_pazarlama: null,
       }
     );
-  } catch {
+  } catch (err) {
+    unstable_rethrow(err);
     return { aydinlatma: null, acik_riza_pazarlama: null };
   }
 }

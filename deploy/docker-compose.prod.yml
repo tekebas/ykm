@@ -80,7 +80,8 @@ services:
       --timeout 30 --max-requests 1000 --max-requests-jitter 100 --access-logfile -
     volumes: ["media:/app/media"]
     healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz')"]
+      # Host: backend → ALLOWED_HOSTS'ta (127.0.0.1 değil; yoksa Django 400 döner ve servis hiç sağlıklı olmaz)
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen(u.Request('http://127.0.0.1:8000/healthz', headers={'Host': 'backend'}))"]
       interval: 30s
       timeout: 5s
       retries: 3
