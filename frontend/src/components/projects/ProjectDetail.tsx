@@ -36,26 +36,27 @@ export async function ProjectDetail({ page: p, path }: { page: ProjectPage; path
   return (
     <>
       <Breadcrumbs page={p} path={path} />
-      <header className="mx-auto max-w-6xl px-4 pb-6 pt-6">
-        <div className="mb-3 flex flex-wrap gap-2">
+      <header className="container-x pb-12 pt-10 md:pt-16">
+        <div className="mb-8 flex flex-wrap items-center gap-5 text-brand">
           <StatusBadge status={p.status} />
+          {p.district ? <span className="eyebrow text-stone-500">{p.district.name}</span> : null}
           {p.is_demo ? <DemoBadge /> : null}
         </div>
-        <h1 className="text-3xl font-bold text-stone-900 md:text-4xl">{p.title}</h1>
-        <p className="mt-4 max-w-3xl text-lg text-stone-700">{p.summary}</p>
+        <h1 className="display max-w-5xl text-[2.9rem] leading-[1.02] md:text-7xl">{p.title}</h1>
+        <p className="mt-8 max-w-2xl text-lg font-light leading-relaxed text-stone-600 md:text-xl">{p.summary}</p>
       </header>
 
       {p.is_demo ? (
-        <div role="note" className="mx-auto mb-6 max-w-6xl px-4">
-          <p className="rounded-lg border border-stone-300 bg-stone-50 p-4 text-sm text-stone-700">
-            <strong>Temsili proje:</strong> Bu sayfa, sitenin tasarımını ve içerik yapısını göstermek için eklenmiş örnek
+        <div role="note" className="container-x mb-10">
+          <p className="border-l-2 border-brand bg-stone-100 px-5 py-4 text-sm text-stone-700">
+            <strong className="font-medium">Temsili proje:</strong> Bu sayfa, sitenin tasarımını ve içerik yapısını göstermek için eklenmiş örnek
             içeriktir; gerçek bir projeyi anlatmaz. Arama motorlarına kapalıdır.
           </p>
         </div>
       ) : null}
 
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 lg:grid-cols-[1fr_320px]">
-        <div>
+      <div className="container-x grid gap-12 lg:grid-cols-12">
+        <div className="lg:col-span-8">
           {p.cover_image ? (
             <Image
               src={withBase(p.cover_image.url)}
@@ -63,34 +64,34 @@ export async function ProjectDetail({ page: p, path }: { page: ProjectPage; path
               width={p.cover_image.width}
               height={p.cover_image.height}
               priority
-              sizes="(min-width: 1024px) 800px, 100vw"
-              className="w-full rounded-xl"
+              sizes="(min-width: 1024px) 66vw, 100vw"
+              className="w-full"
             />
           ) : null}
         </div>
-        <aside className="space-y-6 lg:sticky lg:top-6 lg:self-start">
-          <section aria-labelledby="kunye" className="rounded-xl border border-stone-200 p-5">
-            <h2 id="kunye" className="mb-3 text-sm font-semibold uppercase tracking-wide text-stone-500">Proje künyesi</h2>
-            <dl className="divide-y divide-stone-100">
+        <aside className="space-y-10 lg:sticky lg:top-28 lg:col-span-4 lg:self-start">
+          <section aria-labelledby="kunye">
+            <h2 id="kunye" className="eyebrow border-b border-ink pb-4 text-ink">Proje künyesi</h2>
+            <dl>
               {shownFacts.map(([k, v]) => (
-                <div key={k} className="flex justify-between gap-4 py-2 text-sm">
+                <div key={k} className="flex justify-between gap-4 border-b hairline py-4 text-[15px]">
                   <dt className="text-stone-500">{k}</dt>
-                  <dd className="text-right font-semibold text-stone-900">{String(v)}</dd>
+                  <dd className="text-right text-ink">{String(v)}</dd>
                 </div>
               ))}
             </dl>
           </section>
-          <div className="rounded-xl bg-brand p-5 text-white">
-            <p className="text-lg font-semibold">Benzer bir binanız mı var?</p>
-            <p className="mt-1 text-sm opacity-90">Bina bilgilerinizi paylaşın, size uygun modeli birlikte çıkaralım.</p>
-            <Link href={quoteHref} className="mt-4 inline-flex rounded-md bg-white px-4 py-2 font-semibold text-brand">
-              Ücretsiz ön analiz
+          <div className="bg-night p-8 text-[#ede7dc]">
+            <p className="display text-3xl leading-tight">Benzer bir binanız mı var?</p>
+            <p className="mt-3 text-sm font-light text-[#bdb3a2]">Bina bilgilerinizi paylaşın, size uygun modeli birlikte çıkaralım.</p>
+            <Link href={quoteHref} className="btn btn-gilt mt-7">
+              Ücretsiz ön analiz <span aria-hidden="true">→</span>
             </Link>
           </div>
           {p.district?.guide_path ? (
-            <Link href={p.district.guide_path} className="block rounded-xl border border-stone-200 p-5 text-sm hover:border-brand">
-              <span className="font-semibold text-stone-900">{p.district.name} kentsel dönüşüm rehberi</span>
-              <span className="mt-1 block text-stone-600">İlçeye özel süreç, belediye ve destek bilgileri →</span>
+            <Link href={p.district.guide_path} className="group block border-t hairline pt-6">
+              <span className="display text-2xl group-hover:text-brand">{p.district.name} kentsel dönüşüm rehberi</span>
+              <span className="mt-2 block text-sm text-stone-600">İlçeye özel süreç, belediye ve destek bilgileri →</span>
             </Link>
           ) : null}
         </aside>
@@ -100,9 +101,9 @@ export async function ProjectDetail({ page: p, path }: { page: ProjectPage; path
       <StreamField blocks={p.body} hasH1 />
 
       {related.length ? (
-        <section aria-labelledby="diger-projeler" className="mx-auto max-w-6xl px-4 py-12">
-          <h2 id="diger-projeler" className="mb-6 text-2xl font-bold text-stone-900">Diğer projelerimiz</h2>
-          <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <section aria-labelledby="diger-projeler" className="container-x py-24 md:py-32">
+          <h2 id="diger-projeler" className="display mb-12 border-b hairline pb-6 text-4xl md:text-5xl">Diğer projelerimiz</h2>
+          <ul className="grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((r) => (
               <li key={r.id}>
                 <ProjectCard p={r} />

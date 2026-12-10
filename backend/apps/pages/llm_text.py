@@ -88,7 +88,9 @@ def _active(block) -> bool:
 
 
 def _heading(text: str | None, level: int = 2) -> str:
-    return f"{'#' * level} {text.strip()}" if text and text.strip() else ""
+    # Başlıktaki `*vurgu*` işareti yalnız görsel (frontend italik yapar); düz metinde düşer.
+    text = (text or "").replace("*", "").strip()
+    return f"{'#' * level} {text}" if text else ""
 
 
 def blocks_to_markdown(stream, level: int = 2) -> str:

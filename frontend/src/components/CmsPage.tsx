@@ -78,12 +78,12 @@ export async function CmsPage({ path, page: given }: { path: string; page?: AnyP
           <Breadcrumbs page={p} path={path} />
           <PageHeader title={p.title} intro={p.intro} updated={v?.published_at ?? p.last_reviewed ?? p.meta.last_published_at} />
           {v ? (
-            <p className="mx-auto max-w-6xl px-4 text-sm text-stone-500">
+            <p className="container-x text-sm text-stone-500">
               Sürüm {v.version} · Dijital parmak izi (SHA-256): <code className="break-all text-xs">{v.content_hash.slice(0, 16)}…</code>
             </p>
           ) : null}
-          <article className="mx-auto max-w-6xl px-4 py-6">
-            <div className="max-w-3xl">
+          <article className="container-x pb-24">
+            <div className="lg:ml-[25%]">
               <RichText html={p.body} />
             </div>
           </article>
@@ -104,11 +104,12 @@ export async function CmsPage({ path, page: given }: { path: string; page?: AnyP
         <>
           <Breadcrumbs page={p} path={path} />
           <PageHeader title={p.title} intro={p.intro} />
-          <ul className="mx-auto grid max-w-6xl gap-3 px-4 md:grid-cols-4">
+          <ul className="container-x grid border-t hairline sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
             {(guides?.items ?? []).map((g) => (
               <li key={g.id}>
-                <Link href={toPath(g.meta.html_url) ?? "#"} className="block rounded-lg border border-stone-200 p-4 hover:border-brand">
-                  {g.title}
+                <Link href={toPath(g.meta.html_url) ?? "#"} className="group flex items-baseline justify-between gap-4 border-b hairline py-6 pr-6">
+                  <span className="display text-2xl group-hover:text-brand">{g.title}</span>
+                  <span className="text-brand opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true">→</span>
                 </Link>
               </li>
             ))}
@@ -135,19 +136,26 @@ export async function CmsPage({ path, page: given }: { path: string; page?: AnyP
           <Breadcrumbs page={p} path={path} />
           <PageHeader title={p.title} updated={p.last_reviewed} />
           {/* GEO: doğrudan cevap ilk paragrafta */}
-          <p className="mx-auto max-w-6xl px-4 text-lg text-stone-800">{p.answer_summary}</p>
+          <p className="container-x">
+            <span className="display block max-w-4xl text-3xl leading-snug text-ink md:text-4xl lg:ml-[25%]">{p.answer_summary}</span>
+          </p>
           <StreamField blocks={p.body} hasH1 />
           <StreamField blocks={p.faq} hasH1 />
           {p.district ? (
-            <div className="mx-auto max-w-6xl px-4 py-6">
-              <Link href={`/teklif-al/?ilce=${p.district.slug}`} className="inline-flex rounded-md bg-brand px-5 py-3 font-semibold text-white">
-                {p.district.name} için ücretsiz ön analiz
-              </Link>
+            <div className="bg-night">
+              <div className="container-x flex flex-col justify-between gap-8 py-20 md:flex-row md:items-center">
+                <p className="display text-4xl leading-tight text-[#ede7dc] md:text-5xl">
+                  {p.district.name} · binanız için ilk adım
+                </p>
+                <Link href={`/teklif-al/?ilce=${p.district.slug}`} className="btn btn-gilt shrink-0">
+                  {p.district.name} için ücretsiz ön analiz <span aria-hidden="true">→</span>
+                </Link>
+              </div>
             </div>
           ) : null}
           {p.sources ? (
-            <section className="mx-auto max-w-6xl px-4 py-6 text-sm">
-              <h2 className="mb-2 font-semibold">Kaynaklar</h2>
+            <section className="container-x py-16 text-sm">
+              <h2 className="eyebrow mb-4 text-stone-600">Kaynaklar</h2>
               <RichText html={p.sources} />
             </section>
           ) : null}
@@ -175,7 +183,9 @@ export async function CmsPage({ path, page: given }: { path: string; page?: AnyP
         <>
           <Breadcrumbs page={p} path={path} />
           <PageHeader title={p.title} updated={p.last_reviewed} />
-          <p className="mx-auto max-w-6xl px-4 text-lg text-stone-800">{p.answer_summary}</p>
+          <p className="container-x">
+            <span className="display block max-w-4xl text-3xl leading-snug text-ink md:text-4xl lg:ml-[25%]">{p.answer_summary}</span>
+          </p>
           <StreamField blocks={p.body} hasH1 />
           <JsonLd data={[articleLd({ headline: p.title, path, dateModified: p.last_reviewed, datePublished: p.meta.first_published_at }), faqLd(p.body)]} />
         </>

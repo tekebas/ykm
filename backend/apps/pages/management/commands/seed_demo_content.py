@@ -217,31 +217,55 @@ FONT_CANDIDATES = [
 FEATURED = ["kadikoy-cinar-apartmani", "bakirkoy-akasya-apartmani", "uskudar-lale-konutlari"]
 
 
-def placeholder_jpeg(seed: str, sky, building, size=(1600, 900)) -> bytes:
-    """Gökyüzü + bina silüetleri; köşede 'TEMSİLİ GÖRSEL' etiketi. Pillow (Wagtail bağımlılığı) yeterli."""
+def placeholder_jpeg(seed: str, sky=None, building=None, size=(1800, 1350)) -> bytes:
+    """Sitenin çizim diliyle soyut cephe çizimi; altta 'TEMSİLİ GÖRSEL' etiketi. Pillow yeterli.
+
+    Bina ortada durur: kapak (16:9) ve kart (4:5) merkez kırpmalarında da görünür. `sky`/`building` eski
+    imza uyumluluğu için duruyor; renkler marka paletinden gelir.
+    """
     from PIL import Image, ImageDraw, ImageFont
 
     rnd = random.Random(seed)
     w, h = size
-    img = Image.new("RGB", size, sky)
+    dark = rnd.random() < 0.5
+    bg, line, faint = (
+        ((18, 17, 15), (201, 168, 120), (70, 64, 56)) if dark else ((231, 224, 212), (122, 92, 54), (200, 190, 174))
+    )
+    img = Image.new("RGB", size, bg)
     d = ImageDraw.Draw(img)
-    ground = int(h * 0.82)
-    for y in range(ground):  # dikey degrade
-        t = y / ground
-        d.line([(0, y), (w, y)], fill=tuple(int(c * (1 - 0.25 * t) + 255 * 0.25 * t) for c in sky))
-    d.rectangle([0, ground, w, h], fill=(214, 211, 209))
-    x = -40
-    while x < w:
-        bw = rnd.randint(140, 260)
-        bh = rnd.randint(int(h * 0.25), int(h * 0.62))
-        hero = rnd.random() < 0.18
-        shade = rnd.randint(-18, 18)
-        color = (194, 65, 12) if hero else tuple(max(0, min(255, c + shade)) for c in building)
-        d.rectangle([x, ground - bh, x + bw, ground], fill=color)
-        for wy in range(ground - bh + 24, ground - 30, 46):  # pencereler
-            for wx in range(x + 18, x + bw - 30, 40):
-                d.rectangle([wx, wy, wx + 20, wy + 26], fill=(245, 245, 244) if rnd.random() > 0.3 else (168, 162, 158))
-        x += bw + rnd.randint(8, 30)
+    for gx in range(0, w, 60):  # ince pafta ızgarası
+        d.line([(gx, 0), (gx, h)], fill=faint if gx % 300 == 0 else bg, width=1)
+    for gy in range(0, h, 60):
+        d.line([(0, gy), (w, gy)], fill=faint if gy % 300 == 0 else bg, width=1)
+    base = int(h * 0.74)
+    d.line([(0, base), (w, base)], fill=line, width=3)
+    floors, fh = rnd.randint(7, 10), rnd.randint(52, 62)
+    bays = rnd.choice([4, 5, 6])
+    bw = bays * rnd.randint(78, 96)
+    bx = (w - bw) // 2 - rnd.randint(0, 120)
+    top = base - floors * fh
+    d.rectangle([bx, top, bx + bw, base], outline=line, width=3)
+    bay = bw / bays
+    for f in range(floors):
+        y = base - (f + 1) * fh
+        if f:
+            d.line([(bx, base - f * fh), (bx + bw, base - f * fh)], fill=line, width=1)
+        for b in range(bays):
+            x0 = int(bx + b * bay + 12)
+            d.rectangle([x0, y + 12, int(x0 + bay - 24), y + fh - 12], outline=line, width=1)
+    d.rectangle([bx + bw * 0.15, top - 40, bx + bw * 0.6, top], outline=line, width=2)
+    # yan kütle
+    cw, cf = rnd.randint(180, 260), rnd.randint(4, floors - 2)
+    cx = bx + bw + 30
+    d.rectangle([cx, base - cf * fh, cx + cw, base], outline=line, width=2)
+    for i in range(1, cf):
+        d.line([(cx, base - i * fh), (cx + cw, base - i * fh)], fill=line, width=1)
+    # aks balonları
+    for b in range(bays + 1):
+        x = int(bx + b * bay)
+        for yy in range(top - 120, top - 50, 12):
+            d.line([(x, yy), (x, yy + 6)], fill=line, width=1)
+        d.ellipse([x - 14, top - 150, x + 14, top - 122], outline=line, width=1)
     label, font = "TEMSİLİ GÖRSEL", None
     for path in FONT_CANDIDATES:  # Türkçe glif içeren bir sistem fontu
         try:
@@ -258,9 +282,10 @@ def placeholder_jpeg(seed: str, sky, building, size=(1600, 900)) -> bytes:
     bbox = d.textbbox((0, 0), label, font=font)
     pad = 18
     tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
-    m = (w - tw) // 2 - pad  # yatayda ortalı: 16:10 / 4:3 merkez kırpmalarında kesilmez
-    d.rectangle([m, h - 32 - th - 2 * pad, m + tw + 2 * pad, h - 32], fill=(28, 25, 23))
-    d.text((m + pad, h - 32 - pad - th - bbox[1]), label, font=font, fill=(255, 255, 255))
+    m = (w - tw) // 2 - pad  # yatayda ortalı: 16:9 / 4:5 merkez kırpmalarında kesilmez
+    ly = int(h * 0.775)
+    d.rectangle([m, ly, m + tw + 2 * pad, ly + th + 2 * pad], fill=line)
+    d.text((m + pad, ly + pad - bbox[1]), label, font=font, fill=bg)
     buf = io.BytesIO()
     img.save(buf, "JPEG", quality=82, optimize=True)
     return buf.getvalue()
@@ -410,10 +435,10 @@ class Command(BaseCommand):
                 "hero",
                 {
                     **on,
-                    "eyebrow": "İstanbul'da kentsel dönüşüm",
-                    "heading": "Binanızı riskli yapı tespitinden anahtar teslime kadar tek elden yeniliyoruz",
-                    "subheading": "Malik toplantısından ruhsata, kira yardımından iskâna kadar her adımı şeffaf "
-                    "bir takvimle yönetiyoruz. Binanız için ücretsiz ön analizle başlayın.",
+                    "eyebrow": "Kentsel dönüşüm ve yapı · İstanbul",
+                    "heading": "İstanbul'da kentsel dönüşüm, *tek elden.*",
+                    "subheading": "Riskli yapı tespitinden anahtar teslime; malik toplantısından ruhsata, kira yardımından "
+                    "iskâna kadar her adımı tek sözleşme ve şeffaf bir takvimle yönetiyoruz.",
                     "highlights": [
                         "Ücretsiz ön analiz",
                         "Malik toplantılarında yanınızda",
@@ -432,7 +457,7 @@ class Command(BaseCommand):
                 {
                     **on,
                     "anchor": "yaklasim",
-                    "heading": "Şeffaf, planlı, takip edilebilir",
+                    "heading": "Şeffaf, planlı, *takip edilebilir.*",
                     "intro": "Her projede aynı üç ilkeyle çalışıyoruz.",
                     "items": [
                         {
@@ -464,7 +489,7 @@ class Command(BaseCommand):
                 {
                     **on,
                     "anchor": "hizmetler",
-                    "heading": "Binanıza uygun dönüşüm modelini birlikte seçelim",
+                    "heading": "Binanıza uygun dönüşüm modelini *birlikte seçelim.*",
                     "intro": "Her binanın arsa payı, malik yapısı ve bütçesi farklı. Ön analizde size en uygun modeli "
                     "artıları ve riskleriyle anlatıyoruz.",
                     "items": [
@@ -504,7 +529,7 @@ class Command(BaseCommand):
                 {
                     **on,
                     "anchor": "surec",
-                    "heading": "Kentsel dönüşüm adım adım nasıl ilerler?",
+                    "heading": "Kentsel dönüşüm adım adım *nasıl ilerler?*",
                     "intro": "Süreler binaya, malik sayısına ve belediyeye göre değişir; aşağıdakiler tipik aralıklardır.",
                     "steps": [
                         {
@@ -548,7 +573,7 @@ class Command(BaseCommand):
             ),
             (
                 "featured_projects",
-                {**on, "anchor": "projeler", "heading": "Öne çıkan projelerimiz", "projects": featured},
+                {**on, "anchor": "projeler", "heading": "Öne çıkan *projeler*", "projects": featured},
             ),
             (
                 "faq",
@@ -592,7 +617,7 @@ class Command(BaseCommand):
                 "cta_banner",
                 {
                     **on,
-                    "heading": "Binanız için ilk adımı bugün atın",
+                    "heading": "Binanız için ilk adımı *bugün atın.*",
                     "text": "Birkaç dakikalık formu doldurun, uzmanımız 2 iş günü içinde size dönsün.",
                     "cta": {"label": "Ücretsiz ön analiz al", "href": "/teklif-al/", "variant": "primary"},
                 },

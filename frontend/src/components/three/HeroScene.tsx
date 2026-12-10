@@ -1,76 +1,87 @@
 "use client";
 
 import { Canvas, useFrame } from "@react-three/fiber";
-import { useLayoutEffect, useMemo, useRef } from "react";
-import { Color, Object3D, type Group, type InstancedMesh, type Mesh } from "three";
+import { useMemo, useRef } from "react";
+import { BoxGeometry, BufferGeometry, EdgesGeometry, Float32BufferAttribute, type Group, type LineSegments } from "three";
 
 /**
- * Dekoratif "dönüşüm" sahnesi: eski, alçak bloklar arasında yeni bir kule yükselir.
- * Maliyet bütçesi: 3 draw call (zemin + tek InstancedMesh + kule), gölge yok, Lambert malzeme,
+ * Dekoratif "dönüşüm" sahnesi, sitenin mimari çizim diliyle: eski alçak bloklar ince çizgiyle, ortada yeni
+ * kule bronz çizgiyle yükselir. Dolgu, ışık, gölge yok.
+ * Maliyet bütçesi: 3 draw call (zemin ızgarası + tüm blok kenarları tek LineSegments + kule),
  * dpr ≤ 1.5, görünür değilken frameloop="never".
  */
-const TOWER_H = 3.2;
+const TOWER_H = 3.4;
 const GAP = 0.9;
+
+/** Birden çok kutunun kenarlarını tek geometriye birleştirir (tek draw call). */
+function mergedEdges(boxes: { x: number; z: number; w: number; h: number }[]) {
+  const pos: number[] = [];
+  for (const b of boxes) {
+    const e = new EdgesGeometry(new BoxGeometry(b.w, b.h, b.w));
+    const a = e.getAttribute("position");
+    for (let i = 0; i < a.count; i++) pos.push(a.getX(i) + b.x, a.getY(i) + b.h / 2, a.getZ(i) + b.z);
+    e.dispose();
+  }
+  const g = new BufferGeometry();
+  g.setAttribute("position", new Float32BufferAttribute(pos, 3));
+  return g;
+}
+
+function gridGeometry(size: number, step: number) {
+  const pos: number[] = [];
+  const h = size / 2;
+  for (let v = -h; v <= h + 1e-6; v += step) {
+    pos.push(-h, 0, v, h, 0, v, v, 0, -h, v, 0, h);
+  }
+  const g = new BufferGeometry();
+  g.setAttribute("position", new Float32BufferAttribute(pos, 3));
+  return g;
+}
 
 function City() {
   const group = useRef<Group>(null);
-  const blocks = useRef<InstancedMesh>(null);
-  const tower = useRef<Mesh>(null);
+  const tower = useRef<LineSegments>(null);
   const rise = useRef(0);
 
-  const items = useMemo(() => {
-    const out: { x: number; z: number; h: number; color: string }[] = [];
+  const { blocks, grid, towerGeo } = useMemo(() => {
+    const items: { x: number; z: number; w: number; h: number }[] = [];
     for (let x = -2; x <= 2; x++) {
       for (let z = -2; z <= 2; z++) {
         if (x === 0 && z === 0) continue; // merkez: yeni kule
         const n = Math.abs(Math.sin(x * 12.9898 + z * 78.233) * 43758.5453) % 1; // deterministik gürültü
-        out.push({ x: x * GAP, z: z * GAP, h: 0.35 + n * 1.3, color: n > 0.82 ? "#a8a29e" : n > 0.4 ? "#d6d3d1" : "#e7e5e4" });
+        items.push({ x: x * GAP, z: z * GAP, w: 0.62, h: 0.3 + n * 1.2 });
       }
     }
-    return out;
+    // Kule: kat çizgileriyle (her kat bir kutu)
+    const fh = TOWER_H / 12;
+    const tg = mergedEdges(Array.from({ length: 12 }, () => ({ x: 0, z: 0, w: 0.74, h: fh })));
+    // Kat kutularını üst üste diz (kutu başına 12 kenar = 24 köşe)
+    const p = tg.getAttribute("position");
+    for (let i = 0; i < p.count; i++) p.setY(i, p.getY(i) + Math.floor(i / 24) * fh);
+    return { blocks: mergedEdges(items), grid: gridGeometry(6, 0.45), towerGeo: tg };
   }, []);
-
-  useLayoutEffect(() => {
-    const mesh = blocks.current;
-    if (!mesh) return;
-    const o = new Object3D();
-    const c = new Color();
-    items.forEach((t, i) => {
-      o.position.set(t.x, t.h / 2, t.z);
-      o.scale.set(1, t.h, 1);
-      o.updateMatrix();
-      mesh.setMatrixAt(i, o.matrix);
-      mesh.setColorAt(i, c.set(t.color));
-    });
-    mesh.instanceMatrix.needsUpdate = true;
-    if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
-  }, [items]);
 
   useFrame((_, delta) => {
     const d = Math.min(delta, 0.05); // sekme dönüşünde sıçrama olmasın
-    if (group.current) group.current.rotation.y += d * 0.07;
+    if (group.current) group.current.rotation.y += d * 0.05;
     if (tower.current && rise.current < 1) {
-      rise.current = Math.min(1, rise.current + d * 0.55);
+      rise.current = Math.min(1, rise.current + d * 0.4);
       const e = 1 - Math.pow(1 - rise.current, 3); // ease-out
       tower.current.scale.y = Math.max(0.001, e);
-      tower.current.position.y = (TOWER_H * e) / 2;
     }
   });
 
   return (
-    <group ref={group} position={[0, -1.05, 0]}>
-      <mesh rotation-x={-Math.PI / 2}>
-        <planeGeometry args={[5.6, 5.6]} />
-        <meshLambertMaterial color="#f5f5f4" />
-      </mesh>
-      <instancedMesh ref={blocks} args={[undefined, undefined, items.length]}>
-        <boxGeometry args={[0.62, 1, 0.62]} />
-        <meshLambertMaterial />
-      </instancedMesh>
-      <mesh ref={tower} scale={[1, 0.001, 1]}>
-        <boxGeometry args={[0.72, TOWER_H, 0.72]} />
-        <meshLambertMaterial color="#c2410c" />
-      </mesh>
+    <group ref={group} position={[0, -1.15, 0]}>
+      <lineSegments geometry={grid}>
+        <lineBasicMaterial color="#c9a878" transparent opacity={0.1} />
+      </lineSegments>
+      <lineSegments geometry={blocks}>
+        <lineBasicMaterial color="#8f8678" transparent opacity={0.55} />
+      </lineSegments>
+      <lineSegments ref={tower} geometry={towerGeo} scale={[1, 0.001, 1]}>
+        <lineBasicMaterial color="#c9a878" />
+      </lineSegments>
     </group>
   );
 }
@@ -87,8 +98,8 @@ export default function HeroScene({
   return (
     <Canvas
       dpr={[1, 1.5]}
-      camera={{ position: [6.4, 4.8, 7.4], fov: 35 }}
-      gl={{ antialias: false, powerPreference: "low-power", alpha: true }}
+      camera={{ position: [6.2, 4.2, 7.2], fov: 32 }}
+      gl={{ antialias: true, powerPreference: "low-power", alpha: true }}
       frameloop={active ? "always" : "never"}
       onCreated={({ gl }) => {
         // Sürücü bağlamı düşürürse statik görsele dön
@@ -99,8 +110,6 @@ export default function HeroScene({
         requestAnimationFrame(() => onReady());
       }}
     >
-      <ambientLight intensity={0.75} />
-      <directionalLight position={[5, 8, 3]} intensity={1.15} />
       <City />
     </Canvas>
   );

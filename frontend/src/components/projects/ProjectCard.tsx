@@ -15,25 +15,15 @@ export const DELIVERY_LABEL: Record<string, string> = {
   anahtar_teslim: "Anahtar teslim",
 };
 
-const STATUS_CLS: Record<ProjectStatus, string> = {
-  ongoing: "bg-amber-100 text-amber-900",
-  completed: "bg-emerald-100 text-emerald-900",
-  planned: "bg-sky-100 text-sky-900",
-};
-
 export function StatusBadge({ status }: { status: ProjectStatus }) {
-  return (
-    <span className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold ${STATUS_CLS[status] ?? ""}`}>
-      {STATUS_LABEL[status] ?? status}
-    </span>
-  );
+  return <span className="eyebrow">{STATUS_LABEL[status] ?? status}</span>;
 }
 
 /** Gerçek olmayan (örnek) projeyi ziyaretçiye ve editöre açıkça belli eder. */
 export function DemoBadge() {
   return (
     <span
-      className="inline-flex rounded-full bg-stone-900 px-2.5 py-0.5 text-xs font-semibold text-white"
+      className="eyebrow inline-flex bg-night px-2.5 py-1.5 !text-[10px] text-[#ede7dc]"
       title="Bu proje gerçek değildir; tasarım ve içerik yerleşimi için örnek olarak eklenmiştir."
     >
       Temsili
@@ -56,37 +46,35 @@ export type ProjectCardData = {
 export function ProjectCard({ p, headingLevel = "h3" }: { p: ProjectCardData; headingLevel?: "h2" | "h3" }) {
   const H = headingLevel;
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-stone-200 bg-white focus-within:ring-2 focus-within:ring-brand transition hover:-translate-y-0.5 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-      <div className="relative aspect-[16/10] bg-stone-100">
+    <article className="group relative flex h-full flex-col">
+      <div className="relative aspect-[4/5] overflow-hidden bg-stone-200">
         {p.thumb ? (
           <Image
             src={withBase(p.thumb.url)}
             alt={p.thumb.alt}
             fill
-            sizes="(min-width: 1024px) 360px, (min-width: 768px) 50vw, 100vw"
-            className="object-cover"
+            sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+            className="object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
           />
         ) : null}
-        <div className="absolute left-3 top-3 flex gap-2">
-          <StatusBadge status={p.status} />
-          {p.isDemo ? <DemoBadge /> : null}
-        </div>
+        {p.isDemo ? (
+          <div className="absolute left-4 top-4">
+            <DemoBadge />
+          </div>
+        ) : null}
       </div>
-      <div className="flex flex-1 flex-col p-5">
-        <H className="text-lg font-semibold text-stone-900">
-          {/* Tüm kart tıklanabilir, ama erişilebilir ad yalnız başlık */}
-          <Link href={p.path} className="after:absolute after:inset-0 focus-visible:outline-none">
-            {p.title}
-          </Link>
-        </H>
-        <p className="mt-1 text-sm text-stone-500">
-          {[p.district, p.unitCount ? `${p.unitCount} bağımsız bölüm` : null].filter(Boolean).join(" · ")}
-        </p>
-        <p className="mt-3 line-clamp-3 text-sm text-stone-700">{p.summary}</p>
-        <span className="mt-auto pt-4 text-sm font-semibold text-brand group-hover:underline" aria-hidden="true">
-          Projeyi incele →
-        </span>
+      <div className="mt-6 flex items-center justify-between gap-4 text-stone-500">
+        <span className="eyebrow">{p.district}</span>
+        <StatusBadge status={p.status} />
       </div>
+      <H className="display mt-3 text-[2rem] leading-tight">
+        {/* Tüm kart tıklanabilir, ama erişilebilir ad yalnız başlık */}
+        <Link href={p.path} className="after:absolute after:inset-0 focus-visible:outline-none group-hover:text-brand">
+          {p.title}
+        </Link>
+      </H>
+      {p.unitCount ? <p className="mt-1 text-sm text-stone-500">{p.unitCount} bağımsız bölüm</p> : null}
+      <p className="mt-3 line-clamp-3 text-[15px] font-light leading-relaxed text-stone-600">{p.summary}</p>
     </article>
   );
 }

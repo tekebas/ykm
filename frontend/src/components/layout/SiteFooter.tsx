@@ -1,54 +1,86 @@
+import Image from "next/image";
 import Link from "next/link";
 
-import { displayPhone } from "@/lib/site";
+import { BRAND_LOGO, displayPhone, withBase } from "@/lib/site";
 import type { SiteInfo } from "@/lib/types";
 
 export { displayPhone } from "@/lib/site";
 
 export function SiteFooter({ site }: { site: SiteInfo }) {
   const o = site.organization;
+  const districts = site.served_districts.filter((d) => !site.serves_all_istanbul || d.guide_path);
   return (
-    <footer className="mt-16 border-t border-stone-200 bg-stone-50">
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 text-sm text-stone-700 md:grid-cols-3">
-        <div>
-          <p className="font-semibold text-stone-900">{o.legal_name}</p>
+    <footer className="bg-night text-[#bdb3a2]">
+      {/* Kapanış çağrısı: her sayfanın sonunda aynı tek eylem */}
+      <div className="container-x">
+      <div className="grid gap-10 border-b border-white/10 py-24 md:grid-cols-[1.4fr_1fr] md:items-end md:py-32">
+        <p className="display text-5xl leading-[1.02] text-[#ede7dc] md:text-7xl">
+          Binanız için <em className="text-gilt">ilk adım</em>, bir konuşma.
+        </p>
+        <div className="flex flex-col items-start gap-6 md:items-end">
+          <p className="max-w-sm text-[15px] leading-relaxed md:text-right">
+            Bina bilgilerinizi paylaşın; uygun dönüşüm modelini ve tahmini takvimi ücretsiz olarak çıkaralım.
+          </p>
+          <Link href="/teklif-al/" className="btn btn-gilt">
+            Ücretsiz ön analiz <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+      </div>
+      </div>
+
+      <div className="container-x grid gap-12 py-16 text-[14px] md:grid-cols-12">
+        <div className="md:col-span-4">
+          <Image src={withBase(BRAND_LOGO.white)} alt={o.brand_name} width={115} height={48} className="h-11 w-auto" />
+          <p className="mt-6 text-[#ede7dc]">{o.legal_name}</p>
           {o.address.street_address ? (
-            <address className="mt-2 not-italic">
+            <address className="mt-2 max-w-xs not-italic leading-relaxed">
               {o.address.street_address}, {o.address.district}/{o.address.city}
             </address>
           ) : null}
-          {o.phone ? <p className="mt-1"><a href={`tel:${o.phone}`}>{displayPhone(o.phone)}</a></p> : null}
-          {o.email ? <p><a href={`mailto:${o.email}`}>{o.email}</a></p> : null}
-        </div>
-        {site.served_districts.length ? (
-          <div>
-            <p className="font-semibold text-stone-900">
-              {site.serves_all_istanbul ? "İstanbul'un tüm ilçeleri" : "Hizmet bölgeleri"}
+          {o.phone ? (
+            <p className="mt-4">
+              <a href={`tel:${o.phone}`} className="display text-2xl text-[#ede7dc] hover:text-gilt">
+                {displayPhone(o.phone)}
+              </a>
             </p>
-            {site.serves_all_istanbul ? (
-              <p className="mt-2">
-                <Link href="/kentsel-donusum/istanbul/">İlçe rehberleri</Link>
-              </p>
-            ) : null}
-            <ul className="mt-2 grid grid-cols-2 gap-1">
+          ) : null}
+          {o.email ? <p className="mt-1"><a href={`mailto:${o.email}`} className="hover:text-gilt">{o.email}</a></p> : null}
+        </div>
+
+        {site.served_districts.length ? (
+          <div className="md:col-span-5">
+            <p className="eyebrow text-gilt">{site.serves_all_istanbul ? "İstanbul'un tüm ilçeleri" : "Hizmet bölgeleri"}</p>
+            <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-2 sm:grid-cols-3">
               {/* Hepsi hizmet bölgesindeyse yalnız yayında rehberi olan ilçeler listelenir */}
-              {site.served_districts.filter((d) => !site.serves_all_istanbul || d.guide_path).map((d) => (
+              {districts.map((d) => (
                 <li key={d.slug}>
-                  {d.guide_path ? <Link href={d.guide_path}>{d.name}</Link> : d.name}
+                  {d.guide_path ? <Link href={d.guide_path} className="hover:text-gilt">{d.name}</Link> : d.name}
                 </li>
               ))}
             </ul>
+            {site.serves_all_istanbul ? (
+              <Link href="/kentsel-donusum/istanbul/" className="link-line mt-6 text-[#ede7dc]">
+                Tüm ilçe rehberleri
+              </Link>
+            ) : null}
           </div>
         ) : null}
-        <div>
-          <p className="font-semibold text-stone-900">Kurumsal</p>
-          <ul className="mt-2 space-y-1">
-            <li><Link href="/hakkimizda/">Hakkımızda</Link></li>
-            <li><Link href="/iletisim/">İletişim</Link></li>
-            <li><Link href="/kvkk/">KVKK Aydınlatma Metni</Link></li>
-            <li><Link href="/gizlilik-politikasi/">Gizlilik Politikası</Link></li>
-            <li><Link href="/cerez-politikasi/">Çerez Politikası</Link></li>
+
+        <div className="md:col-span-3">
+          <p className="eyebrow text-gilt">Kurumsal</p>
+          <ul className="mt-5 space-y-2">
+            <li><Link href="/hakkimizda/" className="hover:text-gilt">Hakkımızda</Link></li>
+            <li><Link href="/iletisim/" className="hover:text-gilt">İletişim</Link></li>
+            <li><Link href="/kvkk/" className="hover:text-gilt">KVKK Aydınlatma Metni</Link></li>
+            <li><Link href="/gizlilik-politikasi/" className="hover:text-gilt">Gizlilik Politikası</Link></li>
+            <li><Link href="/cerez-politikasi/" className="hover:text-gilt">Çerez Politikası</Link></li>
           </ul>
+        </div>
+      </div>
+      <div className="container-x">
+        <div className="flex flex-col justify-between gap-2 border-t border-white/10 py-6 text-[12px] text-[#8b8274] md:flex-row">
+          <span>© {new Date().getFullYear()} {o.legal_name}</span>
+          <span className="eyebrow !text-[10px]">Kentsel dönüşüm · İstanbul</span>
         </div>
       </div>
     </footer>

@@ -144,8 +144,8 @@ export function AttachmentUploader({ publicRef, uploadToken }: { publicRef: stri
   const kindLabel = Object.fromEntries(ATTACHMENT_KINDS);
 
   return (
-    <section className="mt-6 border-t border-green-200 pt-5" aria-labelledby="belge-baslik">
-      <h3 id="belge-baslik" className="font-semibold">Belge veya fotoğraf ekleyin (isteğe bağlı)</h3>
+    <section className="mt-8 border-t border-stone-200 pt-8" aria-labelledby="belge-baslik">
+      <h3 id="belge-baslik" className="display text-2xl">Belge veya fotoğraf ekleyin (isteğe bağlı)</h3>
       <p className="mt-1 text-sm text-stone-600">
         Tapu, riskli yapı raporu, ruhsat veya bina fotoğrafları ön analizi hızlandırır. PDF, JPG, PNG, WEBP, HEIC · en fazla 15 MB · 10
         dosya. Bu bağlantı 24 saat geçerlidir.
