@@ -105,6 +105,7 @@ sudo cp nginx-ip.conf /etc/nginx/sites-available/ykm-ip   # IP'yi düzenleyin
 sudo ln -s /etc/nginx/sites-available/ykm-ip /etc/nginx/sites-enabled/ && sudo nginx -t && sudo systemctl reload nginx
 ```
 
-* Site `http://IP/ykm/` (staging: robots.txt ve `X-Robots-Tag` ile noindex), panel `http://IP:8080/cms/` (güvenlik duvarında 8080 açılmalı; HTTPS yok).
+* Site `http://IP/ykm/` (staging: robots.txt ve `X-Robots-Tag` ile noindex).
+* Panel (önerilen, port açmadan): `ssh -N -L 8201:127.0.0.1:8201 root@IP` → `http://localhost:8201/cms/`. Alternatif `http://IP:8080/cms/` güvenlik duvarında 8080 ister ve HTTPS'sizdir.
 * Geri alma: `rm /etc/nginx/sites-enabled/ykm-ip && nginx -t && systemctl reload nginx` ve `$C down`.
 * Alan adına geçiş: `.env.prod`'da alan adları + `SITE_ENV=production`, `BASE_PATH`'i boşaltın, `docker-compose.ip.yml`'i bırakın; nginx'te alan adı için server bloğu + certbot (ya da Caddy).
