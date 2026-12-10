@@ -75,7 +75,7 @@ Tarayıcı ──(imzalı POST, dosyanın kendisi)──► özel S3 bucket
 | Uygulama | İçerik |
 |---|---|
 | `apps.core` | Kurum bilgileri (Wagtail ayarı → JSON-LD, footer, llms.txt), StreamField blokları, `/api/v1/site/`, `/api/v1/pages/index/`, `/api/v1/pages/llms-full/`, `bootstrap_site` |
-| `apps.locations` | `District` / `Neighbourhood` — rehberler, sihirbaz ve `areaServed` için **tek kaynak**; `seed_districts` |
+| `apps.locations` | `District` / `Neighbourhood` — rehberler, sihirbaz ve `areaServed` için **tek kaynak**; `seed_districts` (39 ilçe + `seed_neighbourhoods` ile 965 mahalle, kaynak İBB Açık Veri) |
 | `apps.pages` | `HomePage`, `FlexPage` (Hakkımızda/Süreç/SSS/İletişim), `LegalPage` (KVKK aydınlatma, ticari ileti açık rızası, çerez, gizlilik), `ProjectIndexPage`/`ProjectPage`, `DistrictIndexPage`/`DistrictGuidePage`/`NeighbourhoodGuidePage`, `Testimonial` |
 | `apps.leads` | `QuoteRequest`, `ConsentRecord`, `LegalTextVersion`, `UploadToken`, `Attachment`, `StatusEvent`, `Activity`; `services.transition()` durum makinesi; Wagtail panelinde **Talepler** menüsü |
 

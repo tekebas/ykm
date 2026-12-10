@@ -3,9 +3,10 @@
 KARAR (firma, 2026-12-09): hizmet bölgesi İstanbul'un tamamı. Yeni eklenen ilçeler `is_served=True`
 gelir; mevcut kayıtların işaretine dokunulmaz (panelden kapatılan ilçe yeniden açılmaz).
 
-Mahalleler için resmi kaynak (UAVT) ayrı bir içe aktarma komutuyla gelecek.
+Ardından `seed_neighbourhoods` ile mahalleleri yükler (İBB Açık Veri; `--no-neighbourhoods` ile atlanır).
 """
 
+from django.core.management import call_command
 from django.core.management.base import BaseCommand
 from django.utils.text import slugify
 
@@ -65,6 +66,7 @@ class Command(BaseCommand):
 
     def add_arguments(self, parser):
         parser.add_argument("--mark-all-served", action="store_true", help="Mevcut ilçeleri de hizmet bölgesi yap")
+        parser.add_argument("--no-neighbourhoods", action="store_true", help="Mahalleleri yükleme")
 
     def handle(self, *args, **opts):
         created = 0
@@ -77,3 +79,5 @@ class Command(BaseCommand):
                 obj.is_served = True
                 obj.save(update_fields=["is_served"])
         self.stdout.write(self.style.SUCCESS(f"{created} ilçe eklendi, toplam {District.objects.count()}."))
+        if not opts["no_neighbourhoods"]:
+            call_command("seed_neighbourhoods", verbosity=opts.get("verbosity", 1))
