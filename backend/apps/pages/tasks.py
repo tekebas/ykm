@@ -15,7 +15,7 @@ def revalidate_frontend(path: str, tags: list[str]):
         return
     body = json.dumps({"paths": [path], "tags": tags}).encode()
     req = urllib.request.Request(  # noqa: S310 (URL ayardan gelir, http/https)
-        f"{settings.FRONTEND_URL}/api/revalidate/",
+        f"{settings.FRONTEND_INTERNAL_URL}/api/revalidate/",
         data=body,
         method="POST",
         headers={"Content-Type": "application/json", "x-revalidate-secret": settings.FRONTEND_REVALIDATE_SECRET},

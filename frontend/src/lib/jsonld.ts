@@ -1,4 +1,4 @@
-import { absoluteUrl, BRAND_LOGO, SITE_URL } from "./site";
+import { absoluteMediaUrl, absoluteUrl, BRAND_LOGO, SITE_URL } from "./site";
 import type { SiteInfo, StreamBlock } from "./types";
 
 type Json = Record<string, unknown>;
@@ -28,10 +28,10 @@ export function organizationLd({ organization: o, served_districts, serves_all_i
     url: SITE_URL,
     description: o.short_description || undefined,
     logo: o.logo
-      ? { "@type": "ImageObject", url: o.logo.url, width: o.logo.width, height: o.logo.height }
+      ? { "@type": "ImageObject", url: absoluteMediaUrl(o.logo.url), width: o.logo.width, height: o.logo.height }
       : { "@type": "ImageObject", url: absoluteUrl(BRAND_LOGO.dark), width: BRAND_LOGO.width, height: BRAND_LOGO.height },
     // LocalBusiness alt tipleri için önerilen alan: paylaşım görseli yoksa logo
-    image: o.share_image?.url ?? o.logo?.url ?? absoluteUrl(BRAND_LOGO.dark),
+    image: absoluteMediaUrl(o.share_image?.url ?? o.logo?.url ?? BRAND_LOGO.dark),
     telephone: o.phone || undefined,
     email: o.email || undefined,
     foundingDate: o.founding_year ? String(o.founding_year) : undefined,
@@ -182,7 +182,7 @@ export function projectLd(opts: {
     name: opts.name,
     description: opts.description,
     url: absoluteUrl(opts.path),
-    image: opts.image ?? undefined,
+    image: opts.image ? absoluteMediaUrl(opts.image) : undefined,
     numberOfAccommodationUnits: opts.units ?? undefined,
     address: opts.district
       ? { "@type": "PostalAddress", addressLocality: opts.district, addressRegion: "İstanbul", addressCountry: "TR" }

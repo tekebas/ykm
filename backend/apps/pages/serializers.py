@@ -1,6 +1,8 @@
 from rest_framework import serializers
 from wagtail.rich_text import expand_db_html
 
+from apps.core.media import rendition_rep
+
 
 class ActiveStreamField(serializers.Field):
     """StreamField'ı API'ye verirken editörün pasife aldığı blokları çıkarır."""
@@ -18,10 +20,7 @@ class ImageRenditionField(serializers.Field):
         super().__init__(**kwargs)
 
     def to_representation(self, image):
-        if not image:
-            return None
-        r = image.get_rendition(self.spec)
-        return {"url": r.full_url, "width": r.width, "height": r.height, "alt": image.title}
+        return rendition_rep(image, self.spec)
 
 
 class DistrictRefField(serializers.Field):

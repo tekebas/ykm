@@ -83,7 +83,17 @@ uygun olarak yapılır. Kişisel verileriniz satılmaz ve pazarlama amacıyla ü
 
 <h2>7. Ne kadar süre saklıyoruz?</h2>
 <p>Verileriniz işleme amacının gerektirdiği süre ve ilgili mevzuattaki zamanaşımı süreleri boyunca saklanır;
-bu süreler dolduğunda silinir, yok edilir veya anonim hâle getirilir. Formdan sonra belge eklemek için
+bu süreler dolduğunda silinir, yok edilir veya anonim hâle getirilir:</p>
+<ul>
+<li>Sözleşmeye dönüşmeyen teklif talepleri ve yüklediğiniz belgeler, talep üzerindeki son işlemden itibaren
+<b>2 yıl</b> sonra otomatik olarak anonim hâle getirilir; belgeler depolama alanından silinir.</li>
+<li>Spam veya mükerrer olarak işaretlenen kayıtlar <b>30 gün</b> sonra anonim hâle getirilir.</li>
+<li>Sözleşmeye dönüşen taleplere ait veriler, sözleşme kayıtlarıyla birlikte ilgili mevzuatın öngördüğü süre
+boyunca saklanır.</li>
+<li>Anonimleştirilen kayıtlardan yalnızca kişiyi veya binayı belirlemeyen istatistiki bilgiler (ilçe, talep
+türü gibi) kalır.</li>
+</ul>
+<p>Formdan sonra belge eklemek için
 verilen bağlantı 24 saat geçerlidir; tamamlanmayan yüklemeler sistemden otomatik olarak silinir. Formu
 doldururken girdiğiniz bilgiler gönderim yapılana kadar yalnızca tarayıcı sekmenizde tutulur ve sunucumuza
 gönderilmez.</p>
@@ -242,5 +252,6 @@ LEGAL_PAGES = [
 
 REVIEW_NOTE = (
     "Genel şablon; hukukçu kontrolü yapılmadı. Eklenecekler: ticari unvan, MERSİS/VERBİS durumu, KEP/e-posta "
-    "başvuru adresi, barındırma ve dosya deposunun konumu (yurt dışı aktarım), somut saklama süreleri."
+    "başvuru adresi, barındırma ve dosya deposunun konumu (yurt dışı aktarım); "
+    "saklama süreleri (2 yıl / 30 gün) kanuni süre açısından teyit edilmeli."
 )

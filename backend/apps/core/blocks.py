@@ -10,13 +10,12 @@ from wagtail.images.blocks import ImageChooserBlock as _ImageChooserBlock
 from wagtail.rich_text import expand_db_html
 from wagtail.snippets.blocks import SnippetChooserBlock as _SnippetChooserBlock
 
+from .media import rendition_rep
+
 
 # --- API dostu temel bloklar: headless istemciye id yerine kullanıma hazır veri verir ---
 def image_rep(image, spec="max-1600x1600"):
-    if not image:
-        return None
-    r = image.get_rendition(spec)
-    return {"url": r.full_url, "width": r.width, "height": r.height, "alt": image.title}
+    return rendition_rep(image, spec)
 
 
 class ImageChooserBlock(_ImageChooserBlock):

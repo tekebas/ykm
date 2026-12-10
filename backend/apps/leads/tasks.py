@@ -173,3 +173,13 @@ def sla_alert():
             from_email=settings.DEFAULT_FROM_EMAIL,
             recipient_list=settings.LEADS_NOTIFY_EMAILS,
         )
+
+
+@db_periodic_task(crontab(hour="3", minute="20"))
+def purge_expired_leads():
+    """KVKK saklama/imha: süresi dolan talepleri her gece anonimleştir (bkz. apps.leads.retention)."""
+    from .retention import purge_expired
+
+    result = purge_expired()
+    if result.anonymized or result.failed:
+        log.info("Saklama süresi: %d anonimleştirildi, %d başarısız", len(result.anonymized), len(result.failed))

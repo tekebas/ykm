@@ -134,6 +134,9 @@ class QuoteRequest(models.Model):
 
     created_at = models.DateTimeField(auto_now_add=True, db_index=True)
     updated_at = models.DateTimeField(auto_now=True)
+    anonymized_at = models.DateTimeField(
+        "Anonimleştirildi", null=True, blank=True, editable=False, help_text="KVKK saklama süresi doldu / silme talebi"
+    )
 
     class Meta:
         ordering = ["-created_at"]

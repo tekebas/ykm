@@ -27,7 +27,7 @@ jobs:
       - run: ruff check . && ruff format --check .
       - run: python manage.py makemigrations --check --dry-run
       - run: python manage.py check --deploy --fail-level ERROR
-        env: { DJANGO_DEBUG: "0", DJANGO_SECRET_KEY: ci-only-not-secret-ci-only-not-secret-xx, LEADS_SERVICE_TOKEN: x, IP_HASH_SALT: x }
+        env: { DJANGO_DEBUG: "0", DJANGO_SECRET_KEY: ci-only-not-secret-ci-only-not-secret-xx, LEADS_SERVICE_TOKEN: x, IP_HASH_SALT: x, REDIS_URL: "redis://localhost:6379/0" }
       - run: python manage.py test
 
   frontend:
@@ -56,3 +56,19 @@ jobs:
       - run: npm run typecheck
       - run: npm run build
         env: { CMS_API_URL: "http://localhost:8000", NEXT_TELEMETRY_DISABLED: "1" }
+
+  deploy-config:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: deploy } }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Üretim compose dosyası geçerli mi
+        run: |
+          sed -e 's/^POSTGRES_PASSWORD=/POSTGRES_PASSWORD=ci/' -e 's/^LEADS_SERVICE_TOKEN=/LEADS_SERVICE_TOKEN=ci/' \
+              -e 's/^FRONTEND_REVALIDATE_SECRET=/FRONTEND_REVALIDATE_SECRET=ci/' -e 's/^ACME_EMAIL=/ACME_EMAIL=ci@example.com/' \
+              .env.prod.example > .env.prod
+          docker compose -f docker-compose.prod.yml --env-file .env.prod config -q
+      - name: Caddyfile geçerli mi
+        run: |
+          docker run --rm -e SITE_DOMAIN=ornek.com.tr -e CMS_DOMAIN=panel.ornek.com.tr -e ACME_EMAIL=ci@example.com \
+            -v "$PWD/Caddyfile:/etc/caddy/Caddyfile:ro" caddy:2-alpine caddy validate --config /etc/caddy/Caddyfile

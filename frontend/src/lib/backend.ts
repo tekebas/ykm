@@ -18,10 +18,18 @@ export async function leadsApi(path: string, init: RequestInit & { clientIp?: st
   });
 }
 
+/**
+ * Gerçek istemci IP'si (hız sınırı ve IP özeti için). X-Forwarded-For'un ilk değeri istemcinin kendisi
+ * yazabildiği için güvenilmez; sağdan TRUSTED_PROXY_COUNT'uncu değer alınır (her güvenilen proxy bir IP
+ * ekler). Örnek: yalnız Caddy/Nginx → 1; Cloudflare + Caddy → 2.
+ */
 export function clientIpFrom(req: Request): string {
-  // Barındırma ortamına göre doğrulanmalı: yalnız güvenilen proxy'nin eklediği ilk IP alınır.
-  const xff = req.headers.get("x-forwarded-for") ?? "";
-  return xff.split(",")[0]?.trim() || req.headers.get("x-real-ip") || "";
+  const hops = Math.max(1, Number(process.env.TRUSTED_PROXY_COUNT ?? "1") || 1);
+  const xff = (req.headers.get("x-forwarded-for") ?? "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+  return xff[xff.length - hops] ?? xff[0] ?? req.headers.get("x-real-ip") ?? "";
 }
 
 export const TURNSTILE_ACTION = "quote_submit";

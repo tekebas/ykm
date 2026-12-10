@@ -45,6 +45,10 @@ npm install
 npm run dev
 ```
 
+### Canlıya alma
+
+Tek sunucu, Docker + Caddy (otomatik HTTPS): [deploy/README.md](deploy/README.md) — kurulum, yayın öncesi kontrol listesi, güvenlik başlıkları, KVKK saklama/imha, yedekleme ve barındırma seçenekleri.
+
 ## Akış
 
 ```
@@ -63,6 +67,7 @@ Tarayıcı ──(imzalı POST, dosyanın kendisi)──► özel S3 bucket
 
 * Tarayıcı DRF'ye hiç doğrudan konuşmaz: Next.js Route Handler servis anahtarını ve Turnstile sırrını sunucuda tutar.
 * Backend alan adındaki her yanıt `X-Robots-Tag: noindex` taşır; `robots.txt` her şeyi kapatır.
+* CMS görsel URL'leri depolamanın verdiği gibidir: dosya sisteminde göreli `/media/images/...` (Next.js aynı origin'den sunar, `CMS_API_URL`'ye proxy'ler), S3/CDN'de mutlak adres (`CMS_MEDIA_HOST`). Django yalnız rendition'ları sunar (`SERVE_MEDIA`, S3 yokken açık).
 
 ## Backend uygulamaları
 
@@ -117,7 +122,8 @@ cd frontend && npm run lint && npm run typecheck && npm run build
 ## Açık noktalar (VARSAYIM olarak işaretli)
 
 - **Hizmet bölgesi:** Firma kararıyla İstanbul'un tamamı; `seed_districts` 39 ilçeyi hizmet bölgesi olarak yükler. Tümü açıkken JSON-LD `areaServed` = İstanbul (City), llms.txt "İstanbul'un tüm ilçeleri" der. Bir ilçe panelde (**Konumlar → İlçeler**) kapatılırsa ilçe listesine geri dönülür.
-- **Veri ve dosyaların yurt içinde tutulması (KVKK):** Özel bucket S3 uyumlu herhangi bir sağlayıcıya bağlanabilir; konum kararı bekleniyor. `S3_BUCKET` boşken belge yükleme 503 döner.
+- **Veri ve dosyaların yurt içinde tutulması (KVKK):** Özel bucket S3 uyumlu herhangi bir sağlayıcıya bağlanabilir; konum kararı bekleniyor (seçenekler: [deploy/README.md §6](deploy/README.md)). `S3_BUCKET` boşken belge yükleme 503 döner.
+- **Saklama süreleri:** Sonuçlanmayan talep 2 yıl, spam/mükerrer 30 gün sonra her gece otomatik anonimleştirilir (`purge_expired_leads`); silme talebi için `anonymize_lead`. Süreler hukukçu teyidi bekliyor.
 - **CRM:** v1'de yok; talepler Wagtail panelinde. Entegrasyon gerekirse `notify_new_lead` görevinden webhook ile beslenir.
 - **Hukuki metinler:** Kaynak, paneldeki **Hukuki metin** sayfalarıdır (`/kvkk/`, `/ticari-ileti-onayi/`, `/cerez-politikasi/`, `/gizlilik-politikasi/`; başlangıç metni `seed_core_pages`, `apps/pages/content/legal.py`). Aydınlatma veya açık rıza sayfası yayınlanınca metin değiştiyse yeni, değiştirilemez bir sürüm (SHA-256 parmak izli) açılır; **Talepler → Hukuki metin sürümleri** salt okunur arşivdir. Sihirbaz gösterdiği sürümün parmak izini gönderir, onay kaydı bu izi saklar; kullanıcı formdayken metin değişirse sunucu 409 döner ve form güncel sürümü onaylatır. Yayında aydınlatma metni yokken sihirbaz talep kabul etmez (503). **Metinler genel şablondur, hukukçu kontrolü yapılmadı** (panelde "Hukukçu kontrolü bekliyor"). Sihirbaza alan eklenirse `test_notice_mentions_every_field_the_wizard_collects` testi aydınlatma metnini güncellemenizi ister.
 - **Mahalle listesi:** UAVT içe aktarma komutu henüz yok.
@@ -128,4 +134,4 @@ cd frontend && npm run lint && npm run typecheck && npm run build
 1. HEIC dosyalarında konum temizliği (`pillow-heif`), PDF meta verisi temizliği
 2. Wagtail headless önizleme (`wagtail-headless-preview`)
 3. UAVT mahalle içe aktarma, SLA için iş saati takvimi
-4. Üretim altyapısı (barındırma, CDN, yedekleme) — veri konumu kararından sonra
+4. Barındırma sağlayıcısı seçimi ve ilk kurulum (kod hazır: `deploy/`); hata izleme (Sentry vb.) ve uptime izleme
