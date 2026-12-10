@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { JsonLd } from "@/components/JsonLd";
 import { QuoteWizard } from "@/components/wizard/QuoteWizard";
-import { getSiteInfo } from "@/lib/cms";
+import { getLegalVersions, getSiteInfo } from "@/lib/cms";
 import { breadcrumbLd, faqLd, serviceLd } from "@/lib/jsonld";
 import { absoluteUrl } from "@/lib/site";
 
@@ -31,7 +31,7 @@ const FAQ = [
 const faqBlocks = [{ type: "faq", id: "teklif-faq", value: { items: FAQ.map((f) => ({ ...f, answer: `<p>${f.answer}</p>` })) } }];
 
 export default async function QuotePage() {
-  const { served_districts } = await getSiteInfo();
+  const [{ served_districts }, legal] = await Promise.all([getSiteInfo(), getLegalVersions()]);
   return (
     <div className="mx-auto max-w-3xl px-4 py-10">
       <h1 className="text-3xl font-bold md:text-4xl">Ücretsiz kentsel dönüşüm ön analizi</h1>
@@ -40,7 +40,7 @@ export default async function QuotePage() {
       </p>
       {/* Sabit min. yükseklik: istemci adası hidrasyonunda CLS olmasın */}
       <div className="mt-8 min-h-[520px]">
-        <QuoteWizard districts={served_districts} />
+        <QuoteWizard districts={served_districts} legal={legal} />
       </div>
       <section className="mt-12">
         <h2 className="mb-4 text-2xl font-bold">Sık sorulan sorular</h2>

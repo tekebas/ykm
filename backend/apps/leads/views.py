@@ -11,7 +11,8 @@ from rest_framework.exceptions import ValidationError
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from . import services
+from . import legal, services
+from .legal import LegalTextChanged
 from .models import Attachment, QuoteRequest
 from .permissions import IsFrontendService, client_ip
 from .serializers import (
@@ -47,6 +48,17 @@ class QuoteRequestCreateView(APIView):
             )
         except DjangoValidationError as e:
             return Response({"detail": e.messages}, status=status.HTTP_503_SERVICE_UNAVAILABLE)
+        except LegalTextChanged as e:
+            # Kullanıcı eski bir metni onayladı: güncel sürümleri dön, istemci yeniden onay ister.
+            return Response(
+                {
+                    "code": "legal_text_changed",
+                    "kind": str(e.kind),
+                    "detail": "Aydınlatma veya onay metni güncellendi. Lütfen güncel metni okuyup yeniden onaylayın.",
+                    "legal": legal.current_versions(),
+                },
+                status=status.HTTP_409_CONFLICT,
+            )
         out = QuoteRequestCreatedSerializer({"public_ref": qr.public_ref, "upload_token": raw_token}).data
         return Response(out, status=status.HTTP_201_CREATED if created else status.HTTP_200_OK)
 
@@ -114,3 +126,15 @@ class AttachmentCompleteView(_UploadBase):
 
         transaction.on_commit(lambda: scan_attachment(str(att.pk)))
         return Response(AttachmentOutSerializer(att).data)
+
+
+class LegalCurrentView(APIView):
+    """Herkese açık: yayındaki aydınlatma/onay metni sürümleri ve parmak izleri (sihirbaz bunları gönderir)."""
+
+    authentication_classes = []
+    permission_classes = []
+
+    def get(self, request):
+        resp = Response(legal.current_versions())
+        resp["Cache-Control"] = "public, max-age=60"
+        return resp

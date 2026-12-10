@@ -100,6 +100,67 @@ class FlexPage(BasePage):
         verbose_name = "Esnek sayfa"
 
 
+class LegalPage(BasePage):
+    """KVKK aydınlatma metni, ticari ileti açık rızası, çerez ve gizlilik politikası.
+
+    Aydınlatma ve açık rıza türlerinde her yayın, metin değiştiyse yeni bir `LegalTextVersion`
+    (SHA-256 parmak izli, değiştirilemez) üretir; sihirbazdaki onaylar o sürüme bağlanır.
+    """
+
+    KIND_CHOICES = [
+        ("aydinlatma", "KVKK aydınlatma metni (sihirbaz onayı buna bağlı)"),
+        ("acik_riza_pazarlama", "Ticari ileti açık rıza metni (isteğe bağlı onay)"),
+        ("cerez", "Çerez politikası"),
+        ("gizlilik", "Gizlilik politikası"),
+    ]
+    REVIEW_CHOICES = [("pending", "Hukukçu kontrolü bekliyor"), ("reviewed", "Hukukçu kontrol etti")]
+
+    legal_kind = models.CharField("Metin türü", max_length=30, choices=KIND_CHOICES, unique=True)
+    intro = models.TextField(blank=True, max_length=500)
+    body = RichTextField(features=["h2", "h3", "bold", "italic", "ol", "ul", "link"])
+    review_status = models.CharField(
+        "Hukuki kontrol",
+        max_length=10,
+        choices=REVIEW_CHOICES,
+        default="pending",
+        help_text="Yalnız panelde görünür. Metin genel bir şablondur; yayın öncesi hukukçuya okutulmalı.",
+    )
+    review_note = models.CharField("Kontrol notu", max_length=300, blank=True)
+
+    content_panels = Page.content_panels + [
+        FieldPanel("legal_kind"),
+        FieldPanel("intro"),
+        FieldPanel("body"),
+        MultiFieldPanel([FieldPanel("review_status"), FieldPanel("review_note")], "Hukuki kontrol (yalnız panel)"),
+    ]
+    api_fields = [
+        APIField("legal_kind"),
+        APIField("intro"),
+        APIField("body", serializer=RichTextAPIField()),
+        APIField("text_version"),
+    ] + SeoMixin.seo_api_fields
+    subpage_types = []
+
+    @property
+    def text_version(self) -> dict | None:
+        """Onaya bağlı türlerde yayındaki sürüm (sürüm no, parmak izi, yürürlük)."""
+        from apps.leads.legal import CONSENT_KINDS, version_summary
+        from apps.leads.models import LegalTextVersion
+
+        if self.legal_kind not in CONSENT_KINDS:
+            return None
+        return version_summary(LegalTextVersion.current(self.legal_kind))
+
+    def displayed_html(self) -> str:
+        """Ziyaretçinin gördüğü HTML (API ile aynı): parmak izi bunun üzerinden alınır."""
+        from wagtail.rich_text import expand_db_html
+
+        return expand_db_html(self.body or "")
+
+    class Meta:
+        verbose_name = "Hukuki metin"
+
+
 class ProjectIndexPage(BasePage):
     intro = RichTextField(blank=True, features=["bold", "italic", "link"])
 

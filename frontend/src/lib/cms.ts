@@ -1,6 +1,6 @@
 import "server-only";
 
-import type { AnyPage, SiteInfo } from "./types";
+import type { AnyPage, LegalVersions, SiteInfo } from "./types";
 
 const CMS = (process.env.CMS_API_URL ?? "http://localhost:8000").replace(/\/$/, "");
 const DEFAULT_REVALIDATE = 3600; // yayın sinyali gelmese bile 1 saatte bir tazelenir
@@ -88,6 +88,23 @@ export async function getSiteInfo(): Promise<SiteInfo> {
     return (await cmsFetch<SiteInfo>("/api/v1/site/", { tags: ["site"], revalidate: 600 })) ?? fallback;
   } catch {
     return fallback; // CMS kısa süre erişilemezse site yine render edilir
+  }
+}
+
+/**
+ * Yayındaki aydınlatma / açık rıza metni sürümleri. Hukuki metin sayfası yayınlanınca
+ * `type:LegalPage` etiketiyle yenilenir; sihirbaz bu parmak izlerini gönderir.
+ */
+export async function getLegalVersions(): Promise<LegalVersions> {
+  try {
+    return (
+      (await cmsFetch<LegalVersions>("/api/v1/legal/current/", { tags: ["type:LegalPage"], revalidate: 300 })) ?? {
+        aydinlatma: null,
+        acik_riza_pazarlama: null,
+      }
+    );
+  } catch {
+    return { aydinlatma: null, acik_riza_pazarlama: null };
   }
 }
 

@@ -3,18 +3,20 @@ import { notFound } from "next/navigation";
 
 import { StreamField } from "@/components/blocks/StreamField";
 import { RichText } from "@/components/blocks/RichText";
+import { ContactDetails } from "@/components/contact/ContactDetails";
 import { JsonLd } from "@/components/JsonLd";
 import { Breadcrumbs, PageHeader } from "@/components/PageChrome";
 import { ProjectDetail } from "@/components/projects/ProjectDetail";
 import { ProjectIndex } from "@/components/projects/ProjectIndex";
-import { getPageByPath, listPages, pageType, toPath } from "@/lib/cms";
-import { articleLd, faqLd, itemListLd, placeLd, serviceLd } from "@/lib/jsonld";
+import { getPageByPath, getSiteInfo, listPages, pageType, toPath } from "@/lib/cms";
+import { articleLd, faqLd, itemListLd, placeLd, serviceLd, webPageLd } from "@/lib/jsonld";
 import type {
   AnyPage,
   DistrictGuidePage,
   DistrictIndexPage,
   FlexPage,
   HomePage,
+  LegalPage,
   NeighbourhoodGuidePage,
   ProjectIndexPage,
   ProjectPage,
@@ -41,16 +43,52 @@ export async function CmsPage({ path, page: given }: { path: string; page?: AnyP
     case "FlexPage": {
       const p = page as FlexPage;
       const heroFirst = hasHero(p.body);
+      const isContact = p.schema_type === "ContactPage";
+      const isAbout = p.schema_type === "AboutPage";
       return (
         <>
           <Breadcrumbs page={p} path={path} />
           {!heroFirst ? <PageHeader title={p.title} intro={p.intro} updated={p.last_reviewed} /> : null}
+          {/* İletişim bilgileri Kurum bilgilerinden (tek kaynak): adres/telefon değişince tüm site güncellenir */}
+          {isContact ? <ContactDetails site={await getSiteInfo()} /> : null}
           <StreamField blocks={p.body} hasH1={!heroFirst} />
           <JsonLd
             data={[
               faqLd(p.body),
               p.schema_type === "Service" ? serviceLd({ name: p.title, description: p.intro, path }) : null,
+              isContact || isAbout
+                ? webPageLd({
+                    type: p.schema_type as "AboutPage" | "ContactPage",
+                    name: p.title,
+                    description: p.intro || p.search_description,
+                    path,
+                    dateModified: p.last_reviewed ?? p.meta.last_published_at,
+                  })
+                : null,
             ]}
+          />
+        </>
+      );
+    }
+    case "LegalPage": {
+      const p = page as LegalPage;
+      const v = p.text_version;
+      return (
+        <>
+          <Breadcrumbs page={p} path={path} />
+          <PageHeader title={p.title} intro={p.intro} updated={v?.published_at ?? p.last_reviewed ?? p.meta.last_published_at} />
+          {v ? (
+            <p className="mx-auto max-w-6xl px-4 text-sm text-stone-500">
+              Sürüm {v.version} · Dijital parmak izi (SHA-256): <code className="break-all text-xs">{v.content_hash.slice(0, 16)}…</code>
+            </p>
+          ) : null}
+          <article className="mx-auto max-w-6xl px-4 py-6">
+            <div className="max-w-3xl">
+              <RichText html={p.body} />
+            </div>
+          </article>
+          <JsonLd
+            data={webPageLd({ type: "WebPage", name: p.title, description: p.intro, path, dateModified: v?.published_at ?? p.meta.last_published_at })}
           />
         </>
       );

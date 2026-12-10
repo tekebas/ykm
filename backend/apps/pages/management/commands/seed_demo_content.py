@@ -42,6 +42,21 @@ ORGANIZATION = {
     "city": "İzmir",
 }
 
+
+def fill_organization() -> OrganizationSettings:
+    """Gerçek firma bilgileriyle yalnız boş alanları doldurur: editörün panelden girdiği bilgiyi ezmez."""
+    org = OrganizationSettings.load()
+    changed = False
+    for field, value in ORGANIZATION.items():
+        default = OrganizationSettings._meta.get_field(field).default
+        if getattr(org, field) in ("", None, default):
+            setattr(org, field, value)
+            changed = True
+    if changed:
+        org.save()
+    return org
+
+
 PROJECTS = [
     {
         "slug": "kadikoy-cinar-apartmani",
@@ -305,16 +320,7 @@ class Command(BaseCommand):
         home.save_revision().publish()
 
     def _organization(self):
-        """Yalnız boş alanları doldurur: editörün panelden girdiği bilgiyi ezmez."""
-        org = OrganizationSettings.load()
-        changed = False
-        for field, value in ORGANIZATION.items():
-            default = OrganizationSettings._meta.get_field(field).default
-            if getattr(org, field) in ("", None, default):
-                setattr(org, field, value)
-                changed = True
-        if changed:
-            org.save()
+        fill_organization()
 
     def _index(self, index):
         if index.intro:

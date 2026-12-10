@@ -40,6 +40,9 @@ class QuoteRequestCreateSerializer(serializers.ModelSerializer):
         child=serializers.ChoiceField(choices=c.RequestType.choices), required=False, max_length=4
     )
     kvkk_notice_ack = serializers.BooleanField(write_only=True)
+    # Kullanıcıya gösterilen metnin parmak izi (GET /api/v1/legal/current/). Sunucu yayındaki sürümle karşılaştırır.
+    kvkk_notice_hash = serializers.RegexField(r"^[0-9a-f]{64}$", write_only=True)
+    marketing_text_hash = serializers.RegexField(r"^[0-9a-f]{64}$", write_only=True, required=False, allow_blank=True)
     website = serializers.CharField(write_only=True, required=False, allow_blank=True)  # honeypot
 
     class Meta:
@@ -51,7 +54,7 @@ class QuoteRequestCreateSerializer(serializers.ModelSerializer):
             "occupancy_permit",
             "applicant_role", "owner_count", "agreement_level", "has_contractor_offer",
             "full_name", "phone", "email", "preferred_channel", "preferred_time", "message",
-            "kvkk_notice_ack", "marketing_consent",
+            "kvkk_notice_ack", "kvkk_notice_hash", "marketing_consent", "marketing_text_hash",
             "utm_source", "utm_medium", "utm_campaign", "gclid", "landing_path", "referrer", "entry_district",
             "website",
         ]  # fmt: skip

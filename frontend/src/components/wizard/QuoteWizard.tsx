@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useEffect, useReducer, useRef, useState } from "react";
 
+import type { LegalVersions } from "@/lib/types";
+
 import { AttachmentUploader } from "./AttachmentUploader";
 import * as O from "./options";
 import { Turnstile, TURNSTILE_SITE_KEY } from "./Turnstile";
@@ -122,7 +124,7 @@ const Field = ({ label, error, children }: { label: string; error?: string; chil
 );
 const inputCls = "w-full rounded-md border border-stone-300 px-3 py-2 focus:border-brand focus:outline-none";
 
-export function QuoteWizard({ districts }: { districts: District[] }) {
+export function QuoteWizard({ districts, legal: initialLegal }: { districts: District[]; legal: LegalVersions }) {
   const [s, dispatch] = useReducer(reducer, { step: 0, form: EMPTY, idempotencyKey: "" });
   const [errors, setErrors] = useState<Partial<Record<keyof Form, string>>>({});
   const [nb, setNb] = useState<{ district: string; items: District[] }>({ district: "", items: [] });
@@ -130,6 +132,8 @@ export function QuoteWizard({ districts }: { districts: District[] }) {
   const [serverError, setServerError] = useState("");
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
   const [turnstileReset, setTurnstileReset] = useState(0);
+  // Kullanıcıya gösterilen hukuki metin sürümleri; parmak izleri onayla birlikte gönderilir.
+  const [legal, setLegal] = useState<LegalVersions>(initialLegal);
   const started = useRef(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const f = s.form;
@@ -199,6 +203,10 @@ export function QuoteWizard({ districts }: { districts: District[] }) {
     const e = stepErrors(4, f);
     setErrors(e);
     if (Object.keys(e).length) return;
+    if (!legal.aydinlatma) {
+      setServerError("Form şu an kullanılamıyor. Lütfen bizi telefonla arayın.");
+      return;
+    }
     if (TURNSTILE_SITE_KEY && !turnstileToken) {
       setServerError("Güvenlik doğrulaması tamamlanıyor, birkaç saniye sonra tekrar deneyin.");
       return;
@@ -212,6 +220,9 @@ export function QuoteWizard({ districts }: { districts: District[] }) {
       floor_count: isLand(f) ? null : Number(f.floor_count),
       unit_count: isLand(f) ? null : Number(f.unit_count),
       email: f.email.trim(),
+      marketing_consent: f.marketing_consent && Boolean(legal.acik_riza_pazarlama),
+      kvkk_notice_hash: legal.aydinlatma.content_hash,
+      marketing_text_hash: f.marketing_consent ? (legal.acik_riza_pazarlama?.content_hash ?? "") : "",
       utm_source: qs.get("utm_source") ?? "",
       utm_medium: qs.get("utm_medium") ?? "",
       utm_campaign: qs.get("utm_campaign") ?? "",
@@ -227,6 +238,16 @@ export function QuoteWizard({ districts }: { districts: District[] }) {
       const data = await res.json();
       if (!res.ok) {
         setTurnstileReset((n) => n + 1); // belirteç tek kullanımlık: yeni deneme için yenile
+        if (res.status === 409 && data.code === "legal_text_changed" && data.legal) {
+          // Metin, kullanıcı okuduktan sonra güncellendi: güncel sürümü göster, onayı yeniden iste.
+          const fresh = data.legal as LegalVersions;
+          setLegal(fresh);
+          set("kvkk_notice_ack", false);
+          set("marketing_consent", false);
+          setErrors({ kvkk_notice_ack: `Metin güncellendi (sürüm ${fresh.aydinlatma?.version ?? "?"}). Lütfen okuyup yeniden onaylayın.` });
+          setServerError(String(data.detail));
+          return;
+        }
         const fieldErrors: Partial<Record<keyof Form, string>> = {};
         for (const [k, v] of Object.entries(data)) if (k in EMPTY) fieldErrors[k as keyof Form] = String(Array.isArray(v) ? v[0] : v);
         setErrors(fieldErrors);
@@ -354,14 +375,21 @@ export function QuoteWizard({ districts }: { districts: District[] }) {
           <label className="flex items-start gap-2 text-sm sm:col-span-2">
             <input type="checkbox" checked={f.kvkk_notice_ack} onChange={(e) => set("kvkk_notice_ack", e.target.checked)} className="mt-1 accent-brand" />
             <span>
-              <Link href="/kvkk/" target="_blank" className="underline">KVKK Aydınlatma Metni</Link>’ni okudum. *
+              <Link href={legal.aydinlatma?.path ?? "/kvkk/"} target="_blank" className="underline">KVKK Aydınlatma Metni</Link>’ni
+              {legal.aydinlatma ? ` (sürüm ${legal.aydinlatma.version})` : ""} okudum. *
               {errors.kvkk_notice_ack ? <span className="block text-red-700">{errors.kvkk_notice_ack}</span> : null}
             </span>
           </label>
-          <label className="flex items-start gap-2 text-sm sm:col-span-2">
-            <input type="checkbox" checked={f.marketing_consent} onChange={(e) => set("marketing_consent", e.target.checked)} className="mt-1 accent-brand" />
-            <span>Kampanya ve bilgilendirme iletileri almak istiyorum (isteğe bağlı açık rıza).</span>
-          </label>
+          {legal.acik_riza_pazarlama ? (
+            <label className="flex items-start gap-2 text-sm sm:col-span-2">
+              <input type="checkbox" checked={f.marketing_consent} onChange={(e) => set("marketing_consent", e.target.checked)} className="mt-1 accent-brand" />
+              <span>
+                Kampanya ve bilgilendirme iletileri almak için{" "}
+                <Link href={legal.acik_riza_pazarlama.path ?? "/ticari-ileti-onayi/"} target="_blank" className="underline">açık rıza metnini</Link>{" "}
+                onaylıyorum (isteğe bağlı; talebinizi etkilemez).
+              </span>
+            </label>
+          ) : null}
           <Turnstile action="quote_submit" onToken={setTurnstileToken} onError={setServerError} resetSignal={turnstileReset} />
         </div>
       )}

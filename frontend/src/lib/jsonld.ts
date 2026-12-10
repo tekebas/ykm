@@ -5,6 +5,17 @@ type Json = Record<string, unknown>;
 
 export const ORG_ID = `${SITE_URL}/#organization`;
 
+/**
+ * Adres/koordinat → harita bağlantısı (Google Haritalar arama URL'si). Sayfaya harita gömülmez:
+ * üçüncü taraf iframe hem ağırlık hem çerez/KVKK yükü getirir; kullanıcı tıklarsa açılır.
+ */
+export function mapUrl(o: SiteInfo["organization"]): string | null {
+  if (o.geo) return `https://www.google.com/maps/search/?api=1&query=${o.geo.lat},${o.geo.lng}`;
+  const parts = [o.address.street_address, o.address.district, o.address.city].filter(Boolean);
+  if (!o.address.street_address) return null;
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(parts.join(", "))}`;
+}
+
 /** Organization + GeneralContractor (LocalBusiness alt tipi). areaServed hizmet ilçelerinden gelir. */
 export function organizationLd({ organization: o, served_districts, serves_all_istanbul }: SiteInfo): Json {
   return {
@@ -30,11 +41,21 @@ export function organizationLd({ organization: o, served_districts, serves_all_i
         }
       : undefined,
     geo: o.geo ? { "@type": "GeoCoordinates", latitude: o.geo.lat, longitude: o.geo.lng } : undefined,
+    hasMap: mapUrl(o) ?? undefined,
     // Tüm ilçeler hizmet bölgesindeyse 39 ilçeyi saymak yerine şehri ver
     areaServed: serves_all_istanbul
       ? { "@type": "City", name: "İstanbul", addressCountry: "TR" }
       : served_districts.map((d) => ({ "@type": "AdministrativeArea", name: `${d.name}, İstanbul` })),
     sameAs: o.same_as.length ? o.same_as : undefined,
+    contactPoint: o.phone
+      ? {
+          "@type": "ContactPoint",
+          telephone: o.phone,
+          contactType: "customer service",
+          availableLanguage: "Turkish",
+          areaServed: { "@type": "City", name: "İstanbul" },
+        }
+      : undefined,
   };
 }
 
@@ -158,5 +179,21 @@ export function itemListLd(name: string, items: { name: string; path: string }[]
     "@type": "ItemList",
     name,
     itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.name, url: absoluteUrl(it.path) })),
+  };
+}
+
+/** Hakkımızda / İletişim: sayfanın konusu kurumdur (Organization + GeneralContractor, layout'ta tanımlı). */
+export function webPageLd(opts: { type: "AboutPage" | "ContactPage" | "WebPage"; name: string; description?: string; path: string; dateModified?: string | null }): Json {
+  return {
+    "@context": "https://schema.org",
+    "@type": opts.type,
+    name: opts.name,
+    description: opts.description || undefined,
+    url: absoluteUrl(opts.path),
+    inLanguage: "tr-TR",
+    dateModified: opts.dateModified ?? undefined,
+    isPartOf: { "@type": "WebSite", url: SITE_URL },
+    mainEntity: opts.type === "WebPage" ? undefined : { "@id": ORG_ID },
+    about: opts.type === "WebPage" ? undefined : { "@id": ORG_ID },
   };
 }

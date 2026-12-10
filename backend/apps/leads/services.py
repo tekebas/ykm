@@ -11,6 +11,7 @@ from django.db import transaction
 from django.utils import timezone
 
 from . import choices as c
+from .legal import LegalTextChanged
 from .models import ConsentRecord, LegalTextVersion, QuoteRequest, RefCounter, StatusEvent, UploadToken
 
 S = c.Status
@@ -92,7 +93,15 @@ def score(qr: QuoteRequest) -> int:
 
 @transaction.atomic
 def create_quote_request(*, data: dict, idempotency_key: str, client_ip: str, user_agent: str):
-    """Tek seferde talep + onay kayıtları + yükleme belirteci. Aynı anahtar tekrar gelirse aynı talebi döner."""
+    """Tek seferde talep + onay kayıtları + yükleme belirteci. Aynı anahtar tekrar gelirse aynı talebi döner.
+
+    `data` içindeki `kvkk_notice_hash` / `marketing_text_hash`, kullanıcının gördüğü metnin parmak izidir;
+    yayındaki sürümle uyuşmazsa `LegalTextChanged` fırlatılır (kullanıcı güncel metni görüp yeniden onaylar).
+    """
+    data = dict(data)
+    notice_hash = data.pop("kvkk_notice_hash", "")
+    marketing_hash = data.pop("marketing_text_hash", "")
+
     existing = QuoteRequest.objects.filter(idempotency_key=idempotency_key).first()
     if existing:
         return existing, None, False
@@ -100,7 +109,14 @@ def create_quote_request(*, data: dict, idempotency_key: str, client_ip: str, us
     notice = LegalTextVersion.current(c.LegalTextKind.AYDINLATMA)
     if notice is None:
         raise ValidationError("Yayında aydınlatma metni yok; talep alınamaz.")
+    if notice_hash != notice.content_hash:
+        raise LegalTextChanged(c.LegalTextKind.AYDINLATMA)
     marketing_text = LegalTextVersion.current(c.LegalTextKind.ACIK_RIZA_PAZARLAMA)
+    if data.get("marketing_consent"):
+        if marketing_text is None:
+            data["marketing_consent"] = False  # onay metni yayında değilse rıza alınmış sayılmaz
+        elif marketing_hash != marketing_text.content_hash:
+            raise LegalTextChanged(c.LegalTextKind.ACIK_RIZA_PAZARLAMA)
 
     ip_h = hash_ip(client_ip)
     qr = QuoteRequest(
@@ -114,9 +130,13 @@ def create_quote_request(*, data: dict, idempotency_key: str, client_ip: str, us
     qr.save()
 
     StatusEvent.objects.create(request=qr, from_status="", to_status=S.NEW, note="Web sihirbazı")
-    ConsentRecord.objects.create(request=qr, text_version=notice, granted=True, ip_hash=ip_h)
+    ConsentRecord.objects.create(
+        request=qr, text_version=notice, text_hash=notice.content_hash, granted=True, ip_hash=ip_h
+    )
     if qr.marketing_consent and marketing_text:
-        ConsentRecord.objects.create(request=qr, text_version=marketing_text, granted=True, ip_hash=ip_h)
+        ConsentRecord.objects.create(
+            request=qr, text_version=marketing_text, text_hash=marketing_text.content_hash, granted=True, ip_hash=ip_h
+        )
 
     raw_token = secrets.token_urlsafe(32)
     UploadToken.objects.create(
