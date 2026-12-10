@@ -1,24 +1,54 @@
 import type { Metadata } from "next";
 
-import { absoluteUrl } from "./site";
-import type { BasePage } from "./types";
+import { absoluteUrl, DEFAULT_OG_IMAGE } from "./site";
+import type { BasePage, Image, SiteInfo } from "./types";
 
-export function pageMetadata(page: BasePage, path: string): Metadata {
-  const title = page.meta.seo_title || page.title;
+/** Uzun içerik (rehber/proje) Article, diğerleri website olarak paylaşılır. */
+const ARTICLE_TYPES = new Set(["DistrictGuidePage", "NeighbourhoodGuidePage", "ProjectPage", "LegalPage"]);
+
+/** Sayfaya özel görsel → Kurum bilgilerindeki varsayılan → sitenin ürettiği marka görseli. */
+export function shareImage(site: SiteInfo | null, own?: Image | null) {
+  const img = own ?? site?.organization.share_image ?? null;
+  return img
+    ? { url: img.url, width: img.width, height: img.height, alt: img.alt }
+    : { ...DEFAULT_OG_IMAGE, alt: site?.organization.brand_name ?? "" };
+}
+
+/**
+ * Sayfa metadata'sı: title, description, canonical, robots, OpenGraph, Twitter.
+ * Editör SEO başlığına markayı kendisi yazdıysa ("… | YKM") şablon ikinci kez eklemez.
+ */
+export function pageMetadata(page: BasePage, path: string, site: SiteInfo | null = null): Metadata {
+  const raw = page.meta.seo_title || page.title;
+  const brand = site?.organization.brand_name;
+  const hasBrand = raw.includes("|") || (!!brand && raw.trim().endsWith(brand));
+  const title = hasBrand ? { absolute: raw } : raw;
+  const fullTitle = hasBrand || !brand ? raw : `${raw} | ${brand}`;
   const description = page.meta.search_description || page.search_description || undefined;
-  const og = page.og_image;
+  const url = absoluteUrl(path);
+  const type = page.meta.type.replace(/^pages\./, "");
+  const image = shareImage(site, page.og_image);
+  const isArticle = ARTICLE_TYPES.has(type);
   return {
     title,
     description,
-    alternates: { canonical: absoluteUrl(path) },
+    alternates: { canonical: url },
     robots: page.noindex ? { index: false, follow: true } : undefined,
     openGraph: {
-      type: "website",
+      type: isArticle ? "article" : "website",
       locale: "tr_TR",
-      url: absoluteUrl(path),
-      title,
+      siteName: brand,
+      url,
+      title: fullTitle,
       description,
-      images: og ? [{ url: og.url, width: og.width, height: og.height, alt: og.alt }] : undefined,
+      images: [image],
+      ...(isArticle
+        ? {
+            publishedTime: page.meta.first_published_at ?? undefined,
+            modifiedTime: page.last_reviewed ?? page.meta.last_published_at ?? undefined,
+          }
+        : {}),
     },
+    twitter: { card: "summary_large_image", title: fullTitle, description, images: [image.url] },
   };
 }

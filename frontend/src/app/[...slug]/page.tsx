@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { CmsPage } from "@/components/CmsPage";
-import { getPageByPath, listAllPages } from "@/lib/cms";
+import { getPageByPath, getSiteInfo, listAllPages } from "@/lib/cms";
 import { pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string[] }> };
@@ -23,8 +23,8 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const path = toUrlPath((await params).slug);
-  const page = await getPageByPath(path);
-  return page ? pageMetadata(page, path) : {};
+  const [page, site] = await Promise.all([getPageByPath(path), getSiteInfo()]);
+  return page ? pageMetadata(page, path, site) : {};
 }
 
 export default async function Page({ params }: Props) {

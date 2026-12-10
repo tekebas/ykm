@@ -17,6 +17,15 @@ def _on_change(sender, instance, **kwargs):
     if path:
         tags = [f"page:{instance.pk}", f"type:{instance.specific_class.__name__}"]
         transaction.on_commit(lambda: revalidate_frontend(path=path, tags=tags))
+    # Proje yayını/geri çekilmesi listenin noindex durumunu değiştirebilir (gerçek proje var mı?)
+    from .models import ProjectPage
+
+    if isinstance(instance.specific, ProjectPage):
+        parent = instance.get_parent()
+        parent_path = frontend_path(parent) if parent else None
+        if parent_path:
+            ptags = [f"page:{parent.pk}", "type:ProjectIndexPage"]
+            transaction.on_commit(lambda: revalidate_frontend(path=parent_path, tags=ptags))
 
 
 page_published.connect(_on_change, dispatch_uid="ykm_revalidate_published")

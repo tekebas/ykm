@@ -67,6 +67,20 @@ export async function listAllPages(): Promise<IndexedPage[]> {
   return (await cmsFetch<IndexedPage[]>("/api/v1/pages/index/", { tags: ["sitemap"] })) ?? [];
 }
 
+export type LlmsFullPage = {
+  title: string;
+  type: string;
+  path: string;
+  description: string;
+  lastmod: string | null;
+  markdown: string;
+};
+
+/** /llms-full.txt: indekslenebilir sayfaların görünen içeriği (temsili projeler ve noindex hariç). */
+export async function listLlmsFull(): Promise<LlmsFullPage[]> {
+  return (await cmsFetch<LlmsFullPage[]>("/api/v1/pages/llms-full/", { tags: ["sitemap"] })) ?? [];
+}
+
 export async function getSiteInfo(): Promise<SiteInfo> {
   const fallback: SiteInfo = {
     organization: {

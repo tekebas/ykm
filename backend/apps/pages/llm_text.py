@@ -1,0 +1,172 @@
+"""Sayfa içeriğinin düz Markdown hâli: /llms-full.txt (yapay zekâ motorları için tam metin) bunu kullanır.
+
+Yalnız ziyaretçinin sayfada GÖRDÜĞÜ içerik yazılır: editörün pasife aldığı bloklar, temsili projeler
+ve noindex sayfalar dahil edilmez. Görsel, galeri ve 3D sahne gibi metin dışı bloklar atlanır.
+"""
+
+from __future__ import annotations
+
+import re
+from html import unescape
+from html.parser import HTMLParser
+
+from wagtail.rich_text import expand_db_html
+
+
+class _HtmlToMarkdown(HTMLParser):
+    """Wagtail zengin metninin (h2/h3, p, ul/ol, b/i, a) küçük bir alt kümesini Markdown'a çevirir."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.out: list[str] = []
+        self._href: list[str | None] = []
+        self._lists: list[list] = []  # [tip, sayaç]
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag in ("h2", "h3", "h4"):
+            self.out.append("\n\n" + "#" * (int(tag[1]) + 1) + " ")
+        elif tag == "p":
+            self.out.append("\n\n")
+        elif tag == "br":
+            self.out.append("\n")
+        elif tag in ("ul", "ol"):
+            self._lists.append([tag, 0])
+            self.out.append("\n")
+        elif tag == "li":
+            kind = self._lists[-1] if self._lists else ["ul", 0]
+            kind[1] += 1
+            self.out.append("\n" + ("  " * (len(self._lists) - 1)) + (f"{kind[1]}. " if kind[0] == "ol" else "- "))
+        elif tag in ("b", "strong"):
+            self.out.append("**")
+        elif tag in ("i", "em"):
+            self.out.append("*")
+        elif tag == "a":
+            self._href.append(a.get("href"))
+            self.out.append("[")
+
+    def handle_endtag(self, tag):
+        if tag in ("b", "strong"):
+            self.out.append("**")
+        elif tag in ("i", "em"):
+            self.out.append("*")
+        elif tag == "a":
+            href = self._href.pop() if self._href else None
+            self.out.append(f"]({href})" if href else "]")
+        elif tag in ("ul", "ol") and self._lists:
+            self._lists.pop()
+            self.out.append("\n")
+
+    def handle_data(self, data):
+        self.out.append(re.sub(r"\s+", " ", data))
+
+    def text(self) -> str:
+        s = "".join(self.out)
+        s = re.sub(r"[ \t]+\n", "\n", s)
+        s = re.sub(r"\n{3,}", "\n\n", s)
+        return s.strip()
+
+
+def html_to_markdown(html: str) -> str:
+    if not html:
+        return ""
+    p = _HtmlToMarkdown()
+    p.feed(expand_db_html(html))
+    p.close()
+    return unescape(p.text())
+
+
+def _rich(value) -> str:
+    """RichText nesnesi ya da ham HTML dizesi."""
+    source = getattr(value, "source", value)
+    return html_to_markdown(str(source or ""))
+
+
+def _active(block) -> bool:
+    v = block.value
+    return not (hasattr(v, "get") and v.get("is_active") is False)
+
+
+def _heading(text: str | None, level: int = 2) -> str:
+    return f"{'#' * level} {text.strip()}" if text and text.strip() else ""
+
+
+def blocks_to_markdown(stream, level: int = 2) -> str:
+    """StreamField → Markdown. `level`: blok başlıklarının Markdown seviyesi (sayfa başlığı #)."""
+    parts: list[str] = []
+    for block in stream or []:
+        if not _active(block):
+            continue
+        t, v = block.block_type, block.value
+        if t == "hero":
+            parts += [_heading(v.get("heading"), level), v.get("subheading") or ""]
+            parts.append("\n".join(f"- {h}" for h in (v.get("highlights") or []) if isinstance(h, str)))
+        elif t == "rich_text":
+            parts += [_heading(v.get("heading"), level), _rich(v.get("body"))]
+        elif t == "services":
+            parts += [_heading(v.get("heading"), level), v.get("intro") or ""]
+            parts.append("\n".join(f"- **{i['title']}**: {i['description']}" for i in v.get("items") or []))
+        elif t == "process_steps":
+            parts += [_heading(v.get("heading"), level), v.get("intro") or ""]
+            steps = []
+            for n, s in enumerate(v.get("steps") or [], 1):
+                dur = f" (süre: {s['duration']})" if s.get("duration") else ""
+                steps.append(f"{n}. **{s['title']}**{dur}: {s['description']}")
+            parts.append("\n".join(steps))
+        elif t == "faq":
+            parts.append(_heading(v.get("heading"), level))
+            for item in v.get("items") or []:
+                parts += [_heading(item["question"], level + 1), _rich(item.get("answer"))]
+        elif t == "stats":
+            # Rakamlar yalnız kaynak notuyla birlikte yazılır (doğrulanamayan rakam yayılmasın)
+            parts.append(_heading(v.get("heading"), level))
+            stats = []
+            for i in v.get("items") or []:
+                note = f" (kaynak: {i['source_note']})" if i.get("source_note") else ""
+                stats.append(f"- {i['label']}: {i['value']}{note}")
+            parts.append("\n".join(stats))
+        elif t == "cta_banner":
+            parts += [_heading(v.get("heading"), level), v.get("text") or ""]
+        # gallery, featured_projects, testimonial, documents: metin değeri yok ya da başka sayfada
+    return "\n\n".join(p for p in parts if p and p.strip())
+
+
+def page_markdown(page) -> str:
+    """Sayfanın gövdesi (başlık hariç) Markdown olarak. Tip başına alanlar."""
+    from .models import (
+        DistrictGuidePage,
+        DistrictIndexPage,
+        FlexPage,
+        HomePage,
+        LegalPage,
+        NeighbourhoodGuidePage,
+        ProjectIndexPage,
+        ProjectPage,
+    )
+
+    p = page.specific
+    out: list[str] = []
+    if isinstance(p, HomePage):
+        out.append(blocks_to_markdown(p.body))
+    elif isinstance(p, FlexPage | DistrictIndexPage):
+        out += [p.intro, blocks_to_markdown(p.body)]
+    elif isinstance(p, DistrictGuidePage):
+        out += [p.answer_summary, blocks_to_markdown(p.body), blocks_to_markdown(p.faq)]
+        if p.sources:
+            out += ["## Kaynaklar", html_to_markdown(p.sources)]
+    elif isinstance(p, NeighbourhoodGuidePage):
+        out += [p.answer_summary, blocks_to_markdown(p.body)]
+    elif isinstance(p, LegalPage):
+        out += [p.intro, html_to_markdown(p.body)]
+    elif isinstance(p, ProjectIndexPage):
+        out.append(html_to_markdown(p.intro))
+    elif isinstance(p, ProjectPage):
+        facts = [
+            ("Durum", p.get_status_display()),
+            ("İlçe", p.district.name if p.district else ""),
+            ("Teslim modeli", p.get_delivery_type_display() if p.delivery_type else ""),
+            ("Bağımsız bölüm", str(p.unit_count) if p.unit_count else ""),
+            ("Kat", str(p.floor_count) if p.floor_count else ""),
+        ]
+        out += [p.summary, "\n".join(f"- {k}: {v}" for k, v in facts if v), blocks_to_markdown(p.body)]
+    return "\n\n".join(s.strip() for s in out if s and s.strip())

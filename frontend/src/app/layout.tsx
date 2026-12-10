@@ -4,18 +4,22 @@ import { JsonLd } from "@/components/JsonLd";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { getSiteInfo } from "@/lib/cms";
-import { organizationLd } from "@/lib/jsonld";
+import { organizationLd, websiteLd } from "@/lib/jsonld";
+import { shareImage } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 
 import "./globals.css";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { organization } = await getSiteInfo();
+  const site = await getSiteInfo();
+  const { organization } = site;
+  const image = shareImage(site);
   return {
     metadataBase: new URL(SITE_URL),
     title: { default: `Kentsel Dönüşüm ve İnşaat | ${organization.brand_name}`, template: `%s | ${organization.brand_name}` },
     description: organization.short_description || undefined,
-    openGraph: { siteName: organization.brand_name, locale: "tr_TR", type: "website" },
+    openGraph: { siteName: organization.brand_name, locale: "tr_TR", type: "website", images: [image] },
+    twitter: { card: "summary_large_image", images: [image.url] },
     formatDetection: { telephone: false },
   };
 }
@@ -31,7 +35,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <SiteHeader brand={site.organization.brand_name} />
         <main id="icerik" className="flex-1">{children}</main>
         <SiteFooter site={site} />
-        <JsonLd data={organizationLd(site)} />
+        {/* Her sayfada: WebPage.isPartOf ve Article.publisher bu düğümlere @id ile bağlanır */}
+        <JsonLd data={[organizationLd(site), websiteLd(site)]} />
       </body>
     </html>
   );

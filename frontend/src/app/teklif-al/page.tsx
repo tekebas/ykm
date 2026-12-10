@@ -4,17 +4,36 @@ import { JsonLd } from "@/components/JsonLd";
 import { QuoteWizard } from "@/components/wizard/QuoteWizard";
 import { getLegalVersions, getSiteInfo } from "@/lib/cms";
 import { breadcrumbLd, faqLd, serviceLd } from "@/lib/jsonld";
+import { shareImage } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
 
 export const revalidate = 3600;
 
-export const metadata: Metadata = {
-  title: "Kentsel Dönüşüm Teklifi ve Ücretsiz Ön Analiz",
-  description:
-    "Binanız için kentsel dönüşüm ön analizi isteyin: kat karşılığı, anahtar teslim, riskli yapı tespiti ve kira desteği danışmanlığı.",
-  // ?ilce=, ?tur=, utm_* parametreleri ne olursa olsun tek canonical
-  alternates: { canonical: absoluteUrl("/teklif-al/") },
-};
+const TITLE = "Kentsel Dönüşüm Teklifi ve Ücretsiz Ön Analiz";
+const DESCRIPTION =
+  "Binanız için kentsel dönüşüm ön analizi isteyin: kat karşılığı, anahtar teslim, riskli yapı tespiti ve kira desteği danışmanlığı.";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const site = await getSiteInfo();
+  const image = shareImage(site);
+  return {
+    title: TITLE,
+    description: DESCRIPTION,
+    // ?ilce=, ?talep=, utm_* parametreleri ne olursa olsun tek canonical. Sihirbaz adımları URL'ye
+    // yazılmaz (history.state), teşekkür ekranı da aynı URL'de istemci tarafında gösterilir.
+    alternates: { canonical: absoluteUrl("/teklif-al/") },
+    openGraph: {
+      type: "website",
+      locale: "tr_TR",
+      siteName: site.organization.brand_name,
+      url: absoluteUrl("/teklif-al/"),
+      title: `${TITLE} | ${site.organization.brand_name}`,
+      description: DESCRIPTION,
+      images: [image],
+    },
+    twitter: { card: "summary_large_image", images: [image.url] },
+  };
+}
 
 // Görünür SSS ile birebir aynı içerik (FAQPage JSON-LD yalnız görünen içerikten)
 // TODO: CMS'e taşınabilir; metinler hukuk onayından geçmeli.

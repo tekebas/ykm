@@ -89,6 +89,8 @@ export type SiteInfo = {
     founding_year: number | null;
     opening_hours: string;
     same_as: string[];
+    logo?: Image;
+    share_image?: Image;
   };
   served_districts: { name: string; slug: string; guide_path: string | null }[];
   serves_all_istanbul?: boolean;
