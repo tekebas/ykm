@@ -1,11 +1,17 @@
 import hashlib
 import re
+import secrets
 import uuid
+from decimal import ROUND_HALF_UP, Decimal
 
 from django.conf import settings
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models, transaction
 from django.utils import timezone
+from modelcluster.fields import ParentalKey
+from modelcluster.models import ClusterableModel
+from wagtail.contrib.settings.models import BaseGenericSetting, register_setting
+from wagtail.models import Orderable
 
 from . import choices as c
 
@@ -90,6 +96,14 @@ class QuoteRequest(models.Model):
     )
     unit_count = models.PositiveSmallIntegerField(
         "Bağımsız bölüm", null=True, blank=True, validators=[MinValueValidator(1), MaxValueValidator(500)]
+    )
+    # Sihirbaz sormaz (aydınlatma metni kapsamı değişmesin); ekip görüşmeden sonra panelden girer
+    avg_unit_area_m2 = models.PositiveSmallIntegerField(
+        "Ortalama daire (brüt m²)",
+        null=True,
+        blank=True,
+        validators=[MinValueValidator(20), MaxValueValidator(1000)],
+        help_text="Ekip girer; ön teklif taslağında varsayılan daire büyüklüğünün yerine kullanılır",
     )
     risk_report_status = models.CharField(max_length=12, choices=c.RiskReportStatus.choices)
     occupancy_permit = models.CharField(max_length=10, choices=c.OccupancyPermit.choices, blank=True)
@@ -239,3 +253,237 @@ class Activity(models.Model):
         ordering = ["-created_at"]
         verbose_name = "Aktivite"
         verbose_name_plural = "Aktiviteler"
+
+
+# ---------------------------------------------------------------------------
+# Ön teklif
+#
+# Akış: talep → panelde "Ön teklif hazırla" (parametrelerle otomatik TASLAK) → ekip kalemleri düzeltir →
+# "Müşteriye gönder" (e-posta+PDF ya da WhatsApp/telefon linki) → müşteri linkten açar, olumlu/olumsuz yanıtlar.
+# Gönderilen teklif değişmez; düzeltme = yeni sürüm. Rakamların hiçbiri kodda sabit değildir: hepsi
+# "Ön teklif parametreleri" (genel) ve "İlçe parametreleri" (ilçe bazlı) ekranlarından gelir.
+# ---------------------------------------------------------------------------
+
+DEFAULT_DISCLAIMER = (
+    "Bu ön teklif, başvuru formunda paylaşılan bilgiler ve genel varsayımlarla hazırlanmış bir ön değerlendirmedir; "
+    "bağlayıcı değildir ve sözleşme yerine geçmez. Kesin teklif; tapu ve imar durumu, riskli yapı raporu, "
+    "zemin etüdü, onaylı proje ve saha incelemesi sonrasında yazılı olarak verilir. Devlet destekleri ilgili "
+    "kurumların güncel şartlarına ve onayına bağlıdır."
+)
+
+MONEY = {"max_digits": 14, "decimal_places": 2, "null": True, "blank": True}
+PERCENT = {"max_digits": 5, "decimal_places": 2, "null": True, "blank": True}
+
+
+@register_setting(icon="calculator")
+class PreQuoteSettings(BaseGenericSetting):
+    """Ön teklif taslağında kullanılan GENEL parametreler. Boş bırakılan değer hesaba girmez (taslakta
+    "eksik parametre" olarak görünür); hiçbir rakam varsayılan olarak doldurulmaz."""
+
+    validity_days = models.PositiveSmallIntegerField("Geçerlilik (gün)", default=30)
+    construction_cost_per_m2 = models.DecimalField(
+        "İnşaat birim maliyeti (TL/m², KDV hariç)",
+        help_text=(
+            "Brüt inşaat alanı başına yapım maliyeti. Referans: Bakanlık 2026 yapı yaklaşık birim maliyetleri "
+            "(RG 03.02.2026/33157) III-B 21.050, IV-A 26.450 TL/m²; piyasa maliyeti genelde daha yüksektir. "
+            "İlçe parametresi doluysa o kullanılır."
+        ),
+        **MONEY,
+    )
+    cost_reference_note = models.CharField(
+        "Maliyet kaynağı / tarihi", max_length=200, blank=True, help_text="Ör. 'Firma maliyet tablosu, Aralık 2026'"
+    )
+    soft_cost_percent = models.DecimalField(
+        "Ek giderler (%)",
+        help_text="Proje, ruhsat, yıkım, zemin etüdü, yapı denetim vb. inşaat maliyetine oranı",
+        **PERCENT,
+    )
+    avg_gross_area_per_unit = models.DecimalField(
+        "Varsayılan daire büyüklüğü (brüt m²)",
+        max_digits=7,
+        decimal_places=1,
+        null=True,
+        blank=True,
+        help_text="Başvuruda daire m² girilmemişse kullanılır",
+    )
+    area_gain_percent = models.DecimalField(
+        "Beklenen inşaat alanı artışı (%)",
+        help_text=(
+            "Yeni projede toplam brüt alanın mevcut alana göre artışı (imar/emsal; 6306 kapsamı). "
+            "İlçe değeri önceliklidir."
+        ),
+        **PERCENT,
+    )
+    owner_share_percent = models.DecimalField(
+        "Kat karşılığı: maliklere kalan pay (%)",
+        help_text="Yeni toplam alanın maliklere kalan oranı. İlçe değeri önceliklidir.",
+        **PERCENT,
+    )
+    construction_months = models.PositiveSmallIntegerField("Tahmini yapım süresi (ay)", null=True, blank=True)
+    rent_support_monthly = models.DecimalField("Firma kira desteği (aylık TL)", **MONEY)
+    rent_support_months = models.PositiveSmallIntegerField("Firma kira desteği (ay)", null=True, blank=True)
+    grant_per_unit = models.DecimalField(
+        "Devlet hibesi (konut başı TL)",
+        help_text=(
+            "Ör. İstanbul 'Yarısı Bizden' konut hibesi. Tutar ve son başvuru tarihini resmi kaynaktan teyit edin."
+        ),
+        **MONEY,
+    )
+    loan_per_unit = models.DecimalField("Devlet kredisi (konut başı TL)", **MONEY)
+    support_program_note = models.CharField(
+        "Destek programı notu",
+        max_length=250,
+        blank=True,
+        help_text="Müşteriye gösterilir. Ör. program adı, son başvuru tarihi",
+    )
+    disclaimer = models.TextField("Bağlayıcı değildir uyarısı", default=DEFAULT_DISCLAIMER)
+    email_intro = models.TextField(
+        "E-posta giriş metni",
+        default="Merhaba,\n\nBaşvurunuz için hazırladığımız ön teklifi ekte ve aşağıdaki bağlantıda bulabilirsiniz.",
+    )
+
+    class Meta:
+        verbose_name = "Ön teklif parametreleri"
+
+
+class DistrictQuoteParameter(models.Model):
+    """İlçe bazlı ön teklif parametreleri (İstanbul'un 39 ilçesi). Boş alan → genel parametre kullanılır."""
+
+    district = models.OneToOneField("locations.District", on_delete=models.CASCADE, related_name="quote_parameter")
+    owner_share_percent = models.DecimalField("Maliklere kalan pay (%)", **PERCENT)
+    area_gain_percent = models.DecimalField("İnşaat alanı artışı (%)", **PERCENT)
+    construction_cost_per_m2 = models.DecimalField("İnşaat birim maliyeti (TL/m²)", **MONEY)
+    market_price_per_m2 = models.DecimalField(
+        "Konut satış değeri (TL/m²)", help_text="Yalnız ekip içi bilgi; müşteriye gösterilmez", **MONEY
+    )
+    note = models.CharField("Not", max_length=300, blank=True, help_text="Ör. imar planı durumu, sık görülen emsal")
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["district__name"]
+        verbose_name = "İlçe parametresi"
+        verbose_name_plural = "İlçe parametreleri"
+
+    def __str__(self):
+        return self.district.name
+
+    @property
+    def is_configured(self) -> bool:
+        return any(
+            v is not None for v in (self.owner_share_percent, self.area_gain_percent, self.construction_cost_per_m2)
+        )
+
+
+def _new_access_key() -> str:
+    return secrets.token_urlsafe(24)
+
+
+class PreQuote(ClusterableModel):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    request = models.ForeignKey(QuoteRequest, on_delete=models.CASCADE, related_name="prequotes")
+    version = models.PositiveSmallIntegerField(default=1, editable=False)
+    number = models.CharField("Teklif no", max_length=30, unique=True, editable=False)
+    status = models.CharField(
+        max_length=12, choices=c.PreQuoteStatus.choices, default=c.PreQuoteStatus.DRAFT, db_index=True, editable=False
+    )
+    kind = models.CharField("Teklif türü", max_length=30, choices=c.RequestType.choices)
+
+    summary = models.TextField("Teklif özeti", blank=True, help_text="Müşteriye görünür, 2-4 cümle")
+
+    # Kat karşılığı / anahtar teslim ana şartlar (boş olan müşteriye gösterilmez)
+    existing_area_m2 = models.DecimalField(
+        "Mevcut toplam brüt alan (m²)", max_digits=9, decimal_places=1, null=True, blank=True
+    )
+    projected_area_m2 = models.DecimalField(
+        "Yeni toplam brüt alan (m²)", max_digits=9, decimal_places=1, null=True, blank=True
+    )
+    owner_share_percent = models.DecimalField("Maliklere kalan pay (%)", **PERCENT)
+    owner_area_per_unit_m2 = models.DecimalField(
+        "Malik başına yeni alan (brüt m², ortalama)", max_digits=8, decimal_places=1, null=True, blank=True
+    )
+    construction_months = models.PositiveSmallIntegerField("Yapım süresi (ay)", null=True, blank=True)
+    rent_support_monthly = models.DecimalField("Kira desteği (aylık TL)", **MONEY)
+    rent_support_months = models.PositiveSmallIntegerField("Kira desteği (ay)", null=True, blank=True)
+
+    prices_include_vat = models.BooleanField("Tutarlara KDV dahil", default=False)
+    valid_until = models.DateField("Geçerlilik tarihi")
+    assumptions = models.TextField(
+        "Varsayımlar ve kapsam", blank=True, help_text="Müşteriye görünür; her satır bir madde"
+    )
+    internal_note = models.TextField("İç not", blank=True, help_text="Müşteriye görünmez")
+    disclaimer = models.TextField("Uyarı metni", blank=True, help_text="Gönderimde parametrelerden kopyalanır")
+    estimate_snapshot = models.JSONField("Otomatik hesap dökümü", default=dict, blank=True, editable=False)
+
+    access_key = models.CharField(max_length=40, unique=True, default=_new_access_key, editable=False)
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="+", editable=False
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+    sent_at = models.DateTimeField("Gönderildi", null=True, blank=True, editable=False)
+    sent_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="+", editable=False
+    )
+    sent_via = models.CharField(
+        "Gönderim kanalı", max_length=10, choices=c.SendChannel.choices, blank=True, editable=False
+    )
+    first_viewed_at = models.DateTimeField("İlk açılış", null=True, blank=True, editable=False)
+    view_count = models.PositiveIntegerField("Açılma", default=0, editable=False)
+    responded_at = models.DateTimeField("Yanıt", null=True, blank=True, editable=False)
+    response_note = models.TextField("Müşteri notu", max_length=1000, blank=True, editable=False)
+
+    class Meta:
+        ordering = ["-created_at"]
+        constraints = [models.UniqueConstraint(fields=["request", "version"], name="uniq_prequote_version")]
+        verbose_name = "Ön teklif"
+        verbose_name_plural = "Ön teklifler"
+
+    def __str__(self):
+        return self.number
+
+    @property
+    def is_editable(self) -> bool:
+        return self.status == c.PreQuoteStatus.DRAFT
+
+    @property
+    def is_open_for_response(self) -> bool:
+        return self.status in {c.PreQuoteStatus.SENT, c.PreQuoteStatus.VIEWED} and not self.is_expired
+
+    @property
+    def is_expired(self) -> bool:
+        return self.status == c.PreQuoteStatus.EXPIRED or (
+            self.status in {c.PreQuoteStatus.SENT, c.PreQuoteStatus.VIEWED} and self.valid_until < timezone.localdate()
+        )
+
+    @property
+    def total(self) -> Decimal | None:
+        amounts = [line.amount for line in self.lines.all() if line.amount is not None]
+        return sum(amounts, Decimal("0")) if amounts else None
+
+    def customer_url(self) -> str:
+        return f"{settings.FRONTEND_URL}/on-teklif/{self.access_key}/"
+
+
+class PreQuoteLine(Orderable):
+    """Teklif kalemi. Birim fiyatı boş satır bilgi satırıdır (tutar hesaplanmaz, toplama girmez)."""
+
+    prequote = ParentalKey(PreQuote, on_delete=models.CASCADE, related_name="lines")
+    label = models.CharField("Kalem", max_length=150)
+    detail = models.CharField("Açıklama", max_length=300, blank=True)
+    quantity = models.DecimalField("Miktar", max_digits=12, decimal_places=2, null=True, blank=True)
+    unit = models.CharField("Birim", max_length=20, blank=True, help_text="m², adet, ay, götürü…")
+    unit_price = models.DecimalField("Birim fiyat (TL)", **MONEY)
+
+    class Meta(Orderable.Meta):
+        verbose_name = "Kalem"
+        verbose_name_plural = "Kalemler"
+
+    def __str__(self):
+        return self.label
+
+    @property
+    def amount(self) -> Decimal | None:
+        if self.unit_price is None:
+            return None
+        qty = self.quantity if self.quantity is not None else Decimal("1")
+        return (qty * self.unit_price).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)

@@ -183,3 +183,30 @@ def purge_expired_leads():
     result = purge_expired()
     if result.anonymized or result.failed:
         log.info("Saklama süresi: %d anonimleştirildi, %d başarısız", len(result.anonymized), len(result.failed))
+
+
+@db_task(retries=2, retry_delay=30)
+def notify_prequote_response(prequote_id: str):
+    from .models import PreQuote
+
+    pq = PreQuote.objects.select_related("request", "request__district").get(pk=prequote_id)
+    if not settings.LEADS_NOTIFY_EMAILS:
+        log.info("Ön teklif yanıtı %s: %s (bildirim alıcısı yok)", pq.number, pq.status)
+        return
+    # Kişisel veri ve müşteri notu e-postaya yazılmaz; panel linki gönderilir.
+    send_mail(
+        subject=f"Ön teklif yanıtı {pq.number} · {pq.get_status_display()} · {pq.request.district.name}",
+        message=f"Panel: {settings.WAGTAILADMIN_BASE_URL}/cms/leads/prequote/edit/{pq.pk}/\n",
+        from_email=settings.DEFAULT_FROM_EMAIL,
+        recipient_list=settings.LEADS_NOTIFY_EMAILS,
+    )
+
+
+@db_periodic_task(crontab(hour="0", minute="15"))
+def expire_prequotes():
+    """Geçerlilik tarihi geçen gönderilmiş ön teklifleri 'Süresi doldu' yap."""
+    from .prequote import expire_overdue
+
+    n = expire_overdue()
+    if n:
+        log.info("%d ön teklifin süresi doldu", n)

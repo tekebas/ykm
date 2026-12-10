@@ -124,3 +124,60 @@ class AttachmentOutSerializer(serializers.ModelSerializer):
     class Meta:
         model = Attachment
         fields = ["id", "kind", "original_name", "scan_status"]
+
+
+class PreQuoteResponseSerializer(serializers.Serializer):
+    accepted = serializers.BooleanField()
+    note = serializers.CharField(max_length=1000, required=False, allow_blank=True)
+
+
+def _dec(v):
+    return None if v is None else str(v)
+
+
+def prequote_public_data(pq) -> dict:
+    """Müşteri sayfasına giden veri: iç not, otomatik hesap dökümü, ilçe satış değeri GİTMEZ."""
+    from apps.core.models import OrganizationSettings
+
+    from .models import PreQuoteSettings
+    from .pdf import key_terms
+
+    qr = pq.request
+    org = OrganizationSettings.load()
+    general = PreQuoteSettings.load()
+    first_name = (qr.full_name or "").split(" ")[0]
+    total = pq.total
+    return {
+        "number": pq.number,
+        "status": "expired" if pq.is_expired else pq.status,
+        "status_label": "Süresi doldu" if pq.is_expired else pq.get_status_display(),
+        "can_respond": pq.is_open_for_response,
+        "kind": pq.kind,
+        "kind_label": pq.get_kind_display(),
+        "customer_first_name": first_name,
+        "district": qr.district.name,
+        "neighbourhood": qr.neighbourhood.name if qr.neighbourhood_id else "",
+        "request_ref": qr.public_ref,
+        "sent_at": pq.sent_at.isoformat() if pq.sent_at else None,
+        "valid_until": pq.valid_until.isoformat(),
+        "summary": pq.summary,
+        "terms": [{"label": k, "value": v} for k, v in key_terms(pq)],
+        "lines": [
+            {
+                "label": ln.label,
+                "detail": ln.detail,
+                "quantity": _dec(ln.quantity),
+                "unit": ln.unit,
+                "unit_price": _dec(ln.unit_price),
+                "amount": _dec(ln.amount),
+            }
+            for ln in pq.lines.all()
+        ],
+        "total": _dec(total),
+        "prices_include_vat": pq.prices_include_vat,
+        "assumptions": [s.strip() for s in pq.assumptions.splitlines() if s.strip()],
+        "support_program_note": general.support_program_note,
+        "disclaimer": pq.disclaimer or general.disclaimer,
+        "responded_at": pq.responded_at.isoformat() if pq.responded_at else None,
+        "company": {"name": org.legal_name, "phone": org.phone, "whatsapp": org.whatsapp, "email": org.email},
+    }

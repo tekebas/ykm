@@ -102,3 +102,21 @@ class ActivityType(models.TextChoices):
     NOTE = "note", "Not"
     SITE_VISIT = "site_visit", "Saha ziyareti"
     DOWNLOAD = "download", "Belge indirildi"
+    PREQUOTE = "prequote", "Ön teklif"
+
+
+class PreQuoteStatus(models.TextChoices):
+    DRAFT = "draft", "Taslak"
+    SENT = "sent", "Gönderildi"
+    VIEWED = "viewed", "Müşteri açtı"
+    ACCEPTED = "accepted", "Müşteri olumlu"
+    REJECTED = "rejected", "Müşteri olumsuz"
+    EXPIRED = "expired", "Süresi doldu"
+    WITHDRAWN = "withdrawn", "Geri çekildi"
+
+
+class SendChannel(models.TextChoices):
+    EMAIL = "email", "E-posta (PDF ekli)"
+    WHATSAPP = "whatsapp", "WhatsApp (link)"
+    PHONE = "phone", "Telefon / SMS (link)"
+    IN_PERSON = "in_person", "Elden / yüz yüze"

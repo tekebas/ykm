@@ -4,6 +4,7 @@ import uuid
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db import transaction
 from django.db.models import F
+from django.http import Http404, HttpResponse
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from rest_framework import status
@@ -14,17 +15,21 @@ from rest_framework.views import APIView
 from . import legal, services
 from .legal import LegalTextChanged
 from .models import Attachment, QuoteRequest
+from .pdf import render_prequote_pdf
 from .permissions import IsFrontendService, client_ip
+from .prequote import PreQuoteError, get_public, record_view, respond
 from .serializers import (
     MAX_FILE_BYTES,
     AttachmentOutSerializer,
     CompleteSerializer,
+    PreQuoteResponseSerializer,
     PresignSerializer,
     QuoteRequestCreatedSerializer,
     QuoteRequestCreateSerializer,
+    prequote_public_data,
 )
 from .storage import StorageNotConfigured, head, presigned_post
-from .throttles import QuoteCreateThrottle, QuoteUploadThrottle
+from .throttles import PreQuoteThrottle, QuoteCreateThrottle, QuoteUploadThrottle
 
 IDEMPOTENCY_RE = re.compile(r"^[A-Za-z0-9_-]{16,64}$")
 
@@ -137,4 +142,62 @@ class LegalCurrentView(APIView):
     def get(self, request):
         resp = Response(legal.current_versions())
         resp["Cache-Control"] = "public, max-age=60"
+        return resp
+
+
+# ---------------------------------------------------------------------------
+# Müşteri ön teklif linki (/on-teklif/<anahtar>/). Yalnız Next.js sunucusu çağırır.
+# ---------------------------------------------------------------------------
+
+
+def _prequote_or_404(key):
+    pq = get_public(key)
+    if pq is None:
+        raise Http404
+    return pq
+
+
+class PreQuotePublicView(APIView):
+    permission_classes = [IsFrontendService]
+    throttle_classes = [PreQuoteThrottle]
+
+    def get(self, request, key):
+        return Response(prequote_public_data(_prequote_or_404(key)), headers={"Cache-Control": "no-store"})
+
+
+class PreQuoteViewedView(APIView):
+    """Görüntülenme tarayıcıdan ayrı istekle gelir: WhatsApp/e-posta link önizleme botları sayılmaz."""
+
+    permission_classes = [IsFrontendService]
+    throttle_classes = [PreQuoteThrottle]
+
+    def post(self, request, key):
+        record_view(_prequote_or_404(key))
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+class PreQuoteRespondView(APIView):
+    permission_classes = [IsFrontendService]
+    throttle_classes = [PreQuoteThrottle]
+
+    def post(self, request, key):
+        pq = _prequote_or_404(key)
+        ser = PreQuoteResponseSerializer(data=request.data)
+        ser.is_valid(raise_exception=True)
+        try:
+            pq = respond(pq, accepted=ser.validated_data["accepted"], note=ser.validated_data.get("note", ""))
+        except PreQuoteError as e:
+            return Response({"detail": " ".join(e.messages)}, status=status.HTTP_409_CONFLICT)
+        return Response(prequote_public_data(_prequote_or_404(key)))
+
+
+class PreQuotePdfView(APIView):
+    permission_classes = [IsFrontendService]
+    throttle_classes = [PreQuoteThrottle]
+
+    def get(self, request, key):
+        pq = _prequote_or_404(key)
+        resp = HttpResponse(render_prequote_pdf(pq), content_type="application/pdf")
+        resp["Content-Disposition"] = f'inline; filename="on-teklif-{pq.number}.pdf"'
+        resp["Cache-Control"] = "no-store"
         return resp
