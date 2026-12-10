@@ -6,8 +6,10 @@ x-ip-env: &ip-env
   FRONTEND_URL: http://${SERVER_IP:?SERVER_IP gerekli}${BASE_PATH:-/ykm}
   FRONTEND_INTERNAL_URL: http://frontend:3000${BASE_PATH:-/ykm}
   WAGTAILADMIN_BASE_URL: http://${SERVER_IP}:8080
-  DJANGO_ALLOWED_HOSTS: ${SERVER_IP},backend
-  DJANGO_CSRF_TRUSTED_ORIGINS: http://${SERVER_IP}:8080
+  # localhost: panele SSH tüneliyle girmek için (ssh -N -L 8201:127.0.0.1:8201 ... → http://localhost:8201/cms/).
+  # Backend portu yalnız sunucunun 127.0.0.1'ine bağlı olduğu için dışarıya bir şey açmaz.
+  DJANGO_ALLOWED_HOSTS: ${SERVER_IP},backend,localhost,127.0.0.1
+  DJANGO_CSRF_TRUSTED_ORIGINS: http://${SERVER_IP}:8080,http://localhost:${YKM_BACKEND_PORT:-8201},http://127.0.0.1:${YKM_BACKEND_PORT:-8201}
   CORS_ALLOWED_ORIGINS: http://${SERVER_IP}
   SECURE_SSL_REDIRECT: "0"
   SECURE_COOKIES: "0"
