@@ -319,8 +319,31 @@ class DistrictGuidePage(BasePage):
         APIField("body", serializer=ActiveStreamField()),
         APIField("faq", serializer=ActiveStreamField()),
         APIField("sources", serializer=RichTextAPIField()),
+        APIField("nearby_guides"),
     ] + SeoMixin.seo_api_fields
     parent_page_types = ["pages.DistrictIndexPage"]
+
+    @property
+    def nearby_guides(self) -> list[dict]:
+        """Komşu/yakın ilçelerin YAYINDAKİ rehberleri (iç linkleme; taslak rehbere link verilmez)."""
+        from apps.pages.content.guides import nearby_slugs
+
+        slugs = nearby_slugs(self.district.slug) if self.district_id else []
+        pages = {
+            p.district.slug: p
+            for p in DistrictGuidePage.objects.live()
+            .public()
+            .filter(district__slug__in=slugs)
+            .select_related("district")
+        }
+        out = []
+        for slug in slugs:
+            page = pages.get(slug)
+            parts = page.get_url_parts() if page else None
+            if parts:
+                out.append({"name": page.district.name, "slug": slug, "path": parts[2]})
+        return out
+
     subpage_types = ["pages.NeighbourhoodGuidePage"]
 
     class Meta:

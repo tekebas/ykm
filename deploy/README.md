@@ -24,7 +24,7 @@ docker compose -f docker-compose.prod.yml --env-file .env.prod exec backend pyth
 ```
 
 * İlk açılışta `migrate` servisi veritabanını kurar ve `bootstrap_site` sayfa ağacını, ilçeleri, hukuki metinleri oluşturur (her deploy'da güvenle tekrar çalışır, editörün içeriğine dokunmaz).
-* Rehber/süreç/SSS içerikleri: `exec backend python manage.py seed_guide_content` (taslak) → panelden kontrol edip yayınlayın.
+* Rehber/süreç/SSS içerikleri (39 ilçe): `exec backend python manage.py seed_guide_content` (taslak) → kontrol sonrası `exec backend python manage.py approve_reviewed_content --reviewed-on YYYY-AA-GG` (hukuki metinleri "Hukukçu kontrol etti" yapar, rehberleri tarihle yayınlar; KVKK metin sürümü değişmez). Ardından sayfa önbelleğini yenileyin.
 * **`seed_demo_content` canlıda çalıştırmayın** (temsili projeler). Çalıştırıldıysa temsili projeler zaten noindex'tir; panelden silin.
 * Güncelleme: `git pull && docker compose ... up -d --build`. Migration'lar otomatik uygulanır.
 * Belge yükleme açılacaksa: `.env.prod`'da S3 değerleri + `CLAMAV_HOST=clamav`, `--profile files` ile başlatın. Bucket CORS'u: ana README "Dosya yükleme" bölümü.

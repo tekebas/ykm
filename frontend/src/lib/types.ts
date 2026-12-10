@@ -53,6 +53,7 @@ export type DistrictGuidePage = BasePage & {
   body: StreamBlock[];
   faq: StreamBlock[];
   sources: string;
+  nearby_guides?: { name: string; slug: string; path: string }[];
 };
 export type NeighbourhoodGuidePage = BasePage & { answer_summary: string; body: StreamBlock[] };
 
