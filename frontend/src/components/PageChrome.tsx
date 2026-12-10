@@ -17,14 +17,14 @@ export async function Breadcrumbs({ page, path }: { page: AnyPage; path: string 
   const items = [{ name: "Ana sayfa", path: "/" }, ...ancestors, { name: page.title, path }];
   return (
     <>
-      <nav aria-label="Konum" className="mx-auto max-w-6xl px-4 pt-6 text-sm text-stone-500">
+      <nav aria-label="Konum" className="container-x eyebrow pt-10 !text-[10px] text-stone-500 md:pt-14">
         <ol className="flex flex-wrap gap-1">
           {items.map((it, i) => (
             <li key={it.path}>
               {i < items.length - 1 ? (
                 <>
                   <Link href={it.path} className="hover:text-brand">{it.name}</Link>
-                  <span className="mx-1">/</span>
+                  <span className="mx-2 text-stone-300">/</span>
                 </>
               ) : (
                 <span aria-current="page" className="text-stone-700">{it.name}</span>
@@ -50,15 +50,16 @@ export function PageHeader({
   children?: React.ReactNode;
 }) {
   return (
-    <header className="mx-auto max-w-6xl px-4 pb-4 pt-6">
+    <header className="container-x pb-14 pt-10 md:pb-20 md:pt-16">
       {children}
-      <h1 className="text-3xl font-bold text-stone-900 md:text-4xl">{title}</h1>
-      {intro ? <p className="mt-4 max-w-3xl text-lg text-stone-700">{intro}</p> : null}
+      <h1 className="display max-w-5xl text-[2.9rem] leading-[1.02] md:text-7xl">{title}</h1>
+      {intro ? <p className="mt-8 max-w-2xl text-lg font-light leading-relaxed text-stone-600 md:text-xl">{intro}</p> : null}
       {updated ? (
-        <p className="mt-2 text-sm text-stone-500">
-          Son güncelleme: <time dateTime={updated}>{fmtDate(updated)}</time>
+        <p className="eyebrow mt-8 text-stone-500">
+          Son güncelleme · <time dateTime={updated}>{fmtDate(updated)}</time>
         </p>
       ) : null}
+      <div className="mt-14 h-px bg-ink/15" aria-hidden="true" />
     </header>
   );
 }

@@ -2,8 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { ProjectCard, type ProjectCardData } from "@/components/projects/ProjectCard";
+import { ElevationArt } from "@/components/three/ElevationArt";
 import { LazyHeroScene } from "@/components/three/LazyHeroScene";
-import { SkylineArt } from "@/components/three/SkylineArt";
 import { withBase } from "@/lib/site";
 import type { Image as Img, StreamBlock } from "@/lib/types";
 
@@ -11,19 +11,43 @@ import { RichText } from "./RichText";
 
 type Cta = { label: string; href: string; variant: "primary" | "secondary" };
 
-function CtaLink({ cta }: { cta: Cta }) {
-  const cls =
-    cta.variant === "primary"
-      ? "bg-brand text-white hover:bg-brand-dark"
-      : "border border-brand text-brand hover:bg-brand/5";
-  const internal = cta.href.startsWith("/");
-  return internal ? (
-    <Link href={cta.href} className={`inline-flex rounded-md px-5 py-3 font-semibold ${cls}`}>
+/**
+ * Başlıkta vurgu: editör `*kelime*` yazarsa italik bronz olur (ör. "İstanbul'da kentsel dönüşüm, *tek elden*").
+ * Yıldızlar metinden düşer; ekran okuyucu ve arama motoru düz metni görür.
+ */
+export function Emph({ text, tone = "brand" }: { text: string; tone?: "brand" | "gilt" }) {
+  const parts = text.split(/\*([^*]+)\*/g);
+  return (
+    <>
+      {parts.map((p, i) =>
+        i % 2 ? (
+          <em key={i} className={tone === "gilt" ? "text-gilt" : "text-brand"}>
+            {p}
+          </em>
+        ) : (
+          p
+        ),
+      )}
+    </>
+  );
+}
+
+function CtaLink({ cta, onDark = false }: { cta: Cta; onDark?: boolean }) {
+  const primary = cta.variant === "primary";
+  const cls = primary ? (onDark ? "btn btn-gilt" : "btn btn-ink") : onDark ? "link-line text-[#ede7dc]" : "link-line text-ink";
+  const body = (
+    <>
       {cta.label}
+      {primary ? <span aria-hidden="true">→</span> : null}
+    </>
+  );
+  return cta.href.startsWith("/") ? (
+    <Link href={cta.href} className={cls}>
+      {body}
     </Link>
   ) : (
-    <a href={withBase(cta.href)} rel="noopener" className={`inline-flex rounded-md px-5 py-3 font-semibold ${cls}`}>
-      {cta.label}
+    <a href={withBase(cta.href)} rel="noopener" className={cls}>
+      {body}
     </a>
   );
 }
@@ -32,92 +56,152 @@ function Hero({ v, isFirst }: { v: Record<string, unknown>; isFirst: boolean }) 
   const H = isFirst ? "h1" : "h2"; // sayfada tek H1
   const image = v.image as Img;
   const highlights = (v.highlights as string[] | undefined) ?? [];
-  // Statik görsel: editör görseli varsa o, yoksa hafif SVG silüet. 3D açıksa bunun üstüne tembel yüklenir.
-  const still = image ? (
-    <Image
-      src={withBase(image.url)}
-      alt={image.alt}
-      fill
-      priority={isFirst}
-      sizes="(min-width: 768px) 50vw, 100vw"
-      className="object-cover"
-    />
-  ) : (
-    <SkylineArt className="h-full w-full" />
-  );
+  const heading = String(v.heading);
+  const long = heading.replace(/\*/g, "").length > 56;
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-stone-50 to-white">
-      <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 md:grid-cols-[1.1fr_1fr] md:py-20">
-        <div className="relative z-10">
-          {v.eyebrow ? <p className="mb-3 text-sm font-semibold uppercase tracking-wide text-brand">{String(v.eyebrow)}</p> : null}
-          <H className="text-balance text-4xl font-bold leading-tight text-stone-900 md:text-5xl">{String(v.heading)}</H>
-          {v.subheading ? <p className="mt-5 max-w-xl text-lg text-stone-700">{String(v.subheading)}</p> : null}
-          <div className="mt-8 flex flex-wrap gap-3">
-            {((v.ctas as Cta[]) ?? []).map((c) => (
-              <CtaLink key={c.href + c.label} cta={c} />
-            ))}
-          </div>
-          {highlights.length ? (
-            <ul className="mt-8 grid gap-2 text-sm text-stone-700 sm:grid-cols-2">
-              {highlights.map((h) => (
-                <li key={h} className="flex items-center gap-2">
-                  <svg viewBox="0 0 20 20" className="h-5 w-5 shrink-0 text-brand" aria-hidden="true">
-                    <path fill="currentColor" d="M8.2 13.4 4.8 10l-1.2 1.2 4.6 4.6 8.2-8.2-1.2-1.2z" />
-                  </svg>
-                  {h}
-                </li>
+    <section className="relative isolate overflow-hidden bg-night text-[#ede7dc]">
+      {image ? (
+        // Editör görseli: tam genişlik arka plan + okunabilirlik için koyu degrade
+        <>
+          <Image src={withBase(image.url)} alt={image.alt} fill priority={isFirst} sizes="100vw" className="-z-20 object-cover" />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-night via-night/80 to-night/20" aria-hidden="true" />
+        </>
+      ) : (
+        // Görsel yoksa: özgün mimari çizim (statik) ve masaüstünde üstüne tel kafes 3D sahne
+        <div className="absolute inset-y-0 right-0 -z-10 hidden w-[58%] md:block" aria-hidden="true">
+          {v.show_3d_scene ? (
+            <LazyHeroScene className="h-full w-full">
+              <ElevationArt className="absolute inset-x-0 bottom-0 h-[82%] w-full opacity-60" />
+            </LazyHeroScene>
+          ) : (
+            <ElevationArt className="absolute inset-x-0 bottom-0 h-[82%] w-full opacity-60" />
+          )}
+        </div>
+      )}
+      <div className="container-x flex min-h-[calc(100svh-5rem)] flex-col justify-end pb-10 pt-24 md:min-h-[44rem]">
+        <div className="max-w-3xl md:w-[58%]">
+          {v.eyebrow ? <p className="eyebrow rise text-gilt">{String(v.eyebrow)}</p> : null}
+          <H
+            className={`display mt-7 leading-[0.98] ${long ? "text-[2.6rem] md:text-6xl xl:text-7xl" : "text-[3.2rem] md:text-7xl xl:text-[6.5rem]"}`}
+          >
+            <Emph text={heading} tone="gilt" />
+          </H>
+          {v.subheading ? (
+            <p className="rise rise-2 mt-8 max-w-lg text-[17px] font-light leading-relaxed text-[#bdb3a2]">{String(v.subheading)}</p>
+          ) : null}
+          {(v.ctas as Cta[] | undefined)?.length ? (
+            <div className="rise rise-3 mt-11 flex flex-wrap items-center gap-x-8 gap-y-5">
+              {(v.ctas as Cta[]).map((c) => (
+                <CtaLink key={c.href + c.label} cta={c} onDark />
               ))}
-            </ul>
+            </div>
           ) : null}
         </div>
-        {/* Sabit oranlı kutu: görsel/3D gelince CLS oluşmaz */}
-        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-stone-100 shadow-sm ring-1 ring-stone-200">
-          {v.show_3d_scene ? <LazyHeroScene className="h-full w-full">{still}</LazyHeroScene> : still}
-        </div>
+        {highlights.length ? (
+          <ul className={`mt-20 grid gap-x-8 border-t border-white/10 pt-5 sm:grid-cols-2 md:mt-24 ${highlights.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
+            {highlights.map((h, i) => (
+              <li key={h} className="eyebrow flex gap-3 py-2 text-[#9c9384]">
+                <span className="text-gilt">{String(i + 1).padStart(2, "0")}</span>
+                {h}
+              </li>
+            ))}
+          </ul>
+        ) : null}
       </div>
     </section>
   );
 }
 
-function Section({ anchor, children, className = "" }: { anchor?: string; children: React.ReactNode; className?: string }) {
+type Tone = "paper" | "sand" | "night";
+const TONE: Record<Tone, string> = {
+  paper: "bg-paper text-ink",
+  sand: "bg-sand text-ink",
+  night: "bg-night text-[#ede7dc]",
+};
+
+/** Editoryal ızgara: solda bölüm numarası, sağda içerik. */
+function Section({
+  anchor,
+  index,
+  tone = "paper",
+  heading,
+  intro,
+  aside,
+  children,
+}: {
+  anchor?: string;
+  index?: number;
+  tone?: Tone;
+  heading?: string;
+  intro?: string;
+  aside?: React.ReactNode;
+  children?: React.ReactNode;
+}) {
+  const dark = tone === "night";
   return (
-    <section id={anchor || undefined} className={`mx-auto max-w-6xl px-4 py-12 ${className}`}>
-      {children}
+    <section id={anchor || undefined} className={`${TONE[tone]} scroll-mt-20`}>
+      <div className="container-x py-24 md:py-36">
+        {heading ? (
+          <div className="grid gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-3">
+              {index ? (
+                <p className={`eyebrow flex items-center gap-4 ${dark ? "text-gilt" : "text-brand"}`}>
+                  {String(index).padStart(2, "0")}
+                  <span className={`h-px w-12 ${dark ? "bg-gilt/40" : "bg-brand/40"}`} aria-hidden="true" />
+                </p>
+              ) : null}
+            </div>
+            <div className="lg:col-span-9">
+              <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
+                <h2 className="display max-w-4xl text-[2.6rem] leading-[1.04] md:text-6xl">
+                  <Emph text={heading} tone={dark ? "gilt" : "brand"} />
+                </h2>
+                {aside}
+              </div>
+              {intro ? (
+                <p className={`mt-7 max-w-2xl text-[17px] font-light leading-relaxed ${dark ? "text-[#bdb3a2]" : "text-stone-600"}`}>{intro}</p>
+              ) : null}
+            </div>
+          </div>
+        ) : null}
+        <div className={heading ? "mt-16 md:mt-24" : ""}>{children}</div>
+      </div>
     </section>
   );
 }
 
-const H2 = ({ children }: { children: React.ReactNode }) => (
-  <h2 className="mb-6 text-2xl font-bold text-stone-900 md:text-3xl">{children}</h2>
-);
+const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
 
 export function StreamField({ blocks, hasH1 = false }: { blocks: StreamBlock[]; hasH1?: boolean }) {
   // Sayfada tek H1: yalnız ilk hero bloğu (sayfa başlığı ayrıca H1 değilse)
   const h1HeroId = hasH1 ? null : (blocks.find((b) => b.type === "hero")?.id ?? null);
+  let n = 0; // başlıklı bölümlerin sıra numarası
   return (
     <>
       {blocks.map((b) => {
         const v = b.value as Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
+        // Bölüm numarası yalnız ana sayfa gibi hero'lu akışta; iç sayfada birden çok StreamField numarayı yeniden başlatırdı
+        const idx = !hasH1 && v.heading && b.type !== "hero" && b.type !== "cta_banner" ? ++n : undefined;
         switch (b.type) {
           case "hero":
             return <Hero key={b.id} v={v} isFirst={b.id === h1HeroId} />;
           case "rich_text":
             return (
-              <Section key={b.id} anchor={v.anchor}>
-                {v.heading ? <H2>{v.heading}</H2> : null}
-                <RichText html={v.body} />
+              <Section key={b.id} anchor={v.anchor} index={idx} heading={v.heading}>
+                <div className="lg:ml-[25%]">
+                  <RichText html={v.body} />
+                </div>
               </Section>
             );
           case "stats":
             return (
-              <Section key={b.id} anchor={v.anchor}>
-                {v.heading ? <H2>{v.heading}</H2> : null}
-                <dl className="grid grid-cols-2 gap-6 md:grid-cols-4">
+              <Section key={b.id} anchor={v.anchor} index={idx} heading={v.heading} tone="sand">
+                <dl className="grid border-t hairline sm:grid-cols-2 lg:grid-cols-4">
                   {v.items.map((s: { value: string; label: string; source_note?: string }) => (
-                    <div key={s.label} className="rounded-lg bg-stone-50 p-5">
-                      <dt className="text-sm text-stone-600">{s.label}</dt>
-                      <dd className="text-3xl font-bold text-brand">{s.value}</dd>
-                      {s.source_note ? <dd className="mt-1 text-xs text-stone-500">{s.source_note}</dd> : null}
+                    <div key={s.label} className="border-b hairline py-8 pr-6 sm:border-r">
+                      <dd className="display text-6xl text-ink">{s.value}</dd>
+                      <dt className="eyebrow mt-4 text-stone-600">{s.label}</dt>
+                      {s.source_note ? <dd className="mt-2 text-xs text-stone-500">{s.source_note}</dd> : null}
                     </div>
                   ))}
                 </dl>
@@ -125,22 +209,18 @@ export function StreamField({ blocks, hasH1 = false }: { blocks: StreamBlock[]; 
             );
           case "process_steps":
             return (
-              <Section key={b.id} anchor={v.anchor}>
-                <H2>{v.heading}</H2>
-                {v.intro ? <p className="mb-6 text-stone-700">{v.intro}</p> : null}
-                <ol className="space-y-4">
+              <Section key={b.id} anchor={v.anchor} index={idx} heading={v.heading} intro={v.intro} tone="night">
+                <ol className="grid border-t hairline-light md:grid-cols-2 lg:grid-cols-3">
                   {v.steps.map((s: { title: string; description: string; duration?: string }, i: number) => (
-                    <li key={s.title} className="flex gap-4 rounded-lg border border-stone-200 p-5">
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand font-bold text-white">
-                        {i + 1}
-                      </span>
-                      <div>
-                        <h3 className="font-semibold text-stone-900">
-                          {s.title}
-                          {s.duration ? <span className="ml-2 text-sm font-normal text-stone-500">({s.duration})</span> : null}
-                        </h3>
-                        <p className="mt-1 text-stone-700">{s.description}</p>
+                    <li key={s.title} className="border-b hairline-light py-10 md:pr-10 lg:[&:nth-child(3n+2)]:px-10 lg:[&:nth-child(3n)]:pl-10">
+                      <div className="flex items-baseline justify-between gap-4">
+                        <span className="display text-6xl text-gilt" aria-hidden="true">
+                          {String(i + 1).padStart(2, "0")}
+                        </span>
+                        {s.duration ? <span className="eyebrow text-[#8b8274]">{s.duration}</span> : null}
                       </div>
+                      <h3 className="mt-6 text-[17px] font-normal tracking-wide text-[#ede7dc]">{s.title}</h3>
+                      <p className="mt-3 text-[15px] font-light leading-relaxed text-[#9c9384]">{s.description}</p>
                     </li>
                   ))}
                 </ol>
@@ -148,16 +228,19 @@ export function StreamField({ blocks, hasH1 = false }: { blocks: StreamBlock[]; 
             );
           case "faq":
             return (
-              <Section key={b.id} anchor={v.anchor}>
-                <H2>{v.heading}</H2>
-                <div className="divide-y divide-stone-200 rounded-lg border border-stone-200">
+              <Section key={b.id} anchor={v.anchor} index={idx} heading={v.heading}>
+                <div className="border-t hairline lg:ml-[25%]">
                   {v.items.map((q: { question: string; answer: string }) => (
                     // <details> içerik HTML'de bulunur: tarayıcı ve AI tarayıcıları cevabı okuyabilir
-                    <details key={q.question} className="group p-5">
-                      <summary className="cursor-pointer list-none font-semibold text-stone-900">
-                        <h3 className="inline">{q.question}</h3>
+                    <details key={q.question} className="group border-b hairline">
+                      <summary className="flex cursor-pointer list-none items-start justify-between gap-8 py-7 [&::-webkit-details-marker]:hidden">
+                        <h3 className="display text-2xl leading-snug md:text-[1.9rem]">{q.question}</h3>
+                        <span className="relative mt-3 block h-4 w-4 shrink-0 text-brand" aria-hidden="true">
+                          <span className="absolute inset-x-0 top-1/2 h-px bg-current" />
+                          <span className="absolute inset-y-0 left-1/2 w-px bg-current transition-transform duration-500 group-open:scale-y-0" />
+                        </span>
                       </summary>
-                      <RichText html={q.answer} className="mt-3 text-stone-700" />
+                      <RichText html={q.answer} className="pb-8 pr-12 text-stone-600" />
                     </details>
                   ))}
                 </div>
@@ -165,21 +248,20 @@ export function StreamField({ blocks, hasH1 = false }: { blocks: StreamBlock[]; 
             );
           case "gallery":
             return (
-              <Section key={b.id} anchor={v.anchor}>
-                {v.heading ? <H2>{v.heading}</H2> : null}
-                <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
+              <Section key={b.id} anchor={v.anchor} index={idx} heading={v.heading}>
+                <div className="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6">
                   {v.images.map((g: { image: Img; caption?: string; alt?: string }, i: number) =>
                     g.image ? (
-                      <figure key={i}>
+                      <figure key={i} className={i % 5 === 0 ? "col-span-2 row-span-2" : ""}>
                         <Image
                           src={withBase(g.image.url)}
                           alt={g.alt || g.image.alt}
                           width={g.image.width}
                           height={g.image.height}
                           sizes="(min-width: 768px) 33vw, 50vw"
-                          className="aspect-[4/3] rounded-lg object-cover"
+                          className="h-full w-full object-cover"
                         />
-                        {g.caption ? <figcaption className="mt-1 text-sm text-stone-600">{g.caption}</figcaption> : null}
+                        {g.caption ? <figcaption className="eyebrow mt-3 text-stone-500">{g.caption}</figcaption> : null}
                       </figure>
                     ) : null,
                   )}
@@ -191,16 +273,21 @@ export function StreamField({ blocks, hasH1 = false }: { blocks: StreamBlock[]; 
             const items = (v.projects as (Chosen | null)[]).filter((p): p is Chosen => Boolean(p));
             if (!items.length) return null;
             return (
-              <Section key={b.id} anchor={v.anchor}>
-                <div className="mb-6 flex items-end justify-between gap-4">
-                  <h2 className="text-2xl font-bold text-stone-900 md:text-3xl">{v.heading}</h2>
-                  <Link href="/projeler/" className="shrink-0 text-sm font-semibold text-brand hover:underline">
-                    Tüm projeler →
+              <Section
+                key={b.id}
+                anchor={v.anchor}
+                index={idx}
+                heading={v.heading}
+                tone="sand"
+                aside={
+                  <Link href="/projeler/" className="link-line shrink-0 text-ink">
+                    Tüm projeler
                   </Link>
-                </div>
-                <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                  {items.map((p) => (
-                    <li key={p.id}>
+                }
+              >
+                <ul className="grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
+                  {items.map((p, i) => (
+                    <li key={p.id} className={i === 1 ? "lg:mt-24" : ""}>
                       <ProjectCard
                         p={{ id: p.id, title: p.title, path: p.path, summary: p.summary, status: p.status, district: p.district, unitCount: p.unit_count, isDemo: p.is_demo, thumb: p.thumb }}
                       />
@@ -210,48 +297,70 @@ export function StreamField({ blocks, hasH1 = false }: { blocks: StreamBlock[]; 
               </Section>
             );
           }
-          case "services":
+          case "services": {
+            const linked = v.items.some((it: { href?: string }) => it.href);
             return (
-              <Section key={b.id} anchor={v.anchor}>
-                <H2>{v.heading}</H2>
-                {v.intro ? <p className="-mt-2 mb-8 max-w-3xl text-stone-700">{v.intro}</p> : null}
-                <ul className={`grid gap-5 sm:grid-cols-2 ${v.items.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
-                  {v.items.map((it: { title: string; description: string; href?: string; link_label?: string }) => (
-                    <li key={it.title} className="flex flex-col rounded-xl border border-stone-200 p-6">
-                      <span className="mb-4 block h-1 w-10 rounded bg-brand" aria-hidden="true" />
-                      <h3 className="text-lg font-semibold text-stone-900">{it.title}</h3>
-                      <p className="mt-2 flex-1 text-sm text-stone-700">{it.description}</p>
-                      {it.href ? (
-                        <Link href={it.href} className="mt-4 text-sm font-semibold text-brand hover:underline">
-                          {it.link_label || "Detaylı bilgi"} →
-                        </Link>
-                      ) : null}
-                    </li>
-                  ))}
-                </ul>
+              <Section key={b.id} anchor={v.anchor} index={idx} heading={v.heading} intro={v.intro}>
+                {linked ? (
+                  // Bağlantılı hizmetler: satır listesi, tüm satır tıklanabilir
+                  <ul className="border-t hairline lg:ml-[25%]">
+                    {v.items.map((it: { title: string; description: string; href?: string; link_label?: string }, i: number) => (
+                      <li key={it.title} className="group relative grid gap-3 border-b hairline py-9 md:grid-cols-[4rem_1fr_1.25fr_2rem] md:items-baseline md:gap-8">
+                        <span className="eyebrow text-brand">{ROMAN[i] ?? i + 1}</span>
+                        <h3 className="display text-3xl md:text-[2.1rem]">
+                          {it.href ? (
+                            <Link href={it.href} className="after:absolute after:inset-0 focus-visible:outline-none">
+                              {it.title}
+                            </Link>
+                          ) : (
+                            it.title
+                          )}
+                        </h3>
+                        <p className="text-[15px] font-light leading-relaxed text-stone-600">{it.description}</p>
+                        {it.href ? (
+                          <span className="hidden text-brand transition-transform duration-500 group-hover:translate-x-1 md:block" aria-hidden="true">
+                            →
+                          </span>
+                        ) : null}
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  // İlke/değer listesi: yan yana sütunlar
+                  <ul className={`grid gap-12 border-t hairline pt-10 md:grid-cols-2 ${v.items.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
+                    {v.items.map((it: { title: string; description: string }, i: number) => (
+                      <li key={it.title}>
+                        <span className="eyebrow text-brand">{ROMAN[i] ?? i + 1}</span>
+                        <h3 className="display mt-5 text-3xl">{it.title}</h3>
+                        <p className="mt-4 max-w-sm text-[15px] font-light leading-relaxed text-stone-600">{it.description}</p>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </Section>
             );
+          }
           case "testimonial":
             return v.testimonial ? (
-              <Section key={b.id} anchor={v.anchor}>
-                <blockquote className="rounded-lg bg-stone-50 p-6">
-                  <p className="text-lg italic text-stone-800">“{v.testimonial.quote}”</p>
-                  <footer className="mt-3 text-sm text-stone-600">
+              <Section key={b.id} anchor={v.anchor} tone="sand">
+                <figure className="mx-auto max-w-4xl text-center">
+                  <blockquote className="display text-3xl leading-snug md:text-5xl">“{v.testimonial.quote}”</blockquote>
+                  <figcaption className="eyebrow mt-10 text-stone-600">
                     {v.testimonial.author_name}
                     {v.testimonial.context ? ` · ${v.testimonial.context}` : ""}
-                  </footer>
-                </blockquote>
+                  </figcaption>
+                </figure>
               </Section>
             ) : null;
           case "documents":
             return (
-              <Section key={b.id} anchor={v.anchor}>
-                {v.heading ? <H2>{v.heading}</H2> : null}
-                <ul className="list-disc pl-6">
+              <Section key={b.id} anchor={v.anchor} index={idx} heading={v.heading}>
+                <ul className="border-t hairline lg:ml-[25%]">
                   {v.documents.filter(Boolean).map((d: { title: string; url: string; file_extension: string }) => (
-                    <li key={d.url}>
-                      <a href={withBase(d.url)} className="text-brand underline">
-                        {d.title} ({d.file_extension.toUpperCase()})
+                    <li key={d.url} className="border-b hairline">
+                      <a href={withBase(d.url)} className="flex items-baseline justify-between gap-6 py-5 hover:text-brand">
+                        <span className="text-lg">{d.title}</span>
+                        <span className="eyebrow text-stone-500">{d.file_extension.toUpperCase()} ↓</span>
                       </a>
                     </li>
                   ))}
@@ -260,17 +369,23 @@ export function StreamField({ blocks, hasH1 = false }: { blocks: StreamBlock[]; 
             );
           case "cta_banner":
             return (
-              <Section key={b.id} anchor={v.anchor}>
-                <div className="flex flex-col items-start gap-4 rounded-xl bg-brand p-8 text-white md:flex-row md:items-center md:justify-between">
-                  <div>
-                    <h2 className="text-2xl font-bold">{v.heading}</h2>
-                    {v.text ? <p className="mt-2 opacity-90">{v.text}</p> : null}
+              <section key={b.id} id={v.anchor || undefined} className="bg-paper">
+                <div className="container-x py-20 md:py-28">
+                  <div className="grid gap-8 border-y hairline py-14 md:grid-cols-[1.5fr_1fr] md:items-center">
+                    <div>
+                      <h2 className="display text-4xl leading-tight md:text-5xl">
+                        <Emph text={v.heading} />
+                      </h2>
+                      {v.text ? <p className="mt-4 max-w-xl text-[17px] font-light text-stone-600">{v.text}</p> : null}
+                    </div>
+                    <div className="md:text-right">
+                      <Link href={v.cta.href} className="btn btn-ink">
+                        {v.cta.label} <span aria-hidden="true">→</span>
+                      </Link>
+                    </div>
                   </div>
-                  <Link href={v.cta.href} className="rounded-md bg-white px-5 py-3 font-semibold text-brand">
-                    {v.cta.label}
-                  </Link>
                 </div>
-              </Section>
+              </section>
             );
           default:
             if (process.env.NODE_ENV !== "production") console.warn("Bilinmeyen blok:", b.type);

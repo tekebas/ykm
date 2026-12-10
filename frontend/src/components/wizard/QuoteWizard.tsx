@@ -106,7 +106,7 @@ function Choice({ name, options, value, onChange, error }: {
   return (
     <div role="radiogroup" aria-invalid={Boolean(error)} className="grid gap-2 sm:grid-cols-2">
       {options.map(([v, label]) => (
-        <label key={v} className={`flex cursor-pointer items-center gap-3 rounded-lg border p-3 ${value === v ? "border-brand bg-brand/5" : "border-stone-300"}`}>
+        <label key={v} className={`flex cursor-pointer items-center gap-3 border px-4 py-4 text-[15px] transition-colors ${value === v ? "border-brand bg-brand/5 text-ink" : "border-stone-200 hover:border-stone-400"}`}>
           <input type="radio" name={name} value={v} checked={value === v} onChange={() => onChange(v)} className="accent-brand" />
           {label}
         </label>
@@ -118,12 +118,12 @@ function Choice({ name, options, value, onChange, error }: {
 
 const Field = ({ label, error, children }: { label: string; error?: string; children: React.ReactNode }) => (
   <label className="block">
-    <span className="mb-1 block text-sm font-medium text-stone-800">{label}</span>
+    <span className="eyebrow block !text-[10px] text-stone-600">{label}</span>
     {children}
     {error ? <span className="mt-1 block text-sm text-red-700">{error}</span> : null}
   </label>
 );
-const inputCls = "w-full rounded-md border border-stone-300 px-3 py-2 focus:border-brand focus:outline-none";
+const inputCls = "w-full border-0 border-b border-stone-300 bg-transparent px-0 py-3 text-[16px] focus:border-brand focus:outline-none focus:ring-0 disabled:text-stone-500";
 
 export function QuoteWizard({ districts, legal: initialLegal }: { districts: District[]; legal: LegalVersions }) {
   const [s, dispatch] = useReducer(reducer, { step: 0, form: EMPTY, idempotencyKey: "" });
@@ -270,8 +270,8 @@ export function QuoteWizard({ districts, legal: initialLegal }: { districts: Dis
 
   if (done) {
     return (
-      <div role="status" className="rounded-xl border border-green-200 bg-green-50 p-6">
-        <h2 className="text-xl font-bold">Talebiniz alındı</h2>
+      <div role="status" className="bg-white p-8 md:p-12">
+        <h2 className="display text-4xl">Talebiniz alındı</h2>
         <p className="mt-2">Talep numaranız: <strong>{done.public_ref}</strong>. Ekibimiz en kısa sürede sizinle iletişime geçecek.</p>
         <AttachmentUploader publicRef={done.public_ref} uploadToken={done.upload_token} />
         <button
@@ -286,15 +286,15 @@ export function QuoteWizard({ districts, legal: initialLegal }: { districts: Dis
   }
 
   return (
-    <form noValidate onSubmit={(e) => { e.preventDefault(); if (s.step === 4) submit(); else next(); }} className="rounded-xl border border-stone-200 p-5 shadow-sm md:p-8">
-      <ol className="mb-6 flex gap-2 text-xs" aria-label="Adımlar">
+    <form noValidate onSubmit={(e) => { e.preventDefault(); if (s.step === 4) submit(); else next(); }} className="bg-white p-6 md:p-12">
+      <ol className="mb-10 flex gap-2" aria-label="Adımlar">
         {STEPS.map((label, i) => (
-          <li key={label} className={`flex-1 border-t-4 pt-2 ${i <= s.step ? "border-brand text-stone-900" : "border-stone-200 text-stone-400"}`} aria-current={i === s.step ? "step" : undefined}>
-            {i + 1}. {label}
+          <li key={label} className={`eyebrow flex-1 border-t pt-3 !text-[10px] ${i <= s.step ? "border-brand text-ink" : "border-stone-200 text-stone-400"}`} aria-current={i === s.step ? "step" : undefined}>
+            <span className="block text-brand">{String(i + 1).padStart(2, "0")}</span><span className="hidden md:block">{label}</span>
           </li>
         ))}
       </ol>
-      <h2 ref={headingRef} tabIndex={-1} className="mb-4 text-xl font-bold outline-none">{STEPS[s.step]}</h2>
+      <h2 ref={headingRef} tabIndex={-1} className="display mb-8 text-4xl outline-none">{STEPS[s.step]}</h2>
 
       {/* Honeypot: ekran okuyuculardan ve kullanıcıdan gizli */}
       <input type="text" name="website" value={f.website} onChange={(e) => set("website", e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute left-[-9999px]" />
@@ -398,10 +398,10 @@ export function QuoteWizard({ districts, legal: initialLegal }: { districts: Dis
       {serverError ? <p role="alert" className="mt-4 text-sm text-red-700">{serverError}</p> : null}
 
       <div className="mt-8 flex justify-between">
-        <button type="button" onClick={() => goTo(s.step - 1)} disabled={s.step === 0} className="rounded-md px-4 py-2 text-stone-700 disabled:invisible">
+        <button type="button" onClick={() => goTo(s.step - 1)} disabled={s.step === 0} className="link-line text-stone-700 disabled:invisible">
           ← Geri
         </button>
-        <button type="submit" disabled={submitting} className="rounded-md bg-brand px-6 py-3 font-semibold text-white hover:bg-brand-dark disabled:opacity-60">
+        <button type="submit" disabled={submitting} className="btn btn-ink disabled:opacity-60">
           {s.step === 4 ? (submitting ? "Gönderiliyor…" : "Ücretsiz ön analiz iste") : "Devam →"}
         </button>
       </div>

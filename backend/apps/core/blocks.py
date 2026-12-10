@@ -59,7 +59,7 @@ class ProjectChooserBlock(blocks.PageChooserBlock):
             "district": getattr(getattr(p, "district", None), "name", None),
             "unit_count": getattr(p, "unit_count", None),
             "is_demo": getattr(p, "is_demo", False),
-            "thumb": image_rep(getattr(p, "cover_image", None), "fill-640x400"),
+            "thumb": image_rep(getattr(p, "cover_image", None), "fill-800x1000"),
         }
 
 

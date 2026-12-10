@@ -52,24 +52,31 @@ const faqBlocks = [{ type: "faq", id: "teklif-faq", value: { items: FAQ.map((f) 
 export default async function QuotePage() {
   const [{ served_districts }, legal] = await Promise.all([getSiteInfo(), getLegalVersions()]);
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10">
-      <h1 className="text-3xl font-bold md:text-4xl">Ücretsiz kentsel dönüşüm ön analizi</h1>
-      <p className="mt-4 text-lg text-stone-700">
-        5 kısa adımda binanızı tanıyalım. Kişisel bilgilerinizi yalnız son adımda, onayınızla alıyoruz.
-      </p>
-      {/* Sabit min. yükseklik: istemci adası hidrasyonunda CLS olmasın */}
-      <div className="mt-8 min-h-[520px]">
-        <QuoteWizard districts={served_districts} legal={legal} />
-      </div>
-      <section className="mt-12">
-        <h2 className="mb-4 text-2xl font-bold">Sık sorulan sorular</h2>
-        {FAQ.map((f) => (
-          <div key={f.question} className="mb-4">
-            <h3 className="font-semibold">{f.question}</h3>
-            <p className="text-stone-700">{f.answer}</p>
+    <div className="bg-sand">
+      <div className="container-x grid gap-12 py-14 md:py-20 lg:grid-cols-12 lg:gap-16">
+        <div className="lg:col-span-4">
+          <div className="lg:sticky lg:top-28">
+            <p className="eyebrow text-brand">Ücretsiz · 5 adım · yaklaşık 3 dakika</p>
+            <h1 className="display mt-6 text-[2.9rem] leading-[1.02] md:text-6xl">Ücretsiz kentsel dönüşüm ön analizi</h1>
+            <p className="mt-6 text-lg font-light leading-relaxed text-stone-600">
+              5 kısa adımda binanızı tanıyalım. Kişisel bilgilerinizi yalnız son adımda, onayınızla alıyoruz.
+            </p>
+            <section className="mt-12 border-t hairline">
+              <h2 className="eyebrow pt-6 text-stone-600">Sık sorulan sorular</h2>
+              {FAQ.map((f) => (
+                <div key={f.question} className="border-b hairline py-6">
+                  <h3 className="display text-2xl">{f.question}</h3>
+                  <p className="mt-2 text-[15px] font-light leading-relaxed text-stone-600">{f.answer}</p>
+                </div>
+              ))}
+            </section>
           </div>
-        ))}
-      </section>
+        </div>
+        {/* Sabit min. yükseklik: istemci adası hidrasyonunda CLS olmasın */}
+        <div className="min-h-[560px] lg:col-span-8">
+          <QuoteWizard districts={served_districts} legal={legal} />
+        </div>
+      </div>
       <JsonLd
         data={[
           faqLd(faqBlocks),

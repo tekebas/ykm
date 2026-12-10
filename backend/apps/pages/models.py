@@ -247,7 +247,7 @@ class ProjectPage(BasePage):
         APIField("neighbourhood", serializer=NeighbourhoodRefField()),
         APIField("summary"),
         APIField("cover_image", serializer=ImageRenditionField("fill-1600x900")),
-        APIField("cover_thumb", serializer=ImageRenditionField("fill-640x400", source="cover_image")),
+        APIField("cover_thumb", serializer=ImageRenditionField("fill-800x1000", source="cover_image")),
         APIField("unit_count"),
         APIField("floor_count"),
         APIField("started_on"),

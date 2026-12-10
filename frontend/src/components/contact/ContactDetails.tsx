@@ -15,68 +15,65 @@ export function ContactDetails({ site }: { site: SiteInfo }) {
   const map = mapUrl(o);
   const locality = [o.address.district, o.address.city].filter(Boolean).join("/");
   return (
-    <section aria-labelledby="iletisim-bilgileri" className="mx-auto max-w-6xl px-4 py-6">
+    <section aria-labelledby="iletisim-bilgileri" className="container-x pb-8">
       <h2 id="iletisim-bilgileri" className="sr-only">İletişim bilgileri</h2>
-      <div className="grid gap-4 md:grid-cols-3">
-        <div className="rounded-2xl bg-stone-900 p-6 text-white md:row-span-2">
-          <p className="text-sm font-semibold uppercase tracking-wide text-orange-300">En hızlı yol</p>
-          <p className="mt-2 text-2xl font-bold">Ücretsiz ön analiz formu</p>
-          <p className="mt-3 text-stone-300">
+      <div className="grid gap-px bg-ink/15 md:grid-cols-12">
+        <div className="bg-night p-8 text-[#ede7dc] md:col-span-5 md:row-span-2 md:p-12">
+          <p className="eyebrow text-gilt">En hızlı yol</p>
+          <p className="display mt-6 text-4xl leading-tight md:text-5xl">Ücretsiz ön analiz formu</p>
+          <p className="mt-5 font-light leading-relaxed text-[#bdb3a2]">
             5 kısa adımda binanızı tanıyalım. Talebiniz bir talep numarasıyla kaydedilir ve tercih ettiğiniz kanaldan size dönüş yapılır.
           </p>
-          <Link href="/teklif-al/" className="mt-6 inline-flex rounded-md bg-brand px-5 py-3 font-semibold text-white hover:bg-brand-dark">
-            Ön analiz iste
+          <Link href="/teklif-al/" className="btn btn-gilt mt-10">
+            Ön analiz iste <span aria-hidden="true">→</span>
           </Link>
         </div>
 
         {o.phone ? (
-          <div className="rounded-2xl border border-stone-200 p-6">
-            <p className="text-sm font-semibold text-stone-500">Telefon</p>
-            <a href={`tel:${o.phone}`} className="mt-1 block text-2xl font-bold text-stone-900 hover:text-brand">
+          <div className="bg-paper p-8 md:col-span-7 md:p-12">
+            <p className="eyebrow text-stone-500">Telefon</p>
+            <a href={`tel:${o.phone}`} className="display mt-4 block text-4xl text-ink hover:text-brand md:text-5xl">
               {displayPhone(o.phone)}
             </a>
             {o.whatsapp ? (
-              <a href={waLink(o.whatsapp)} rel="noopener" className="mt-2 inline-block text-sm text-brand underline">
+              <a href={waLink(o.whatsapp)} rel="noopener" className="link-line mt-5 text-brand">
                 WhatsApp ile yazın
               </a>
             ) : null}
-            {o.opening_hours ? <p className="mt-2 text-sm text-stone-600">Çalışma saatleri: {o.opening_hours}</p> : null}
+            {o.opening_hours ? <p className="mt-4 text-sm text-stone-600">Çalışma saatleri: {o.opening_hours}</p> : null}
           </div>
         ) : null}
 
         {o.address.street_address ? (
-          <div className="rounded-2xl border border-stone-200 p-6">
-            <p className="text-sm font-semibold text-stone-500">Merkez adres</p>
-            <address className="mt-1 not-italic text-stone-900">
+          <div className="bg-paper p-8 md:col-span-4 md:p-12">
+            <p className="eyebrow text-stone-500">Merkez adres</p>
+            <address className="mt-4 not-italic leading-relaxed text-ink">
               {o.address.street_address}
               {locality ? <>, {locality}</> : null}
               {o.address.postal_code ? <> {o.address.postal_code}</> : null}
             </address>
             {map ? (
-              <a href={map} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-sm text-brand underline">
+              <a href={map} target="_blank" rel="noopener noreferrer" className="link-line mt-5 text-brand">
                 Haritada aç
               </a>
             ) : null}
           </div>
         ) : null}
 
-        {o.email ? (
-          <div className="rounded-2xl border border-stone-200 p-6">
-            <p className="text-sm font-semibold text-stone-500">E-posta</p>
-            <a href={`mailto:${o.email}`} className="mt-1 block font-semibold text-stone-900 hover:text-brand">{o.email}</a>
-          </div>
-        ) : null}
-
-        <div className="rounded-2xl border border-stone-200 p-6 md:col-span-2">
-          <p className="text-sm font-semibold text-stone-500">Hizmet bölgesi</p>
-          <p className="mt-1 text-stone-900">İstanbul geneli</p>
+        <div className="bg-paper p-8 md:col-span-3 md:p-12">
+          <p className="eyebrow text-stone-500">Hizmet bölgesi</p>
+          <p className="display mt-4 text-3xl text-ink">İstanbul geneli</p>
           {site.served_districts.some((d) => d.guide_path) ? (
-            <p className="mt-2 text-sm text-stone-600">
-              İlçenize özel süreç bilgisi için{" "}
-              <Link href="/kentsel-donusum/istanbul/" className="text-brand underline">ilçe rehberlerine</Link> göz atın.
-            </p>
+            <Link href="/kentsel-donusum/istanbul/" className="link-line mt-5 text-brand">İlçe rehberleri</Link>
           ) : null}
         </div>
+
+        {o.email ? (
+          <div className="bg-paper p-8 md:col-span-12 md:p-12">
+            <p className="eyebrow text-stone-500">E-posta</p>
+            <a href={`mailto:${o.email}`} className="display mt-4 block text-3xl text-ink hover:text-brand">{o.email}</a>
+          </div>
+        ) : null}
       </div>
     </section>
   );
