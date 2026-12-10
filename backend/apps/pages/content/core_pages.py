@@ -49,21 +49,22 @@ ABOUT = {
                     },
                     {
                         "title": "İnşaat ve taahhüt",
-                        "description": "Konut, ticari yapı ve villa projelerinde planlama, uygulama ve saha "
-                        "koordinasyonu.",
+                        "description": "Villa, konut ve ticari yapı projelerinde ön keşif, bütçe ve uygulama "
+                        "kapsamını belirleyen proje planı, teknik ekip koordinasyonu ve teslim kontrolü.",
                         "href": "",
                         "link_label": "",
                     },
                     {
                         "title": "Tadilat ve dekorasyon",
-                        "description": "Yenileme, iç mekân düzenleme ve dekorasyon işlerinde net iş kapsamı ve "
-                        "takvimle uygulama.",
+                        "description": "Mekânın kullanım biçimini, ışığını, malzemesini ve mimari karakterini "
+                        "birlikte düşünerek tadilat, iç mekân ve dekorasyon süreçlerini planlıyoruz.",
                         "href": "",
                         "link_label": "",
                     },
                     {
                         "title": "Proje ve tasarım",
-                        "description": "İhtiyaç analizinden uygulama projesine kadar tasarım sürecinin koordinasyonu.",
+                        "description": "Yetkili uzmanlarla mimari, teknik ve uygulama koordinasyonu; ihtiyaç "
+                        "analizinden uygulama projesine kadar.",
                         "href": "",
                         "link_label": "",
                     },
@@ -112,7 +113,8 @@ ABOUT = {
             "Şeffaflık notu",
             "<p>Şirket kuruluşumuz ve operasyon hazırlıklarımız devam ediyor. Bu nedenle sitemizde doğrulanmamış "
             "referans, tamamlanmış proje sayısı veya faaliyet yılı gibi bilgilere yer vermiyoruz; projeler "
-            "sayfasındaki örnekler <b>temsili</b> olarak işaretlidir. Müteahhitlik hizmetleri, gerekli yetkiler "
+            "sayfasında yalnızca adı ve görselleriyle yayımladığımız projeler yer alır. Müteahhitlik hizmetleri, "
+            "gerekli yetkiler "
             "tamamlandıktan sonra yürütülecektir.</p>"
             '<p>Kentsel dönüşüm sürecinin yasal adımlarını <a href="/kentsel-donusum/">Kentsel Dönüşüm Süreci</a> '
             'sayfasında, sık sorulan soruları <a href="/sss/">SSS</a> sayfasında bulabilirsiniz.</p>',

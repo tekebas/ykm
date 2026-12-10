@@ -9,6 +9,7 @@ import { listProjects } from "./data";
 import { ProjectCard } from "./ProjectCard";
 
 const GROUPS: { key: ProjectStatus; label: string; anchor: string }[] = [
+  { key: "", label: "Projelerimiz", anchor: "projelerimiz" }, // durumu belirtilmemiş gerçek projeler
   { key: "ongoing", label: "Devam eden projeler", anchor: "devam-eden" },
   { key: "completed", label: "Tamamlanan projeler", anchor: "tamamlanan" },
   { key: "planned", label: "Planlanan projeler", anchor: "planlanan" },
@@ -17,7 +18,7 @@ const GROUPS: { key: ProjectStatus; label: string; anchor: string }[] = [
 export async function ProjectIndex({ page, path }: { page: ProjectIndexPage; path: string }) {
   const projects = await listProjects(page.id);
   const groups = GROUPS.map((g) => {
-    const items = projects.filter((p) => p.status === g.key);
+    const items = projects.filter((p) => (p.status || "") === g.key);
     // Tamamlananlar en yeni teslimden eskiye
     if (g.key === "completed") items.sort((a, b) => (b.deliveredOn ?? "").localeCompare(a.deliveredOn ?? ""));
     return { ...g, items };

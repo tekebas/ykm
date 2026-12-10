@@ -313,10 +313,14 @@ class Command(BaseCommand):
             index = ProjectIndexPage.objects.get()
             self._organization()
             self._index(index)
-            for spec in PROJECTS:
-                self._project(index, spec)
+            # Gerçek proje varsa (import_portfolio) temsili proje basılmaz: canlı vitrine örnek karışmasın.
+            real = ProjectPage.objects.filter(is_demo=False).exists()
+            if not real:
+                for spec in PROJECTS:
+                    self._project(index, spec)
             self._home()
-        self.stdout.write(self.style.SUCCESS(f"Temsili içerik hazır: {len(PROJECTS)} proje + ana sayfa."))
+        what = "gerçek projeler korundu, temsili proje eklenmedi" if real else f"{len(PROJECTS)} temsili proje"
+        self.stdout.write(self.style.SUCCESS(f"İçerik hazır: {what} + ana sayfa."))
 
     # --- yardımcılar -------------------------------------------------------------
     def _collection(self):
@@ -423,7 +427,8 @@ class Command(BaseCommand):
         home = HomePage.objects.get()
         if home.body:  # editör içerik girdiyse dokunma
             return
-        featured = [ProjectPage.objects.get(slug=s) for s in FEATURED]
+        real = list(ProjectPage.objects.live().filter(is_demo=False).order_by("path")[:3])
+        featured = real or [ProjectPage.objects.get(slug=s) for s in FEATURED]
         home.seo_title = "İstanbul Kentsel Dönüşüm ve İnşaat | YKM"
         home.search_description = (
             "İstanbul'da riskli yapı tespitinden anahtar teslime kentsel dönüşüm: kat karşılığı, anahtar teslim "

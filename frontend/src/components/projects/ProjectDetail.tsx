@@ -13,13 +13,13 @@ import { DELIVERY_LABEL, DemoBadge, ProjectCard, STATUS_LABEL, StatusBadge } fro
 
 export async function ProjectDetail({ page: p, path }: { page: ProjectPage; path: string }) {
   const facts: [string, string | number | null | undefined][] = [
-    ["Durum", STATUS_LABEL[p.status]],
+    ["Durum", STATUS_LABEL[p.status] || null],
     ["Konum", [p.neighbourhood?.name, p.district?.name].filter(Boolean).join(", ") || null],
     ["Dönüşüm modeli", DELIVERY_LABEL[p.delivery_type]],
     ["Bağımsız bölüm", p.unit_count],
     ["Kat sayısı", p.floor_count],
     ["Başlangıç", fmtDate(p.started_on, "month")],
-    [p.status === "completed" ? "Teslim" : "Planlanan teslim", fmtDate(p.delivered_on, "month")],
+    [p.status === "completed" || !p.status ? "Teslim" : "Planlanan teslim", fmtDate(p.delivered_on, "month")],
   ];
   const shownFacts = facts.filter(([, v]) => v !== null && v !== undefined && v !== "");
 

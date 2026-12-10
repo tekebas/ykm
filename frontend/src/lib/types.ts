@@ -28,7 +28,8 @@ export type FlexPage = BasePage & {
   body: StreamBlock[];
 };
 export type DistrictRef = { name: string; slug: string; guide_path?: string | null } | null;
-export type ProjectStatus = "ongoing" | "completed" | "planned";
+/** "" = durumu doğrulanmamış (künyede ve rozette gösterilmez). */
+export type ProjectStatus = "ongoing" | "completed" | "planned" | "";
 export type ProjectPage = BasePage & {
   status: ProjectStatus;
   is_demo: boolean;
