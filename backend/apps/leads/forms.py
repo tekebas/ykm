@@ -39,3 +39,16 @@ class QuoteRequestAdminForm(WagtailAdminModelForm):
                 # Form doğrulamasından sonra yarış durumu: kullanıcıya ilet
                 raise ValidationError(str(e)) from e
         return obj
+
+
+class PreQuoteAdminForm(WagtailAdminModelForm):
+    """Gönderilmiş teklif kilitlidir (müşterinin gördüğü belge değişmez); düzeltme yeni sürümle yapılır."""
+
+    def clean(self):
+        data = super().clean()
+        if self.instance.pk and not self.instance.is_editable:
+            raise ValidationError(
+                f"Bu teklif {self.instance.get_status_display().lower()}; değiştirilemez. "
+                "Düzeltmek için 'Yeni sürüm aç' düğmesini kullanın."
+            )
+        return data

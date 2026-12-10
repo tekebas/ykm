@@ -33,6 +33,7 @@ class Command(BaseCommand):
     @transaction.atomic
     def handle(self, *args, dev=False, **opts):
         call_command("seed_districts")
+        call_command("seed_prequote_parameters")
 
         root = Page.get_first_root_node()
         home = HomePage.objects.first()

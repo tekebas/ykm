@@ -75,6 +75,8 @@ def anonymize(qr: QuoteRequest, *, reason: str = "retention") -> None:
             return
         UploadToken.objects.filter(request=qr).delete()
         Activity.objects.filter(request=qr).delete()
+        # Ön teklif rakamları kişisel veri değildir (iş kaydı olarak kalır); müşteri notu ve link kapatılır
+        qr.prequotes.update(response_note="", internal_note="")
         StatusEvent.objects.filter(request=qr).update(note="")
         ConsentRecord.objects.filter(request=qr).update(ip_hash="")
         for name in ("phone", "email", "message", "address_text", "ada", "parsel", "closed_reason"):

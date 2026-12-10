@@ -1,13 +1,15 @@
 from django.urls import path
 from wagtail import hooks
-from wagtail.admin.panels import FieldPanel, FieldRowPanel, MultiFieldPanel, ObjectList, Panel
+from wagtail.admin.panels import FieldPanel, FieldRowPanel, InlinePanel, MultiFieldPanel, ObjectList, Panel
 from wagtail.admin.viewsets.base import ViewSetGroup
 from wagtail.admin.viewsets.model import ModelViewSet
 from wagtail.permission_policies import ModelPermissionPolicy
 
+from . import admin_views
 from .admin_views import attachment_download
-from .forms import QuoteRequestAdminForm
-from .models import LegalTextVersion, QuoteRequest
+from .forms import PreQuoteAdminForm, QuoteRequestAdminForm
+from .models import DistrictQuoteParameter, LegalTextVersion, PreQuote, QuoteRequest
+from .pdf import key_terms
 
 
 class NoCreatePolicy(ModelPermissionPolicy):
@@ -36,6 +38,37 @@ class AttachmentsPanel(Panel):
             ctx = super().get_context_data(parent_context)
             inst = self.instance
             ctx["attachments"] = inst.attachments.filter(uploaded_at__isnull=False) if inst and inst.pk else []
+            return ctx
+
+
+class PreQuotesPanel(Panel):
+    """Talep ekranında ön teklif sürümleri + otomatik taslak düğmesi."""
+
+    class BoundPanel(Panel.BoundPanel):
+        template_name = "leads/panels/prequotes.html"
+
+        def get_context_data(self, parent_context=None):
+            ctx = super().get_context_data(parent_context)
+            inst = self.instance
+            ctx["prequotes"] = inst.prequotes.all() if inst and inst.pk else []
+            ctx["lead"] = inst
+            return ctx
+
+
+class PreQuoteActionsPanel(Panel):
+    """Teklif ekranının üstü: durum, müşteri linki, PDF / gönder / yeni sürüm / geri çek."""
+
+    class BoundPanel(Panel.BoundPanel):
+        template_name = "leads/panels/prequote_actions.html"
+
+        def get_context_data(self, parent_context=None):
+            ctx = super().get_context_data(parent_context)
+            pq = self.instance
+            ctx["pq"] = pq
+            if pq and pq.pk:
+                ctx["terms"] = key_terms(pq)
+                ctx["whatsapp_url"] = admin_views.whatsapp_link(pq)
+                ctx["snapshot"] = pq.estimate_snapshot or {}
             return ctx
 
 
@@ -76,6 +109,7 @@ class QuoteRequestViewSet(ModelViewSet):
                 [
                     FieldRowPanel([ro("building_type"), ro("construction_year")]),
                     FieldRowPanel([ro("floor_count"), ro("unit_count")]),
+                    FieldPanel("avg_unit_area_m2"),
                     FieldRowPanel([ro("risk_report_status"), ro("occupancy_permit")]),
                 ],
                 "Yapı",
@@ -97,6 +131,7 @@ class QuoteRequestViewSet(ModelViewSet):
                 ],
                 "İletişim",
             ),
+            MultiFieldPanel([PreQuotesPanel()], "Ön teklifler"),
             MultiFieldPanel([AttachmentsPanel()], "Belgeler"),
             MultiFieldPanel(
                 [ro("utm_source"), ro("utm_medium"), ro("utm_campaign"), ro("landing_path"), ro("entry_district")],
@@ -143,11 +178,104 @@ class LegalTextViewSet(ModelViewSet):
         return ReadOnlyPolicy(self.model)
 
 
+class PreQuoteViewSet(ModelViewSet):
+    """Ön teklifler yalnız talep ekranından ("Ön teklif hazırla") oluşur."""
+
+    model = PreQuote
+    url_prefix = "leads/prequote"
+    icon = "calculator"
+    menu_label = "Ön teklifler"
+    list_display = ["number", "request", "kind", "status", "sent_at", "valid_until"]
+    list_filter = ["status", "kind", "request__district"]
+    search_fields = ["number", "request__full_name", "request__public_ref"]
+    ordering = ["-created_at"]
+    copy_view_enabled = False
+    inspect_view_enabled = False
+
+    edit_handler = ObjectList(
+        [
+            MultiFieldPanel([PreQuoteActionsPanel()], "Durum ve eylemler"),
+            MultiFieldPanel(
+                [
+                    FieldPanel("kind"),
+                    FieldPanel("summary"),
+                    FieldPanel("valid_until"),
+                    FieldPanel("prices_include_vat"),
+                ],
+                "Teklif",
+            ),
+            MultiFieldPanel(
+                [
+                    FieldRowPanel([FieldPanel("existing_area_m2"), FieldPanel("projected_area_m2")]),
+                    FieldRowPanel([FieldPanel("owner_share_percent"), FieldPanel("owner_area_per_unit_m2")]),
+                    FieldRowPanel(
+                        [
+                            FieldPanel("construction_months"),
+                            FieldPanel("rent_support_monthly"),
+                            FieldPanel("rent_support_months"),
+                        ]
+                    ),
+                ],
+                "Ana şartlar (boş olan müşteriye gösterilmez)",
+            ),
+            InlinePanel("lines", heading="Kalemler", label="Kalem"),
+            MultiFieldPanel([FieldPanel("assumptions"), FieldPanel("internal_note")], "Varsayımlar ve notlar"),
+        ],
+        base_form_class=PreQuoteAdminForm,
+    )
+
+    @property
+    def permission_policy(self):
+        return NoCreatePolicy(self.model)
+
+
+class NoAddDeletePolicy(ModelPermissionPolicy):
+    """39 ilçenin satırı otomatik oluşur; panelden yalnız değer düzenlenir."""
+
+    def user_has_permission(self, user, action):
+        if action in {"add", "delete"}:
+            return False
+        return super().user_has_permission(user, action)
+
+    def user_has_any_permission(self, user, actions):
+        return any(self.user_has_permission(user, a) for a in actions)
+
+
+class DistrictQuoteParameterViewSet(ModelViewSet):
+    model = DistrictQuoteParameter
+    url_prefix = "leads/district-parameters"
+    icon = "site"
+    menu_label = "İlçe parametreleri"
+    list_display = [
+        "district",
+        "owner_share_percent",
+        "area_gain_percent",
+        "construction_cost_per_m2",
+        "market_price_per_m2",
+        "updated_at",
+    ]
+    search_fields = ["district__name"]
+    ordering = ["district__name"]
+    list_per_page = 50
+    copy_view_enabled = False
+    form_fields = [
+        "owner_share_percent",
+        "area_gain_percent",
+        "construction_cost_per_m2",
+        "market_price_per_m2",
+        "note",
+    ]
+
+    @property
+    def permission_policy(self):
+        return NoAddDeletePolicy(self.model)
+
+
 class LeadsGroup(ViewSetGroup):
     menu_label = "Talepler"
     menu_icon = "mail"
     menu_order = 200
-    items = (QuoteRequestViewSet, LegalTextViewSet)
+    items = (QuoteRequestViewSet, PreQuoteViewSet, DistrictQuoteParameterViewSet, LegalTextViewSet)
 
 
 @hooks.register("register_admin_viewset")
@@ -157,4 +285,13 @@ def register_viewset():
 
 @hooks.register("register_admin_urls")
 def register_admin_urls():
-    return [path("leads/attachments/<uuid:pk>/download/", attachment_download, name="leads_attachment_download")]
+    return [
+        path("leads/attachments/<uuid:pk>/download/", attachment_download, name="leads_attachment_download"),
+        path("leads/prequote-actions/new/<uuid:lead_pk>/", admin_views.prequote_create, name="leads_prequote_create"),
+        path("leads/prequote-actions/<uuid:pk>/pdf/", admin_views.prequote_pdf, name="leads_prequote_pdf"),
+        path("leads/prequote-actions/<uuid:pk>/send/", admin_views.prequote_send, name="leads_prequote_send"),
+        path("leads/prequote-actions/<uuid:pk>/revise/", admin_views.prequote_revise, name="leads_prequote_revise"),
+        path(
+            "leads/prequote-actions/<uuid:pk>/withdraw/", admin_views.prequote_withdraw, name="leads_prequote_withdraw"
+        ),
+    ]

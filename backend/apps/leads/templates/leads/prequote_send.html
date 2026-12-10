@@ -1,0 +1,22 @@
+{% extends "wagtailadmin/generic/base.html" %}
+{% load wagtailadmin_tags %}
+{% block main_content %}
+{% if not pq.is_editable %}
+  <p class="help-block help-warning">Bu teklif zaten {{ pq.get_status_display|lower }}. Değişiklik için teklif sayfasından yeni sürüm açın.</p>
+  <p><a class="button button-secondary" href="{{ edit_url }}">Teklife dön</a></p>
+{% else %}
+  <p>Gönderince teklif <strong>kilitlenir</strong>, talebin durumu <strong>Teklif sunuldu</strong> olur ve müşteri aşağıdaki linkten teklifi görüp yanıtlayabilir. Aynı talepte açık eski sürüm varsa geri çekilir.</p>
+  <p class="help">Müşteri linki: <code>{{ pq.customer_url }}</code></p>
+  <p class="help">WhatsApp / telefon seçerseniz linki kendiniz iletin; önce <a href="{{ whatsapp_url }}" target="_blank" rel="noopener">WhatsApp'ta mesajı açın</a>, sonra burada gönderildi olarak işaretleyin.</p>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="help-block help-critical">{{ form.non_field_errors|join:" " }}</div>{% endif %}
+    {% for field in form %}
+      {% formattedfield field %}
+    {% endfor %}
+    <button type="submit" class="button">Gönder / gönderildi olarak işaretle</button>
+    <a class="button button-secondary" href="{% url 'leads_prequote_pdf' pq.pk %}" target="_blank" rel="noopener">PDF önizle</a>
+    <a class="button button-secondary" href="{{ edit_url }}">Vazgeç</a>
+  </form>
+{% endif %}
+{% endblock %}

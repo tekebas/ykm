@@ -16,3 +16,7 @@ class QuoteCreateThrottle(ClientIPThrottle):
 
 class QuoteUploadThrottle(ClientIPThrottle):
     scope = "quote_upload"
+
+
+class PreQuoteThrottle(ClientIPThrottle):
+    scope = "prequote"

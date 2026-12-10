@@ -1,0 +1,45 @@
+{% load wagtailadmin_tags %}
+{% if pq and pq.pk %}
+<p>
+  {% status pq.get_status_display classname="w-status--primary" %}
+  <strong>{{ pq.number }}</strong> ·
+  <a href="{% url 'quoterequest:edit' pq.request_id %}">{{ pq.request.public_ref }} · {{ pq.request.full_name }} · {{ pq.request.district }}</a>
+</p>
+{% if pq.sent_at %}
+<p class="help">Gönderildi: {{ pq.sent_at|date:"d.m.Y H:i" }} ({{ pq.get_sent_via_display }}{% if pq.sent_by %}, {{ pq.sent_by }}{% endif %})
+  {% if pq.first_viewed_at %}· ilk açılış {{ pq.first_viewed_at|date:"d.m.Y H:i" }}, {{ pq.view_count }} kez{% else %}· müşteri henüz açmadı{% endif %}
+  {% if pq.responded_at %}· yanıt {{ pq.responded_at|date:"d.m.Y H:i" }}{% endif %}
+</p>
+{% if pq.response_note %}<blockquote>“{{ pq.response_note }}”</blockquote>{% endif %}
+{% if pq.status == "sent" or pq.status == "viewed" %}
+<p class="help">Müşteri linki: <code>{{ pq.customer_url }}</code> · <a href="{{ whatsapp_url }}" target="_blank" rel="noopener">WhatsApp'ta tekrar paylaş</a></p>
+{% endif %}
+{% endif %}
+<p>
+  <a class="button button-small button-secondary" href="{% url 'leads_prequote_pdf' pq.pk %}" target="_blank" rel="noopener">PDF önizle</a>
+  {% if pq.is_editable %}
+    <a class="button button-small" href="{% url 'leads_prequote_send' pq.pk %}">Müşteriye gönder</a>
+    <span class="help">Önce değişiklikleri kaydedin.</span>
+  {% else %}
+    <button type="submit" class="button button-small" formaction="{% url 'leads_prequote_revise' pq.pk %}" formmethod="post" formnovalidate>Yeni sürüm aç</button>
+  {% endif %}
+  {% if pq.status == "sent" or pq.status == "viewed" or pq.status == "draft" %}
+    <button type="submit" class="button button-small button-secondary no" formaction="{% url 'leads_prequote_withdraw' pq.pk %}" formmethod="post" formnovalidate>Geri çek</button>
+  {% endif %}
+</p>
+{% if snapshot.missing %}
+<div class="help-block help-warning">Otomatik hesapta eksik parametre: {{ snapshot.missing|join:", " }}.
+  <a href="{% url 'wagtailsettings:edit' 'leads' 'prequotesettings' %}">Ön teklif parametreleri</a> ·
+  <a href="{% url 'districtquoteparameter:index' %}">İlçe parametreleri</a></div>
+{% endif %}
+{% if snapshot.params %}
+<details><summary class="help">Otomatik hesap dökümü</summary>
+  <table class="listing"><tbody>
+  {% for k, v in snapshot.params.items %}<tr><td>{{ k }}</td><td>{{ v.value|default:"—" }}</td><td class="help">{{ v.source }}</td></tr>{% endfor %}
+  <tr><td>Mevcut alan</td><td>{{ snapshot.existing_area_m2|default:"—" }} m²</td><td></td></tr>
+  <tr><td>Yeni alan</td><td>{{ snapshot.projected_area_m2|default:"—" }} m²</td><td></td></tr>
+  <tr><td>Yapım maliyeti</td><td>{{ snapshot.build_cost|default:"—" }} TL</td><td></td></tr>
+  </tbody></table>
+</details>
+{% endif %}
+{% endif %}

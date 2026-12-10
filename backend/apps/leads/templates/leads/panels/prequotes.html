@@ -1,0 +1,29 @@
+{% load wagtailadmin_tags %}
+{% if prequotes %}
+<table class="listing">
+  <thead><tr><th>Teklif no</th><th>Tür</th><th>Durum</th><th>Gönderim</th><th>Geçerlilik</th><th></th></tr></thead>
+  <tbody>
+  {% for pq in prequotes %}
+    <tr>
+      <td><a href="{% url 'prequote:edit' pq.pk %}">{{ pq.number }}</a></td>
+      <td>{{ pq.get_kind_display }}</td>
+      <td>{% status pq.get_status_display classname="w-status--primary" %}{% if pq.response_note %}<div class="help">“{{ pq.response_note|truncatechars:120 }}”</div>{% endif %}</td>
+      <td>{% if pq.sent_at %}{{ pq.sent_at|date:"d.m.Y H:i" }} · {{ pq.get_sent_via_display }}{% if pq.view_count %}<div class="help">{{ pq.view_count }} kez açıldı</div>{% endif %}{% else %}—{% endif %}</td>
+      <td>{{ pq.valid_until|date:"d.m.Y" }}</td>
+      <td><a class="button button-small button-secondary" href="{% url 'leads_prequote_pdf' pq.pk %}" target="_blank" rel="noopener">PDF</a></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="help">Bu talep için henüz ön teklif yok.</p>
+{% endif %}
+{% if lead and lead.pk and not lead.anonymized_at %}
+<p>
+  {# Talep formunun içindeyiz: iç içe form yerine formaction ile ayrı POST #}
+  <button type="submit" class="button button-secondary" formaction="{% url 'leads_prequote_create' lead.pk %}" formmethod="post" formnovalidate>
+    Ön teklif hazırla (parametrelerle otomatik taslak)
+  </button>
+</p>
+<p class="help">Taslak; başvurudaki bağımsız bölüm ve daire m² bilgisi ile <em>Ön teklif parametreleri</em> ve <em>İlçe parametreleri</em>nden hesaplanır. Göndermeden önce tüm rakamları kontrol edin.</p>
+{% endif %}

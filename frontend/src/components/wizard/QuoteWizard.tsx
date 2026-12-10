@@ -273,6 +273,10 @@ export function QuoteWizard({ districts, legal: initialLegal }: { districts: Dis
       <div role="status" className="bg-white p-8 md:p-12">
         <h2 className="display text-4xl">Talebiniz alındı</h2>
         <p className="mt-2">Talep numaranız: <strong>{done.public_ref}</strong>. Ekibimiz en kısa sürede sizinle iletişime geçecek.</p>
+        <p className="mt-2 text-[15px] font-light text-stone-600">
+          Bilgilerinizi inceleyip ön teklifinizi hazırlayacağız; hazır olduğunda size kişisel bir bağlantı göndereceğiz.
+          Bağlantıdan teklifi görüntüleyebilir, PDF indirebilir ve yanıtınızı iletebilirsiniz.
+        </p>
         <AttachmentUploader publicRef={done.public_ref} uploadToken={done.upload_token} />
         <button
           type="button"

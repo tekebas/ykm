@@ -18,8 +18,9 @@ S = c.Status
 
 ALLOWED_TRANSITIONS: dict[str, set[str]] = {
     S.NEW: {S.CONTACTED, S.SPAM, S.DUPLICATE},
-    S.CONTACTED: {S.QUALIFIED, S.DISQUALIFIED},
-    S.QUALIFIED: {S.SITE_VISIT, S.DISQUALIFIED},
+    # Ön teklif saha ziyaretinden önce de gönderilebilir (apps.leads.prequote.send)
+    S.CONTACTED: {S.QUALIFIED, S.PROPOSAL, S.DISQUALIFIED},
+    S.QUALIFIED: {S.SITE_VISIT, S.PROPOSAL, S.DISQUALIFIED},
     S.SITE_VISIT: {S.PROPOSAL, S.DISQUALIFIED},
     S.PROPOSAL: {S.WON, S.LOST},
     S.WON: set(),
