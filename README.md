@@ -34,7 +34,8 @@ export DJANGO_DEBUG=1            # DATABASE_URL yoksa SQLite, REDIS_URL yoksa g�
 python manage.py migrate
 python manage.py bootstrap_site --dev   # sayfa ağacı, 39 ilçe, Hakkımızda/İletişim, hukuki metinler
 python manage.py seed_demo_content      # ana sayfa + TEMSİLİ projeler (yalnız demo)
-python manage.py seed_guide_content     # süreç, SSS ve ilçe rehberleri (taslak; yayın için --publish)
+python manage.py seed_guide_content     # süreç, SSS ve 39 ilçe rehberi (taslak; yayın için --publish)
+python manage.py approve_reviewed_content --reviewed-on 2026-12-10  # kontrol edilen metinleri onaylı/yayında yap
 python manage.py createsuperuser
 python manage.py runserver
 
@@ -127,7 +128,7 @@ cd frontend && npm run lint && npm run typecheck && npm run build
 - **CRM:** v1'de yok; talepler Wagtail panelinde. Entegrasyon gerekirse `notify_new_lead` görevinden webhook ile beslenir.
 - **Hukuki metinler:** Kaynak, paneldeki **Hukuki metin** sayfalarıdır (`/kvkk/`, `/ticari-ileti-onayi/`, `/cerez-politikasi/`, `/gizlilik-politikasi/`; başlangıç metni `seed_core_pages`, `apps/pages/content/legal.py`). Aydınlatma veya açık rıza sayfası yayınlanınca metin değiştiyse yeni, değiştirilemez bir sürüm (SHA-256 parmak izli) açılır; **Talepler → Hukuki metin sürümleri** salt okunur arşivdir. Sihirbaz gösterdiği sürümün parmak izini gönderir, onay kaydı bu izi saklar; kullanıcı formdayken metin değişirse sunucu 409 döner ve form güncel sürümü onaylatır. Yayında aydınlatma metni yokken sihirbaz talep kabul etmez (503). **Metinler genel şablondur, hukukçu kontrolü yapılmadı** (panelde "Hukukçu kontrolü bekliyor"). Sihirbaza alan eklenirse `test_notice_mentions_every_field_the_wizard_collects` testi aydınlatma metnini güncellemenizi ister.
 - **Mahalle listesi:** UAVT içe aktarma komutu henüz yok.
-- **Süreç / SSS / ilçe rehberi metinleri:** `seed_guide_content` içeriği `apps/pages/content/guides.py`'dedir ve 6306 sayılı Kanun'un 7471 sayılı Kanunla (RG 9.11.2023) değişmiş hâline göre yazıldı. Hukukçu kontrolü önerilir (firma şimdilik erteledi). Varsayılan çalıştırma yalnız taslak revizyon kaydeder; `--publish` ile yayınlanır ve panelde "Son içerik kontrolü" tarihi girilir. İlçe notları geneldir; yeni ilçe rehberi `apps/pages/content/guides.py`'deki `DISTRICTS` listesine eklenir.
+- **Süreç / SSS / ilçe rehberi metinleri:** `seed_guide_content` içeriği `apps/pages/content/guides.py`'dedir ve 6306 sayılı Kanun'un 7471 sayılı Kanunla (RG 9.11.2023) değişmiş hâline göre yazıldı. Hukukçu kontrolü 2026-12-10'da yapıldı (süreç, SSS, ilk 8 rehber ve hukuki metinler). Varsayılan çalıştırma yalnız taslak revizyon kaydeder; `approve_reviewed_content` yayınlar ve "Son içerik kontrolü" tarihini girer. 39 ilçenin tamamının rehberi vardır (ilk 8: `guides.py`, kalan 31: `districts_wave2.py`); komşu ilçe bağlantıları `NEIGHBOURS`'tan gelir ve API'de `nearby_guides` olarak yalnız yayındaki rehberlere verilir.
 
 ## Sıradaki işler
 

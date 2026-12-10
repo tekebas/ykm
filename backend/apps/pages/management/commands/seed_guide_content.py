@@ -1,11 +1,11 @@
-"""Kentsel Dönüşüm Süreci, SSS ve 8 İstanbul ilçe rehberinin özgün içeriğini Wagtail'e yazar.
+"""Kentsel Dönüşüm Süreci, SSS ve İstanbul'un 39 ilçe rehberinin özgün içeriğini Wagtail'e yazar.
 
 python manage.py seed_guide_content              # içerikleri TASLAK revizyon olarak kaydeder (canlıyı değiştirmez)
-python manage.py seed_guide_content --publish    # hukuk kontrolünden sonra: revizyonları yayınlar
+python manage.py seed_guide_content --publish    # revizyonları yayınlar (hukukçu kontrolü 2026-12-10'da yapıldı)
 python manage.py seed_guide_content --overwrite  # editörün doldurduğu sayfaların üzerine de yazar
 
-- Gerçek, doğrulanabilir genel bilgi içerir (temsili değil); bu yüzden DEBUG şartı yoktur. Ama metinler
-  HUKUKÇU KONTROLÜ BEKLER: varsayılan davranış taslaktır, yayın bilinçli bir `--publish` ister.
+- Gerçek, doğrulanabilir genel bilgi içerir (temsili değil); bu yüzden DEBUG şartı yoktur. Varsayılan
+  davranış taslaktır, yayın bilinçli bir `--publish` ister. Kontrol tarihi: `approve_reviewed_content`.
 - Editörün içerik girdiği sayfalara dokunmaz (`--overwrite` hariç). Boş/TASLAK sayfalar doldurulur.
 - `last_reviewed` boş bırakılır: içerik kontrolünü yapan kişi panelden tarihi girer.
 - İlçelerin `is_served` (hizmet bölgesi) işaretine dokunmaz.
@@ -163,7 +163,8 @@ class Command(BaseCommand):
         index = DistrictIndexPage.objects.child_of(parent).first() or DistrictIndexPage.objects.first()
         if index is None:
             raise CommandError("İlçe rehberleri listesi yok: önce `bootstrap_site` çalıştırın.")
-        if not index.intro or self.overwrite:
+        stale = index.search_description in C.DISTRICT_INDEX_OLD_DESCRIPTIONS  # eski seed metni, editör değiştirmemiş
+        if not index.intro or stale or self.overwrite:
             D = C.DISTRICT_INDEX
             index.intro, index.seo_title, index.search_description = D["intro"], D["seo_title"], D["search_description"]
             self._save(index)
@@ -187,10 +188,7 @@ class Command(BaseCommand):
             return None
         page.answer_summary = spec["summary"]
         page.seo_title = f"{name} Kentsel Dönüşüm Rehberi: Süreç ve Başvuru | YKM"
-        page.search_description = (
-            f"{C.locative(name)} kentsel dönüşüm nasıl işler? Riskli yapı tespiti, malik çoğunluğu, başvuru "
-            f"adresleri ve ilçeye özgü dikkat noktaları."
-        )
+        page.search_description = C.district_search_description(spec)
         page.body = C.district_body(spec)
         page.faq = C.district_faq(spec)
         page.sources = C.district_sources(spec)

@@ -13,6 +13,7 @@ import { articleLd, faqLd, itemListLd, placeLd, serviceLd, webPageLd } from "@/l
 import type {
   AnyPage,
   DistrictGuidePage,
+  DistrictRef,
   DistrictIndexPage,
   FlexPage,
   HomePage,
@@ -100,15 +101,22 @@ export async function CmsPage({ path, page: given }: { path: string; page?: AnyP
     case "DistrictIndexPage": {
       const p = page as DistrictIndexPage;
       const guides = await listPages({ type: "pages.DistrictGuidePage", child_of: String(p.id), fields: "district", order: "title" }, ["type:DistrictGuidePage"]);
+      // API sıralaması Türkçe alfabeye uymaz (Ç, Ş, Ü, İ sona düşer): Türkçe yerel ayarla sırala
+      const items = [...(guides?.items ?? [])]
+        .map((g) => ({ ...g, label: (g.district as DistrictRef)?.name ?? g.title }))
+        .sort((a, b) => a.label.localeCompare(b.label, "tr"));
       return (
         <>
           <Breadcrumbs page={p} path={path} />
           <PageHeader title={p.title} intro={p.intro} />
           <ul className="container-x grid border-t hairline sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-            {(guides?.items ?? []).map((g) => (
+            {items.map((g) => (
               <li key={g.id}>
                 <Link href={toPath(g.meta.html_url) ?? "#"} className="group flex items-baseline justify-between gap-4 border-b hairline py-6 pr-6">
-                  <span className="display text-2xl group-hover:text-brand">{g.title}</span>
+                  <span className="display text-2xl group-hover:text-brand">
+                    {g.label}
+                    {g.label !== g.title ? <span className="sr-only"> kentsel dönüşüm rehberi</span> : null}
+                  </span>
                   <span className="text-brand opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true">→</span>
                 </Link>
               </li>
@@ -119,7 +127,7 @@ export async function CmsPage({ path, page: given }: { path: string; page?: AnyP
             data={[
               itemListLd(
                 p.title,
-                (guides?.items ?? []).map((g) => ({ name: g.title, path: toPath(g.meta.html_url) ?? "" })).filter((g) => g.path),
+                items.map((g) => ({ name: g.title, path: toPath(g.meta.html_url) ?? "" })).filter((g) => g.path),
               ),
               faqLd(p.body),
             ]}
@@ -141,6 +149,27 @@ export async function CmsPage({ path, page: given }: { path: string; page?: AnyP
           </p>
           <StreamField blocks={p.body} hasH1 />
           <StreamField blocks={p.faq} hasH1 />
+          {p.nearby_guides?.length ? (
+            <nav aria-labelledby="komsu-ilceler" className="container-x border-t hairline py-16">
+              <h2 id="komsu-ilceler" className="eyebrow mb-6 text-stone-600">
+                Komşu ilçelerin kentsel dönüşüm rehberleri
+              </h2>
+              <ul className="flex flex-wrap gap-x-8 gap-y-3">
+                {p.nearby_guides.map((g) => (
+                  <li key={g.slug}>
+                    <Link href={g.path} className="display text-2xl hover:text-brand">
+                      {g.name}
+                    </Link>
+                  </li>
+                ))}
+                <li>
+                  <Link href="/kentsel-donusum/istanbul/" className="link-line text-stone-600">
+                    Tüm İstanbul ilçeleri
+                  </Link>
+                </li>
+              </ul>
+            </nav>
+          ) : null}
           {p.district ? (
             <div className="bg-night">
               <div className="container-x flex flex-col justify-between gap-8 py-20 md:flex-row md:items-center">

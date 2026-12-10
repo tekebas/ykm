@@ -2,12 +2,15 @@
 
 İçerik kuralları:
 - Mevzuat bilgileri 6306 sayılı Kanun'un 7471 sayılı Kanunla (RG 9.11.2023) değişmiş hâline göredir.
-  HUKUKÇU KONTROLÜ BEKLİYOR: yayın öncesi bir avukat metni okumalı; sonra `last_reviewed` güncellenir.
+  Hukukçu kontrolü yapıldı (ufuk, 2026-12-10): süreç, SSS ve ilk 8 ilçe rehberi onaylandı, yayında.
+  Metin değişirse yeniden kontrol ettirilip `approve_reviewed_content` ile tarih güncellenmeli.
 - Firma adına uydurma proje, rakam, süre veya referans YOK. Değişken tutarlar (kira yardımı vb.)
   yazılmaz; resmi kaynağa yönlendirilir.
 - İlçe notları yalnız genel ve doğrulanabilir bilgiler içerir; parsel bazında imar/zemin bilgisi her
   zaman belediyeden ve etüt raporlarından teyit edilmelidir.
 """
+
+from .districts_wave2 import DISTRICTS_WAVE2, NEIGHBOURS
 
 # --- Resmi kaynaklar ---------------------------------------------------------------
 SRC_LAW = (
@@ -292,11 +295,16 @@ SSS_PAGE = {
 # --- İlçe rehberleri listesi (/kentsel-donusum/istanbul/) ----------------------------
 DISTRICT_INDEX = {
     "seo_title": "İstanbul İlçe İlçe Kentsel Dönüşüm Rehberi | YKM",
-    "search_description": "Bakırköy, Bahçelievler, Kadıköy, Kartal, Küçükçekmece, Üsküdar, Maltepe ve Avcılar'da "
-    "kentsel dönüşüm: başvuru adresleri, ilçeye özgü dikkat noktaları ve sık sorulan sorular.",
+    "search_description": "İstanbul'un 39 ilçesinde kentsel dönüşüm: her ilçe için zemin, imar ve koruma alanı "
+    "farkları, başvuru adresleri ve sık sorulan sorular.",
     "intro": "İstanbul'da kentsel dönüşümün yasal çerçevesi her ilçede aynıdır; ancak imar planları, zemin "
     "koşulları, koruma alanları ve belediye uygulamaları ilçeden ilçeye farklılık gösterir. Rehberlerimizde "
     "her ilçe için bu farkları ve başvuru adreslerini derledik.",
+}
+# Önceki sürümün açıklaması: seed, editörün değiştirmediği listeyi tanıyıp günceller.
+DISTRICT_INDEX_OLD_DESCRIPTIONS = {
+    "Bakırköy, Bahçelievler, Kadıköy, Kartal, Küçükçekmece, Üsküdar, Maltepe ve Avcılar'da "
+    "kentsel dönüşüm: başvuru adresleri, ilçeye özgü dikkat noktaları ve sık sorulan sorular.",
 }
 
 # --- İlçe rehberleri -----------------------------------------------------------------
@@ -306,6 +314,7 @@ DISTRICTS = [
     {
         "name": "Bakırköy",
         "slug": "bakirkoy",
+        "focus": "sahil şeridi, koruma alanları ve imar durumu",
         "municipality": ("Bakırköy Belediyesi", "https://www.bakirkoy.bel.tr/"),
         "summary": "Bakırköy'de kentsel dönüşüm, İstanbul'un diğer ilçelerinde olduğu gibi 6306 sayılı Kanun'a göre "
         "riskli yapı tespitiyle başlar ve maliklerin hisseleri oranında salt çoğunlukla aldığı kararla ilerler. "
@@ -330,6 +339,7 @@ DISTRICTS = [
     {
         "name": "Bahçelievler",
         "slug": "bahcelievler",
+        "focus": "bitişik nizam, dar parsel ve otopark çözümü",
         "municipality": ("Bahçelievler Belediyesi", "https://www.bahcelievler.bel.tr/"),
         "summary": "Bahçelievler'de kentsel dönüşüm 6306 sayılı Kanun'a göre riskli yapı tespitiyle başlar; malikler "
         "hisseleri oranında salt çoğunlukla karar alır, ardından sözleşme, yıkım, ruhsat ve inşaat gelir. "
@@ -354,6 +364,7 @@ DISTRICTS = [
     {
         "name": "Kadıköy",
         "slug": "kadikoy",
+        "focus": "riskli alanlar, koruma bölgeleri ve arsa değeri",
         "municipality": ("Kadıköy Belediyesi", "https://www.kadikoy.bel.tr/"),
         "summary": "Kadıköy'de kentsel dönüşüm, 6306 sayılı Kanun'a göre bina bazında riskli yapı tespitiyle veya "
         "ilan edilmiş riskli alanlarda alan bazında yürür; her iki durumda da malikler hisseleri oranında salt "
@@ -380,6 +391,7 @@ DISTRICTS = [
     {
         "name": "Kartal",
         "slug": "kartal",
+        "focus": "sahil ile yamaç arasında değişen zemin ve eğim",
         "municipality": ("Kartal Belediyesi", "https://www.kartal.bel.tr/"),
         "summary": "Kartal'da kentsel dönüşüm, 6306 sayılı Kanun'a göre riskli yapı tespitiyle başlar ve maliklerin "
         "hisseleri oranında salt çoğunlukla aldığı kararla ilerler. Sahil ile yamaç bölgeleri arasında zemin ve "
@@ -405,6 +417,7 @@ DISTRICTS = [
     {
         "name": "Küçükçekmece",
         "slug": "kucukcekmece",
+        "focus": "göl ve dere yatağı zeminleri, çok bloklu siteler",
         "municipality": ("Küçükçekmece Belediyesi", "https://www.kucukcekmece.bel.tr/"),
         "summary": "Küçükçekmece'de kentsel dönüşüm 6306 sayılı Kanun'a göre riskli yapı tespitiyle başlar; malikler "
         "hisseleri oranında salt çoğunlukla karar alır ve proje belediyeden ruhsat alınarak uygulanır. Geniş bir "
@@ -430,6 +443,7 @@ DISTRICTS = [
     {
         "name": "Üsküdar",
         "slug": "uskudar",
+        "focus": "Boğaziçi Kanunu ve tarihî alan sınırlamaları",
         "municipality": ("Üsküdar Belediyesi", "https://www.uskudar.bel.tr/"),
         "summary": "Üsküdar'da kentsel dönüşüm, 6306 sayılı Kanun'a göre riskli yapı tespiti ve maliklerin hisseleri "
         "oranında salt çoğunlukla aldığı kararla yürür. Boğaziçi'ne yakın bölgelerde Boğaziçi Kanunu kapsamındaki "
@@ -455,6 +469,7 @@ DISTRICTS = [
     {
         "name": "Maltepe",
         "slug": "maltepe",
+        "focus": "eğimli parseller, sahil bandı ve imar farkları",
         "municipality": ("Maltepe Belediyesi", "https://www.maltepe.bel.tr/"),
         "summary": "Maltepe'de kentsel dönüşüm 6306 sayılı Kanun'a göre riskli yapı tespitiyle başlar ve maliklerin "
         "hisseleri oranında salt çoğunlukla aldığı kararla devam eder. Sahil bandı ile kuzeydeki eğimli bölgeler "
@@ -480,6 +495,7 @@ DISTRICTS = [
     {
         "name": "Avcılar",
         "slug": "avcilar",
+        "focus": "1999 depremi deneyimi ve değişken zemin koşulları",
         "municipality": ("Avcılar Belediyesi", "https://www.avcilar.bel.tr/"),
         "summary": "Avcılar'da kentsel dönüşüm, 6306 sayılı Kanun'a göre riskli yapı tespiti ve maliklerin hisseleri "
         "oranında salt çoğunlukla aldığı kararla ilerler. 1999 Marmara depreminde İstanbul'da hasarın yoğunlaştığı "
@@ -504,10 +520,40 @@ DISTRICTS = [
 ]
 
 
+# İlk dalga (8 ilçe, hukukçu kontrolünden geçti) + ikinci dalga (kalan 31 ilçe): İstanbul'un tamamı
+DISTRICTS = DISTRICTS + DISTRICTS_WAVE2
+
+
+def nearby_slugs(slug):
+    """Komşu/yakın ilçeler (simetrik), alfabetik değil tanım sırasıyla."""
+    out = list(NEIGHBOURS.get(slug, []))
+    out += [s for s, ns in NEIGHBOURS.items() if slug in ns and s not in out]
+    return out
+
+
+# İyelik ekiyle biten bileşik yer adları: "Beyoğlu'nda", "Zeytinburnu'nda"
+_LOCATIVE_EXCEPTIONS = {"Beyoğlu": "Beyoğlu'nda", "Zeytinburnu": "Zeytinburnu'nda"}
+
+
 def locative(name):
-    """Türkçe bulunma eki: son ünlüye göre 'da'/'de' (Kartal'da, Kadıköy'de)."""
+    """Türkçe bulunma eki: ünlü ve ünsüz uyumuna göre (Kartal'da, Kadıköy'de, Fatih'te, Beşiktaş'ta)."""
+    if name in _LOCATIVE_EXCEPTIONS:
+        return _LOCATIVE_EXCEPTIONS[name]
     last = next((c for c in reversed(name.lower()) if c in "aeıioöuü"), "e")
-    return f"{name}'{'da' if last in 'aıou' else 'de'}"
+    vowel = "a" if last in "aıou" else "e"
+    cons = "t" if name[-1].lower() in "fstkçşhp" else "d"
+    return f"{name}'{cons}{vowel}"
+
+
+def district_search_description(d):
+    """Sayfaya özgü meta açıklama (aynı şablon cümle 39 sayfada tekrar etmesin)."""
+    loc = locative(d["name"])
+    if d.get("focus"):
+        return f"{loc} kentsel dönüşüm: {d['focus']}. Riskli yapı tespiti, malik çoğunluğu ve başvuru adresleri."
+    return (
+        f"{loc} kentsel dönüşüm nasıl işler? Riskli yapı tespiti, malik çoğunluğu, başvuru "
+        "adresleri ve ilçeye özgü dikkat noktaları."
+    )
 
 
 def district_body(d):

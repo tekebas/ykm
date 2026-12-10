@@ -2,9 +2,10 @@
 
 DİKKAT: Bu metinler sitenin GERÇEKTE topladığı verilere göre yazıldı (apps.leads.models.QuoteRequest,
 Attachment, ConsentRecord; Turnstile; sessionStorage taslağı). Sihirbaza alan eklenir/çıkarılırsa bu
-metin de güncellenmeli; yayınlandığında yeni sürüm otomatik açılır. Hukukçu kontrolü henüz yapılmadı
-(ufuk, 2026-12-09: "avukata gerek yok, sonra bakarız"): sayfalar panelde "Hukukçu kontrolü bekliyor"
-işaretiyle açılır.
+metin de güncellenmeli; yayınlandığında yeni sürüm otomatik açılır. Hukukçu kontrolü yapıldı
+(ufuk, 2026-12-10). Seed, sayfaları yine "Hukukçu kontrolü bekliyor" işaretiyle açar; kontrol edilen
+metin `approve_reviewed_content` ile "Hukukçu kontrol etti" durumuna alınır. Metin değişirse yeniden
+kontrol ettirilmelidir.
 
 Biçim: `{org_name}`, `{org_address}`, `{org_phone}` seed sırasında Kurum bilgilerinden doldurulur.
 """

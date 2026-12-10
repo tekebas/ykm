@@ -8,7 +8,9 @@ export { displayPhone } from "@/lib/site";
 
 export function SiteFooter({ site }: { site: SiteInfo }) {
   const o = site.organization;
-  const districts = site.served_districts.filter((d) => !site.serves_all_istanbul || d.guide_path);
+  const districts = site.served_districts
+    .filter((d) => !site.serves_all_istanbul || d.guide_path)
+    .sort((a, b) => a.name.localeCompare(b.name, "tr"));
   return (
     <footer className="bg-night text-[#bdb3a2]">
       {/* Kapanış çağrısı: her sayfanın sonunda aynı tek eylem */}

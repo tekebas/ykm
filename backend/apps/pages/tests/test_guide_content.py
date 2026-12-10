@@ -24,7 +24,7 @@ class GuideContentDraftTests(TestCase):
         self.assertEqual(len(sss.get_latest_revision_as_object().body), 6)
         self.assertFalse(DistrictGuidePage.objects.live().exists())
 
-    def test_all_eight_guides_drafted(self):
+    def test_all_guides_drafted(self):
         guides = DistrictGuidePage.objects.all()
         self.assertEqual(guides.count(), len(C.DISTRICTS))
         for g in guides:
@@ -54,6 +54,12 @@ class GuideContentPublishTests(TestCase):
         self.assertEqual(C.locative("Kadıköy"), "Kadıköy'de")
         self.assertEqual(C.locative("Bahçelievler"), "Bahçelievler'de")
         self.assertEqual(C.locative("Üsküdar"), "Üsküdar'da")
+        self.assertEqual(C.locative("Fatih"), "Fatih'te")
+        self.assertEqual(C.locative("Beşiktaş"), "Beşiktaş'ta")
+        self.assertEqual(C.locative("Pendik"), "Pendik'te")
+        self.assertEqual(C.locative("Esenyurt"), "Esenyurt'ta")
+        self.assertEqual(C.locative("Beyoğlu"), "Beyoğlu'nda")
+        self.assertEqual(C.locative("Şile"), "Şile'de")
 
     def test_process_page_steps_and_faq(self):
         data = find(self.client, "/kentsel-donusum/").json()
@@ -96,3 +102,93 @@ class GuideContentPublishTests(TestCase):
         call_command("seed_guide_content", "--publish", verbosity=0)
         g.refresh_from_db()
         self.assertEqual(g.answer_summary, "Editör metni")
+
+
+class AllIstanbulCoverageTests(TestCase):
+    """Firma İstanbul'un tamamında çalışıyor: 39 ilçenin her biri için özgün rehber."""
+
+    def test_every_istanbul_district_has_a_unique_guide(self):
+        from apps.locations.management.commands.seed_districts import ISTANBUL_DISTRICTS, tr_slug
+
+        slugs = [d["slug"] for d in C.DISTRICTS]
+        self.assertEqual(len(slugs), len(set(slugs)))
+        self.assertEqual(sorted(slugs), sorted(tr_slug(n) for n in ISTANBUL_DISTRICTS))
+        for field in ("summary", "focus"):
+            values = [d[field] for d in C.DISTRICTS]
+            self.assertEqual(len(values), len(set(values)), field)
+        notes = [n for d in C.DISTRICTS for n in d["notes"]]
+        self.assertEqual(len(notes), len(set(notes)))
+        for d in C.DISTRICTS:
+            self.assertIn(d["name"], d["summary"])
+            self.assertIn("salt çoğunluk", d["summary"])
+            self.assertGreaterEqual(len(d["notes"]), 3)
+            self.assertGreaterEqual(len(d["extra_faq"]), 1)
+            self.assertTrue(d["municipality"][1].startswith("https://"))
+            self.assertLessEqual(len(C.district_search_description(d)), 160, d["slug"])
+
+    def test_neighbours_are_valid_and_every_district_has_some(self):
+        slugs = {d["slug"] for d in C.DISTRICTS}
+        for slug, ns in C.NEIGHBOURS.items():
+            self.assertIn(slug, slugs)
+            self.assertTrue(set(ns) <= slugs, slug)
+            self.assertNotIn(slug, ns)
+        for slug in slugs:
+            self.assertTrue(C.nearby_slugs(slug), slug)
+        self.assertIn("kadikoy", C.nearby_slugs("atasehir"))
+        self.assertIn("atasehir", C.nearby_slugs("kadikoy"))  # simetrik
+
+    def test_no_invented_figures_in_wave2(self):
+        for d in C.DISTRICTS:
+            text = d["summary"] + "".join(d["notes"]) + "".join(a for _, a in d["extra_faq"])
+            self.assertNotRegex(text, r"\d+\s*(TL|lira|%|yüzde)", d["slug"])
+            self.assertNotIn("üçte iki", text)
+
+
+class NearbyGuidesApiTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        call_command("bootstrap_site", "--dev", verbosity=0)
+        call_command("seed_guide_content", "--publish", verbosity=0)
+
+    def test_nearby_guides_link_only_live_guides(self):
+        data = find(self.client, "/kentsel-donusum/istanbul/kadikoy/").json()
+        nearby = {g["slug"]: g for g in data["nearby_guides"]}
+        self.assertIn("atasehir", nearby)
+        self.assertEqual(nearby["atasehir"]["path"], "/kentsel-donusum/istanbul/atasehir/")
+        DistrictGuidePage.objects.get(slug="atasehir").unpublish()
+        data = find(self.client, "/kentsel-donusum/istanbul/kadikoy/").json()
+        self.assertNotIn("atasehir", {g["slug"] for g in data["nearby_guides"]})
+
+
+class ApproveReviewedContentTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        call_command("bootstrap_site", "--dev", verbosity=0)
+        call_command("seed_guide_content", verbosity=0)  # taslak
+
+    def test_publishes_guides_and_marks_legal_reviewed_without_new_text_version(self):
+        from apps.leads.models import LegalTextVersion
+        from apps.pages.models import LegalPage
+
+        versions = list(LegalTextVersion.objects.values_list("kind", "version"))
+        call_command("approve_reviewed_content", "--reviewed-on", "2026-12-10", verbosity=0)
+        self.assertEqual(DistrictGuidePage.objects.live().count(), len(C.DISTRICTS))
+        for g in DistrictGuidePage.objects.all():
+            self.assertEqual(str(g.last_reviewed), "2026-12-10")
+            self.assertFalse(g.has_unpublished_changes)
+        sss = FlexPage.objects.get(slug="sss")
+        self.assertEqual(len(sss.body), 6)
+        for p in LegalPage.objects.all():
+            self.assertEqual(p.review_status, "reviewed")
+            self.assertEqual(str(p.last_reviewed), "2026-12-10")
+        self.assertEqual(list(LegalTextVersion.objects.values_list("kind", "version")), versions)
+
+    def test_legal_page_with_pending_draft_is_skipped(self):
+        from apps.pages.models import LegalPage
+
+        page = LegalPage.objects.get(legal_kind="cerez")
+        page.body = page.body + "<p>Editör taslağı</p>"
+        page.save_revision()
+        call_command("approve_reviewed_content", verbosity=0, stderr=__import__("io").StringIO())
+        page.refresh_from_db()
+        self.assertEqual(page.review_status, "pending")
