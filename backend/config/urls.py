@@ -19,10 +19,14 @@ urlpatterns = [
     path("api/v1/", include("apps.leads.urls")),
 ]
 
-if settings.DEBUG:
-    from django.conf.urls.static import static
+if settings.SERVE_MEDIA:
+    # Dosya sistemi deposunda CMS görselleri (yerel/docker/tek sunucu). Rendition adları içerik
+    # değişince değiştiği için uzun önbellek güvenli. S3/CDN kullanılıyorsa SERVE_MEDIA kapalı kalır.
+    # Yalnız rendition'lar (images/): orijinaller (EXIF taşıyabilir) ve belgeler (yetki kontrolü
+    # /documents/ görünümünde) doğrudan dosya yolundan sunulmaz.
+    from django.urls import re_path
 
-    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+    urlpatterns += [re_path(r"^media/(?P<path>images/.+)$", core_views.media)]
 
 # Headless: Wagtail sayfa URL'leri yalnız önizleme/yönlendirme için; site Next.js'te.
 urlpatterns += [path("", include(wagtail_urls))]

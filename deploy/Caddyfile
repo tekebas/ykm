@@ -1,0 +1,50 @@
+# Caddy: Let's Encrypt sertifikasını kendisi alır/yeniler. DNS A/AAAA kayıtları sunucuyu göstermeli.
+# İstemci IP'si: Caddy gelen X-Forwarded-For'u (trusted_proxies tanımlı değilse) yok sayar ve gerçek
+# IP'yi yazar → frontend TRUSTED_PROXY_COUNT=1. Önüne Cloudflare proxy konursa trusted_proxies + 2.
+{
+	email {$ACME_EMAIL}
+	servers {
+		timeouts {
+			read_body 30s
+		}
+	}
+}
+
+(common) {
+	encode zstd gzip
+	header -Server
+	log {
+		output stdout
+		format console
+	}
+}
+
+# Site: tamamen Next.js (CMS görselleri /media/images/* Next.js üzerinden CMS'e proxy'lenir)
+{$SITE_DOMAIN} {
+	import common
+	request_body {
+		max_size 2MB
+	}
+	reverse_proxy frontend:3000
+}
+
+# www → çıplak alan adı (tek canonical)
+www.{$SITE_DOMAIN} {
+	redir https://{$SITE_DOMAIN}{uri} permanent
+}
+
+# Yönetim paneli: yalnız panelin ihtiyaç duyduğu yollar dışarı açılır. Site API'yi iç ağdan
+# (http://backend:8000) kullanır; teklif API'si internete hiç açılmaz.
+{$CMS_DOMAIN} {
+	import common
+	request_body {
+		max_size 25MB
+	}
+	@panel path /cms /cms/* /static/* /media/images/* /documents/* /healthz /robots.txt
+	handle @panel {
+		reverse_proxy backend:8000
+	}
+	handle {
+		respond "Not found" 404
+	}
+}

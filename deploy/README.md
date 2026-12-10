@@ -1,0 +1,94 @@
+# Yayına alma (deploy)
+
+Kod sağlayıcıdan bağımsızdır: Docker çalışan tek bir Linux sunucu yeter. Tüm farklar `.env.prod`'dan gelir.
+
+```
+İnternet ──443──► Caddy (otomatik HTTPS)
+                   ├─ ALANADI            → frontend:3000  (Next.js; /media/images/* → backend)
+                   └─ panel.ALANADI      → backend:8000   (yalnız /cms, /static, /media/images, /documents)
+frontend ──iç ağ──► backend:8000 (içerik + teklif API'si; teklif API'si internete açık değil)
+backend/worker ──► PostgreSQL, Redis (Huey), [ClamAV], [özel S3 bucket]
+```
+
+## 1. Kurulum
+
+Sunucu önerisi: 2 vCPU / 4 GB RAM / 40 GB SSD (belge yükleme + ClamAV açılacaksa 8 GB RAM).
+
+```bash
+# Sunucuda (Docker + compose eklentisi kurulu)
+git clone git@github.com:tekebas/ykm.git /opt/ykm && cd /opt/ykm/deploy
+cp .env.prod.example .env.prod && chmod 600 .env.prod
+# .env.prod: alan adları, gizli değerler (openssl rand -base64 48), e-posta, Turnstile
+docker compose -f docker-compose.prod.yml --env-file .env.prod up -d --build
+docker compose -f docker-compose.prod.yml --env-file .env.prod exec backend python manage.py createsuperuser
+```
+
+* İlk açılışta `migrate` servisi veritabanını kurar ve `bootstrap_site` sayfa ağacını, ilçeleri, hukuki metinleri oluşturur (her deploy'da güvenle tekrar çalışır, editörün içeriğine dokunmaz).
+* Rehber/süreç/SSS içerikleri: `exec backend python manage.py seed_guide_content` (taslak) → panelden kontrol edip yayınlayın.
+* **`seed_demo_content` canlıda çalıştırmayın** (temsili projeler). Çalıştırıldıysa temsili projeler zaten noindex'tir; panelden silin.
+* Güncelleme: `git pull && docker compose ... up -d --build`. Migration'lar otomatik uygulanır.
+* Belge yükleme açılacaksa: `.env.prod`'da S3 değerleri + `CLAMAV_HOST=clamav`, `--profile files` ile başlatın. Bucket CORS'u: ana README "Dosya yükleme" bölümü.
+
+## 2. Yayın öncesi kontrol listesi
+
+| # | Kontrol | Nasıl |
+|---|---|---|
+| 1 | DNS: `ALANADI`, `www.ALANADI`, `panel.ALANADI` sunucuyu gösteriyor | Caddy sertifikayı ilk istekte alır |
+| 2 | İlk deneme `SITE_ENV=staging` ile (robots her şeyi kapatır), sonra `production` + yeniden build | `curl https://ALANADI/robots.txt` |
+| 3 | Panelde **Kurum bilgileri**: ticari unvan, telefon, adres, e-posta, logo, paylaşım görseli | JSON-LD ve footer buradan beslenir |
+| 4 | Hukuki metinler yayında; KVKK m.10 aydınlatma metni hukukçu kontrolü | Yayında aydınlatma metni yoksa form talep almaz (503) |
+| 5 | Turnstile anahtarları, alan adı Cloudflare panelinde tanımlı | Formu gerçek tarayıcıdan gönderin |
+| 6 | `LEADS_NOTIFY_EMAILS` + SMTP çalışıyor | Test talebi → e-posta gelmeli |
+| 7 | Yedek: `backup.sh` cron'da, en az bir kez **geri yükleme** denendi | Aşağıda |
+| 8 | Google Search Console + Bing Webmaster: alan adı doğrulandı, `sitemap.xml` gönderildi | |
+| 9 | HTTPS birkaç hafta sorunsuz → `HSTS_MAX_AGE` ve `SECURE_HSTS_SECONDS` = 31536000 | Frontend yeniden build |
+| 10 | VERBİS kayıt yükümlülüğü ve İYS (ticari ileti onayı alınıyorsa) | Hukuki |
+
+## 3. Güvenlik ve önbellek (kodda hazır)
+
+* **Frontend:** CSP (üçüncü taraf yalnız Turnstile ve yükleme bucket'ı), HSTS, `X-Frame-Options`, `Permissions-Policy`, COOP. `SITE_ENV≠production` iken CSP yalnız raporlar. Değerler derleme anında gömülür: `.env.prod` değişince `--build` gerekir.
+* **Backend:** `DEBUG=0` iken HTTPS yönlendirme, güvenli çerezler, HSTS; PostgreSQL, Redis ve tüm sırlar zorunlu (eksikse açılmaz). Hız sınırı sayaçları Redis'te (tüm işçiler ortak).
+* **İstemci IP'si:** `X-Forwarded-For`'un sağdan `TRUSTED_PROXY_COUNT`'uncu değeri (ilk değer sahte olabilir). Önüne Cloudflare proxy konursa 2 yapın ve Caddyfile'a `trusted_proxies` ekleyin.
+* **Önbellek:** Sayfalar ISR (Wagtail yayınlayınca hedefli yenileme), görseller `immutable` + Next görsel önbelleği (30 gün, kalıcı volume), `/brand/*` 7 gün.
+* **Medya:** S3 yoksa CMS görselleri `media` volume'unda; Django yalnız rendition'ları (`/media/images/`) sunar, orijinaller (EXIF) sunulmaz.
+
+## 4. KVKK saklama ve imha
+
+Worker her gece 03:20'de `purge_expired_leads` görevini çalıştırır:
+
+| Kayıt | Süre (son işlemden) | Ayar |
+|---|---|---|
+| Sözleşmeye dönüşmeyen talep (açık kalmış olanlar dahil) | 730 gün | `LEADS_RETENTION_DAYS` |
+| Spam / mükerrer | 30 gün | `LEADS_SPAM_RETENTION_DAYS` |
+| Kazanılan (`won`) | otomatik silinmez | sözleşme süresi bitince `anonymize_lead` |
+
+Anonimleştirme: ad/telefon/e-posta/adres/ada-parsel/mesaj/IP özeti/tarayıcı/notlar silinir, ekler bucket'tan silinir; ilçe, talep türü, yapı bilgisi ve kampanya kaynağı istatistik için kalır. Geri alınamaz.
+
+```bash
+docker compose ... exec backend python manage.py purge_expired_leads --dry-run   # neler gidecek
+docker compose ... exec -it backend python manage.py anonymize_lead YKM-2026-00012  # KVKK m.11 silme talebi
+```
+
+Süreler değişirse aydınlatma metninin 7. bölümü de güncellenmelidir. **VARSAYIM:** 2 yıl / 30 gün hukukçu teyidi bekliyor.
+
+## 5. Yedekleme ve geri yükleme
+
+`backup.sh` günlük PostgreSQL dökümü + medya arşivi alır, `BACKUP_KEEP_DAYS` (14) gün tutar. Yedekler kişisel veri içerir; sunucu dışına **şifreli** kopyalayın (restic/rclone). Teklif ekleri S3'te ise bucket'ta sürümleme/yaşam döngüsü kuralını ayrıca açın (silinen sürümler 30 gün içinde temizlensin, yoksa imha yedekte yaşar).
+
+```bash
+# Geri yükleme
+docker compose ... exec -T db sh -c 'pg_restore -U "$POSTGRES_USER" -d "$POSTGRES_DB" --clean --if-exists' < db-YYYYMMDD-HHMMSS.dump
+docker compose ... exec -T backend tar -C /app/media -xzf - < media-YYYYMMDD-HHMMSS.tar.gz
+```
+
+## 6. Barındırma seçenekleri (karar bekliyor)
+
+KVKK m.9 (7499 sayılı Kanunla 1.6.2024'ten beri): yurt dışına aktarım yeterlilik kararı yoksa **standart sözleşme** ile yapılabilir; sözleşme imzadan sonra 5 iş günü içinde Kurul'a bildirilir. Yani yurt dışı yasak değil, ama sözleşme + bildirim + aydınlatma metninde açıklama gerekir.
+
+| Seçenek | Artı | Eksi |
+|---|---|---|
+| **A. Türkiye'de VPS + yurt içi S3 uyumlu depo** (yerli bulut/VPS sağlayıcıları) | Yurt dışı aktarım yok (Turnstile hariç); en basit KVKK anlatımı | Sağlayıcı kalitesi ve S3 API uyumu tek tek doğrulanmalı; yedek de yurt içinde tutulmalı |
+| **B. AB'de VPS + AB'de S3** (ör. Frankfurt) | Olgun altyapı, düşük maliyet, iyi S3 | Standart sözleşme + 5 iş günü bildirim; aydınlatma metni güncellenmeli |
+| **C. Karma:** site ve CMS AB'de, teklif verisi + ekler Türkiye'de | Kişisel veri yurt içinde | İki ortam, daha fazla bakım; v1 için gereksiz karmaşık |
+
+**Öneri:** v1 için **A** (her şey tek sunucuda, yurt içinde). Kodda değişiklik gerektirmez; ileride B'ye geçiş yalnız `.env.prod` ve DNS işi. Turnstile (Cloudflare) her durumda yurt dışı aktarımdır; aydınlatma metninde zaten yazıyor.

@@ -1,4 +1,4 @@
-# Yerel geliştirme ortamı. Üretim için ayrı manifest/IaC hazırlanacak.
+# Yerel geliştirme ortamı. Üretim: deploy/docker-compose.prod.yml (bkz. deploy/README.md).
 services:
   db:
     image: postgres:17-alpine
@@ -24,7 +24,8 @@ services:
     environment:
       DATABASE_URL: postgres://ykm:ykm@db:5432/ykm
       REDIS_URL: redis://redis:6379/0
-      FRONTEND_URL: http://frontend:3000
+      FRONTEND_URL: http://localhost:3000
+      FRONTEND_INTERNAL_URL: http://frontend:3000
       WAGTAILADMIN_BASE_URL: http://localhost:8000
       FRONTEND_REVALIDATE_SECRET: dev-revalidate
       LEADS_SERVICE_TOKEN: dev-service-token
@@ -44,7 +45,8 @@ services:
       CLAMAV_HOST: clamav
       DATABASE_URL: postgres://ykm:ykm@db:5432/ykm
       REDIS_URL: redis://redis:6379/0
-      FRONTEND_URL: http://frontend:3000
+      FRONTEND_URL: http://localhost:3000
+      FRONTEND_INTERNAL_URL: http://frontend:3000
       FRONTEND_REVALIDATE_SECRET: dev-revalidate
     volumes: ["./backend:/app"]
     depends_on: [backend]
@@ -56,8 +58,8 @@ services:
         CMS_API_URL: http://backend:8000
         NEXT_PUBLIC_SITE_URL: http://localhost:3000
     environment:
+      # CMS görselleri göreli /media/images/... gelir; Next.js bunları backend:8000'e proxy'ler
       CMS_API_URL: http://backend:8000
-      CMS_MEDIA_HOST: http://localhost:8000
       LEADS_SERVICE_TOKEN: dev-service-token
       FRONTEND_REVALIDATE_SECRET: dev-revalidate
       NEXT_PUBLIC_SITE_URL: http://localhost:3000

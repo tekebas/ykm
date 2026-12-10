@@ -12,6 +12,9 @@ export const absoluteUrl = (path: string) => {
   return `${SITE_URL}${encoded}`;
 };
 
+/** CMS görsel URL'si mutlak değilse (dosya sistemi deposu: `/media/...`) site adresine bağlanır. JSON-LD için. */
+export const absoluteMediaUrl = (url: string) => (/^https?:\/\//.test(url) ? url : absoluteUrl(url));
+
 /** Sitenin kendi ürettiği varsayılan paylaşım görseli (Kurum bilgilerinde görsel yoksa). */
 export const DEFAULT_OG_IMAGE = { url: "/og-default.png", width: 1200, height: 630, alt: "" };
 

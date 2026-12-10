@@ -45,7 +45,7 @@ class QuoteRequestViewSet(ModelViewSet):
     icon = "mail"
     menu_label = "Teklif talepleri"
     list_display = ["public_ref", "full_name", "district", "primary_type", "status", "lead_score", "created_at"]
-    list_filter = ["status", "primary_type", "district", "building_type", "assigned_to"]
+    list_filter = ["status", "primary_type", "district", "building_type", "assigned_to", "anonymized_at"]
     search_fields = ["public_ref", "full_name", "phone", "email"]
     ordering = ["-created_at"]
     inspect_view_enabled = True
@@ -57,6 +57,7 @@ class QuoteRequestViewSet(ModelViewSet):
             MultiFieldPanel(
                 [
                     FieldRowPanel([ro("public_ref"), ro("status"), ro("lead_score")]),
+                    ro("anonymized_at"),
                     FieldPanel("new_status"),
                     FieldPanel("transition_note"),
                     FieldPanel("assigned_to"),

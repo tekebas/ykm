@@ -1,0 +1,134 @@
+# Tek sunucu (VPS) üretim kurulumu. Sağlayıcıdan bağımsız: Docker çalışan herhangi bir Linux sunucu.
+# Kullanım ve kontrol listesi: deploy/README.md
+#   cp .env.prod.example .env.prod   # değerleri doldurun
+#   docker compose -f docker-compose.prod.yml --env-file .env.prod up -d --build
+name: ykm
+
+x-backend-env: &backend-env
+  env_file: .env.prod
+  environment:
+    DJANGO_DEBUG: "0"
+    DATABASE_URL: postgres://${POSTGRES_USER:-ykm}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD gerekli}@db:5432/${POSTGRES_DB:-ykm}
+    REDIS_URL: redis://redis:6379/0
+    FRONTEND_URL: https://${SITE_DOMAIN:?SITE_DOMAIN gerekli}
+    FRONTEND_INTERNAL_URL: http://frontend:3000
+    WAGTAILADMIN_BASE_URL: https://${CMS_DOMAIN:?CMS_DOMAIN gerekli}
+    DJANGO_ALLOWED_HOSTS: ${CMS_DOMAIN},backend
+    DJANGO_CSRF_TRUSTED_ORIGINS: https://${CMS_DOMAIN}
+    MEDIA_ROOT: /app/media
+
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports: ["80:80", "443:443", "443:443/udp"]
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN}
+      CMS_DOMAIN: ${CMS_DOMAIN}
+      ACME_EMAIL: ${ACME_EMAIL:?ACME_EMAIL gerekli (sertifika bildirimleri)}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on: [frontend, backend]
+
+  frontend:
+    build:
+      context: ../frontend
+      # next.config.ts başlıkları (CSP/HSTS) ve NEXT_PUBLIC_* değerleri derleme anında gömülür
+      args:
+        CMS_API_URL: http://backend:8000
+        NEXT_PUBLIC_SITE_URL: https://${SITE_DOMAIN}
+        NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${NEXT_PUBLIC_TURNSTILE_SITE_KEY:-}
+        SITE_ENV: ${SITE_ENV:-production}
+        CMS_MEDIA_HOST: ${CMS_MEDIA_HOST:-}
+        UPLOAD_ORIGIN: ${UPLOAD_ORIGIN:-}
+        HSTS_MAX_AGE: ${HSTS_MAX_AGE:-2592000}
+    restart: unless-stopped
+    # Yalnız gereken değerler (Django/DB sırları frontend'e verilmez)
+    environment:
+      LEADS_SERVICE_TOKEN: ${LEADS_SERVICE_TOKEN:?LEADS_SERVICE_TOKEN gerekli}
+      FRONTEND_REVALIDATE_SECRET: ${FRONTEND_REVALIDATE_SECRET:?FRONTEND_REVALIDATE_SECRET gerekli}
+      TURNSTILE_SECRET_KEY: ${TURNSTILE_SECRET_KEY:-}
+      CMS_API_URL: http://backend:8000
+      NEXT_PUBLIC_SITE_URL: https://${SITE_DOMAIN}
+      SITE_ENV: ${SITE_ENV:-production}
+      TRUSTED_PROXY_COUNT: ${TRUSTED_PROXY_COUNT:-1}
+    volumes: ["next_cache:/app/.next/cache"]
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/api/health/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    depends_on:
+      backend: { condition: service_healthy }
+
+  migrate:
+    build: ../backend
+    <<: *backend-env
+    command: sh -c "python manage.py migrate --noinput && python manage.py bootstrap_site"
+    restart: "no"
+    depends_on:
+      db: { condition: service_healthy }
+
+  backend:
+    build: ../backend
+    <<: *backend-env
+    restart: unless-stopped
+    command: >-
+      gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers ${GUNICORN_WORKERS:-3}
+      --timeout 30 --max-requests 1000 --max-requests-jitter 100 --access-logfile -
+    volumes: ["media:/app/media"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      redis: { condition: service_started }
+
+  worker:
+    build: ../backend
+    <<: *backend-env
+    restart: unless-stopped
+    command: python manage.py run_huey
+    volumes: ["media:/app/media"]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      redis: { condition: service_started }
+
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-ykm}
+      POSTGRES_USER: ${POSTGRES_USER:-ykm}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-ykm}"]
+      interval: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    # Huey kuyruğu kalıcı olsun (yeniden başlatmada bekleyen görev kaybolmasın)
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes: ["redis:/data"]
+
+  # Belge yükleme açıksa zorunlu: ~2 GB RAM. `--profile files` ile kalkar; .env.prod'da CLAMAV_HOST=clamav
+  clamav:
+    image: clamav/clamav:stable
+    restart: unless-stopped
+    profiles: ["files"]
+
+volumes:
+  caddy_data:
+  caddy_config:
+  next_cache:
+  media:
+  pgdata:
+  redis:

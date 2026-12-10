@@ -119,7 +119,7 @@ USE_TZ = True
 STATIC_URL = "/static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 MEDIA_URL = "/media/"
-MEDIA_ROOT = BASE_DIR / "media"
+MEDIA_ROOT = Path(env("MEDIA_ROOT", str(BASE_DIR / "media")))
 
 # --- Depolama ---------------------------------------------------------------
 # CMS görselleri: herkese açık depo (yerelde dosya sistemi).
@@ -153,9 +153,15 @@ if S3_BUCKET:
         },
     }
 
+# CMS görselleri dosya sistemindeyse Django `/media/images/...` sunar (Next.js bu yolu proxy'ler).
+# S3/CDN kullanılıyorsa kapalı: görseller doğrudan bucket/CDN adresinden gelir.
+SERVE_MEDIA = env_bool("SERVE_MEDIA", not S3_BUCKET)
+
 # --- Wagtail ----------------------------------------------------------------
 WAGTAIL_SITE_NAME = "YKM"
 FRONTEND_URL = env("FRONTEND_URL", "http://localhost:3000").rstrip("/")
+# ISR yenileme çağrısı için iç ağ adresi (docker: http://frontend:3000); boşsa genel adres kullanılır
+FRONTEND_INTERNAL_URL = env("FRONTEND_INTERNAL_URL", FRONTEND_URL).rstrip("/")
 WAGTAILADMIN_BASE_URL = env("WAGTAILADMIN_BASE_URL", "http://localhost:8000")
 WAGTAIL_I18N_ENABLED = False  # VARSAYIM: v1 yalnız Türkçe
 WAGTAILSEARCH_BACKENDS = {"default": {"BACKEND": "wagtail.search.backends.database"}}
@@ -191,6 +197,11 @@ CLAMAV_HOST = env("CLAMAV_HOST")
 CLAMAV_PORT = int(env("CLAMAV_PORT", "3310"))
 CLAMAV_TIMEOUT = int(env("CLAMAV_TIMEOUT", "60"))
 
+# KVKK saklama/imha (apps.leads.retention). Süreler aydınlatma metninin 7. bölümüyle aynı olmalı.
+# VARSAYIM: hukukçu kontrolü yapılana kadar muhafazakâr varsayılanlar.
+LEADS_RETENTION_DAYS = int(env("LEADS_RETENTION_DAYS", "730"))  # sonuçlanmayan talep: son işlemden itibaren
+LEADS_SPAM_RETENTION_DAYS = int(env("LEADS_SPAM_RETENTION_DAYS", "30"))  # spam / mükerrer
+
 # --- Huey (arka plan görevleri) -----------------------------------------------
 REDIS_URL = env("REDIS_URL")
 HUEY = {
@@ -201,9 +212,25 @@ HUEY = {
     "consumer": {"workers": 2, "worker_type": "thread"},
 }
 
+# Önbellek: DRF hız sınırı sayaçları tüm gunicorn işçileri arasında ortak olmalı (locmem işçi başınadır).
+CACHES = {
+    "default": (
+        {"BACKEND": "django.core.cache.backends.redis.RedisCache", "LOCATION": REDIS_URL, "KEY_PREFIX": "ykm"}
+        if REDIS_URL
+        else {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"}
+    )
+}
+
 # --- E-posta ------------------------------------------------------------------
 EMAIL_BACKEND = env("EMAIL_BACKEND", "django.core.mail.backends.console.EmailBackend")
 DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", "noreply@example.com")
+SERVER_EMAIL = env("SERVER_EMAIL", DEFAULT_FROM_EMAIL)
+EMAIL_HOST = env("EMAIL_HOST", "localhost")
+EMAIL_PORT = int(env("EMAIL_PORT", "587"))
+EMAIL_HOST_USER = env("EMAIL_HOST_USER")
+EMAIL_HOST_PASSWORD = env("EMAIL_HOST_PASSWORD")
+EMAIL_USE_TLS = env_bool("EMAIL_USE_TLS", True)
+EMAIL_TIMEOUT = 15
 
 # --- Güvenlik (üretim) --------------------------------------------------------
 if not DEBUG:
@@ -211,16 +238,30 @@ if not DEBUG:
     SECURE_SSL_REDIRECT = env_bool("SECURE_SSL_REDIRECT", True)
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
-    SECURE_HSTS_SECONDS = 60 * 60 * 24 * 30
+    # İlk yayında 30 gün; alan adı ve alt alan adları HTTPS'te oturunca 1 yıla (31536000) çıkarın.
+    SECURE_HSTS_SECONDS = int(env("SECURE_HSTS_SECONDS", str(60 * 60 * 24 * 30)))
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = env_bool("SECURE_HSTS_INCLUDE_SUBDOMAINS", False)
     SECURE_CONTENT_TYPE_NOSNIFF = True
+    SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
+    # Sağlık kontrolü (konteyner/yük dengeleyici) iç ağdan düz HTTP ile gelir
+    SECURE_REDIRECT_EXEMPT = [r"^healthz$"]
+    X_FRAME_OPTIONS = "SAMEORIGIN"  # Wagtail önizleme kendi çerçevesini kullanır
     if not LEADS_SERVICE_TOKEN or not IP_HASH_SALT:
         raise RuntimeError("LEADS_SERVICE_TOKEN ve IP_HASH_SALT üretimde zorunlu")
+    if not env_bool("ALLOW_SQLITE") and DATABASES["default"]["ENGINE"].endswith("sqlite3"):
+        raise RuntimeError("Üretimde DATABASE_URL (PostgreSQL) zorunlu")
+    if not REDIS_URL and not env_bool("ALLOW_NO_REDIS"):
+        # Redis yoksa Huey senkron çalışır ve periyodik görevler (KVKK imha, tarama, SLA) HİÇ çalışmaz
+        raise RuntimeError("Üretimde REDIS_URL zorunlu (periyodik görevler için)")
 
 DATA_UPLOAD_MAX_MEMORY_SIZE = 2 * 1024 * 1024  # dosyalar API'den değil, imzalı S3 ile gelir
 
 LOGGING = {
     "version": 1,
     "disable_existing_loggers": False,
-    "handlers": {"console": {"class": "logging.StreamHandler"}},
+    "formatters": {"plain": {"format": "%(asctime)s %(levelname)s %(name)s %(message)s"}},
+    "handlers": {"console": {"class": "logging.StreamHandler", "formatter": "plain"}},
     "root": {"handlers": ["console"], "level": env("LOG_LEVEL", "INFO")},
+    # Geçersiz Host başlıklı tarama botları log'u doldurmasın
+    "loggers": {"django.security.DisallowedHost": {"handlers": [], "propagate": False}},
 }

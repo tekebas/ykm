@@ -4,12 +4,7 @@ from django.db import models
 from wagtail.admin.panels import FieldPanel, MultiFieldPanel
 from wagtail.contrib.settings.models import BaseGenericSetting, register_setting
 
-
-def _rendition(image, spec: str) -> dict | None:
-    if not image:
-        return None
-    r = image.get_rendition(spec)
-    return {"url": r.full_url, "width": r.width, "height": r.height, "alt": image.title}
+from .media import rendition_rep as _rendition
 
 
 @register_setting(icon="site")

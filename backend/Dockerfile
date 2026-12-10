@@ -6,7 +6,7 @@ COPY requirements.txt .
 RUN pip install -r requirements.txt
 COPY . .
 RUN DJANGO_DEBUG=1 python manage.py collectstatic --noinput
-RUN useradd --system --uid 1001 app && chown -R app /app
+RUN mkdir -p /app/media && useradd --system --uid 1001 app && chown -R app /app
 USER app
 EXPOSE 8000
 # Web: gunicorn | Worker: `python manage.py run_huey`
