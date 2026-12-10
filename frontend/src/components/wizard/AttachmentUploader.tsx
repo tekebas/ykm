@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 import { withBase } from "@/lib/site";
 
 import { ATTACHMENT_KINDS } from "./options";
+import { uuid } from "@/lib/uuid";
 
 // Backend apps/leads/serializers.py (ALLOWED_MIME, MAX_FILE_BYTES) ve services.MAX_FILES_PER_REQUEST ile aynı
 const MAX_BYTES = 15 * 1024 * 1024;
@@ -126,7 +127,7 @@ export function AttachmentUploader({ publicRef, uploadToken }: { publicRef: stri
       else if (file.size > MAX_BYTES) problems.push(`${file.name}: 15 MB'tan büyük`);
       else if (file.size === 0) problems.push(`${file.name}: dosya boş`);
       else if (accepted.length >= room) problems.push(`${file.name}: en fazla ${MAX_FILES} dosya`);
-      else accepted.push({ id: crypto.randomUUID(), file, kind, mime, state: "queued", progress: 0 });
+      else accepted.push({ id: uuid(), file, kind, mime, state: "queued", progress: 0 });
     }
     if (problems.length) setNotice(problems.join(" · "));
     if (inputRef.current) inputRef.current.value = "";

@@ -9,6 +9,7 @@ import type { LegalVersions } from "@/lib/types";
 import { AttachmentUploader } from "./AttachmentUploader";
 import * as O from "./options";
 import { Turnstile, TURNSTILE_SITE_KEY } from "./Turnstile";
+import { uuid } from "@/lib/uuid";
 
 type District = { name: string; slug: string };
 type Form = {
@@ -155,7 +156,7 @@ export function QuoteWizard({ districts, legal: initialLegal }: { districts: Dis
     const form: Partial<Form> = { ...(saved.form ?? {}) };
     if (ilce && districts.some((d) => d.slug === ilce)) form.district = ilce;
     if (tur && O.REQUEST_TYPES.some(([v]) => v === tur)) form.primary_type = tur;
-    dispatch({ type: "hydrate", state: { ...saved, form: form as Form, idempotencyKey: saved.idempotencyKey || crypto.randomUUID().replace(/-/g, "") } });
+    dispatch({ type: "hydrate", state: { ...saved, form: form as Form, idempotencyKey: saved.idempotencyKey || uuid().replace(/-/g, "") } });
   }, [districts]);
 
   useEffect(() => {
