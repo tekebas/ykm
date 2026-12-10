@@ -1,0 +1,14 @@
+# Sunucuda zaten bir nginx 80/443'ü kullanıyorsa (başka siteler varsa): Caddy kapatılır, YKM yalnız
+# 127.0.0.1'de yayınlanır ve var olan nginx'e deploy/nginx-ip.conf eklenir.
+#   docker compose -p ykm -f docker-compose.prod.yml -f docker-compose.ip.yml -f docker-compose.hostnginx.yml \
+#     --env-file .env.prod up -d --build
+# Portlar .env.prod'dan değiştirilebilir: YKM_FRONTEND_PORT (8200), YKM_BACKEND_PORT (8201).
+services:
+  caddy:
+    profiles: ["caddy"]  # varsayılan olarak başlatılmaz
+
+  frontend:
+    ports: ["127.0.0.1:${YKM_FRONTEND_PORT:-8200}:3000"]
+
+  backend:
+    ports: ["127.0.0.1:${YKM_BACKEND_PORT:-8201}:8000"]
