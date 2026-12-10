@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useReducer, useRef, useState } from "react";
 
+import { withBase } from "@/lib/site";
 import type { LegalVersions } from "@/lib/types";
 
 import { AttachmentUploader } from "./AttachmentUploader";
@@ -167,7 +168,7 @@ export function QuoteWizard({ districts, legal: initialLegal }: { districts: Dis
     if (!f.district) return;
     const ctrl = new AbortController();
     const district = f.district;
-    fetch(`/api/locations/${district}/`, { signal: ctrl.signal })
+    fetch(withBase(`/api/locations/${district}/`), { signal: ctrl.signal })
       .then((r) => (r.ok ? r.json() : []))
       .then((items: District[]) => setNb({ district, items }))
       .catch(() => {});
@@ -234,7 +235,7 @@ export function QuoteWizard({ districts, legal: initialLegal }: { districts: Dis
       turnstileToken: turnstileToken ?? undefined,
     };
     try {
-      const res = await fetch("/api/quote/", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+      const res = await fetch(withBase("/api/quote/"), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
       const data = await res.json();
       if (!res.ok) {
         setTurnstileReset((n) => n + 1); // belirteç tek kullanımlık: yeni deneme için yenile

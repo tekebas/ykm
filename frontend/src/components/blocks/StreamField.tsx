@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ProjectCard, type ProjectCardData } from "@/components/projects/ProjectCard";
 import { LazyHeroScene } from "@/components/three/LazyHeroScene";
 import { SkylineArt } from "@/components/three/SkylineArt";
+import { withBase } from "@/lib/site";
 import type { Image as Img, StreamBlock } from "@/lib/types";
 
 import { RichText } from "./RichText";
@@ -21,7 +22,7 @@ function CtaLink({ cta }: { cta: Cta }) {
       {cta.label}
     </Link>
   ) : (
-    <a href={cta.href} rel="noopener" className={`inline-flex rounded-md px-5 py-3 font-semibold ${cls}`}>
+    <a href={withBase(cta.href)} rel="noopener" className={`inline-flex rounded-md px-5 py-3 font-semibold ${cls}`}>
       {cta.label}
     </a>
   );
@@ -34,7 +35,7 @@ function Hero({ v, isFirst }: { v: Record<string, unknown>; isFirst: boolean }) 
   // Statik görsel: editör görseli varsa o, yoksa hafif SVG silüet. 3D açıksa bunun üstüne tembel yüklenir.
   const still = image ? (
     <Image
-      src={image.url}
+      src={withBase(image.url)}
       alt={image.alt}
       fill
       priority={isFirst}
@@ -171,7 +172,7 @@ export function StreamField({ blocks, hasH1 = false }: { blocks: StreamBlock[]; 
                     g.image ? (
                       <figure key={i}>
                         <Image
-                          src={g.image.url}
+                          src={withBase(g.image.url)}
                           alt={g.alt || g.image.alt}
                           width={g.image.width}
                           height={g.image.height}
@@ -249,7 +250,7 @@ export function StreamField({ blocks, hasH1 = false }: { blocks: StreamBlock[]; 
                 <ul className="list-disc pl-6">
                   {v.documents.filter(Boolean).map((d: { title: string; url: string; file_extension: string }) => (
                     <li key={d.url}>
-                      <a href={d.url} className="text-brand underline">
+                      <a href={withBase(d.url)} className="text-brand underline">
                         {d.title} ({d.file_extension.toUpperCase()})
                       </a>
                     </li>

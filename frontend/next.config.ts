@@ -7,6 +7,7 @@ import type { NextConfig } from "next";
  *   CMS_MEDIA_HOST    CMS görselleri S3/CDN'den geliyorsa o adres (ör. https://cdn.ornek.com). Boşsa görseller
  *                     aynı origin'den `/media/...` olarak sunulur (dosya sistemi deposu).
  *   UPLOAD_ORIGIN     Teklif eklerinin tarayıcıdan imzalı POST ile gittiği özel bucket'ın origin'i (CSP connect-src).
+ *   NEXT_PUBLIC_BASE_PATH  Alt yolda yayın (ör. /ykm). Alan adına taşınınca boş.
  *   SITE_ENV          production → HSTS + zorunlu CSP. Diğer değerlerde CSP yalnız raporlanır (Report-Only).
  */
 const CMS = (process.env.CMS_API_URL ?? "http://localhost:8000").replace(/\/$/, "");
@@ -48,8 +49,12 @@ const securityHeaders = [
     : []),
 ];
 
+const basePath = (process.env.NEXT_PUBLIC_BASE_PATH ?? "").replace(/\/$/, "") || undefined;
+
 const config: NextConfig = {
   output: "standalone",
+  basePath, // rewrite/header kaynakları ve <Link> bunu kendisi ekler
+
   poweredByHeader: false,
   trailingSlash: true, // Wagtail url_path ile birebir: /kentsel-donusum/istanbul/kadikoy/
   images: {

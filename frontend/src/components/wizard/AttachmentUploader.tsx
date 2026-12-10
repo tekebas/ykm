@@ -2,6 +2,8 @@
 
 import { useRef, useState } from "react";
 
+import { withBase } from "@/lib/site";
+
 import { ATTACHMENT_KINDS } from "./options";
 
 // Backend apps/leads/serializers.py (ALLOWED_MIME, MAX_FILE_BYTES) ve services.MAX_FILES_PER_REQUEST ile aynı
@@ -87,7 +89,7 @@ export function AttachmentUploader({ publicRef, uploadToken }: { publicRef: stri
   async function uploadOne(item: Item) {
     patch(item.id, { state: "uploading", progress: 0, error: undefined });
     try {
-      const base = `/api/quote/${encodeURIComponent(publicRef)}/attachments`;
+      const base = withBase(`/api/quote/${encodeURIComponent(publicRef)}/attachments`);
       const pre = await postJson(`${base}/presign/`, {
         upload_token: token,
         kind: item.kind,

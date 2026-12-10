@@ -236,8 +236,8 @@ EMAIL_TIMEOUT = 15
 if not DEBUG:
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
     SECURE_SSL_REDIRECT = env_bool("SECURE_SSL_REDIRECT", True)
-    SESSION_COOKIE_SECURE = True
-    CSRF_COOKIE_SECURE = True
+    # HTTPS'siz geçici yayın (ör. alan adı yokken IP:8080 panel) için SECURE_COOKIES=0; alan adına geçince kaldırın
+    SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = env_bool("SECURE_COOKIES", True)
     # İlk yayında 30 gün; alan adı ve alt alan adları HTTPS'te oturunca 1 yıla (31536000) çıkarın.
     SECURE_HSTS_SECONDS = int(env("SECURE_HSTS_SECONDS", str(60 * 60 * 24 * 30)))
     SECURE_HSTS_INCLUDE_SUBDOMAINS = env_bool("SECURE_HSTS_INCLUDE_SUBDOMAINS", False)
