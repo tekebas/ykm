@@ -9,6 +9,15 @@ services:
 
   frontend:
     ports: ["127.0.0.1:${YKM_FRONTEND_PORT:-8200}:3000"]
+    # Derleme, çalışan backend'e sunucunun 127.0.0.1'inden ulaşır: sayfalar statik/ISR üretilir
+    # (CMS'e ulaşılamazsa eskisi gibi dinamik derlenir). Çalışma anında yine http://backend:8000.
+    build:
+      network: host
+      args:
+        CMS_BUILD_API_URL: http://127.0.0.1:${YKM_BACKEND_PORT:-8201}
 
   backend:
     ports: ["127.0.0.1:${YKM_BACKEND_PORT:-8201}:8000"]
+    environment:
+      # 127.0.0.1: frontend derlemesinin yukarıdaki isteği (port yalnız sunucunun loopback'ine açık)
+      DJANGO_ALLOWED_HOSTS: ${CMS_DOMAIN},backend,127.0.0.1

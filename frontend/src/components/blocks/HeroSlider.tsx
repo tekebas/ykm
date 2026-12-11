@@ -71,6 +71,7 @@ export function HeroSlider({ slides, children }: { slides: HeroSlide[]; children
             alt=""
             fill
             priority={i === 0}
+            fetchPriority={i === 0 ? "high" : "auto"}
             sizes="100vw"
             className={`object-cover ${i === idx ? "hero-kenburns" : ""}`}
           />

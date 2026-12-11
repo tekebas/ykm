@@ -5,12 +5,16 @@ import { connection } from "next/server";
 
 import type { AnyPage, LegalVersions, SiteInfo } from "./types";
 
-const CMS = (process.env.CMS_API_URL ?? "http://localhost:8000").replace(/\/$/, "");
+const IS_BUILD = process.env.NEXT_PHASE === "phase-production-build";
+/**
+ * Derleme anında CMS'e başka adresten ulaşılabilir (Docker derlemesi iç ağı görmez; sunucuda
+ * CMS_BUILD_API_URL=http://127.0.0.1:8201 + build network host). Böylece sayfalar derlemede statik/ISR
+ * üretilir ve her istekte yeniden render edilmez (mobilde açılış hızı).
+ */
+const CMS = ((IS_BUILD && process.env.CMS_BUILD_API_URL) || process.env.CMS_API_URL || "http://localhost:8000").replace(/\/$/, "");
 const DEFAULT_REVALIDATE = 3600; // yayın sinyali gelmese bile 1 saatte bir tazelenir
 
 type FetchOpts = { tags?: string[]; revalidate?: number };
-
-const IS_BUILD = process.env.NEXT_PHASE === "phase-production-build";
 
 /**
  * CMS'e ağ düzeyinde ulaşılamadı (DNS/bağlantı). `next build` sırasında bu olursa (ör. Docker imajı CMS

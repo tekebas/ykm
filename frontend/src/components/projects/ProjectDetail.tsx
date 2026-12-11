@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import Link from "next/link";
 
 import { StreamField } from "@/components/blocks/StreamField";
@@ -11,6 +11,11 @@ import type { Image as Img, ProjectPage, StreamBlock } from "@/lib/types";
 import { listProjects } from "./data";
 import { DELIVERY_LABEL, DemoBadge, STATUS_LABEL, StatusBadge } from "./ProjectCard";
 import { ProjectGallery, type GalleryItem } from "./ProjectGallery";
+
+/** Video kapağı: ham 1600px yerine küçültülmüş WebP (poster, preload="none" olsa da hemen indirilir). */
+function posterSrc(url: string) {
+  return getImageProps({ src: withBase(url), alt: "", width: 1280, height: 720, quality: 70 }).props.src;
+}
 
 type GalleryValue = { is_active?: boolean; anchor?: string; heading?: string; images: { image: Img; caption?: string; alt?: string }[] };
 
@@ -183,7 +188,7 @@ export async function ProjectDetail({ page: p, path }: { page: ProjectPage; path
               controls
               playsInline
               preload="none"
-              poster={p.cover_image ? withBase(p.cover_image.url) : undefined}
+              poster={p.cover_image ? posterSrc(p.cover_image.url) : undefined}
               className="aspect-video w-full bg-black"
             >
               <source src={p.video_url.startsWith("/") ? withBase(p.video_url) : p.video_url} type="video/mp4" />

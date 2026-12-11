@@ -31,12 +31,14 @@ function smallSpan(i: number, count: number) {
 export function ProjectGallery({ items, title }: { items: GalleryItem[]; title: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [idx, setIdx] = useState(0);
+  const [shown, setShown] = useState(false); // büyük görsel yalnız görüntüleyici açıkken indirilir
   const touchX = useRef<number | null>(null);
   const opener = useRef<HTMLElement | null>(null);
 
   const open = (i: number, el: HTMLElement) => {
     opener.current = el;
     setIdx(i);
+    setShown(true);
     dialog.current?.showModal();
   };
   const count = items.length;
@@ -97,7 +99,10 @@ export function ProjectGallery({ items, title }: { items: GalleryItem[]; title: 
           if (e.key === "ArrowRight") go(1);
           if (e.key === "ArrowLeft") go(-1);
         }}
-        onClose={() => opener.current?.focus()}
+        onClose={() => {
+          setShown(false);
+          opener.current?.focus();
+        }}
         onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
         onTouchEnd={(e) => {
           if (touchX.current === null) return;
@@ -129,14 +134,16 @@ export function ProjectGallery({ items, title }: { items: GalleryItem[]; title: 
           <div className="relative flex min-h-0 flex-1 items-center justify-center px-4 md:px-24">
             {/* Büyük görsel: CMS rendition'ı (en çok 1600px) olduğu gibi; yalnız açıkken yüklenir */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            {shown ? (
+              <img
               key={cur.url}
               src={withBase(cur.url)}
               alt={cur.alt || `${title} — görsel ${idx + 1}`}
               width={cur.width}
               height={cur.height}
               className="max-h-full w-auto max-w-full object-contain"
-            />
+              />
+            ) : null}
             {items.length > 1 ? (
               <>
                 <button
