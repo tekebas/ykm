@@ -19,13 +19,32 @@ const INTERVAL = 6500;
 export function HeroSlider({ slides, children }: { slides: HeroSlide[]; children: React.ReactNode }) {
   const [idx, setIdx] = useState(0);
   const [paused, setPaused] = useState(false);
+  // Diğer kareler ilk kare (LCP) ve sayfa yüklendikten sonra indirilir: mobilde açılışı yavaşlatmasın
+  const [rest, setRest] = useState(false);
   const count = slides.length;
 
   useEffect(() => {
+    if (count < 2) return;
+    const start = () => window.setTimeout(() => setRest(true), 1500);
+    if (document.readyState === "complete") {
+      const t = start();
+      return () => window.clearTimeout(t);
+    }
+    let t = 0;
+    const onLoad = () => (t = start());
+    window.addEventListener("load", onLoad, { once: true });
+    return () => {
+      window.removeEventListener("load", onLoad);
+      window.clearTimeout(t);
+    };
+  }, [count]);
+
+  useEffect(() => {
     if (count < 2 || paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!rest) return;
     const t = window.setTimeout(() => setIdx((i) => (i + 1) % count), INTERVAL);
     return () => window.clearTimeout(t);
-  }, [idx, paused, count]);
+  }, [idx, paused, count, rest]);
 
   const go = (d: number) => setIdx((i) => (i + d + count) % count);
   const cur = slides[idx];
@@ -46,6 +65,7 @@ export function HeroSlider({ slides, children }: { slides: HeroSlide[]; children
           aria-hidden={i !== idx}
           className={`absolute inset-0 -z-20 transition-opacity duration-[1400ms] ease-out ${i === idx ? "opacity-100" : "opacity-0"}`}
         >
+          {i === 0 || i === idx || rest ? (
           <Image
             src={withBase(s.url)}
             alt=""
@@ -54,6 +74,7 @@ export function HeroSlider({ slides, children }: { slides: HeroSlide[]; children
             sizes="100vw"
             className={`object-cover ${i === idx ? "hero-kenburns" : ""}`}
           />
+          ) : null}
         </div>
       ))}
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-night/90 via-night/55 to-night/10" aria-hidden="true" />

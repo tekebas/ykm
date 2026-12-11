@@ -2,6 +2,8 @@ import Link from "next/link";
 
 import { BRAND_LOGO, withBase } from "@/lib/site";
 
+import { MobileMenu } from "./MobileMenu";
+
 const NAV = [
   { href: "/kentsel-donusum/", label: "Kentsel Dönüşüm" },
   { href: "/projeler/", label: "Projeler" },
@@ -12,7 +14,7 @@ const NAV = [
 ];
 
 /**
- * Koyu, ince üst bar (beyaz logo yalnız koyu zeminde kullanılabilir). JS yok: mobil menü <details> ile açılır.
+ * Koyu, ince üst bar (beyaz logo yalnız koyu zeminde kullanılabilir). Mobil menü <details> (JS'siz de açılır), bkz. MobileMenu.
  */
 export function SiteHeader({ brand }: { brand: string }) {
   return (
@@ -34,28 +36,7 @@ export function SiteHeader({ brand }: { brand: string }) {
           <Link href="/teklif-al/" className="btn btn-outline-light hidden !px-5 !py-3 sm:inline-flex">
             Ön analiz talep et
           </Link>
-          <details className="group relative lg:hidden">
-            <summary className="flex h-11 w-11 cursor-pointer list-none items-center justify-center [&::-webkit-details-marker]:hidden" aria-label="Menüyü aç">
-              <span className="relative block h-3 w-6" aria-hidden="true">
-                <span className="absolute inset-x-0 top-0 h-px bg-current transition group-open:top-1.5 group-open:rotate-45" />
-                <span className="absolute inset-x-0 bottom-0 h-px bg-current transition group-open:bottom-1.5 group-open:-rotate-45" />
-              </span>
-            </summary>
-            <nav aria-label="Mobil menü" className="fixed inset-x-0 top-20 border-t border-white/10 bg-night px-6 pb-10 pt-6">
-              <ul>
-                {NAV.map((n) => (
-                  <li key={n.href} className="border-b border-white/10">
-                    <Link href={n.href} className="display block py-4 text-3xl">
-                      {n.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-              <Link href="/teklif-al/" className="btn btn-gilt mt-8 w-full justify-center">
-                Ücretsiz ön analiz
-              </Link>
-            </nav>
-          </details>
+          <MobileMenu nav={NAV} />
         </div>
       </div>
     </header>

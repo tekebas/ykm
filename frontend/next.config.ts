@@ -58,7 +58,8 @@ const config: NextConfig = {
   poweredByHeader: false,
   trailingSlash: true, // Wagtail url_path ile birebir: /kentsel-donusum/istanbul/kadikoy/
   images: {
-    formats: ["image/avif", "image/webp"],
+    // Yalnız WebP: AVIF kodlaması küçük sunucuda ilk istekte saniyeler sürüyor (mobilde yavaş ilk açılış)
+    formats: ["image/webp"],
     minimumCacheTTL: 60 * 60 * 24 * 30, // rendition adları içerik değişince değişir
     // Göreli `/media/...` görselleri yerel sayılır ve aşağıdaki rewrite ile CMS'ten alınır (SSRF kontrolü
     // gerekmez). S3/CDN kullanılıyorsa yalnız o host'a izin verilir.

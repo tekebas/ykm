@@ -133,3 +133,6 @@ sunucudaki certbot alır. Aynı sunucudaki diğer sitelere dokunulmaz (yalnız b
 6. Eski IP adresleri: `/etc/nginx/sites-available/ykm-ip` yerine `nginx-ip-to-domain.conf` (eski /ykm/ bağlantıları
    alan adına yönlenir, :8080 paneli /cms/'e). Panel artık HTTPS'te olduğundan 8080'i kapatın: `ufw delete allow 8080/tcp`.
 7. Sayfaları yenileyin: `POST https://kancainsaat.com.tr/api/revalidate/` (FRONTEND_REVALIDATE_SECRET).
+
+**Her deploy'dan sonra:** revalidate, ardından `./warm-image-cache.sh https://kancainsaat.com.tr`
+(görsel dönüştürmeleri önceden yapılır; ilk mobil ziyaret beklemez).
