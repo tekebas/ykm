@@ -8,7 +8,7 @@ TMP=$(mktemp)
 trap 'rm -f "$TMP"' EXIT
 pages=$(curl -fsS "$BASE/sitemap.xml" | grep -o '<loc>[^<]*</loc>' | sed 's/<[^>]*>//g' | head -200)
 for p in $pages; do
-  curl -fsS -A "Mozilla/5.0 (iPhone)" "$p" | grep -o '/_next/image/?url=[^" ,]*' | sed 's/&amp;/\&/g' >> "$TMP" || true
+  curl -fsS -A "Mozilla/5.0 (iPhone)" "$p" | grep -o '/_next/image/?url=[^" ,\]*' | sed 's/&amp;/\&/g' | grep '&w=' >> "$TMP" || true
 done
 sort -u "$TMP" | while read -r u; do
   curl -fsS -o /dev/null -H "Accept: image/webp,image/*" "$BASE$u" || echo "uyarı: $u"
