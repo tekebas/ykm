@@ -50,7 +50,7 @@ def sources_html(items):
 
 # --- Kentsel Dönüşüm Süreci sayfası (/kentsel-donusum/) ------------------------------
 PROCESS_PAGE = {
-    "seo_title": "Kentsel Dönüşüm Süreci Adım Adım (6306 sayılı Kanun) | YKM",
+    "seo_title": "Kentsel Dönüşüm Süreci Adım Adım (6306 sayılı Kanun) | Kanca İnşaat",
     "search_description": "Riskli yapı tespitinden iskâna kentsel dönüşüm süreci: başvuru, itiraz, malik "
     "kararı, sözleşme, tahliye, ruhsat ve tapu adımları 6306 sayılı Kanun'a göre.",
     "intro": "Kentsel dönüşüm; riskli yapı tespitiyle başlayan, maliklerin hisseleri oranında salt çoğunlukla "
@@ -178,7 +178,7 @@ PROCESS_PAGE = {
 
 # --- Genel SSS sayfası (/sss/) -------------------------------------------------------
 SSS_PAGE = {
-    "seo_title": "Kentsel Dönüşüm Sık Sorulan Sorular | YKM",
+    "seo_title": "Kentsel Dönüşüm Sık Sorulan Sorular | Kanca İnşaat",
     "search_description": "Kentsel dönüşümde riskli yapı tespiti, malik çoğunluğu, kira yardımı, kat "
     "karşılığı, kiracı hakları ve vergi istisnaları hakkında sık sorulan sorular.",
     "intro": "Malik ve kiracıların kentsel dönüşüm sürecinde en sık sorduğu soruları, 6306 sayılı Kanun'un "
@@ -294,7 +294,7 @@ SSS_PAGE = {
 
 # --- İlçe rehberleri listesi (/kentsel-donusum/istanbul/) ----------------------------
 DISTRICT_INDEX = {
-    "seo_title": "İstanbul İlçe İlçe Kentsel Dönüşüm Rehberi | YKM",
+    "seo_title": "İstanbul İlçe İlçe Kentsel Dönüşüm Rehberi | Kanca İnşaat",
     "search_description": "İstanbul'un 39 ilçesinde kentsel dönüşüm: her ilçe için zemin, imar ve koruma alanı "
     "farkları, başvuru adresleri ve sık sorulan sorular.",
     "intro": "İstanbul'da kentsel dönüşümün yasal çerçevesi her ilçede aynıdır; ancak imar planları, zemin "

@@ -9,8 +9,8 @@ from .media import rendition_rep as _rendition
 
 @register_setting(icon="site")
 class OrganizationSettings(BaseGenericSetting):
-    legal_name = models.CharField("Ticari unvan", max_length=200, default="YKM")
-    brand_name = models.CharField("Marka adı", max_length=120, default="YKM")
+    legal_name = models.CharField("Ticari unvan", max_length=200, default="Kanca İnşaat")
+    brand_name = models.CharField("Marka adı", max_length=120, default="Kanca İnşaat")
     short_description = models.TextField(
         "Kısa tanım",
         max_length=500,

@@ -187,7 +187,7 @@ class Command(BaseCommand):
             self._log(f"  {name} rehberinde editör içeriği var, atlandı.")
             return None
         page.answer_summary = spec["summary"]
-        page.seo_title = f"{name} Kentsel Dönüşüm Rehberi: Süreç ve Başvuru | YKM"
+        page.seo_title = f"{name} Kentsel Dönüşüm Rehberi: Süreç ve Başvuru | Kanca İnşaat"
         page.search_description = C.district_search_description(spec)
         page.body = C.district_body(spec)
         page.faq = C.district_faq(spec)

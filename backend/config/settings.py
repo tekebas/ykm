@@ -158,7 +158,7 @@ if S3_BUCKET:
 SERVE_MEDIA = env_bool("SERVE_MEDIA", not S3_BUCKET)
 
 # --- Wagtail ----------------------------------------------------------------
-WAGTAIL_SITE_NAME = "YKM"
+WAGTAIL_SITE_NAME = "Kanca İnşaat"
 FRONTEND_URL = env("FRONTEND_URL", "http://localhost:3000").rstrip("/")
 # ISR yenileme çağrısı için iç ağ adresi (docker: http://frontend:3000); boşsa genel adres kullanılır
 FRONTEND_INTERNAL_URL = env("FRONTEND_INTERNAL_URL", FRONTEND_URL).rstrip("/")

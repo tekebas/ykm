@@ -13,8 +13,8 @@ export const revalidate = 86400;
  */
 export async function GET() {
   const { organization: o } = await getSiteInfo();
-  // Beyaz logo koyu zeminde; dosya okunamazsa marka adı metin olarak yazılır
-  const logo = await readFile(path.join(process.cwd(), "public/brand/logo-white.png"))
+  // Koyu zemin logosu; dosya okunamazsa marka adı metin olarak yazılır
+  const logo = await readFile(path.join(process.cwd(), "public/brand/logo-on-dark.png"))
     .then((b) => `data:image/png;base64,${b.toString("base64")}`)
     .catch(() => null);
   return new ImageResponse(
@@ -34,7 +34,7 @@ export async function GET() {
       >
         {logo ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={logo} width={287} height={120} alt="" />
+          <img src={logo} width={430} height={110} alt="" />
         ) : (
           <div style={{ display: "flex", fontSize: 44, fontWeight: 700, letterSpacing: 4 }}>{o.brand_name}</div>
         )}

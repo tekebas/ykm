@@ -110,7 +110,7 @@ def render_prequote_pdf(pq) -> bytes:
         author=org.legal_name,
     )
     story = []
-    brand = getattr(org, "brand_name", "") or "YKM"
+    brand = getattr(org, "brand_name", "") or "Kanca İnşaat"
     title = Paragraph(f"<b>ÖN TEKLİF</b><br/>{escape(pq.number)}", right)
     head = Table(
         [[p(brand, ParagraphStyle("brand", parent=h1, textColor=BRONZE)), title]],

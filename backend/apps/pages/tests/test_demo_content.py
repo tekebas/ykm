@@ -64,8 +64,8 @@ class DemoContentTests(TestCase):
         from apps.core.models import OrganizationSettings
 
         org = OrganizationSettings.load()
-        self.assertEqual(org.phone, "+902323263535")
-        self.assertEqual(org.as_dict()["address"]["city"], "İzmir")
+        self.assertEqual(org.phone, "+902128541790")
+        self.assertEqual(org.as_dict()["address"]["city"], "İstanbul")
         self.assertIsNone(org.founding_year)
         r = self.client.get("/api/v2/pages/find/", {"html_path": "/"}, follow=True)
         self.assertNotIn("stats", [b["type"] for b in r.json()["body"]])

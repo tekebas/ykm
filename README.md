@@ -1,4 +1,4 @@
-# YKM — Web Platformu
+# Kanca İnşaat — Web Platformu
 
 Kentsel dönüşüm ve inşaat firması için kurumsal site, bölgesel rehberler ve teklif/ön analiz sihirbazı.
 
@@ -106,7 +106,7 @@ Tarayıcı ──(imzalı POST, dosyanın kendisi)──► özel S3 bucket
 * Sayfanın noindex kararı backend'de verilir; sitemap, llms.txt, llms-full.txt ve `<meta robots>` aynı alanı okur. Temsili projeler hep noindex; **Projeler** listesi yayında gerçek (temsili olmayan) proje olana kadar noindex kalır ve ilk gerçek proje yayınlanınca kendiliğinden açılır.
 * Başlık: editör SEO başlığına "… | Marka" yazdıysa şablon markayı ikinci kez eklemez.
 * OG görseli sırası: sayfanın OG görseli → Kurum bilgileri › Varsayılan paylaşım görseli → `/og-default.png`. Twitter kartı `summary_large_image`; rehber/proje/hukuki sayfalar `og:type=article`.
-* JSON-LD: her sayfada `Organization+GeneralContractor` ve `WebSite` (`@id` ile bağlı); sayfa tipine göre `BreadcrumbList`, `FAQPage` (yalnız görünen SSS), `Service`, `Article`, `AdministrativeArea` (ilçe), `AboutPage`/`ContactPage`, `ItemList`. Temsili projeye şema üretilmez. Logo: `frontend/public/brand/` (ykmgrup.com resmi logosu; koyu sürüm beyaz zemin için türetildi), Kurum bilgileri › Görseller › Logo seçilirse o kullanılır.
+* JSON-LD: her sayfada `Organization+GeneralContractor` ve `WebSite` (`@id` ile bağlı); sayfa tipine göre `BreadcrumbList`, `FAQPage` (yalnız görünen SSS), `Service`, `Article`, `AdministrativeArea` (ilçe), `AboutPage`/`ContactPage`, `ItemList`. Temsili projeye şema üretilmez. Logo: `frontend/public/brand/` (Kanca İnşaat vektör logosu, koyu/açık zemin SVG + JSON-LD/OG için PNG; favicon `src/app/icon.svg`), Kurum bilgileri › Görseller › Logo seçilirse o kullanılır.
 * `/llms-full.txt`: backend `/api/v1/pages/llms-full/` her sayfanın görünen içeriğini Markdown'a çevirir (`apps/pages/llm_text.py`); pasif bloklar, temsili projeler, noindex sayfalar yazılmaz. Her bölüm kaynak URL ve tarih taşır. İki metin dosyası `X-Robots-Tag: noindex` döner (arama sonucunda sayfalarla yarışmasın).
 * Sihirbaz: adımlar URL'ye yazılmaz, teşekkür ekranı aynı URL'de; `?ilce=`, `?talep=`, `utm_*` canonical ile `/teklif-al/`'a toplanır.
 | `/api/quote/`, `/api/locations/[slug]/`, `/api/revalidate/` | Sunucu tarafı proxy ve ISR yenileme |

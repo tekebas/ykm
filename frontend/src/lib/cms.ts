@@ -110,8 +110,8 @@ export async function listLlmsFull(): Promise<LlmsFullPage[]> {
 export async function getSiteInfo(): Promise<SiteInfo> {
   const fallback: SiteInfo = {
     organization: {
-      legal_name: "YKM",
-      brand_name: "YKM",
+      legal_name: "Kanca İnşaat",
+      brand_name: "Kanca İnşaat",
       short_description: "",
       phone: "",
       whatsapp: "",
