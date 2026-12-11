@@ -113,6 +113,11 @@ Tarayıcı ──(imzalı POST, dosyanın kendisi)──► özel S3 bucket
 
 **Ana sayfa vitrini:** Hero bloğundaki "Vitrin projeleri" doluysa ana sayfa gerçek proje kapaklarından tam ekran, kendiliğinden geçen bir vitrinle açılır (`HeroSlider`; JS'siz ve `prefers-reduced-motion`'da ilk proje sabit). Three.js sahnesi kaldırıldı (2026-12-11). Mevcut kurulumu yeni düzene taşımak: `python manage.py upgrade_home_page`.
 
+**Dekoratif görseller:** `python manage.py apply_decor_images` hizmet kartlarına Gemini ile üretilmiş
+görselleri (backend/apps/pages/content/decor_images/) bağlar. Bunlar gerçek proje değildir:
+"Dekoratif görseller (yapay zekâ)" koleksiyonunda durur, kartta "Temsili görsel" notuyla çıkar,
+proje sayfalarına/JSON-LD'ye girmez. Editör paneldeki kartta görseli değiştirebilir.
+
 ## Testler
 
 ```bash

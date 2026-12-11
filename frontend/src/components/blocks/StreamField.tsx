@@ -214,7 +214,7 @@ function ServiceCards({ items }: { items: ServiceItem[] }) {
           </h3>
           <p className="mt-3 text-[15px] font-light leading-relaxed text-stone-600">{it.description}</p>
           {it.href ? (
-            <span className="eyebrow mt-5 text-brand" aria-hidden="true">
+            <span className="eyebrow mt-auto pt-5 text-brand" aria-hidden="true">
               {it.link_label || "Detaylı bilgi"} <span className="inline-block transition-transform duration-500 group-hover:translate-x-1">→</span>
             </span>
           ) : null}
