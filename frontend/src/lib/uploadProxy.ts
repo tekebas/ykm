@@ -4,7 +4,8 @@ import { NextResponse, type NextRequest } from "next/server";
 
 import { clientIpFrom, leadsApi } from "@/lib/backend";
 
-const REF_RE = /^YKM-\d{4}-\d{5,}$/;
+// Eski önizleme talepleri YKM- ile başlar; yeni marka KNC- (Kanca)
+const REF_RE = /^(KNC|YKM)-\d{4}-\d{5,}$/;
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const MAX_BODY = 2_000;
 

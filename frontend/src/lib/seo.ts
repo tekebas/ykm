@@ -16,7 +16,7 @@ export function shareImage(site: SiteInfo | null, own?: Image | null) {
 
 /**
  * Sayfa metadata'sı: title, description, canonical, robots, OpenGraph, Twitter.
- * Editör SEO başlığına markayı kendisi yazdıysa ("… | YKM") şablon ikinci kez eklemez.
+ * Editör SEO başlığına markayı kendisi yazdıysa ("… | Kanca İnşaat") şablon ikinci kez eklemez.
  */
 export function pageMetadata(page: BasePage, path: string, site: SiteInfo | null = null): Metadata {
   const raw = page.meta.seo_title || page.title;

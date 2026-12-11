@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 
 import { BRAND_LOGO, withBase } from "@/lib/site";
@@ -20,8 +19,9 @@ export function SiteHeader({ brand }: { brand: string }) {
     <header className="sticky top-0 z-40 border-b border-white/10 bg-night text-[#ede7dc]">
       <div className="container-x flex h-20 items-center justify-between gap-6">
         <Link href="/" className="shrink-0" aria-label={`${brand} ana sayfa`}>
-          {/* Sabit boyut: CLS yok */}
-          <Image src={withBase(BRAND_LOGO.white)} alt={brand} width={96} height={40} loading="eager" className="h-9 w-auto" />
+          {/* Vektör logo; sabit boyut: CLS yok */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={withBase(BRAND_LOGO.onDark)} alt={brand} width={155} height={41} className="h-10 w-auto" />
         </Link>
         <nav aria-label="Ana menü" className="hidden items-center gap-9 lg:flex">
           {NAV.map((n) => (

@@ -29,9 +29,9 @@ export function organizationLd({ organization: o, served_districts, serves_all_i
     description: o.short_description || undefined,
     logo: o.logo
       ? { "@type": "ImageObject", url: absoluteMediaUrl(o.logo.url), width: o.logo.width, height: o.logo.height }
-      : { "@type": "ImageObject", url: absoluteUrl(BRAND_LOGO.dark), width: BRAND_LOGO.width, height: BRAND_LOGO.height },
+      : { "@type": "ImageObject", url: absoluteUrl(BRAND_LOGO.png), width: BRAND_LOGO.width, height: BRAND_LOGO.height },
     // LocalBusiness alt tipleri için önerilen alan: paylaşım görseli yoksa logo
-    image: absoluteMediaUrl(o.share_image?.url ?? o.logo?.url ?? BRAND_LOGO.dark),
+    image: absoluteMediaUrl(o.share_image?.url ?? o.logo?.url ?? BRAND_LOGO.png),
     telephone: o.phone || undefined,
     email: o.email || undefined,
     foundingDate: o.founding_year ? String(o.founding_year) : undefined,

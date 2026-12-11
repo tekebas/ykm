@@ -42,16 +42,18 @@ class Command(BaseCommand):
             for p in root.get_children():
                 if p.specific_class is Page:
                     p.delete()
-            home = HomePage(title="YKM", slug="home", seo_title="Kentsel Dönüşüm ve İnşaat | YKM")
+            home = HomePage(title="Kanca İnşaat", slug="home", seo_title="Kentsel Dönüşüm ve İnşaat | Kanca İnşaat")
             root.add_child(instance=home)
             home.save_revision().publish()
         site = Site.objects.filter(is_default_site=True).first()
         if site:
             site.root_page = home
-            site.site_name = "YKM"
+            site.site_name = "Kanca İnşaat"
             site.save()
         else:
-            Site.objects.create(hostname="localhost", port=80, root_page=home, is_default_site=True, site_name="YKM")
+            Site.objects.create(
+                hostname="localhost", port=80, root_page=home, is_default_site=True, site_name="Kanca İnşaat"
+            )
 
         _child(home, FlexPage, "hakkimizda", "Hakkımızda", schema_type="AboutPage")
         kd = _child(home, FlexPage, "kentsel-donusum", "Kentsel Dönüşüm Süreci", schema_type="Service")

@@ -33,8 +33,8 @@ INDEX_TEXT = {
     "intro": "<p>İstanbul'daki konut projelerimizden seçkiler. Her projenin görsellerini ve künyesini proje "
     "sayfasında bulabilirsiniz.</p>",
     "seo_title": "Projelerimiz: İstanbul Konut Projeleri",
-    "search_description": "YKM'nin İstanbul'daki konut projeleri: Elmas İstanbul Konakları ve İstanbul Rezidans "
-    "Esenyurt; proje görselleri ve bilgileri.",
+    "search_description": "Kanca İnşaat'ın İstanbul'daki konut projeleri: Elmas İstanbul Konakları ve "
+    "İstanbul Rezidans Esenyurt; proje görselleri ve bilgileri.",
 }
 # Hakkımızda: eski seed metninden kalan cümleler (editör değiştirdiyse eşleşmez, dokunulmaz)
 ABOUT_STALE = {"seffaflik": "temsili", "hizmetler": "takvimle uygulama."}

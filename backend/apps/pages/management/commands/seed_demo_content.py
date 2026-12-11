@@ -6,7 +6,7 @@ python manage.py seed_demo_content --reset    # temsili projeleri ve görselleri
 Kurallar:
 - Gerçek firma verisi yok: projeler `is_demo=True` (sitede "Temsili" rozeti, noindex, JSON-LD yok),
   görsellerin üzerinde "TEMSİLİ GÖRSEL" yazar.
-- Kurum bilgileri ykmgrup.com'dan alınır (yalnız boş alanlar doldurulur). Firma doğrulanmamış rakam
+- Kurum bilgileri Kanca İnşaat / biristanbulyapi.com iletişim bilgilerinden alınır (yalnız boş alanlar doldurulur). Firma doğrulanmamış rakam
   yayınlamadığı için ana sayfada rakam bloğu yoktur.
 - Müşteri yorumu üretilmez (uydurma yorum yayınlanmamalı).
 - DEBUG kapalıyken `--force` olmadan çalışmaz: canlı ortama yanlışlıkla örnek içerik basılmasın.
@@ -29,17 +29,19 @@ from apps.locations.models import District
 from apps.pages.models import HomePage, ProjectIndexPage, ProjectPage
 
 DEMO_COLLECTION = "Temsili görseller"
-# ykmgrup.com/iletisim/ ve /hakkimizda/ sayfalarından (2026-12-09). Firma, doğrulanmamış referans,
-# proje sayısı veya faaliyet yılı yayınlamıyor: bu yüzden rakam bloğu YOK, kuruluş yılı boş.
+# Marka Kanca İnşaat (2026-12-11). İletişim: müşterinin sitesi biristanbulyapi.com/iletisim (2026-12-10).
+# ykmgrup.com firmaya ait değil; oradaki İzmir adresi/telefonu kullanılmaz (bkz. apply_brand).
+# Doğrulanmamış referans, proje sayısı veya faaliyet yılı yok: rakam bloğu YOK, kuruluş yılı boş.
 ORGANIZATION = {
-    "brand_name": "YKM",
-    "legal_name": "YKM",  # ticari unvan henüz yayımlanmadı (şirket kuruluşu sürüyor)
-    "short_description": "YKM Yapı; konut ve ticari yapılarda inşaat, kentsel dönüşüm, tadilat ve dekorasyon "
-    "projelerini planlama, açık iş kapsamı ve uygulama koordinasyonuyla yürütür.",
-    "phone": "+902323263535",
-    "street_address": "Gazi Mustafa Kemal Mahallesi 4130 Sokak No: 22/B, Seyrek",
-    "district": "Menemen",
-    "city": "İzmir",
+    "brand_name": "Kanca İnşaat",
+    "legal_name": "Kanca İnşaat",  # tam ticari unvan (Ltd./A.Ş.) netleşince panelden güncellenir
+    "short_description": "Kanca İnşaat; İstanbul genelinde konut ve ticari yapılarda kentsel dönüşüm, inşaat, "
+    "tadilat ve dekorasyon projelerini planlama, açık iş kapsamı ve uygulama koordinasyonuyla yürütür.",
+    "phone": "+902128541790",
+    "whatsapp": "+905494411008",
+    "street_address": "Bahçelievler Mahallesi Kalender Sokak No: 2",
+    "district": "Bahçelievler",
+    "city": "İstanbul",
 }
 
 
@@ -429,7 +431,7 @@ class Command(BaseCommand):
             return
         real = list(ProjectPage.objects.live().filter(is_demo=False).order_by("path")[:3])
         featured = real or [ProjectPage.objects.get(slug=s) for s in FEATURED]
-        home.seo_title = "İstanbul Kentsel Dönüşüm ve İnşaat | YKM"
+        home.seo_title = "İstanbul Kentsel Dönüşüm ve İnşaat | Kanca İnşaat"
         home.search_description = (
             "İstanbul'da riskli yapı tespitinden anahtar teslime kentsel dönüşüm: kat karşılığı, anahtar teslim "
             "müteahhitlik ve kira/devlet desteği danışmanlığı. Ücretsiz ön analiz alın."
