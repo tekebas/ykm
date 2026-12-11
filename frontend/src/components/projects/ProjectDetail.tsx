@@ -38,6 +38,11 @@ export async function ProjectDetail({ page: p, path }: { page: ProjectPage; path
   ];
   const shownFacts = facts.filter(([, v]) => v !== null && v !== undefined && v !== "");
   const gallery = galleryOf(p.gallery);
+  const sections: [string, string][] = [
+    ["proje-hakkinda", "Proje hakkında"],
+    ...(gallery ? ([[gallery.anchor, "Galeri"]] as [string, string][]) : []),
+    ["bilgi-al", "Bilgi al"],
+  ];
 
   // Sonraki proje: listedeki sıraya göre bir sonraki (sonda başa döner)
   const all = await listProjects();
@@ -76,29 +81,44 @@ export async function ProjectDetail({ page: p, path }: { page: ProjectPage; path
             {p.is_demo ? <DemoBadge /> : null}
           </div>
           <div className="flex flex-col justify-between gap-10 lg:flex-row lg:items-end">
-            <h1 className="display max-w-5xl text-[3rem] leading-[0.98] md:text-[5.6rem]">{p.title}</h1>
+            <h1 className="display rise max-w-5xl text-[3rem] leading-[0.98] md:text-[5.6rem]">{p.title}</h1>
             {gallery ? (
               <a href={`#${gallery.anchor}`} className="btn btn-outline-light shrink-0 self-start lg:self-auto">
                 {gallery.items.length} fotoğraf <span aria-hidden="true">↓</span>
               </a>
             ) : null}
           </div>
+          {shownFacts.length ? (
+            // Künye hero'nun altında (rakip vitrinlerindeki gibi): yalnız panelde dolu alanlar
+            <dl className="rise rise-2 mt-12 grid grid-cols-2 border-t hairline-light sm:grid-cols-3 lg:flex">
+              {shownFacts.map(([k, v]) => (
+                <div key={k} className="pr-6 pt-6 lg:flex-1 lg:border-l lg:border-white/15 lg:px-8 lg:first:border-0 lg:first:pl-0">
+                  <dt className="eyebrow !text-[10px] text-[#a69d8e]">{k}</dt>
+                  <dd className="display mt-2 text-2xl md:text-[1.7rem]">{String(v)}</dd>
+                </div>
+              ))}
+            </dl>
+          ) : null}
         </div>
       </header>
 
-      {shownFacts.length ? (
-        <section aria-labelledby="kunye" className="border-b hairline bg-sand">
-          <h2 id="kunye" className="sr-only">Proje künyesi</h2>
-          <dl className="container-x grid grid-cols-2 md:grid-cols-4 lg:flex lg:divide-x lg:divide-ink/15">
-            {shownFacts.map(([k, v]) => (
-              <div key={k} className="py-7 pr-6 lg:flex-1 lg:px-8 lg:first:pl-0">
-                <dt className="eyebrow !text-[10px] text-stone-500">{k}</dt>
-                <dd className="display mt-2 text-2xl text-ink md:text-[1.7rem]">{String(v)}</dd>
-              </div>
+      {/* Sayfa içi bölüm menüsü: uzun proje sayfasında hızlı geçiş (yalnız var olan bölümler) */}
+      <nav aria-label="Proje bölümleri" className="sticky top-20 z-30 border-b hairline bg-paper/95 backdrop-blur">
+        <div className="container-x flex items-center justify-between gap-6">
+          <ul className="-mx-3 flex overflow-x-auto [scrollbar-width:none]">
+            {sections.map(([id, label]) => (
+              <li key={id}>
+                <a href={`#${id}`} className="eyebrow block whitespace-nowrap px-3 py-5 !text-[10px] text-stone-600 transition-colors hover:text-brand">
+                  {label}
+                </a>
+              </li>
             ))}
-          </dl>
-        </section>
-      ) : null}
+          </ul>
+          <Link href={quoteHref} className="eyebrow hidden shrink-0 !text-[10px] text-brand md:block">
+            Ücretsiz ön analiz →
+          </Link>
+        </div>
+      </nav>
 
       {p.is_demo ? (
         <div role="note" className="container-x mt-10">
@@ -109,16 +129,26 @@ export async function ProjectDetail({ page: p, path }: { page: ProjectPage; path
         </div>
       ) : null}
 
-      <section aria-labelledby="proje-hakkinda" className="container-x grid gap-14 py-20 md:py-28 lg:grid-cols-12">
+      <section id="proje-hakkinda" aria-labelledby="proje-hakkinda-baslik" className="container-x grid scroll-mt-40 gap-14 py-20 md:py-28 lg:grid-cols-12">
         <div className="lg:col-span-7">
-          <h2 id="proje-hakkinda" className="eyebrow flex items-center gap-4 text-brand">
+          <h2 id="proje-hakkinda-baslik" className="eyebrow flex items-center gap-4 text-brand">
             Proje hakkında <span className="h-px w-12 bg-brand/40" aria-hidden="true" />
           </h2>
-          <p className="display mt-8 text-3xl leading-[1.25] text-ink md:text-[2.6rem]">{p.summary}</p>
+          <p className="display reveal mt-8 text-3xl leading-[1.25] text-ink md:text-[2.6rem]">{p.summary}</p>
+          {shownFacts.length ? (
+            <dl className="reveal mt-12 grid border-t hairline sm:grid-cols-2">
+              {shownFacts.map(([k, v]) => (
+                <div key={k} className="flex justify-between gap-4 border-b hairline py-4 text-[15px] sm:odd:pr-6 sm:even:pl-6">
+                  <dt className="text-stone-500">{k}</dt>
+                  <dd className="text-right text-ink">{String(v)}</dd>
+                </div>
+              ))}
+            </dl>
+          ) : null}
         </div>
         <aside className="space-y-8 lg:col-span-4 lg:col-start-9">
-          <div className="bg-night p-8 text-[#ede7dc] md:p-10">
-            <p className="eyebrow text-gilt">Ön analiz</p>
+          <div id="bilgi-al" className="scroll-mt-40 bg-night p-8 text-[#ede7dc] md:p-10">
+            <p className="eyebrow text-gilt">Bilgi al</p>
             <p className="display mt-4 text-3xl leading-tight">Benzer bir binanız mı var?</p>
             <p className="mt-3 text-sm font-light leading-relaxed text-[#bdb3a2]">
               Bina bilgilerinizi paylaşın, size uygun dönüşüm modelini birlikte çıkaralım.
@@ -137,9 +167,9 @@ export async function ProjectDetail({ page: p, path }: { page: ProjectPage; path
       </section>
 
       {gallery ? (
-        <section id={gallery.anchor} aria-labelledby="galeri-baslik" className="scroll-mt-20 bg-paper">
+        <section id={gallery.anchor} aria-labelledby="galeri-baslik" className="scroll-mt-32 bg-paper">
           <div className="container-x pb-24 md:pb-32">
-            <div className="mb-10 flex items-end justify-between gap-6 border-t hairline pt-10">
+            <div className="reveal mb-10 flex items-end justify-between gap-6 border-t hairline pt-10">
               <h2 id="galeri-baslik" className="display text-4xl md:text-5xl">{gallery.heading}</h2>
               <p className="eyebrow !text-[10px] text-stone-500">{String(gallery.items.length).padStart(2, "0")} fotoğraf</p>
             </div>

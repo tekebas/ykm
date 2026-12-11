@@ -9,7 +9,7 @@ import { withBase } from "@/lib/site";
 import type { ProjectIndexPage, ProjectStatus } from "@/lib/types";
 
 import { listProjects, type ProjectSummary } from "./data";
-import { DemoBadge, projectMeta, StatusBadge } from "./ProjectCard";
+import { DemoBadge, StatusBadge } from "./ProjectCard";
 
 const GROUPS: { key: ProjectStatus; label: string; anchor: string }[] = [
   { key: "", label: "Projelerimiz", anchor: "projelerimiz" }, // durumu belirtilmemiş gerçek projeler
@@ -26,9 +26,8 @@ const pad = (n: number) => String(n).padStart(2, "0");
  */
 function ProjectRow({ p, index, total, flip, priority }: { p: ProjectSummary; index: number; total: number; flip: boolean; priority: boolean }) {
   const img = p.cover ?? p.thumb;
-  const meta = projectMeta(p);
   return (
-    <article className="grid items-center gap-8 md:gap-12 lg:grid-cols-12">
+    <article className="reveal grid items-center gap-8 md:gap-12 lg:grid-cols-12">
       <Link
         href={p.path}
         tabIndex={-1}
@@ -45,9 +44,14 @@ function ProjectRow({ p, index, total, flip, priority }: { p: ProjectSummary; in
             className="object-cover transition-transform duration-[1.6s] ease-out group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
           />
         ) : null}
-        {p.isDemo ? (
-          <span className="absolute left-5 top-5">
-            <DemoBadge />
+        {p.isDemo || p.status ? (
+          <span className="absolute left-5 top-5 bg-night/75 px-3 py-2 backdrop-blur-sm">
+            {p.isDemo ? <DemoBadge /> : <StatusBadge status={p.status} tone="dark" />}
+          </span>
+        ) : null}
+        {p.photoCount ? (
+          <span className="eyebrow absolute bottom-5 right-5 bg-night/75 px-3 py-2 !text-[10px] text-[#ede7dc] backdrop-blur-sm">
+            {p.photoCount} fotoğraf
           </span>
         ) : null}
       </Link>
@@ -58,17 +62,18 @@ function ProjectRow({ p, index, total, flip, priority }: { p: ProjectSummary; in
           </span>
           <span className="h-px flex-1 bg-ink/15" aria-hidden="true" />
         </div>
-        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2">
-          {p.district ? <span className="eyebrow text-stone-500">{p.district}</span> : null}
-          <StatusBadge status={p.status} />
-        </div>
+        <p className="eyebrow mt-8 text-stone-500">{[p.district, "İstanbul"].filter(Boolean).join(", ")}</p>
         <h3 className="display mt-4 text-[2.6rem] leading-[1.02] md:text-6xl">
           <Link href={p.path} className="transition-colors hover:text-brand">
             {p.title}
           </Link>
         </h3>
         <p className="mt-6 max-w-md text-[15px] font-light leading-relaxed text-stone-600 md:text-base">{p.summary}</p>
-        {meta ? <p className="eyebrow mt-6 !text-[10px] text-stone-500">{meta}</p> : null}
+        {p.unitCount ? (
+          <p className="mt-6 border-t hairline pt-4 text-sm text-stone-500">
+            Bağımsız bölüm: <strong className="font-medium text-ink">{p.unitCount}</strong>
+          </p>
+        ) : null}
         <Link href={p.path} className="link-line mt-10 text-ink" aria-label={`${p.title} projesini incele`}>
           Projeyi incele <span aria-hidden="true">→</span>
         </Link>
@@ -87,7 +92,6 @@ export async function ProjectIndex({ page, path }: { page: ProjectIndexPage; pat
   }).filter((g) => g.items.length);
   const hasDemo = projects.some((p) => p.isDemo);
   const indexable = projects.filter((p) => !p.isDemo && !p.noindex);
-  const districts = new Set(projects.map((p) => p.district).filter(Boolean));
   let n = 0;
 
   return (
@@ -112,7 +116,7 @@ export async function ProjectIndex({ page, path }: { page: ProjectIndexPage; pat
                   <div className="py-6 pl-6">
                     <dd className="display text-4xl text-gilt md:text-5xl">İstanbul</dd>
                     <dt className="eyebrow mt-3 !text-[10px] text-[#a69d8e]">
-                      {districts.size ? `${[...districts].join(", ")}` : "Hizmet bölgesi"}
+                      Hizmet bölgesi
                     </dt>
                   </div>
                 </dl>
@@ -122,25 +126,31 @@ export async function ProjectIndex({ page, path }: { page: ProjectIndexPage; pat
         </div>
       </header>
 
-      {groups.length > 1 || hasDemo ? (
+      {projects.length ? (
         <div className="sticky top-20 z-30 border-b hairline bg-paper/95 backdrop-blur">
-          <div className="container-x flex flex-col justify-between gap-4 py-5 md:flex-row md:items-center">
-            {groups.length > 1 ? (
-              // Durum filtresi yerine sayfa içi çapa: ?durum= gibi parametre URL'leri üretmez (indeks hijyeni)
-              <nav aria-label="Proje durumları">
-                <ul className="flex flex-wrap gap-x-8 gap-y-3">
-                  {groups.map((g) => (
-                    <li key={g.key}>
-                      <a href={`#${g.anchor}`} className="link-line text-ink">
-                        {g.label} <span className="text-stone-500">{pad(g.items.length)}</span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
-            ) : (
-              <span />
-            )}
+          <div className="container-x flex flex-col justify-between gap-4 py-4 md:flex-row md:items-center">
+            {/* Durum filtresi yerine sayfa içi çapa: ?durum= gibi parametre URL'leri üretmez (indeks hijyeni) */}
+            <nav aria-label="Proje durumları">
+              <ul className="flex flex-wrap gap-2">
+                <li>
+                  <a href="#projeler-listesi" className="eyebrow inline-flex items-center gap-2 bg-night px-4 py-2.5 !text-[10px] text-[#ede7dc]">
+                    Tümü <span className="text-gilt">{pad(projects.length)}</span>
+                  </a>
+                </li>
+                {groups.length > 1
+                  ? groups.map((g) => (
+                      <li key={g.key}>
+                        <a
+                          href={`#${g.anchor}`}
+                          className="eyebrow inline-flex items-center gap-2 border border-ink/20 px-4 py-2.5 !text-[10px] text-ink transition-colors hover:border-brand hover:text-brand"
+                        >
+                          {g.label} <span className="text-stone-500">{pad(g.items.length)}</span>
+                        </a>
+                      </li>
+                    ))
+                  : null}
+              </ul>
+            </nav>
             {hasDemo ? (
               <p role="note" className="max-w-md text-sm text-stone-500 md:text-right">
                 “Temsili” rozetli projeler örnek içeriktir; gerçek projeler eklendikçe kaldırılacaktır.
@@ -150,6 +160,7 @@ export async function ProjectIndex({ page, path }: { page: ProjectIndexPage; pat
         </div>
       ) : null}
 
+      <div id="projeler-listesi" className="scroll-mt-40" />
       {groups.length ? (
         groups.map((g) => (
           <section key={g.key} id={g.anchor} aria-labelledby={`${g.anchor}-baslik`} className="container-x scroll-mt-40 py-20 md:py-28">
