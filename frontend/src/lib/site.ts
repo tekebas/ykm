@@ -39,7 +39,8 @@ export function displayPhone(e164: string) {
 }
 
 /**
- * Kanca İnşaat logosu (vektör; yazılar çizgiye çevrilmiş, font gerektirmez). Yatay kilit oranı 390.4:100.
+ * Kanca İnşaat logosu, "K-Vinç" monogramı: K gövdesi kule, üst kol bom, halat + kanca bacak.
+ * Vektör; yazılar çizgiye çevrilmiş, font gerektirmez. Yatay kilit oranı 378.4:100.
  * `onDark` koyu zeminde (kireçtaşı yazı + bronz kanca), `onLight` açık zeminde. PNG'ler JSON-LD / OG içindir.
  * Kurum bilgilerinde Logo seçilirse JSON-LD onu kullanır, yoksa `png`.
  */
@@ -49,7 +50,7 @@ export const BRAND_LOGO = {
   png: "/brand/logo-on-light.png",
   pngOnDark: "/brand/logo-on-dark.png",
   width: 1200,
-  height: 307,
+  height: 317,
   /** SVG en-boy oranı (genişlik / yükseklik) */
-  ratio: 3.904,
+  ratio: 3.784,
 };

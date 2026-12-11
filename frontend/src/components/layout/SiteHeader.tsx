@@ -21,7 +21,7 @@ export function SiteHeader({ brand }: { brand: string }) {
         <Link href="/" className="shrink-0" aria-label={`${brand} ana sayfa`}>
           {/* Vektör logo; sabit boyut: CLS yok */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={withBase(BRAND_LOGO.onDark)} alt={brand} width={160} height={41} className="h-10 w-auto" />
+          <img src={withBase(BRAND_LOGO.onDark)} alt={brand} width={155} height={41} className="h-10 w-auto" />
         </Link>
         <nav aria-label="Ana menü" className="hidden items-center gap-9 lg:flex">
           {NAV.map((n) => (

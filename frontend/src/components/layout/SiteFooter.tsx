@@ -32,7 +32,7 @@ export function SiteFooter({ site }: { site: SiteInfo }) {
       <div className="container-x grid gap-12 py-16 text-[14px] md:grid-cols-12">
         <div className="md:col-span-4">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={withBase(BRAND_LOGO.onDark)} alt={o.brand_name} width={187} height={48} loading="lazy" className="h-12 w-auto" />
+          <img src={withBase(BRAND_LOGO.onDark)} alt={o.brand_name} width={182} height={48} loading="lazy" className="h-12 w-auto" />
           <p className="mt-6 text-[#ede7dc]">{o.legal_name}</p>
           {o.address.street_address ? (
             <address className="mt-2 max-w-xs not-italic leading-relaxed">

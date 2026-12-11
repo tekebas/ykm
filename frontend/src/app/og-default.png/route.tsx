@@ -34,7 +34,7 @@ export async function GET() {
       >
         {logo ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={logo} width={430} height={110} alt="" />
+          <img src={logo} width={416} height={110} alt="" />
         ) : (
           <div style={{ display: "flex", fontSize: 44, fontWeight: 700, letterSpacing: 4 }}>{o.brand_name}</div>
         )}
