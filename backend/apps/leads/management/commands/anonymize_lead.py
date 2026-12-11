@@ -8,7 +8,7 @@ class Command(BaseCommand):
     help = "KVKK m.11 silme talebi veya sözleşme süresi biten talep için tek talebi anonimleştirir (geri alınamaz)."
 
     def add_arguments(self, parser):
-        parser.add_argument("refs", nargs="+", help="Talep no, örn. YKM-2026-00012")
+        parser.add_argument("refs", nargs="+", help="Talep no, örn. KNC-2026-00012")
         parser.add_argument("--yes", action="store_true", help="Onay sormadan çalıştır")
 
     def handle(self, *args, refs, yes, **opts):

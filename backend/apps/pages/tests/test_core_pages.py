@@ -102,8 +102,8 @@ class CorePagesTests(TestCase):
 
     def test_org_details_rendered_into_legal_text(self):
         body = LegalPage.objects.get(legal_kind="aydinlatma").body
-        self.assertIn("0232 326 35 35", body)
-        self.assertIn("Menemen/İzmir", body)
+        self.assertIn("0212 854 17 90", body)
+        self.assertIn("Bahçelievler/İstanbul", body)
         self.assertNotIn("{org_", body)
 
     def test_about_and_contact_filled_without_invented_numbers(self):

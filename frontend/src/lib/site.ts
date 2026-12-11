@@ -39,12 +39,18 @@ export function displayPhone(e164: string) {
 }
 
 /**
- * Marka logosu (ykmgrup.com'daki resmi logodan; koyu sürüm beyaz zemin için türetildi). 808×338 PNG.
- * Kurum bilgilerinde Logo seçilirse JSON-LD onu kullanır, yoksa bunu.
+ * Kanca İnşaat logosu, "K-Vinç" monogramı: K gövdesi kule, üst kol bom, halat + kanca bacak.
+ * Vektör; yazılar çizgiye çevrilmiş, font gerektirmez. Yatay kilit oranı 378.4:100.
+ * `onDark` koyu zeminde (kireçtaşı yazı + bronz kanca), `onLight` açık zeminde. PNG'ler JSON-LD / OG içindir.
+ * Kurum bilgilerinde Logo seçilirse JSON-LD onu kullanır, yoksa `png`.
  */
 export const BRAND_LOGO = {
-  dark: "/brand/logo-dark.png",
-  white: "/brand/logo-white.png",
-  width: 808,
-  height: 338,
+  onDark: "/brand/logo-on-dark.svg",
+  onLight: "/brand/logo-on-light.svg",
+  png: "/brand/logo-on-light.png",
+  pngOnDark: "/brand/logo-on-dark.png",
+  width: 1200,
+  height: 317,
+  /** SVG en-boy oranı (genişlik / yükseklik) */
+  ratio: 3.784,
 };
