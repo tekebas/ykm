@@ -176,6 +176,54 @@ function Section({
 
 const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
 
+type ServiceItem = { title: string; description: string; href?: string; link_label?: string; image?: Img; image_is_illustrative?: boolean };
+
+/** Fotoğraflı hizmet kartları. Görsel proje fotoğrafı değilse köşede "Temsili görsel" notu çıkar. */
+function ServiceCards({ items }: { items: ServiceItem[] }) {
+  return (
+    <ul className={`grid gap-x-8 gap-y-14 md:grid-cols-2 ${items.length === 4 ? "xl:grid-cols-4" : "lg:grid-cols-3"}`}>
+      {items.map((it, i) => (
+        <li key={it.title} className="reveal group relative flex flex-col">
+          <div className="relative aspect-[4/3] overflow-hidden bg-night">
+            {it.image ? (
+              <Image
+                src={withBase(it.image.url)}
+                alt={it.image.alt || ""}
+                fill
+                sizes="(min-width: 1280px) 25vw, (min-width: 768px) 50vw, 100vw"
+                className="object-cover transition-transform duration-[1.6s] ease-out group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+              />
+            ) : (
+              <ElevationArt className="absolute inset-0 h-full w-full text-gilt/40" />
+            )}
+            <span className="eyebrow absolute left-4 top-4 text-paper drop-shadow">{ROMAN[i] ?? i + 1}</span>
+            {it.image && it.image_is_illustrative !== false ? (
+              <span className="absolute bottom-3 right-3 bg-night/70 px-2 py-1 text-[10px] uppercase tracking-[0.18em] text-paper/80">
+                Temsili görsel
+              </span>
+            ) : null}
+          </div>
+          <h3 className="display mt-6 text-[1.75rem] leading-tight">
+            {it.href ? (
+              <Link href={it.href} className="after:absolute after:inset-0 focus-visible:outline-none">
+                {it.title}
+              </Link>
+            ) : (
+              it.title
+            )}
+          </h3>
+          <p className="mt-3 text-[15px] font-light leading-relaxed text-stone-600">{it.description}</p>
+          {it.href ? (
+            <span className="eyebrow mt-5 text-brand" aria-hidden="true">
+              {it.link_label || "Detaylı bilgi"} <span className="inline-block transition-transform duration-500 group-hover:translate-x-1">→</span>
+            </span>
+          ) : null}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export function StreamField({ blocks, hasH1 = false }: { blocks: StreamBlock[]; hasH1?: boolean }) {
   // Sayfada tek H1: yalnız ilk hero bloğu (sayfa başlığı ayrıca H1 değilse)
   const h1HeroId = hasH1 ? null : (blocks.find((b) => b.type === "hero")?.id ?? null);
@@ -297,9 +345,12 @@ export function StreamField({ blocks, hasH1 = false }: { blocks: StreamBlock[]; 
           }
           case "services": {
             const linked = v.items.some((it: { href?: string }) => it.href);
+            const pictured = v.items.some((it: { image?: Img }) => it.image);
             return (
               <Section key={b.id} anchor={v.anchor} index={idx} heading={v.heading} intro={v.intro}>
-                {linked ? (
+                {pictured ? (
+                  <ServiceCards items={v.items} />
+                ) : linked ? (
                   // Bağlantılı hizmetler: satır listesi, tüm satır tıklanabilir
                   <ul className="border-t hairline lg:ml-[25%]">
                     {v.items.map((it: { title: string; description: string; href?: string; link_label?: string }, i: number) => (

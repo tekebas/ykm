@@ -246,6 +246,16 @@ class ServiceItemBlock(blocks.StructBlock):
     description = blocks.TextBlock(max_length=300)
     href = blocks.CharBlock(required=False, max_length=300, help_text="İsteğe bağlı: /teklif-al/?talep=kat_karsiligi")
     link_label = blocks.CharBlock(required=False, max_length=40, default="Detaylı bilgi")
+    image = ImageChooserBlock(
+        required=False,
+        help_text="İsteğe bağlı kart görseli. Proje fotoğrafı değilse 'Temsili görsel' notu gösterilir.",
+    )
+    image_is_illustrative = blocks.BooleanBlock(
+        required=False,
+        default=True,
+        label="Temsili görsel",
+        help_text="Görsel gerçek bir Kanca projesine ait değilse işaretli bırakın.",
+    )
 
 
 class ServicesBlock(BaseSectionBlock):
