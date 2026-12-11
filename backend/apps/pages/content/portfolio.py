@@ -8,7 +8,22 @@ Görseller `portfolio_images/` altında, kaynak sitedeki dosya adlarıyla (1600x
 SOURCE = "biristanbulyapi.com"
 COLLECTION = "Projeler"
 
+# Yenibosna: ufuk'un yüklediği tanıtım filminden (2026-12-11). Görseller filmden alınmış 3D
+# görselleştirme kareleridir (is_visualization). Metin yalnız filmdeki başlıklardan; ilçe, durum,
+# daire/kat sayısı filmde yok → boş. "first": proje listesinde ve vitrinde ilk sıraya alınır.
 PROJECTS = [
+    {
+        "slug": "yenibosna-kentsel-donusum-projesi",
+        "title": "Yenibosna Kentsel Dönüşüm Projesi",
+        "district": None,
+        "summary": "Güvenli ve sağlam yapılar, bloklar arasında yeşil bir avlu, ağaçların arasından uzanan "
+        "yürüyüş yolları, ahşap pergola altında oturma alanları ve avlu içi çocuk oyun alanı.",
+        "images": [f"yenibosna-{i}.webp" for i in range(1, 9)],
+        "caption": "Görselleştirme",
+        "video_url": "/video/yenibosna-kentsel-donusum.mp4",
+        "is_visualization": True,
+        "first": True,
+    },
     {
         "slug": "elmas-istanbul-konaklari",
         "title": "Elmas İstanbul Konakları",

@@ -52,6 +52,33 @@ class PortfolioImportTests(TestCase):
         gallery = esenyurt.gallery[0].value["images"]
         self.assertEqual(len(gallery), 3)
 
+    def test_yenibosna_first_with_video_and_visualization_note(self):
+        index = ProjectIndexPage.objects.get()
+        first = index.get_children().live().first().specific
+        self.assertEqual(first.slug, "yenibosna-kentsel-donusum-projesi")
+        self.assertTrue(first.is_visualization)
+        self.assertEqual(first.video_url, "/video/yenibosna-kentsel-donusum.mp4")
+        self.assertIsNone(first.district)
+        captions = {i["caption"] for i in first.gallery[0].value["images"]}
+        self.assertEqual(captions, {"Görselleştirme"})
+        # Liste API'si (order verilmeden) ağaç sırasını izler → Yenibosna başta
+        r = self.client.get("/api/v2/pages/", {"type": "pages.ProjectPage", "fields": "video_url"})
+        self.assertEqual(r.json()["items"][0]["meta"]["slug"], first.slug)
+        home = HomePage.objects.get()
+        featured = next(b for b in home.body if b.block_type == "featured_projects")
+        self.assertEqual(featured.value["projects"][0].pk, first.pk)
+
+    def test_video_url_must_be_local_or_https(self):
+        from django.core.exceptions import ValidationError
+
+        page = ProjectPage.objects.get(slug="yenibosna-kentsel-donusum-projesi")
+        for bad in ("http://ornek.com/a.mp4", "//ornek.com/a.mp4", "javascript:alert(1)"):
+            page.video_url = bad
+            with self.assertRaises(ValidationError):
+                page.clean()
+        page.video_url = "https://cdn.ornek.com/a.mp4"
+        page.clean()
+
     def test_demo_projects_unpublished_not_deleted(self):
         demo = ProjectPage.objects.filter(is_demo=True)
         self.assertTrue(demo.exists())
@@ -87,6 +114,15 @@ class PortfolioImportTests(TestCase):
         data = r.json()
         self.assertFalse(data["is_demo"])
         self.assertEqual(data["status"], "")
+        self.assertEqual(data["photo_count"], 3)
+
+    def test_listing_has_wide_cover_and_photo_count(self):
+        r = self.client.get(
+            "/api/v2/pages/", {"type": "pages.ProjectPage", "fields": "cover_wide,photo_count", "order": "title"}
+        )
+        items = {i["title"]: i for i in r.json()["items"]}
+        self.assertEqual(items["Elmas İstanbul Konakları"]["photo_count"], 4)
+        self.assertIn("fill-1600x1000", items["İstanbul Rezidans Esenyurt"]["cover_wide"]["url"])
 
     def test_stale_about_blocks_replaced_but_editor_text_kept(self):
         about = FlexPage.objects.get(slug="hakkimizda")

@@ -25,6 +25,7 @@ export type HomePage = BasePage & { body: StreamBlock[] };
 export type FlexPage = BasePage & {
   schema_type: "WebPage" | "AboutPage" | "ContactPage" | "FAQPage" | "Service";
   intro: string;
+  hero_image?: Image;
   body: StreamBlock[];
 };
 export type DistrictRef = { name: string; slug: string; guide_path?: string | null } | null;
@@ -44,6 +45,8 @@ export type ProjectPage = BasePage & {
   delivered_on: string | null;
   delivery_type: string;
   gallery: StreamBlock[];
+  video_url: string;
+  is_visualization: boolean;
   body: StreamBlock[];
 };
 export type ProjectIndexPage = BasePage & { intro: string };

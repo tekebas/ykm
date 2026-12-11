@@ -60,6 +60,8 @@ class ProjectChooserBlock(blocks.PageChooserBlock):
             "unit_count": getattr(p, "unit_count", None),
             "is_demo": getattr(p, "is_demo", False),
             "thumb": image_rep(getattr(p, "cover_image", None), "fill-800x1000"),
+            "cover": image_rep(getattr(p, "cover_image", None), "fill-1600x1000"),
+            "photo_count": getattr(p, "photo_count", 0),
         }
 
 
@@ -88,10 +90,14 @@ class HeroBlock(BaseSectionBlock):
         help_text="CTA altında kısa maddeler, ör. 'Ücretsiz ön analiz'",
     )
     image = ImageChooserBlock(required=False)
-    ctas = blocks.ListBlock(CTAButtonBlock(), max_num=2, required=False)
-    show_3d_scene = blocks.BooleanBlock(
-        required=False, default=False, help_text="Dekoratif 3D sahne (masaüstünde, tembel yüklenir)"
+    projects = blocks.ListBlock(
+        ProjectChooserBlock(page_type="pages.ProjectPage"),
+        max_num=6,
+        required=False,
+        label="Vitrin projeleri",
+        help_text="Doluysa hero, bu projelerin kapak fotoğraflarından tam ekran bir vitrin olur (görselin yerine).",
     )
+    ctas = blocks.ListBlock(CTAButtonBlock(), max_num=2, required=False)
 
     class Meta:
         icon = "pick"
@@ -192,6 +198,40 @@ class FeaturedProjectsBlock(BaseSectionBlock):
         label = "Öne çıkan projeler"
 
 
+# Anadolu yakası ilçeleri (slug); geri kalan 25 ilçe Avrupa yakası
+ANATOLIAN_DISTRICTS = {
+    "adalar", "atasehir", "beykoz", "cekmekoy", "kadikoy", "kartal", "maltepe",
+    "pendik", "sancaktepe", "sultanbeyli", "sile", "tuzla", "umraniye", "uskudar",
+}  # fmt: skip
+
+
+class DistrictLinksBlock(BaseSectionBlock):
+    """Yayındaki ilçe rehberleri, Avrupa / Anadolu yakası diye gruplu (iç link ağı + GEO)."""
+
+    heading = blocks.CharBlock(default="İlçenize özel rehber", max_length=120)
+    intro = blocks.TextBlock(required=False, max_length=400)
+
+    class Meta:
+        icon = "site"
+        label = "İlçe rehberi bağlantıları"
+
+    def get_api_representation(self, value, context=None):
+        from apps.pages.models import DistrictGuidePage  # döngüsel içe aktarmayı önle
+
+        rep = super().get_api_representation(value, context)
+        guides = DistrictGuidePage.objects.live().public().select_related("district").order_by("district__name")
+        sides = {"avrupa": [], "anadolu": []}
+        for g in guides:
+            side = "anadolu" if g.district.slug in ANATOLIAN_DISTRICTS else "avrupa"
+            parts = g.get_url_parts()
+            sides[side].append({"name": g.district.name, "path": parts[2] if parts else None})
+        rep["groups"] = [
+            {"key": "avrupa", "label": "Avrupa Yakası", "items": sides["avrupa"]},
+            {"key": "anadolu", "label": "Anadolu Yakası", "items": sides["anadolu"]},
+        ]
+        return rep
+
+
 class DocumentListBlock(BaseSectionBlock):
     heading = blocks.CharBlock(required=False, max_length=120)
     documents = blocks.ListBlock(DocumentChooserBlock())
@@ -206,6 +246,16 @@ class ServiceItemBlock(blocks.StructBlock):
     description = blocks.TextBlock(max_length=300)
     href = blocks.CharBlock(required=False, max_length=300, help_text="İsteğe bağlı: /teklif-al/?talep=kat_karsiligi")
     link_label = blocks.CharBlock(required=False, max_length=40, default="Detaylı bilgi")
+    image = ImageChooserBlock(
+        required=False,
+        help_text="İsteğe bağlı kart görseli. Proje fotoğrafı değilse 'Temsili görsel' notu gösterilir.",
+    )
+    image_is_illustrative = blocks.BooleanBlock(
+        required=False,
+        default=True,
+        label="Temsili görsel",
+        help_text="Görsel gerçek bir Kanca projesine ait değilse işaretli bırakın.",
+    )
 
 
 class ServicesBlock(BaseSectionBlock):
@@ -240,4 +290,5 @@ PAGE_BLOCKS = [
     ("testimonial", TestimonialBlock()),
     ("documents", DocumentListBlock()),
     ("cta_banner", CTABannerBlock()),
+    ("district_links", DistrictLinksBlock()),
 ]

@@ -5,7 +5,7 @@ import { StreamField } from "@/components/blocks/StreamField";
 import { RichText } from "@/components/blocks/RichText";
 import { ContactDetails } from "@/components/contact/ContactDetails";
 import { JsonLd } from "@/components/JsonLd";
-import { Breadcrumbs, PageHeader } from "@/components/PageChrome";
+import { Breadcrumbs, PageHeader, PhotoHeader } from "@/components/PageChrome";
 import { ProjectDetail } from "@/components/projects/ProjectDetail";
 import { ProjectIndex } from "@/components/projects/ProjectIndex";
 import { getPageByPath, getSiteInfo, listPages, pageType, toPath } from "@/lib/cms";
@@ -48,8 +48,14 @@ export async function CmsPage({ path, page: given }: { path: string; page?: AnyP
       const isAbout = p.schema_type === "AboutPage";
       return (
         <>
-          <Breadcrumbs page={p} path={path} />
-          {!heroFirst ? <PageHeader title={p.title} intro={p.intro} updated={p.last_reviewed} /> : null}
+          {p.hero_image && !heroFirst ? (
+            <PhotoHeader page={p} path={path} title={p.title} intro={p.intro} image={p.hero_image} eyebrow={p.schema_type === "Service" ? "Hizmet" : undefined} updated={p.last_reviewed} />
+          ) : (
+            <>
+              <Breadcrumbs page={p} path={path} />
+              {!heroFirst ? <PageHeader title={p.title} intro={p.intro} updated={p.last_reviewed} /> : null}
+            </>
+          )}
           {/* İletişim bilgileri Kurum bilgilerinden (tek kaynak): adres/telefon değişince tüm site güncellenir */}
           {isContact ? <ContactDetails site={await getSiteInfo()} /> : null}
           <StreamField blocks={p.body} hasH1={!heroFirst} />

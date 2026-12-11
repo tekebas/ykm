@@ -93,13 +93,28 @@ class FlexPage(BasePage):
     ]
     schema_type = models.CharField(max_length=20, choices=SCHEMA_CHOICES, default="WebPage")
     intro = models.TextField(blank=True, max_length=500)
+    hero_image = models.ForeignKey(
+        "wagtailimages.Image",
+        verbose_name="Başlık görseli",
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="+",
+        help_text="Doluysa sayfa başlığı bu fotoğrafın üstünde, koyu bantta görünür.",
+    )
     body = StreamField(PAGE_BLOCKS, blank=True, use_json_field=True)
 
     search_fields = Page.search_fields + [index.SearchField("intro"), index.SearchField("body")]
-    content_panels = Page.content_panels + [FieldPanel("schema_type"), FieldPanel("intro"), FieldPanel("body")]
+    content_panels = Page.content_panels + [
+        FieldPanel("schema_type"),
+        FieldPanel("intro"),
+        FieldPanel("hero_image"),
+        FieldPanel("body"),
+    ]
     api_fields = [
         APIField("schema_type"),
         APIField("intro"),
+        APIField("hero_image", serializer=ImageRenditionField("fill-1920x900")),
         APIField("body", serializer=ActiveStreamField()),
     ] + SeoMixin.seo_api_fields
 
@@ -218,6 +233,17 @@ class ProjectPage(BasePage):
         choices=[("kat_karsiligi", "Kat karşılığı"), ("anahtar_teslim", "Anahtar teslim")],
     )
     gallery = StreamField([("gallery", GalleryBlock())], blank=True, use_json_field=True, max_num=1)
+    video_url = models.CharField(
+        "Tanıtım videosu",
+        max_length=300,
+        blank=True,
+        help_text="Sitedeki MP4 dosyasının yolu (ör. /video/proje.mp4) ya da https:// ile tam adres.",
+    )
+    is_visualization = models.BooleanField(
+        "Görseller 3D görselleştirme",
+        default=False,
+        help_text="Kapak, galeri ve video bilgisayar çizimiyse işaretleyin; sitede 'Görselleştirme' notu çıkar.",
+    )
     body = StreamField(PAGE_BLOCKS, blank=True, use_json_field=True)
     is_demo = models.BooleanField(
         "Temsili/örnek içerik",
@@ -243,6 +269,8 @@ class ProjectPage(BasePage):
         FieldPanel("summary"),
         FieldPanel("cover_image"),
         FieldPanel("gallery"),
+        FieldPanel("video_url"),
+        FieldPanel("is_visualization"),
         FieldPanel("body"),
         FieldPanel("is_demo"),
     ]
@@ -254,15 +282,28 @@ class ProjectPage(BasePage):
         APIField("summary"),
         APIField("cover_image", serializer=ImageRenditionField("fill-1600x900")),
         APIField("cover_thumb", serializer=ImageRenditionField("fill-800x1000", source="cover_image")),
+        APIField("cover_wide", serializer=ImageRenditionField("fill-1600x1000", source="cover_image")),
+        APIField("photo_count"),
         APIField("unit_count"),
         APIField("floor_count"),
         APIField("started_on"),
         APIField("delivered_on"),
         APIField("delivery_type"),
         APIField("gallery", serializer=ActiveStreamField()),
+        APIField("video_url"),
+        APIField("is_visualization"),
         APIField("body", serializer=ActiveStreamField()),
     ] + SeoMixin.seo_api_fields
     parent_page_types = ["pages.ProjectIndexPage"]
+
+    @property
+    def photo_count(self) -> int:
+        """Yayındaki galeri görseli sayısı (liste ve kartta "N fotoğraf" için)."""
+        return sum(
+            len([i for i in b.value["images"] if i["image"]])
+            for b in self.gallery
+            if b.block_type == "gallery" and b.value.get("is_active", True)
+        )
 
     def save(self, *args, **kwargs):
         if self.is_demo:
@@ -273,6 +314,9 @@ class ProjectPage(BasePage):
         super().clean()
         if self.neighbourhood_id and self.neighbourhood.district_id != self.district_id:
             raise ValidationError({"neighbourhood": "Mahalle seçilen ilçeye ait değil."})
+        url = (self.video_url or "").strip()
+        if url and not (url.startswith("https://") or (url.startswith("/") and not url.startswith("//"))):
+            raise ValidationError({"video_url": "Video adresi / ile (site içi) ya da https:// ile başlamalı."})
 
     class Meta:
         verbose_name = "Proje"

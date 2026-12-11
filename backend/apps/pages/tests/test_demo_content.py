@@ -31,12 +31,12 @@ class DemoContentTests(TestCase):
         call_command("seed_demo_content", verbosity=0)
         self.assertEqual(ProjectPage.objects.count(), 6)
 
-    def test_home_has_3d_hero_and_featured_projects(self):
+    def test_home_has_hero_and_featured_projects(self):
         r = self.client.get("/api/v2/pages/find/", {"html_path": "/"}, follow=True)
         body = r.json()["body"]
         types = [b["type"] for b in body]
         self.assertEqual(types[0], "hero")
-        self.assertTrue(body[0]["value"]["show_3d_scene"])
+        self.assertNotIn("show_3d_scene", body[0]["value"])  # 3D sahne kaldırıldı
         self.assertIn("services", types)
         featured = next(b for b in body if b["type"] == "featured_projects")["value"]["projects"]
         self.assertEqual(len(featured), 3)

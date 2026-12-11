@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { ProjectCard, type ProjectCardData } from "@/components/projects/ProjectCard";
-import { ElevationArt } from "@/components/three/ElevationArt";
-import { LazyHeroScene } from "@/components/three/LazyHeroScene";
+import { ProjectGrid, type ProjectCardData } from "@/components/projects/ProjectCard";
+import { ElevationArt } from "@/components/art/ElevationArt";
+import { HeroSlider, type HeroSlide } from "./HeroSlider";
 import { withBase } from "@/lib/site";
 import type { Image as Img, StreamBlock } from "@/lib/types";
 
@@ -58,6 +58,33 @@ function Hero({ v, isFirst }: { v: Record<string, unknown>; isFirst: boolean }) 
   const highlights = (v.highlights as string[] | undefined) ?? [];
   const heading = String(v.heading);
   const long = heading.replace(/\*/g, "").length > 56;
+  type Chosen = { id: number; title: string; path: string; district: string | null; cover?: Img; thumb?: Img };
+  const slides: HeroSlide[] = ((v.projects as (Chosen | null)[] | undefined) ?? [])
+    .filter((p): p is Chosen => Boolean(p && (p.cover || p.thumb)))
+    .map((p) => ({ id: p.id, title: p.title, path: p.path, district: p.district, url: (p.cover ?? p.thumb)!.url }));
+
+  const text = (
+    <div className="max-w-3xl md:w-[62%]">
+      {v.eyebrow ? <p className="eyebrow rise text-gilt">{String(v.eyebrow)}</p> : null}
+      <H className={`display mt-7 leading-[0.98] ${long ? "text-[2.6rem] md:text-6xl xl:text-7xl" : "text-[3.2rem] md:text-7xl xl:text-[6.5rem]"}`}>
+        <Emph text={heading} tone="gilt" />
+      </H>
+      {v.subheading ? (
+        <p className="rise rise-2 mt-8 max-w-lg text-[17px] font-light leading-relaxed text-[#cfc6b6]">{String(v.subheading)}</p>
+      ) : null}
+      {(v.ctas as Cta[] | undefined)?.length ? (
+        <div className="rise rise-3 mt-11 flex flex-wrap items-center gap-x-8 gap-y-5">
+          {(v.ctas as Cta[]).map((c) => (
+            <CtaLink key={c.href + c.label} cta={c} onDark />
+          ))}
+        </div>
+      ) : null}
+    </div>
+  );
+
+  // Proje vitrini: ana sayfa gerçek proje fotoğraflarıyla açılır
+  if (slides.length) return <HeroSlider slides={slides}>{text}</HeroSlider>;
+
   return (
     <section className="relative isolate overflow-hidden bg-night text-[#ede7dc]">
       {image ? (
@@ -67,36 +94,13 @@ function Hero({ v, isFirst }: { v: Record<string, unknown>; isFirst: boolean }) 
           <div className="absolute inset-0 -z-10 bg-gradient-to-r from-night via-night/80 to-night/20" aria-hidden="true" />
         </>
       ) : (
-        // Görsel yoksa: özgün mimari çizim (statik) ve masaüstünde üstüne tel kafes 3D sahne
+        // Görsel yoksa: özgün mimari çizim (statik SVG)
         <div className="absolute inset-y-0 right-0 -z-10 hidden w-[58%] md:block" aria-hidden="true">
-          {v.show_3d_scene ? (
-            <LazyHeroScene className="h-full w-full">
-              <ElevationArt className="absolute inset-x-0 bottom-0 h-[82%] w-full opacity-60" />
-            </LazyHeroScene>
-          ) : (
-            <ElevationArt className="absolute inset-x-0 bottom-0 h-[82%] w-full opacity-60" />
-          )}
+          <ElevationArt className="absolute inset-x-0 bottom-0 h-[82%] w-full opacity-60" />
         </div>
       )}
       <div className="container-x flex min-h-[calc(100svh-5rem)] flex-col justify-end pb-10 pt-24 md:min-h-[44rem]">
-        <div className="max-w-3xl md:w-[58%]">
-          {v.eyebrow ? <p className="eyebrow rise text-gilt">{String(v.eyebrow)}</p> : null}
-          <H
-            className={`display mt-7 leading-[0.98] ${long ? "text-[2.6rem] md:text-6xl xl:text-7xl" : "text-[3.2rem] md:text-7xl xl:text-[6.5rem]"}`}
-          >
-            <Emph text={heading} tone="gilt" />
-          </H>
-          {v.subheading ? (
-            <p className="rise rise-2 mt-8 max-w-lg text-[17px] font-light leading-relaxed text-[#bdb3a2]">{String(v.subheading)}</p>
-          ) : null}
-          {(v.ctas as Cta[] | undefined)?.length ? (
-            <div className="rise rise-3 mt-11 flex flex-wrap items-center gap-x-8 gap-y-5">
-              {(v.ctas as Cta[]).map((c) => (
-                <CtaLink key={c.href + c.label} cta={c} onDark />
-              ))}
-            </div>
-          ) : null}
-        </div>
+        {text}
         {highlights.length ? (
           <ul className={`mt-20 grid gap-x-8 border-t border-white/10 pt-5 sm:grid-cols-2 md:mt-24 ${highlights.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
             {highlights.map((h, i) => (
@@ -171,6 +175,54 @@ function Section({
 }
 
 const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
+
+type ServiceItem = { title: string; description: string; href?: string; link_label?: string; image?: Img; image_is_illustrative?: boolean };
+
+/** Fotoğraflı hizmet kartları. Görsel proje fotoğrafı değilse köşede "Temsili görsel" notu çıkar. */
+function ServiceCards({ items }: { items: ServiceItem[] }) {
+  return (
+    <ul className={`grid gap-x-8 gap-y-14 md:grid-cols-2 ${items.length === 4 ? "xl:grid-cols-4" : "lg:grid-cols-3"}`}>
+      {items.map((it, i) => (
+        <li key={it.title} className="reveal group relative flex flex-col">
+          <div className="relative aspect-[4/3] overflow-hidden bg-night">
+            {it.image ? (
+              <Image
+                src={withBase(it.image.url)}
+                alt={it.image.alt || ""}
+                fill
+                sizes="(min-width: 1280px) 25vw, (min-width: 768px) 50vw, 100vw"
+                className="object-cover transition-transform duration-[1.6s] ease-out group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+              />
+            ) : (
+              <ElevationArt className="absolute inset-0 h-full w-full text-gilt/40" />
+            )}
+            <span className="eyebrow absolute left-4 top-4 text-paper drop-shadow">{ROMAN[i] ?? i + 1}</span>
+            {it.image && it.image_is_illustrative !== false ? (
+              <span className="absolute bottom-3 right-3 bg-night/70 px-2 py-1 text-[10px] uppercase tracking-[0.18em] text-paper/80">
+                Temsili görsel
+              </span>
+            ) : null}
+          </div>
+          <h3 className="display mt-6 text-[1.75rem] leading-tight">
+            {it.href ? (
+              <Link href={it.href} className="after:absolute after:inset-0 focus-visible:outline-none">
+                {it.title}
+              </Link>
+            ) : (
+              it.title
+            )}
+          </h3>
+          <p className="mt-3 text-[15px] font-light leading-relaxed text-stone-600">{it.description}</p>
+          {it.href ? (
+            <span className="eyebrow mt-auto pt-5 text-brand" aria-hidden="true">
+              {it.link_label || "Detaylı bilgi"} <span className="inline-block transition-transform duration-500 group-hover:translate-x-1">→</span>
+            </span>
+          ) : null}
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export function StreamField({ blocks, hasH1 = false }: { blocks: StreamBlock[]; hasH1?: boolean }) {
   // Sayfada tek H1: yalnız ilk hero bloğu (sayfa başlığı ayrıca H1 değilse)
@@ -269,7 +321,7 @@ export function StreamField({ blocks, hasH1 = false }: { blocks: StreamBlock[]; 
               </Section>
             );
           case "featured_projects": {
-            type Chosen = { id: number; title: string; path: string; summary: string; status: ProjectCardData["status"]; district: string | null; unit_count?: number | null; is_demo?: boolean; thumb: Img };
+            type Chosen = { id: number; title: string; path: string; summary: string; status: ProjectCardData["status"]; district: string | null; unit_count?: number | null; is_demo?: boolean; thumb: Img; cover?: Img; photo_count?: number };
             const items = (v.projects as (Chosen | null)[]).filter((p): p is Chosen => Boolean(p));
             if (!items.length) return null;
             return (
@@ -285,23 +337,20 @@ export function StreamField({ blocks, hasH1 = false }: { blocks: StreamBlock[]; 
                   </Link>
                 }
               >
-                <ul className="grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
-                  {items.map((p, i) => (
-                    <li key={p.id} className={i === 1 ? "lg:mt-24" : ""}>
-                      <ProjectCard
-                        p={{ id: p.id, title: p.title, path: p.path, summary: p.summary, status: p.status, district: p.district, unitCount: p.unit_count, isDemo: p.is_demo, thumb: p.thumb }}
-                      />
-                    </li>
-                  ))}
-                </ul>
+                <ProjectGrid
+                  items={items.map((p) => ({ id: p.id, title: p.title, path: p.path, summary: p.summary, status: p.status, district: p.district, unitCount: p.unit_count, isDemo: p.is_demo, thumb: p.thumb, cover: p.cover, photoCount: p.photo_count }))}
+                />
               </Section>
             );
           }
           case "services": {
             const linked = v.items.some((it: { href?: string }) => it.href);
+            const pictured = v.items.some((it: { image?: Img }) => it.image);
             return (
               <Section key={b.id} anchor={v.anchor} index={idx} heading={v.heading} intro={v.intro}>
-                {linked ? (
+                {pictured ? (
+                  <ServiceCards items={v.items} />
+                ) : linked ? (
                   // Bağlantılı hizmetler: satır listesi, tüm satır tıklanabilir
                   <ul className="border-t hairline lg:ml-[25%]">
                     {v.items.map((it: { title: string; description: string; href?: string; link_label?: string }, i: number) => (
@@ -367,6 +416,36 @@ export function StreamField({ blocks, hasH1 = false }: { blocks: StreamBlock[]; 
                 </ul>
               </Section>
             );
+          case "district_links": {
+            type Group = { key: string; label: string; items: { name: string; path: string | null }[] };
+            const groups = (v.groups as Group[]).filter((g) => g.items.length);
+            if (!groups.length) return null;
+            return (
+              <Section key={b.id} anchor={v.anchor} index={idx} heading={v.heading} intro={v.intro} tone="sand">
+                <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
+                  {groups.map((g) => (
+                    <div key={g.key}>
+                      <h3 className="eyebrow flex items-center justify-between border-b border-ink pb-4 text-ink">
+                        {g.label} <span className="text-stone-500">{String(g.items.length).padStart(2, "0")} ilçe</span>
+                      </h3>
+                      <ul className="grid grid-cols-2 sm:grid-cols-3">
+                        {g.items.map((d) =>
+                          d.path ? (
+                            <li key={d.name} className="border-b hairline">
+                              <Link href={d.path} className="group flex items-center justify-between gap-2 py-3.5 pr-4 text-[15px] text-stone-700 transition-colors hover:text-brand">
+                                {d.name}
+                                <span className="text-brand opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true">→</span>
+                              </Link>
+                            </li>
+                          ) : null,
+                        )}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </Section>
+            );
+          }
           case "cta_banner":
             return (
               <section key={b.id} id={v.anchor || undefined} className="bg-paper">

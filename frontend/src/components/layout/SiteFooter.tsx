@@ -56,7 +56,7 @@ export function SiteFooter({ site }: { site: SiteInfo }) {
               {/* Hepsi hizmet bölgesindeyse yalnız yayında rehberi olan ilçeler listelenir */}
               {districts.map((d) => (
                 <li key={d.slug}>
-                  {d.guide_path ? <Link href={d.guide_path} className="hover:text-gilt">{d.name}</Link> : d.name}
+                  {d.guide_path ? <Link href={d.guide_path} prefetch={false} className="hover:text-gilt">{d.name}</Link> : d.name}
                 </li>
               ))}
             </ul>
@@ -73,9 +73,9 @@ export function SiteFooter({ site }: { site: SiteInfo }) {
           <ul className="mt-5 space-y-2">
             <li><Link href="/hakkimizda/" className="hover:text-gilt">Hakkımızda</Link></li>
             <li><Link href="/iletisim/" className="hover:text-gilt">İletişim</Link></li>
-            <li><Link href="/kvkk/" className="hover:text-gilt">KVKK Aydınlatma Metni</Link></li>
-            <li><Link href="/gizlilik-politikasi/" className="hover:text-gilt">Gizlilik Politikası</Link></li>
-            <li><Link href="/cerez-politikasi/" className="hover:text-gilt">Çerez Politikası</Link></li>
+            <li><Link href="/kvkk/" prefetch={false} className="hover:text-gilt">KVKK Aydınlatma Metni</Link></li>
+            <li><Link href="/gizlilik-politikasi/" prefetch={false} className="hover:text-gilt">Gizlilik Politikası</Link></li>
+            <li><Link href="/cerez-politikasi/" prefetch={false} className="hover:text-gilt">Çerez Politikası</Link></li>
           </ul>
         </div>
       </div>
