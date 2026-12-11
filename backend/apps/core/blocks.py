@@ -194,6 +194,40 @@ class FeaturedProjectsBlock(BaseSectionBlock):
         label = "Öne çıkan projeler"
 
 
+# Anadolu yakası ilçeleri (slug); geri kalan 25 ilçe Avrupa yakası
+ANATOLIAN_DISTRICTS = {
+    "adalar", "atasehir", "beykoz", "cekmekoy", "kadikoy", "kartal", "maltepe",
+    "pendik", "sancaktepe", "sultanbeyli", "sile", "tuzla", "umraniye", "uskudar",
+}  # fmt: skip
+
+
+class DistrictLinksBlock(BaseSectionBlock):
+    """Yayındaki ilçe rehberleri, Avrupa / Anadolu yakası diye gruplu (iç link ağı + GEO)."""
+
+    heading = blocks.CharBlock(default="İlçenize özel rehber", max_length=120)
+    intro = blocks.TextBlock(required=False, max_length=400)
+
+    class Meta:
+        icon = "site"
+        label = "İlçe rehberi bağlantıları"
+
+    def get_api_representation(self, value, context=None):
+        from apps.pages.models import DistrictGuidePage  # döngüsel içe aktarmayı önle
+
+        rep = super().get_api_representation(value, context)
+        guides = DistrictGuidePage.objects.live().public().select_related("district").order_by("district__name")
+        sides = {"avrupa": [], "anadolu": []}
+        for g in guides:
+            side = "anadolu" if g.district.slug in ANATOLIAN_DISTRICTS else "avrupa"
+            parts = g.get_url_parts()
+            sides[side].append({"name": g.district.name, "path": parts[2] if parts else None})
+        rep["groups"] = [
+            {"key": "avrupa", "label": "Avrupa Yakası", "items": sides["avrupa"]},
+            {"key": "anadolu", "label": "Anadolu Yakası", "items": sides["anadolu"]},
+        ]
+        return rep
+
+
 class DocumentListBlock(BaseSectionBlock):
     heading = blocks.CharBlock(required=False, max_length=120)
     documents = blocks.ListBlock(DocumentChooserBlock())
@@ -242,4 +276,5 @@ PAGE_BLOCKS = [
     ("testimonial", TestimonialBlock()),
     ("documents", DocumentListBlock()),
     ("cta_banner", CTABannerBlock()),
+    ("district_links", DistrictLinksBlock()),
 ]

@@ -1,8 +1,10 @@
+import Image from "next/image";
 import Link from "next/link";
 
 import { JsonLd } from "@/components/JsonLd";
 import { getAncestors } from "@/lib/cms";
 import { breadcrumbLd } from "@/lib/jsonld";
+import { withBase } from "@/lib/site";
 import type { AnyPage } from "@/lib/types";
 
 export const fmtDate = (d: string | null | undefined, style: "long" | "month" = "long") =>
@@ -39,6 +41,48 @@ export async function Breadcrumbs({ page, path, tone = "light" }: { page: AnyPag
       </nav>
       <JsonLd data={breadcrumbLd(items)} />
     </>
+  );
+}
+
+/**
+ * Fotoğraflı koyu başlık bandı (rakip sitelerdeki sayfa girişi). Breadcrumb bandın içinde, açık tonda.
+ * Görsel dekoratif değil ama başlıkla aynı bilgiyi taşır: alt metin boş, `priority` (LCP).
+ */
+export async function PhotoHeader({
+  page,
+  path,
+  title,
+  intro,
+  image,
+  eyebrow,
+  updated,
+}: {
+  page: AnyPage;
+  path: string;
+  title: string;
+  intro?: string;
+  image: { url: string; width: number; height: number };
+  eyebrow?: string;
+  updated?: string | null;
+}) {
+  return (
+    <header className="relative isolate overflow-hidden bg-night text-[#ede7dc]">
+      <Image src={withBase(image.url)} alt="" fill priority sizes="100vw" className="-z-10 object-cover opacity-55" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-night via-night/75 to-night/20" aria-hidden="true" />
+      <div className="container-x pb-20 pt-10 md:pb-28 md:pt-14">
+        <Breadcrumbs page={page} path={path} tone="dark" />
+        <div className="mt-20 max-w-3xl md:mt-28">
+          {eyebrow ? <p className="eyebrow rise text-gilt">{eyebrow}</p> : null}
+          <h1 className="display rise mt-6 text-[3rem] leading-[0.98] md:text-[5.5rem]">{title}</h1>
+          {intro ? <p className="rise rise-2 mt-8 max-w-2xl text-lg font-light leading-relaxed text-[#cfc6b6] md:text-xl">{intro}</p> : null}
+          {updated ? (
+            <p className="eyebrow mt-8 !text-[10px] text-[#a69d8e]">
+              Son güncelleme · <time dateTime={updated}>{fmtDate(updated)}</time>
+            </p>
+          ) : null}
+        </div>
+      </div>
+    </header>
   );
 }
 

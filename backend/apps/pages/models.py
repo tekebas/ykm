@@ -93,13 +93,28 @@ class FlexPage(BasePage):
     ]
     schema_type = models.CharField(max_length=20, choices=SCHEMA_CHOICES, default="WebPage")
     intro = models.TextField(blank=True, max_length=500)
+    hero_image = models.ForeignKey(
+        "wagtailimages.Image",
+        verbose_name="Başlık görseli",
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="+",
+        help_text="Doluysa sayfa başlığı bu fotoğrafın üstünde, koyu bantta görünür.",
+    )
     body = StreamField(PAGE_BLOCKS, blank=True, use_json_field=True)
 
     search_fields = Page.search_fields + [index.SearchField("intro"), index.SearchField("body")]
-    content_panels = Page.content_panels + [FieldPanel("schema_type"), FieldPanel("intro"), FieldPanel("body")]
+    content_panels = Page.content_panels + [
+        FieldPanel("schema_type"),
+        FieldPanel("intro"),
+        FieldPanel("hero_image"),
+        FieldPanel("body"),
+    ]
     api_fields = [
         APIField("schema_type"),
         APIField("intro"),
+        APIField("hero_image", serializer=ImageRenditionField("fill-1920x900")),
         APIField("body", serializer=ActiveStreamField()),
     ] + SeoMixin.seo_api_fields
 

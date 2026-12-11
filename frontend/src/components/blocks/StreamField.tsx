@@ -361,6 +361,36 @@ export function StreamField({ blocks, hasH1 = false }: { blocks: StreamBlock[]; 
                 </ul>
               </Section>
             );
+          case "district_links": {
+            type Group = { key: string; label: string; items: { name: string; path: string | null }[] };
+            const groups = (v.groups as Group[]).filter((g) => g.items.length);
+            if (!groups.length) return null;
+            return (
+              <Section key={b.id} anchor={v.anchor} index={idx} heading={v.heading} intro={v.intro} tone="sand">
+                <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
+                  {groups.map((g) => (
+                    <div key={g.key}>
+                      <h3 className="eyebrow flex items-center justify-between border-b border-ink pb-4 text-ink">
+                        {g.label} <span className="text-stone-500">{String(g.items.length).padStart(2, "0")} ilçe</span>
+                      </h3>
+                      <ul className="grid grid-cols-2 sm:grid-cols-3">
+                        {g.items.map((d) =>
+                          d.path ? (
+                            <li key={d.name} className="border-b hairline">
+                              <Link href={d.path} className="group flex items-center justify-between gap-2 py-3.5 pr-4 text-[15px] text-stone-700 transition-colors hover:text-brand">
+                                {d.name}
+                                <span className="text-brand opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true">→</span>
+                              </Link>
+                            </li>
+                          ) : null,
+                        )}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </Section>
+            );
+          }
           case "cta_banner":
             return (
               <section key={b.id} id={v.anchor || undefined} className="bg-paper">
