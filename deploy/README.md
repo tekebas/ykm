@@ -119,12 +119,15 @@ sunucudaki certbot alır. Aynı sunucudaki diğer sitelere dokunulmaz (yalnız b
 1. DNS: `dig +short kancainsaat.com.tr A` ve `dig +short www.kancainsaat.com.tr A` sunucu IP'sini göstermeli.
 2. `.env.prod`: `SITE_DOMAIN=kancainsaat.com.tr`, `CMS_DOMAIN=kancainsaat.com.tr`, `ACME_EMAIL` dolu (Caddy
    kapalı olsa da zorunlu alan), `SITE_ENV=staging` (Google'a açılana kadar noindex; açarken `production`
-   ve Turnstile anahtarları gerekir: canlıda anahtarsız teklif formu reddedilir). `SECURE_COOKIES`,
-   `SECURE_SSL_REDIRECT`, `SECURE_HSTS_SECONDS` satırları varsa silin (HTTPS varsayılanları geçerli olur).
+   ve Turnstile anahtarları gerekir: canlıda anahtarsız teklif formu reddedilir). `SECURE_COOKIES` ve
+   `SECURE_HSTS_SECONDS` satırları varsa silin. `SECURE_SSL_REDIRECT=0` EKLEYİN: http→https'yi nginx yapar;
+   Django yönlendirirse sitenin iç ağdan (http://backend:8000) yaptığı API çağrıları da yönlenir ve
+   tüm sayfalar 500 verir.
 3. Sertifika: `mkdir -p /var/www/certbot`; `nginx-domain.conf`'un yalnız 80 bloğunu
    `/etc/nginx/sites-available/ykm-domain` olarak koyup bağlayın, `nginx -t && systemctl reload nginx`;
    `certbot certonly --webroot -w /var/www/certbot -d kancainsaat.com.tr -d www.kancainsaat.com.tr`.
-4. Dosyanın tamamını yerleştirin, `nginx -t && systemctl reload nginx`.
+4. Dosyanın tamamını yerleştirin, `nginx -t && systemctl reload nginx`. (nginx 1.24 `http2 on;` tanımıyor;
+   `listen 443 ssl http2` yazımı ise 443'ü paylaşan diğer sitelerde de HTTP/2'yi açar, o yüzden eklenmedi.)
 5. Uygulama (IP katmanı OLMADAN, frontend `/ykm` öneki olmadan yeniden derlenir):
    `docker compose -p ykm -f docker-compose.prod.yml -f docker-compose.hostnginx.yml --env-file .env.prod up -d --build`
 6. Eski IP adresleri: `/etc/nginx/sites-available/ykm-ip` yerine `nginx-ip-to-domain.conf` (eski /ykm/ bağlantıları
