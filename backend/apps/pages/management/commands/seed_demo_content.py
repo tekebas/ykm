@@ -456,7 +456,7 @@ class Command(BaseCommand):
                         {"label": "Ücretsiz ön analiz al", "href": "/teklif-al/", "variant": "primary"},
                         {"label": "Projelerimizi inceleyin", "href": "/projeler/", "variant": "secondary"},
                     ],
-                    "show_3d_scene": True,
+                    "projects": [],
                 },
             ),
             (

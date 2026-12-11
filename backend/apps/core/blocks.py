@@ -90,10 +90,14 @@ class HeroBlock(BaseSectionBlock):
         help_text="CTA altında kısa maddeler, ör. 'Ücretsiz ön analiz'",
     )
     image = ImageChooserBlock(required=False)
-    ctas = blocks.ListBlock(CTAButtonBlock(), max_num=2, required=False)
-    show_3d_scene = blocks.BooleanBlock(
-        required=False, default=False, help_text="Dekoratif 3D sahne (masaüstünde, tembel yüklenir)"
+    projects = blocks.ListBlock(
+        ProjectChooserBlock(page_type="pages.ProjectPage"),
+        max_num=6,
+        required=False,
+        label="Vitrin projeleri",
+        help_text="Doluysa hero, bu projelerin kapak fotoğraflarından tam ekran bir vitrin olur (görselin yerine).",
     )
+    ctas = blocks.ListBlock(CTAButtonBlock(), max_num=2, required=False)
 
     class Meta:
         icon = "pick"

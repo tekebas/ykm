@@ -104,6 +104,15 @@ body { font-feature-settings: "kern", "liga"; }
   @keyframes draw { to { stroke-dashoffset: 0; } }
 }
 
+/* Ana sayfa vitrini: yavaş yakınlaşma + ilerleme çubuğu */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-kenburns { animation: kenburns 9s ease-out both; }
+  @keyframes kenburns { from { transform: scale(1.08); } to { transform: scale(1); } }
+  .hero-progress { animation: progress linear both; }
+  @keyframes progress { from { width: 0; } to { width: 100%; } }
+}
+@media (prefers-reduced-motion: reduce) { .hero-progress { width: 100%; } }
+
 /* Kaydırınca belirme: tarayıcı scroll-driven animation destekliyorsa (JS yok); desteklemiyorsa içerik hep görünür */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {

@@ -6,7 +6,7 @@ Kentsel dönüşüm ve inşaat firması için kurumsal site, bölgesel rehberler
 |---|---|---|
 | CMS + API | Django 5.2 LTS, Wagtail 7.4 LTS (headless, v2 API), DRF | `backend/` |
 | Arka plan görevleri | Huey + Redis | `backend/` (`run_huey`) |
-| Site | Next.js 16 (App Router, ISR), React 19, Tailwind 4, three.js | `frontend/` |
+| Site | Next.js 16 (App Router, ISR), React 19, Tailwind 4 | `frontend/` |
 | Veritabanı | PostgreSQL 17 (yerelde SQLite da çalışır) | — |
 
 Mimari kararlar: [Backend/CMS karar dokümanı](https://claude.ai/artifact/KK18BrcotMfRdjqLB3Wreo) ·
@@ -111,7 +111,7 @@ Tarayıcı ──(imzalı POST, dosyanın kendisi)──► özel S3 bucket
 * Sihirbaz: adımlar URL'ye yazılmaz, teşekkür ekranı aynı URL'de; `?ilce=`, `?talep=`, `utm_*` canonical ile `/teklif-al/`'a toplanır.
 | `/api/quote/`, `/api/locations/[slug]/`, `/api/revalidate/` | Sunucu tarafı proxy ve ISR yenileme |
 
-**Three.js:** `LazyHeroScene` → `dynamic(..., { ssr: false })` + IntersectionObserver + `requestIdleCallback`; mobil, `prefers-reduced-motion`, Save-Data, düşük bellek ve WebGL yokluğunda hiç yüklenmez. `dpr ≤ 1.5`, gölge yok. Teklif sayfasında 3D yok.
+**Ana sayfa vitrini:** Hero bloğundaki "Vitrin projeleri" doluysa ana sayfa gerçek proje kapaklarından tam ekran, kendiliğinden geçen bir vitrinle açılır (`HeroSlider`; JS'siz ve `prefers-reduced-motion`'da ilk proje sabit). Three.js sahnesi kaldırıldı (2026-12-11). Mevcut kurulumu yeni düzene taşımak: `python manage.py upgrade_home_page`.
 
 ## Testler
 

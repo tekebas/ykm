@@ -2,8 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { ProjectGrid, type ProjectCardData } from "@/components/projects/ProjectCard";
-import { ElevationArt } from "@/components/three/ElevationArt";
-import { LazyHeroScene } from "@/components/three/LazyHeroScene";
+import { ElevationArt } from "@/components/art/ElevationArt";
+import { HeroSlider, type HeroSlide } from "./HeroSlider";
 import { withBase } from "@/lib/site";
 import type { Image as Img, StreamBlock } from "@/lib/types";
 
@@ -58,6 +58,33 @@ function Hero({ v, isFirst }: { v: Record<string, unknown>; isFirst: boolean }) 
   const highlights = (v.highlights as string[] | undefined) ?? [];
   const heading = String(v.heading);
   const long = heading.replace(/\*/g, "").length > 56;
+  type Chosen = { id: number; title: string; path: string; district: string | null; cover?: Img; thumb?: Img };
+  const slides: HeroSlide[] = ((v.projects as (Chosen | null)[] | undefined) ?? [])
+    .filter((p): p is Chosen => Boolean(p && (p.cover || p.thumb)))
+    .map((p) => ({ id: p.id, title: p.title, path: p.path, district: p.district, url: (p.cover ?? p.thumb)!.url }));
+
+  const text = (
+    <div className="max-w-3xl md:w-[62%]">
+      {v.eyebrow ? <p className="eyebrow rise text-gilt">{String(v.eyebrow)}</p> : null}
+      <H className={`display mt-7 leading-[0.98] ${long ? "text-[2.6rem] md:text-6xl xl:text-7xl" : "text-[3.2rem] md:text-7xl xl:text-[6.5rem]"}`}>
+        <Emph text={heading} tone="gilt" />
+      </H>
+      {v.subheading ? (
+        <p className="rise rise-2 mt-8 max-w-lg text-[17px] font-light leading-relaxed text-[#cfc6b6]">{String(v.subheading)}</p>
+      ) : null}
+      {(v.ctas as Cta[] | undefined)?.length ? (
+        <div className="rise rise-3 mt-11 flex flex-wrap items-center gap-x-8 gap-y-5">
+          {(v.ctas as Cta[]).map((c) => (
+            <CtaLink key={c.href + c.label} cta={c} onDark />
+          ))}
+        </div>
+      ) : null}
+    </div>
+  );
+
+  // Proje vitrini: ana sayfa gerçek proje fotoğraflarıyla açılır
+  if (slides.length) return <HeroSlider slides={slides}>{text}</HeroSlider>;
+
   return (
     <section className="relative isolate overflow-hidden bg-night text-[#ede7dc]">
       {image ? (
@@ -67,36 +94,13 @@ function Hero({ v, isFirst }: { v: Record<string, unknown>; isFirst: boolean }) 
           <div className="absolute inset-0 -z-10 bg-gradient-to-r from-night via-night/80 to-night/20" aria-hidden="true" />
         </>
       ) : (
-        // Görsel yoksa: özgün mimari çizim (statik) ve masaüstünde üstüne tel kafes 3D sahne
+        // Görsel yoksa: özgün mimari çizim (statik SVG)
         <div className="absolute inset-y-0 right-0 -z-10 hidden w-[58%] md:block" aria-hidden="true">
-          {v.show_3d_scene ? (
-            <LazyHeroScene className="h-full w-full">
-              <ElevationArt className="absolute inset-x-0 bottom-0 h-[82%] w-full opacity-60" />
-            </LazyHeroScene>
-          ) : (
-            <ElevationArt className="absolute inset-x-0 bottom-0 h-[82%] w-full opacity-60" />
-          )}
+          <ElevationArt className="absolute inset-x-0 bottom-0 h-[82%] w-full opacity-60" />
         </div>
       )}
       <div className="container-x flex min-h-[calc(100svh-5rem)] flex-col justify-end pb-10 pt-24 md:min-h-[44rem]">
-        <div className="max-w-3xl md:w-[58%]">
-          {v.eyebrow ? <p className="eyebrow rise text-gilt">{String(v.eyebrow)}</p> : null}
-          <H
-            className={`display mt-7 leading-[0.98] ${long ? "text-[2.6rem] md:text-6xl xl:text-7xl" : "text-[3.2rem] md:text-7xl xl:text-[6.5rem]"}`}
-          >
-            <Emph text={heading} tone="gilt" />
-          </H>
-          {v.subheading ? (
-            <p className="rise rise-2 mt-8 max-w-lg text-[17px] font-light leading-relaxed text-[#bdb3a2]">{String(v.subheading)}</p>
-          ) : null}
-          {(v.ctas as Cta[] | undefined)?.length ? (
-            <div className="rise rise-3 mt-11 flex flex-wrap items-center gap-x-8 gap-y-5">
-              {(v.ctas as Cta[]).map((c) => (
-                <CtaLink key={c.href + c.label} cta={c} onDark />
-              ))}
-            </div>
-          ) : null}
-        </div>
+        {text}
         {highlights.length ? (
           <ul className={`mt-20 grid gap-x-8 border-t border-white/10 pt-5 sm:grid-cols-2 md:mt-24 ${highlights.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
             {highlights.map((h, i) => (

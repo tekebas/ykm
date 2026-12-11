@@ -9,13 +9,14 @@ from django.test import TestCase, override_settings
 from PIL import Image as PILImage
 
 from apps.pages.content import portfolio
-from apps.pages.models import FlexPage
+from apps.pages.models import FlexPage, HomePage
 
 MEDIA = tempfile.mkdtemp(prefix="ykm-test-media-")
 IMAGES = Path(tempfile.mkdtemp(prefix="ykm-test-process-"))
 
 
 def _fake_images():
+    IMAGES.mkdir(parents=True, exist_ok=True)  # önceki sınıfın tearDown'ı silmiş olabilir
     for spec in portfolio.PROJECTS:
         for f in spec["images"]:
             PILImage.new("RGB", (160, 120), (120, 110, 100)).save(IMAGES / f, "WEBP")
@@ -74,3 +75,28 @@ class UpgradeProcessPageTests(TestCase):
         self.assertEqual(len(sides["avrupa"]) + len(sides["anadolu"]), 39)
         self.assertIn("Kadıköy", [d["name"] for d in sides["anadolu"]])
         self.assertIn("Esenyurt", [d["name"] for d in sides["avrupa"]])
+
+
+class UpgradeHomePageTests(UpgradeProcessPageTests):
+    """Aynı kurulum; ana sayfa projelerle açılır."""
+
+    @classmethod
+    def setUpTestData(cls):
+        super().setUpTestData()
+        call_command("upgrade_home_page", stdout=StringIO())
+
+    def test_home_opens_with_projects(self):
+        home = HomePage.objects.first()
+        types = [b.block_type for b in home.body]
+        self.assertEqual(types[:2], ["hero", "featured_projects"])
+        hero = home.body[0].value
+        self.assertTrue(hero["projects"] and all(not p.specific.is_demo for p in hero["projects"]))
+        out = StringIO()
+        call_command("upgrade_home_page", stdout=out)
+        self.assertIn("zaten güncel", out.getvalue())
+
+    def test_api_hero_has_project_covers(self):
+        r = self.client.get("/api/v2/pages/find/", {"html_path": "/"}, follow=True)
+        hero = r.json()["body"][0]["value"]
+        self.assertNotIn("show_3d_scene", hero)
+        self.assertTrue(all("fill-1600x1000" in p["cover"]["url"] for p in hero["projects"]))
