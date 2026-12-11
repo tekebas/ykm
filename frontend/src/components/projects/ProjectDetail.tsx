@@ -6,15 +6,30 @@ import { JsonLd } from "@/components/JsonLd";
 import { Breadcrumbs, fmtDate } from "@/components/PageChrome";
 import { projectLd } from "@/lib/jsonld";
 import { withBase } from "@/lib/site";
-import type { ProjectPage } from "@/lib/types";
+import type { Image as Img, ProjectPage, StreamBlock } from "@/lib/types";
 
 import { listProjects } from "./data";
-import { DELIVERY_LABEL, DemoBadge, ProjectCard, STATUS_LABEL, StatusBadge } from "./ProjectCard";
+import { DELIVERY_LABEL, DemoBadge, STATUS_LABEL, StatusBadge } from "./ProjectCard";
+import { ProjectGallery, type GalleryItem } from "./ProjectGallery";
+
+type GalleryValue = { is_active?: boolean; anchor?: string; heading?: string; images: { image: Img; caption?: string; alt?: string }[] };
+
+/** Proje galerisi bloğu → görüntüleyici öğeleri (pasif blok ve boş görsel atlanır). */
+function galleryOf(blocks: StreamBlock[]): { heading: string; anchor: string; items: GalleryItem[] } | null {
+  const b = blocks.find((x) => x.type === "gallery" && (x.value as GalleryValue).is_active !== false);
+  if (!b) return null;
+  const v = b.value as GalleryValue;
+  const items = v.images
+    .filter((g) => g.image)
+    .map((g) => ({ url: g.image!.url, width: g.image!.width, height: g.image!.height, alt: g.alt || "", caption: g.caption || "" }));
+  return items.length ? { heading: v.heading || "Proje görselleri", anchor: v.anchor || "galeri", items } : null;
+}
 
 export async function ProjectDetail({ page: p, path }: { page: ProjectPage; path: string }) {
+  const place = [p.neighbourhood?.name, p.district?.name].filter(Boolean).join(", ");
   const facts: [string, string | number | null | undefined][] = [
+    ["Konum", place ? `${place}, İstanbul` : null],
     ["Durum", STATUS_LABEL[p.status] || null],
-    ["Konum", [p.neighbourhood?.name, p.district?.name].filter(Boolean).join(", ") || null],
     ["Dönüşüm modeli", DELIVERY_LABEL[p.delivery_type]],
     ["Bağımsız bölüm", p.unit_count],
     ["Kat sayısı", p.floor_count],
@@ -22,11 +37,12 @@ export async function ProjectDetail({ page: p, path }: { page: ProjectPage; path
     [p.status === "completed" || !p.status ? "Teslim" : "Planlanan teslim", fmtDate(p.delivered_on, "month")],
   ];
   const shownFacts = facts.filter(([, v]) => v !== null && v !== undefined && v !== "");
+  const gallery = galleryOf(p.gallery);
 
-  // İlgili projeler: önce aynı ilçe, sonra diğerleri (en fazla 3)
-  const others = (await listProjects()).filter((x) => x.id !== p.id);
-  const sameDistrict = others.filter((x) => p.district && x.districtSlug === p.district.slug);
-  const related = [...sameDistrict, ...others.filter((x) => !sameDistrict.includes(x))].slice(0, 3);
+  // Sonraki proje: listedeki sıraya göre bir sonraki (sonda başa döner)
+  const all = await listProjects();
+  const at = all.findIndex((x) => x.id === p.id);
+  const next = all.length > 1 ? all[(at + 1) % all.length] : null;
 
   const qs = new URLSearchParams();
   if (p.district) qs.set("ilce", p.district.slug);
@@ -35,19 +51,57 @@ export async function ProjectDetail({ page: p, path }: { page: ProjectPage; path
 
   return (
     <>
-      <Breadcrumbs page={p} path={path} />
-      <header className="container-x pb-12 pt-10 md:pt-16">
-        <div className="mb-8 flex flex-wrap items-center gap-5 text-brand">
-          <StatusBadge status={p.status} />
-          {p.district ? <span className="eyebrow text-stone-500">{p.district.name}</span> : null}
-          {p.is_demo ? <DemoBadge /> : null}
+      {/* Tam genişlik kapak: başlık fotoğrafın üstünde (rakip vitrinlerindeki düzen) */}
+      <header className="relative isolate flex min-h-[560px] flex-col bg-night text-[#ede7dc] md:h-[86svh] md:max-h-[920px]">
+        {p.cover_image ? (
+          <Image
+            src={withBase(p.cover_image.url)}
+            alt={p.cover_image.alt}
+            fill
+            priority
+            sizes="100vw"
+            className="-z-10 object-cover"
+          />
+        ) : null}
+        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-night/70 via-night/20 via-45% to-night/95" aria-hidden="true" />
+        {/* Mobilde kapak kısa, başlık fotoğrafın ortasına düşer: ek karartma */}
+        <div className="absolute inset-0 -z-10 bg-night/40 md:hidden" aria-hidden="true" />
+        <div className="container-x pt-8 md:pt-10">
+          <Breadcrumbs page={p} path={path} tone="dark" />
         </div>
-        <h1 className="display max-w-5xl text-[2.9rem] leading-[1.02] md:text-7xl">{p.title}</h1>
-        <p className="mt-8 max-w-2xl text-lg font-light leading-relaxed text-stone-600 md:text-xl">{p.summary}</p>
+        <div className="container-x mt-auto pb-12 pt-24 md:pb-16">
+          <div className="mb-6 flex flex-wrap items-center gap-6">
+            {p.district ? <span className="eyebrow text-[#ede7dc]/85">{p.district.name}</span> : null}
+            <StatusBadge status={p.status} tone="dark" />
+            {p.is_demo ? <DemoBadge /> : null}
+          </div>
+          <div className="flex flex-col justify-between gap-10 lg:flex-row lg:items-end">
+            <h1 className="display max-w-5xl text-[3rem] leading-[0.98] md:text-[5.6rem]">{p.title}</h1>
+            {gallery ? (
+              <a href={`#${gallery.anchor}`} className="btn btn-outline-light shrink-0 self-start lg:self-auto">
+                {gallery.items.length} fotoğraf <span aria-hidden="true">↓</span>
+              </a>
+            ) : null}
+          </div>
+        </div>
       </header>
 
+      {shownFacts.length ? (
+        <section aria-labelledby="kunye" className="border-b hairline bg-sand">
+          <h2 id="kunye" className="sr-only">Proje künyesi</h2>
+          <dl className="container-x grid grid-cols-2 md:grid-cols-4 lg:flex lg:divide-x lg:divide-ink/15">
+            {shownFacts.map(([k, v]) => (
+              <div key={k} className="py-7 pr-6 lg:flex-1 lg:px-8 lg:first:pl-0">
+                <dt className="eyebrow !text-[10px] text-stone-500">{k}</dt>
+                <dd className="display mt-2 text-2xl text-ink md:text-[1.7rem]">{String(v)}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ) : null}
+
       {p.is_demo ? (
-        <div role="note" className="container-x mb-10">
+        <div role="note" className="container-x mt-10">
           <p className="border-l-2 border-brand bg-stone-100 px-5 py-4 text-sm text-stone-700">
             <strong className="font-medium">Temsili proje:</strong> Bu sayfa, sitenin tasarımını ve içerik yapısını göstermek için eklenmiş örnek
             içeriktir; gerçek bir projeyi anlatmaz. Arama motorlarına kapalıdır.
@@ -55,36 +109,21 @@ export async function ProjectDetail({ page: p, path }: { page: ProjectPage; path
         </div>
       ) : null}
 
-      <div className="container-x grid gap-12 lg:grid-cols-12">
-        <div className="lg:col-span-8">
-          {p.cover_image ? (
-            <Image
-              src={withBase(p.cover_image.url)}
-              alt={p.cover_image.alt}
-              width={p.cover_image.width}
-              height={p.cover_image.height}
-              priority
-              sizes="(min-width: 1024px) 66vw, 100vw"
-              className="w-full"
-            />
-          ) : null}
+      <section aria-labelledby="proje-hakkinda" className="container-x grid gap-14 py-20 md:py-28 lg:grid-cols-12">
+        <div className="lg:col-span-7">
+          <h2 id="proje-hakkinda" className="eyebrow flex items-center gap-4 text-brand">
+            Proje hakkında <span className="h-px w-12 bg-brand/40" aria-hidden="true" />
+          </h2>
+          <p className="display mt-8 text-3xl leading-[1.25] text-ink md:text-[2.6rem]">{p.summary}</p>
         </div>
-        <aside className="space-y-10 lg:sticky lg:top-28 lg:col-span-4 lg:self-start">
-          <section aria-labelledby="kunye">
-            <h2 id="kunye" className="eyebrow border-b border-ink pb-4 text-ink">Proje künyesi</h2>
-            <dl>
-              {shownFacts.map(([k, v]) => (
-                <div key={k} className="flex justify-between gap-4 border-b hairline py-4 text-[15px]">
-                  <dt className="text-stone-500">{k}</dt>
-                  <dd className="text-right text-ink">{String(v)}</dd>
-                </div>
-              ))}
-            </dl>
-          </section>
-          <div className="bg-night p-8 text-[#ede7dc]">
-            <p className="display text-3xl leading-tight">Benzer bir binanız mı var?</p>
-            <p className="mt-3 text-sm font-light text-[#bdb3a2]">Bina bilgilerinizi paylaşın, size uygun modeli birlikte çıkaralım.</p>
-            <Link href={quoteHref} className="btn btn-gilt mt-7">
+        <aside className="space-y-8 lg:col-span-4 lg:col-start-9">
+          <div className="bg-night p-8 text-[#ede7dc] md:p-10">
+            <p className="eyebrow text-gilt">Ön analiz</p>
+            <p className="display mt-4 text-3xl leading-tight">Benzer bir binanız mı var?</p>
+            <p className="mt-3 text-sm font-light leading-relaxed text-[#bdb3a2]">
+              Bina bilgilerinizi paylaşın, size uygun dönüşüm modelini birlikte çıkaralım.
+            </p>
+            <Link href={quoteHref} className="btn btn-gilt mt-8">
               Ücretsiz ön analiz <span aria-hidden="true">→</span>
             </Link>
           </div>
@@ -95,22 +134,47 @@ export async function ProjectDetail({ page: p, path }: { page: ProjectPage; path
             </Link>
           ) : null}
         </aside>
-      </div>
+      </section>
 
-      <StreamField blocks={p.gallery} hasH1 />
+      {gallery ? (
+        <section id={gallery.anchor} aria-labelledby="galeri-baslik" className="scroll-mt-20 bg-paper">
+          <div className="container-x pb-24 md:pb-32">
+            <div className="mb-10 flex items-end justify-between gap-6 border-t hairline pt-10">
+              <h2 id="galeri-baslik" className="display text-4xl md:text-5xl">{gallery.heading}</h2>
+              <p className="eyebrow !text-[10px] text-stone-500">{String(gallery.items.length).padStart(2, "0")} fotoğraf</p>
+            </div>
+            <ProjectGallery items={gallery.items} title={p.title} />
+          </div>
+        </section>
+      ) : null}
+
       <StreamField blocks={p.body} hasH1 />
 
-      {related.length ? (
-        <section aria-labelledby="diger-projeler" className="container-x py-24 md:py-32">
-          <h2 id="diger-projeler" className="display mb-12 border-b hairline pb-6 text-4xl md:text-5xl">Diğer projelerimiz</h2>
-          <ul className="grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
-            {related.map((r) => (
-              <li key={r.id}>
-                <ProjectCard p={r} />
-              </li>
-            ))}
-          </ul>
-        </section>
+      {next ? (
+        <nav aria-label="Diğer proje" className="relative isolate overflow-hidden bg-night text-[#ede7dc]">
+          {next.cover ?? next.thumb ? (
+            <Image src={withBase((next.cover ?? next.thumb)!.url)} alt="" fill sizes="100vw" className="-z-10 object-cover opacity-45" />
+          ) : null}
+          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-night via-night/70 to-night/20" aria-hidden="true" />
+          <Link href={next.path} className="group container-x flex flex-col justify-between gap-10 py-24 md:flex-row md:items-end md:py-32">
+            <span>
+              <span className="eyebrow text-gilt">Sonraki proje</span>
+              <span className="display mt-5 block text-5xl leading-none md:text-7xl">{next.title}</span>
+              {next.district ? <span className="eyebrow mt-5 block text-[#a69d8e]">{next.district}</span> : null}
+            </span>
+            <span
+              className="flex h-16 w-16 shrink-0 items-center justify-center border border-white/30 text-xl transition-colors duration-500 group-hover:border-gilt group-hover:bg-gilt group-hover:text-night"
+              aria-hidden="true"
+            >
+              →
+            </span>
+          </Link>
+          <div className="container-x pb-10">
+            <Link href="/projeler/" className="link-line text-[#ede7dc]">
+              Tüm projeler
+            </Link>
+          </div>
+        </nav>
       ) : null}
 
       {/* Temsili/noindex projeler için yapılandırılmış veri üretilmez */}
@@ -121,6 +185,7 @@ export async function ProjectDetail({ page: p, path }: { page: ProjectPage; path
             description: p.summary,
             path,
             image: p.cover_image?.url,
+            images: gallery?.items.map((g) => g.url),
             district: p.district?.name,
             units: p.unit_count,
           })}

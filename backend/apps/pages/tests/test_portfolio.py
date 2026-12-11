@@ -87,6 +87,15 @@ class PortfolioImportTests(TestCase):
         data = r.json()
         self.assertFalse(data["is_demo"])
         self.assertEqual(data["status"], "")
+        self.assertEqual(data["photo_count"], 3)
+
+    def test_listing_has_wide_cover_and_photo_count(self):
+        r = self.client.get(
+            "/api/v2/pages/", {"type": "pages.ProjectPage", "fields": "cover_wide,photo_count", "order": "title"}
+        )
+        items = {i["title"]: i for i in r.json()["items"]}
+        self.assertEqual(items["Elmas İstanbul Konakları"]["photo_count"], 4)
+        self.assertIn("fill-1600x1000", items["İstanbul Rezidans Esenyurt"]["cover_wide"]["url"])
 
     def test_stale_about_blocks_replaced_but_editor_text_kept(self):
         about = FlexPage.objects.get(slug="hakkimizda")

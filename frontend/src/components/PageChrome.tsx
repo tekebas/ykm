@@ -12,22 +12,26 @@ export const fmtDate = (d: string | null | undefined, style: "long" | "month" = 
       )
     : null;
 
-export async function Breadcrumbs({ page, path }: { page: AnyPage; path: string }) {
+export async function Breadcrumbs({ page, path, tone = "light" }: { page: AnyPage; path: string; tone?: "light" | "dark" }) {
+  const dark = tone === "dark";
   const ancestors = await getAncestors(page.id);
   const items = [{ name: "Ana sayfa", path: "/" }, ...ancestors, { name: page.title, path }];
   return (
     <>
-      <nav aria-label="Konum" className="container-x eyebrow pt-10 !text-[10px] text-stone-500 md:pt-14">
+      <nav
+        aria-label="Konum"
+        className={dark ? "eyebrow !text-[10px] text-[#cfc6b6]" : "container-x eyebrow pt-10 !text-[10px] text-stone-500 md:pt-14"}
+      >
         <ol className="flex flex-wrap gap-1">
           {items.map((it, i) => (
             <li key={it.path}>
               {i < items.length - 1 ? (
                 <>
-                  <Link href={it.path} className="hover:text-brand">{it.name}</Link>
-                  <span className="mx-2 text-stone-300">/</span>
+                  <Link href={it.path} className={dark ? "hover:text-gilt" : "hover:text-brand"}>{it.name}</Link>
+                  <span className={dark ? "mx-2 text-white/25" : "mx-2 text-stone-300"}>/</span>
                 </>
               ) : (
-                <span aria-current="page" className="text-stone-700">{it.name}</span>
+                <span aria-current="page" className={dark ? "text-[#ede7dc]" : "text-stone-700"}>{it.name}</span>
               )}
             </li>
           ))}

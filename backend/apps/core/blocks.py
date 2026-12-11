@@ -60,6 +60,8 @@ class ProjectChooserBlock(blocks.PageChooserBlock):
             "unit_count": getattr(p, "unit_count", None),
             "is_demo": getattr(p, "is_demo", False),
             "thumb": image_rep(getattr(p, "cover_image", None), "fill-800x1000"),
+            "cover": image_rep(getattr(p, "cover_image", None), "fill-1600x1000"),
+            "photo_count": getattr(p, "photo_count", 0),
         }
 
 

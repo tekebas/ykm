@@ -254,6 +254,8 @@ class ProjectPage(BasePage):
         APIField("summary"),
         APIField("cover_image", serializer=ImageRenditionField("fill-1600x900")),
         APIField("cover_thumb", serializer=ImageRenditionField("fill-800x1000", source="cover_image")),
+        APIField("cover_wide", serializer=ImageRenditionField("fill-1600x1000", source="cover_image")),
+        APIField("photo_count"),
         APIField("unit_count"),
         APIField("floor_count"),
         APIField("started_on"),
@@ -263,6 +265,15 @@ class ProjectPage(BasePage):
         APIField("body", serializer=ActiveStreamField()),
     ] + SeoMixin.seo_api_fields
     parent_page_types = ["pages.ProjectIndexPage"]
+
+    @property
+    def photo_count(self) -> int:
+        """Yayındaki galeri görseli sayısı (liste ve kartta "N fotoğraf" için)."""
+        return sum(
+            len([i for i in b.value["images"] if i["image"]])
+            for b in self.gallery
+            if b.block_type == "gallery" and b.value.get("is_active", True)
+        )
 
     def save(self, *args, **kwargs):
         if self.is_demo:

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { ProjectCard, type ProjectCardData } from "@/components/projects/ProjectCard";
+import { ProjectGrid, type ProjectCardData } from "@/components/projects/ProjectCard";
 import { ElevationArt } from "@/components/three/ElevationArt";
 import { LazyHeroScene } from "@/components/three/LazyHeroScene";
 import { withBase } from "@/lib/site";
@@ -269,7 +269,7 @@ export function StreamField({ blocks, hasH1 = false }: { blocks: StreamBlock[]; 
               </Section>
             );
           case "featured_projects": {
-            type Chosen = { id: number; title: string; path: string; summary: string; status: ProjectCardData["status"]; district: string | null; unit_count?: number | null; is_demo?: boolean; thumb: Img };
+            type Chosen = { id: number; title: string; path: string; summary: string; status: ProjectCardData["status"]; district: string | null; unit_count?: number | null; is_demo?: boolean; thumb: Img; cover?: Img; photo_count?: number };
             const items = (v.projects as (Chosen | null)[]).filter((p): p is Chosen => Boolean(p));
             if (!items.length) return null;
             return (
@@ -285,15 +285,9 @@ export function StreamField({ blocks, hasH1 = false }: { blocks: StreamBlock[]; 
                   </Link>
                 }
               >
-                <ul className="grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
-                  {items.map((p, i) => (
-                    <li key={p.id} className={i === 1 ? "lg:mt-24" : ""}>
-                      <ProjectCard
-                        p={{ id: p.id, title: p.title, path: p.path, summary: p.summary, status: p.status, district: p.district, unitCount: p.unit_count, isDemo: p.is_demo, thumb: p.thumb }}
-                      />
-                    </li>
-                  ))}
-                </ul>
+                <ProjectGrid
+                  items={items.map((p) => ({ id: p.id, title: p.title, path: p.path, summary: p.summary, status: p.status, district: p.district, unitCount: p.unit_count, isDemo: p.is_demo, thumb: p.thumb, cover: p.cover, photoCount: p.photo_count }))}
+                />
               </Section>
             );
           }

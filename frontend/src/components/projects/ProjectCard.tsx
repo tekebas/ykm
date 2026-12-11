@@ -16,9 +16,14 @@ export const DELIVERY_LABEL: Record<string, string> = {
   anahtar_teslim: "Anahtar teslim",
 };
 
-export function StatusBadge({ status }: { status: ProjectStatus }) {
+export function StatusBadge({ status, tone = "light" }: { status: ProjectStatus; tone?: "light" | "dark" }) {
   if (!status) return null; // durum doğrulanmamış: etiket yok
-  return <span className="eyebrow">{STATUS_LABEL[status] ?? status}</span>;
+  return (
+    <span className={`eyebrow inline-flex items-center gap-2 ${tone === "dark" ? "text-gilt" : "text-brand"}`}>
+      <span className="h-1.5 w-1.5 bg-current" aria-hidden="true" />
+      {STATUS_LABEL[status] ?? status}
+    </span>
+  );
 }
 
 /** Gerçek olmayan (örnek) projeyi ziyaretçiye ve editöre açıkça belli eder. */
@@ -43,40 +48,98 @@ export type ProjectCardData = {
   unitCount?: number | null;
   isDemo?: boolean;
   thumb: Img;
+  /** Yatay kapak (1600x1000); yoksa dikey küçük görsel kullanılır */
+  cover?: Img;
+  photoCount?: number;
 };
 
-export function ProjectCard({ p, headingLevel = "h3" }: { p: ProjectCardData; headingLevel?: "h2" | "h3" }) {
+/** "4 fotoğraf · 120 bağımsız bölüm" gibi kısa künye; yalnız bilinen alanlar. */
+export function projectMeta(p: Pick<ProjectCardData, "unitCount" | "photoCount">) {
+  return [p.unitCount ? `${p.unitCount} bağımsız bölüm` : null, p.photoCount ? `${p.photoCount} fotoğraf` : null].filter(Boolean).join(" · ");
+}
+
+/**
+ * Proje kutusu: görselin üstünde başlık (rakip sitelerdeki vitrin düzeni). Tüm kutu tıklanabilir,
+ * erişilebilir ad yalnız başlık. Görsel alt yarısı koyulaştırılır ki metin her fotoğrafta okunsun.
+ */
+export function ProjectTile({
+  p,
+  headingLevel = "h3",
+  aspect = "aspect-[4/3]",
+  sizes = "(min-width: 1024px) 50vw, 100vw",
+  large = false,
+}: {
+  p: ProjectCardData;
+  headingLevel?: "h2" | "h3";
+  aspect?: string;
+  sizes?: string;
+  large?: boolean;
+}) {
   const H = headingLevel;
+  const img = p.cover ?? p.thumb;
+  const meta = projectMeta(p);
   return (
-    <article className="group relative flex h-full flex-col">
-      <div className="relative aspect-[4/5] overflow-hidden bg-stone-200">
-        {p.thumb ? (
-          <Image
-            src={withBase(p.thumb.url)}
-            alt={p.thumb.alt}
-            fill
-            sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
-            className="object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-          />
-        ) : null}
-        {p.isDemo ? (
-          <div className="absolute left-4 top-4">
-            <DemoBadge />
-          </div>
-        ) : null}
+    <article className={`group relative overflow-hidden bg-night text-[#ede7dc] ${aspect}`}>
+      {img ? (
+        <Image
+          src={withBase(img.url)}
+          alt=""
+          fill
+          sizes={sizes}
+          className="object-cover opacity-90 transition-[transform,opacity] duration-[1.6s] ease-out group-hover:scale-[1.05] group-hover:opacity-100 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+        />
+      ) : null}
+      <div className="absolute inset-0 bg-gradient-to-t from-night/90 via-night/25 to-transparent" aria-hidden="true" />
+      <div className="absolute inset-x-0 top-0 flex items-start justify-between gap-4 p-6 md:p-8">
+        <span className="eyebrow text-[#ede7dc]/85">{p.district}</span>
+        {p.isDemo ? <DemoBadge /> : <StatusBadge status={p.status} tone="dark" />}
       </div>
-      <div className="mt-6 flex items-center justify-between gap-4 text-stone-500">
-        <span className="eyebrow">{p.district}</span>
-        <StatusBadge status={p.status} />
+      <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-6 p-6 md:p-8">
+        <div>
+          <H className={`display leading-[1.05] ${large ? "text-4xl md:text-6xl" : "text-3xl md:text-[2.6rem]"}`}>
+            <Link href={p.path} className="after:absolute after:inset-0 focus-visible:outline-none">
+              {p.title}
+            </Link>
+          </H>
+          {meta ? <p className="eyebrow mt-4 !text-[10px] text-[#cfc6b6]">{meta}</p> : null}
+        </div>
+        <span
+          className="hidden h-14 w-14 shrink-0 items-center justify-center border border-white/30 text-lg transition-colors duration-500 group-hover:border-gilt group-hover:bg-gilt group-hover:text-night sm:flex"
+          aria-hidden="true"
+        >
+          →
+        </span>
       </div>
-      <H className="display mt-3 text-[2rem] leading-tight">
-        {/* Tüm kart tıklanabilir, ama erişilebilir ad yalnız başlık */}
-        <Link href={p.path} className="after:absolute after:inset-0 focus-visible:outline-none group-hover:text-brand">
-          {p.title}
-        </Link>
-      </H>
-      {p.unitCount ? <p className="mt-1 text-sm text-stone-500">{p.unitCount} bağımsız bölüm</p> : null}
-      <p className="mt-3 line-clamp-3 text-[15px] font-light leading-relaxed text-stone-600">{p.summary}</p>
+      {/* Klavye odağı görünür olsun (after: katmanı odak halkasını gizler) */}
+      <span className="pointer-events-none absolute inset-0 ring-gilt ring-inset group-has-[:focus-visible]:ring-2" aria-hidden="true" />
     </article>
+  );
+}
+
+/** Dikey, metni görselin altında kart (eski yerleşim; ilçe rehberi gibi yan bağlamlarda). */
+export function ProjectCard({ p, headingLevel = "h3" }: { p: ProjectCardData; headingLevel?: "h2" | "h3" }) {
+  return <ProjectTile p={p} headingLevel={headingLevel} aspect="aspect-[4/5]" sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" />;
+}
+
+/** Ana sayfa / ilgili projeler ızgarası: 1 proje tam genişlik, tek sayıda ilk proje iki sütun kaplar. */
+export function ProjectGrid({ items, headingLevel = "h3" }: { items: ProjectCardData[]; headingLevel?: "h2" | "h3" }) {
+  const odd = items.length % 2 === 1;
+  return (
+    <ul className="grid gap-4 md:gap-6 lg:grid-cols-2">
+      {items.map((p, i) => {
+        const wide = odd && i === 0;
+        return (
+          <li key={p.id} className={wide ? "lg:col-span-2" : ""}>
+            <ProjectTile
+              p={p}
+              headingLevel={headingLevel}
+              large={wide}
+              aspect={wide ? "aspect-[4/3] md:aspect-[21/9]" : "aspect-[4/3]"}
+              sizes={wide ? "100vw" : "(min-width: 1024px) 50vw, 100vw"}
+            />
+          </li>
+        );
+      })}
+    </ul>
   );
 }

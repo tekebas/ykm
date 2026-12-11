@@ -173,16 +173,19 @@ export function projectLd(opts: {
   description: string;
   path: string;
   image?: string | null;
+  /** Galeri görselleri: Google görsel sonuçları ve AI özetleri için tüm fotoğraflar */
+  images?: string[];
   district?: string | null;
   units?: number | null;
 }): Json {
+  const imgs = [...new Set([opts.image, ...(opts.images ?? [])].filter((u): u is string => Boolean(u)))].map(absoluteMediaUrl);
   return {
     "@context": "https://schema.org",
     "@type": "ApartmentComplex",
     name: opts.name,
     description: opts.description,
     url: absoluteUrl(opts.path),
-    image: opts.image ? absoluteMediaUrl(opts.image) : undefined,
+    image: imgs.length > 1 ? imgs : imgs[0],
     numberOfAccommodationUnits: opts.units ?? undefined,
     address: opts.district
       ? { "@type": "PostalAddress", addressLocality: opts.district, addressRegion: "İstanbul", addressCountry: "TR" }

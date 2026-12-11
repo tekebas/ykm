@@ -17,7 +17,7 @@ export async function listProjects(parentId?: number): Promise<ProjectSummary[]>
     {
       type: "pages.ProjectPage",
       ...(parentId ? { child_of: String(parentId) } : {}),
-      fields: "status,summary,cover_thumb,district,unit_count,is_demo,delivered_on,noindex",
+      fields: "status,summary,cover_thumb,cover_wide,photo_count,district,unit_count,is_demo,delivered_on,noindex",
       order: "-first_published_at",
     },
     ["type:ProjectPage"],
@@ -35,6 +35,8 @@ export async function listProjects(parentId?: number): Promise<ProjectSummary[]>
       unitCount: (x.unit_count as number | null) ?? null,
       isDemo: Boolean(x.is_demo),
       thumb: (x.cover_thumb as Image) ?? null,
+      cover: (x.cover_wide as Image) ?? null,
+      photoCount: Number(x.photo_count ?? 0),
       deliveredOn: (x.delivered_on as string | null) ?? null,
       noindex: Boolean(x.noindex),
     };
