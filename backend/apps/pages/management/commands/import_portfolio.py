@@ -98,6 +98,8 @@ class Command(BaseCommand):
             district=district,
             summary=spec["summary"],
             cover_image=images[0],
+            video_url=spec.get("video_url", ""),
+            is_visualization=spec.get("is_visualization", False),
             seo_title=f"{spec['title']}{place} | Konut Projesi",
             search_description=spec["summary"][:160],
             gallery=[
@@ -107,14 +109,39 @@ class Command(BaseCommand):
                         "is_active": True,
                         "anchor": "galeri",
                         "heading": "Proje görselleri",
-                        "images": [{"image": im, "caption": "", "alt": ""} for im in images],
+                        "images": [{"image": im, "caption": spec.get("caption", ""), "alt": ""} for im in images],
                     },
                 )
             ],
         )
         index.add_child(instance=page)
         page.save_revision().publish()
+        if spec.get("first"):
+            self._put_first(index, page)
         return page
+
+    def _put_first(self, index, page):
+        """Yeni öne çıkan proje: ağaçta ilk sıraya (liste sırası) ve vitrin listelerinin başına.
+
+        Yalnız proje ilk kez oluşturulurken çalışır; sonradan editörün yaptığı sıralamaya dokunulmaz.
+        """
+        first = index.get_children().first()
+        if first and first.pk != page.pk:
+            page.move(first, pos="left")
+        targets = [HomePage.objects.first(), FlexPage.objects.filter(slug="kentsel-donusum").first()]
+        for target in filter(None, targets):
+            changed = False
+            for block in target.body:
+                is_showcase = block.block_type == "hero" and block.value.get("projects")
+                if not (is_showcase or block.block_type == "featured_projects"):
+                    continue
+                current = [p for p in block.value["projects"] if p]
+                if any(p.pk == page.pk for p in current):
+                    continue
+                block.value["projects"] = ([page] + current)[:6]  # blok sınırı: en çok 6
+                changed = True
+            if changed:
+                target.save_revision().publish()
 
     def _hide_demo(self):
         demo = list(ProjectPage.objects.live().filter(is_demo=True))

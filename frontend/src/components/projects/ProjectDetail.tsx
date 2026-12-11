@@ -40,6 +40,7 @@ export async function ProjectDetail({ page: p, path }: { page: ProjectPage; path
   const gallery = galleryOf(p.gallery);
   const sections: [string, string][] = [
     ["proje-hakkinda", "Proje hakkında"],
+    ...(p.video_url ? ([["tanitim-filmi", "Tanıtım filmi"]] as [string, string][]) : []),
     ...(gallery ? ([[gallery.anchor, "Galeri"]] as [string, string][]) : []),
     ["bilgi-al", "Bilgi al"],
   ];
@@ -79,10 +80,15 @@ export async function ProjectDetail({ page: p, path }: { page: ProjectPage; path
             {p.district ? <span className="eyebrow text-[#ede7dc]/85">{p.district.name}</span> : null}
             <StatusBadge status={p.status} tone="dark" />
             {p.is_demo ? <DemoBadge /> : null}
+            {p.is_visualization ? <span className="eyebrow !text-[10px] text-[#ede7dc]/70">3D görselleştirme</span> : null}
           </div>
           <div className="flex flex-col justify-between gap-10 lg:flex-row lg:items-end">
             <h1 className="display rise max-w-5xl text-[3rem] leading-[0.98] md:text-[5.6rem]">{p.title}</h1>
-            {gallery ? (
+            {p.video_url ? (
+              <a href="#tanitim-filmi" className="btn btn-outline-light shrink-0 self-start lg:self-auto">
+                <span aria-hidden="true">▶</span> Tanıtım filmini izle
+              </a>
+            ) : gallery ? (
               <a href={`#${gallery.anchor}`} className="btn btn-outline-light shrink-0 self-start lg:self-auto">
                 {gallery.items.length} fotoğraf <span aria-hidden="true">↓</span>
               </a>
@@ -165,6 +171,27 @@ export async function ProjectDetail({ page: p, path }: { page: ProjectPage; path
           ) : null}
         </aside>
       </section>
+
+      {p.video_url ? (
+        <section id="tanitim-filmi" aria-labelledby="film-baslik" className="scroll-mt-32 bg-night text-[#ede7dc]">
+          <div className="container-x py-20 md:py-28">
+            <div className="reveal mb-10 flex items-end justify-between gap-6 border-t hairline-light pt-10">
+              <h2 id="film-baslik" className="display text-4xl md:text-5xl">Tanıtım filmi</h2>
+              {p.is_visualization ? <p className="eyebrow !text-[10px] text-[#a69d8e]">3D görselleştirme</p> : null}
+            </div>
+            <video
+              controls
+              playsInline
+              preload="none"
+              poster={p.cover_image ? withBase(p.cover_image.url) : undefined}
+              className="aspect-video w-full bg-black"
+            >
+              <source src={p.video_url.startsWith("/") ? withBase(p.video_url) : p.video_url} type="video/mp4" />
+              Tarayıcınız video oynatmayı desteklemiyor.
+            </video>
+          </div>
+        </section>
+      ) : null}
 
       {gallery ? (
         <section id={gallery.anchor} aria-labelledby="galeri-baslik" className="scroll-mt-32 bg-paper">

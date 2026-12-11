@@ -18,7 +18,7 @@ export async function listProjects(parentId?: number): Promise<ProjectSummary[]>
       type: "pages.ProjectPage",
       ...(parentId ? { child_of: String(parentId) } : {}),
       fields: "status,summary,cover_thumb,cover_wide,photo_count,district,unit_count,is_demo,delivered_on,noindex",
-      order: "-first_published_at",
+      // order verilmez: Wagtail sayfa ağacı sırası (path) = paneldeki sıralama (sürükle-bırak)
     },
     ["type:ProjectPage"],
   ).catch(() => null);

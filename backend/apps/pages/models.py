@@ -233,6 +233,17 @@ class ProjectPage(BasePage):
         choices=[("kat_karsiligi", "Kat karşılığı"), ("anahtar_teslim", "Anahtar teslim")],
     )
     gallery = StreamField([("gallery", GalleryBlock())], blank=True, use_json_field=True, max_num=1)
+    video_url = models.CharField(
+        "Tanıtım videosu",
+        max_length=300,
+        blank=True,
+        help_text="Sitedeki MP4 dosyasının yolu (ör. /video/proje.mp4) ya da https:// ile tam adres.",
+    )
+    is_visualization = models.BooleanField(
+        "Görseller 3D görselleştirme",
+        default=False,
+        help_text="Kapak, galeri ve video bilgisayar çizimiyse işaretleyin; sitede 'Görselleştirme' notu çıkar.",
+    )
     body = StreamField(PAGE_BLOCKS, blank=True, use_json_field=True)
     is_demo = models.BooleanField(
         "Temsili/örnek içerik",
@@ -258,6 +269,8 @@ class ProjectPage(BasePage):
         FieldPanel("summary"),
         FieldPanel("cover_image"),
         FieldPanel("gallery"),
+        FieldPanel("video_url"),
+        FieldPanel("is_visualization"),
         FieldPanel("body"),
         FieldPanel("is_demo"),
     ]
@@ -277,6 +290,8 @@ class ProjectPage(BasePage):
         APIField("delivered_on"),
         APIField("delivery_type"),
         APIField("gallery", serializer=ActiveStreamField()),
+        APIField("video_url"),
+        APIField("is_visualization"),
         APIField("body", serializer=ActiveStreamField()),
     ] + SeoMixin.seo_api_fields
     parent_page_types = ["pages.ProjectIndexPage"]
@@ -299,6 +314,9 @@ class ProjectPage(BasePage):
         super().clean()
         if self.neighbourhood_id and self.neighbourhood.district_id != self.district_id:
             raise ValidationError({"neighbourhood": "Mahalle seçilen ilçeye ait değil."})
+        url = (self.video_url or "").strip()
+        if url and not (url.startswith("https://") or (url.startswith("/") and not url.startswith("//"))):
+            raise ValidationError({"video_url": "Video adresi / ile (site içi) ya da https:// ile başlamalı."})
 
     class Meta:
         verbose_name = "Proje"

@@ -45,6 +45,8 @@ export type ProjectPage = BasePage & {
   delivered_on: string | null;
   delivery_type: string;
   gallery: StreamBlock[];
+  video_url: string;
+  is_visualization: boolean;
   body: StreamBlock[];
 };
 export type ProjectIndexPage = BasePage & { intro: string };

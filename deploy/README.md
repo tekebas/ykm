@@ -110,3 +110,23 @@ sudo ln -s /etc/nginx/sites-available/ykm-ip /etc/nginx/sites-enabled/ && sudo n
 * Panel (önerilen, port açmadan): `ssh -N -L 8201:127.0.0.1:8201 root@IP` → `http://localhost:8201/cms/`. Alternatif `http://IP:8080/cms/` güvenlik duvarında 8080 ister ve HTTPS'sizdir.
 * Geri alma: `rm /etc/nginx/sites-enabled/ykm-ip && nginx -t && systemctl reload nginx` ve `$C down`.
 * Alan adına geçiş: `.env.prod`'da alan adları + `SITE_ENV=production`, `BASE_PATH`'i boşaltın, `docker-compose.ip.yml`'i bırakın; nginx'te alan adı için server bloğu + certbot (ya da Caddy).
+
+## 8. Alan adına geçiş: kancainsaat.com.tr (sistem nginx'i olan sunucu)
+
+Site kökten (`/`), panel aynı alan adında `/cms/` altında yayınlanır. Caddy kullanılmaz; sertifikayı
+sunucudaki certbot alır. Aynı sunucudaki diğer sitelere dokunulmaz (yalnız bu alan adının server_name'i).
+
+1. DNS: `dig +short kancainsaat.com.tr A` ve `dig +short www.kancainsaat.com.tr A` sunucu IP'sini göstermeli.
+2. `.env.prod`: `SITE_DOMAIN=kancainsaat.com.tr`, `CMS_DOMAIN=kancainsaat.com.tr`, `ACME_EMAIL` dolu (Caddy
+   kapalı olsa da zorunlu alan), `SITE_ENV=staging` (Google'a açılana kadar noindex; açarken `production`
+   ve Turnstile anahtarları gerekir: canlıda anahtarsız teklif formu reddedilir). `SECURE_COOKIES`,
+   `SECURE_SSL_REDIRECT`, `SECURE_HSTS_SECONDS` satırları varsa silin (HTTPS varsayılanları geçerli olur).
+3. Sertifika: `mkdir -p /var/www/certbot`; `nginx-domain.conf`'un yalnız 80 bloğunu
+   `/etc/nginx/sites-available/ykm-domain` olarak koyup bağlayın, `nginx -t && systemctl reload nginx`;
+   `certbot certonly --webroot -w /var/www/certbot -d kancainsaat.com.tr -d www.kancainsaat.com.tr`.
+4. Dosyanın tamamını yerleştirin, `nginx -t && systemctl reload nginx`.
+5. Uygulama (IP katmanı OLMADAN, frontend `/ykm` öneki olmadan yeniden derlenir):
+   `docker compose -p ykm -f docker-compose.prod.yml -f docker-compose.hostnginx.yml --env-file .env.prod up -d --build`
+6. Eski IP adresleri: `/etc/nginx/sites-available/ykm-ip` yerine `nginx-ip-to-domain.conf` (eski /ykm/ bağlantıları
+   alan adına yönlenir, :8080 paneli /cms/'e). Panel artık HTTPS'te olduğundan 8080'i kapatın: `ufw delete allow 8080/tcp`.
+7. Sayfaları yenileyin: `POST https://kancainsaat.com.tr/api/revalidate/` (FRONTEND_REVALIDATE_SECRET).
