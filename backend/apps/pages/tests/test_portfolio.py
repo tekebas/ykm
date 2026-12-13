@@ -38,19 +38,88 @@ class PortfolioImportTests(TestCase):
         shutil.rmtree(MEDIA, ignore_errors=True)
         shutil.rmtree(IMAGES, ignore_errors=True)
 
-    def test_real_projects_published_without_unverified_facts(self):
+    def test_real_projects_published_only_with_sourced_facts(self):
         real = ProjectPage.objects.live().filter(is_demo=False)
         self.assertEqual({p.slug for p in real}, {s["slug"] for s in portfolio.PROJECTS})
+        specs = {s["slug"]: s for s in portfolio.PROJECTS}
         for p in real:
+            spec = specs[p.slug]
             self.assertFalse(p.noindex)
-            self.assertEqual(p.status, "")
-            self.assertIsNone(p.unit_count)
-            self.assertIsNone(p.delivered_on)
+            self.assertEqual(p.status, spec.get("status", ""))
+            self.assertEqual(p.unit_count, spec.get("unit_count"))
+            self.assertEqual(p.floor_count, spec.get("floor_count"))
+            self.assertIsNone(p.delivered_on)  # hiçbir kaynakta teslim tarihi yok
             self.assertIsNotNone(p.cover_image)
+            self.assertEqual(len(p.gallery[0].value["images"]), len(spec["images"]))
         esenyurt = real.get(slug="istanbul-rezidans-esenyurt")
         self.assertEqual(esenyurt.district.name, "Esenyurt")
-        gallery = esenyurt.gallery[0].value["images"]
-        self.assertEqual(len(gallery), 3)
+        self.assertEqual((esenyurt.status, esenyurt.unit_count), ("completed", 99))
+        self.assertEqual(real.get(slug="elmas-istanbul-konaklari").status, "")
+        self.assertEqual(real.get(slug="bagcilar-kirazli-konut-projesi").status, "planned")
+
+    def test_neighbourhood_set_when_known(self):
+        call_command("seed_neighbourhoods", verbosity=0)
+        page = ProjectPage.objects.get(slug="hasankeyf-apartmani")
+        page.neighbourhood = None
+        page.save()
+        with mock.patch("apps.pages.management.commands.import_portfolio.IMAGES_DIR", IMAGES):
+            call_command("import_portfolio", verbosity=0)
+        page.refresh_from_db()
+        self.assertEqual((page.district.name, page.neighbourhood.name), ("Esenyurt", "Mehterçeşme"))
+
+    def test_refresh_replaces_first_import_gallery_and_summary_only(self):
+        from wagtail.images import get_image_model
+
+        Image = get_image_model()
+        spec = next(s for s in portfolio.PROJECTS if s["slug"] == "istanbul-rezidans-esenyurt")
+        page = ProjectPage.objects.get(slug=spec["slug"])
+        # İlk aktarımdaki (biristanbulyapi.com) hâli: durumsuz, eski özet, "— görsel N" galerisi
+        legacy = [
+            Image.objects.create(
+                title=f"{spec['title']} — görsel {i}", file=page.cover_image.file.name, width=16, height=12
+            )
+            for i in (1, 2, 3)
+        ]
+        page.status, page.unit_count, page.summary = "", None, spec["replaces_summary"]
+        page.cover_image = legacy[0]
+        page.gallery = [
+            (
+                "gallery",
+                {
+                    "is_active": True,
+                    "anchor": "galeri",
+                    "heading": "x",
+                    "images": [{"image": im, "caption": "", "alt": ""} for im in legacy],
+                },
+            )
+        ]
+        page.save_revision().publish()
+        # Editör galerisini değiştirmiş başka proje: dokunulmamalı
+        elmas = ProjectPage.objects.get(slug="elmas-istanbul-konaklari")
+        own = Image.objects.create(title="Editörün görseli", file=elmas.cover_image.file.name, width=16, height=12)
+        elmas.gallery = [
+            (
+                "gallery",
+                {
+                    "is_active": True,
+                    "anchor": "galeri",
+                    "heading": "x",
+                    "images": [{"image": own, "caption": "", "alt": ""}],
+                },
+            )
+        ]
+        elmas.save_revision().publish()
+
+        with mock.patch("apps.pages.management.commands.import_portfolio.IMAGES_DIR", IMAGES):
+            call_command("import_portfolio", verbosity=0)
+        page.refresh_from_db()
+        elmas.refresh_from_db()
+        self.assertEqual((page.status, page.unit_count, page.summary), ("completed", 99, spec["summary"]))
+        titles = [i["image"].title for i in page.gallery[0].value["images"]]
+        self.assertEqual(len(titles), len(spec["images"]))
+        self.assertTrue(all("— foto " in t for t in titles))
+        self.assertNotIn(page.cover_image_id, {im.pk for im in legacy})
+        self.assertEqual([i["image"].pk for i in elmas.gallery[0].value["images"]], [own.pk])
 
     def test_yenibosna_first_with_video_and_visualization_note(self):
         index = ProjectIndexPage.objects.get()
@@ -58,7 +127,7 @@ class PortfolioImportTests(TestCase):
         self.assertEqual(first.slug, "yenibosna-kentsel-donusum-projesi")
         self.assertTrue(first.is_visualization)
         self.assertEqual(first.video_url, "/video/yenibosna-kentsel-donusum.mp4")
-        self.assertIsNone(first.district)
+        self.assertEqual(first.district.name, "Bahçelievler")
         captions = {i["caption"] for i in first.gallery[0].value["images"]}
         self.assertEqual(captions, {"Görselleştirme"})
         # Liste API'si (order verilmeden) ağaç sırasını izler → Yenibosna başta
@@ -113,15 +182,15 @@ class PortfolioImportTests(TestCase):
         self.assertEqual(r.status_code, 200)
         data = r.json()
         self.assertFalse(data["is_demo"])
-        self.assertEqual(data["status"], "")
-        self.assertEqual(data["photo_count"], 3)
+        self.assertEqual(data["status"], "completed")
+        self.assertEqual(data["photo_count"], 6)
 
     def test_listing_has_wide_cover_and_photo_count(self):
         r = self.client.get(
             "/api/v2/pages/", {"type": "pages.ProjectPage", "fields": "cover_wide,photo_count", "order": "title"}
         )
         items = {i["title"]: i for i in r.json()["items"]}
-        self.assertEqual(items["Elmas İstanbul Konakları"]["photo_count"], 4)
+        self.assertEqual(items["Elmas İstanbul Konakları"]["photo_count"], 17)
         self.assertIn("fill-1600x1000", items["İstanbul Rezidans Esenyurt"]["cover_wide"]["url"])
 
     def test_stale_about_blocks_replaced_but_editor_text_kept(self):

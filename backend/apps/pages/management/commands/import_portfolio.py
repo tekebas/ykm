@@ -5,7 +5,8 @@ python manage.py import_portfolio --keep-demo  # temsili projeleri yayında bır
 
 Ne yapar:
 - `apps/pages/content/portfolio.py` içindeki projeleri `is_demo=False` ProjectPage olarak yayınlar
-  (görseller "Projeler" koleksiyonuna). Var olan proje sayfasına dokunmaz (editör içeriği korunur).
+  (görseller "Projeler" koleksiyonuna). Var olan proje sayfasında yalnız boş künye alanlarını doldurur;
+  özeti/galeriyi yalnız editör değiştirmemişse yeniler (bkz. `_refresh`).
 - Temsili projeleri SİLMEZ, yayından kaldırır (panelden geri açılabilir).
 - Ana sayfadaki "Öne çıkan projeler" bloğunda temsili/yayında olmayan proje kaldıysa gerçek projelerle değiştirir.
 - Projeler listesinin ve Hakkımızda'nın, temsili içerikten kalan seed metinlerini günceller (editör
@@ -21,7 +22,7 @@ from wagtail.blocks import StreamValue
 from wagtail.images import get_image_model
 from wagtail.models import Collection
 
-from apps.locations.models import District
+from apps.locations.models import District, Neighbourhood
 from apps.pages.content import portfolio
 from apps.pages.content.core_pages import ABOUT
 from apps.pages.models import FlexPage, HomePage, ProjectIndexPage, ProjectPage
@@ -41,7 +42,7 @@ ABOUT_STALE = {"seffaflik": "temsili", "hizmetler": "takvimle uygulama."}
 
 
 class Command(BaseCommand):
-    help = "Gerçek projeleri (biristanbulyapi.com) aktarır, temsili projeleri yayından kaldırır."
+    help = "Gerçek projeleri (portfolio.py) aktarır, temsili projeleri yayından kaldırır."
 
     def add_arguments(self, parser):
         parser.add_argument("--keep-demo", action="store_true", help="Temsili projeleri yayında bırak")
@@ -86,39 +87,114 @@ class Command(BaseCommand):
     def _project(self, index, spec):
         existing = ProjectPage.objects.filter(slug=spec["slug"]).first()
         if existing:
+            self._refresh(existing, spec)
             return existing
-        images = [self._image(f, f"{spec['title']} — görsel {i}") for i, f in enumerate(spec["images"], start=1)]
-        district = District.objects.filter(name=spec["district"]).first() if spec["district"] else None
-        place = f" — {spec['district']}" if spec["district"] else ""
+        # "foto": galerisi yenilenen projelerin görselleri ilk aktarımınkilerle (— görsel N) karışmasın
+        images = self._images(spec, "foto" if spec.get("replaces_gallery") else "görsel")
         page = ProjectPage(
             slug=spec["slug"],
             title=spec["title"],
             is_demo=False,
-            status="",  # kaynakta durum yok: doğrulanana kadar boş
-            district=district,
+            status=spec.get("status", ""),  # kaynakta durum yoksa doğrulanana kadar boş
+            district=self._district(spec),
+            neighbourhood=self._neighbourhood(spec),
+            unit_count=spec.get("unit_count"),
+            floor_count=spec.get("floor_count"),
             summary=spec["summary"],
             cover_image=images[0],
             video_url=spec.get("video_url", ""),
             is_visualization=spec.get("is_visualization", False),
-            seo_title=f"{spec['title']}{place} | Konut Projesi",
+            seo_title=self._seo_title(spec),
             search_description=spec["summary"][:160],
-            gallery=[
-                (
-                    "gallery",
-                    {
-                        "is_active": True,
-                        "anchor": "galeri",
-                        "heading": "Proje görselleri",
-                        "images": [{"image": im, "caption": spec.get("caption", ""), "alt": ""} for im in images],
-                    },
-                )
-            ],
+            gallery=self._gallery(spec, images),
         )
         index.add_child(instance=page)
         page.save_revision().publish()
         if spec.get("first"):
             self._put_first(index, page)
         return page
+
+    def _images(self, spec, word):
+        return [self._image(f, f"{spec['title']} — {word} {i}") for i, f in enumerate(spec["images"], start=1)]
+
+    @staticmethod
+    def _gallery(spec, images):
+        caption = spec.get("caption", "")
+        return [
+            (
+                "gallery",
+                {
+                    "is_active": True,
+                    "anchor": "galeri",
+                    "heading": "Proje görselleri",
+                    "images": [{"image": im, "caption": caption, "alt": ""} for im in images],
+                },
+            )
+        ]
+
+    @staticmethod
+    def _district(spec):
+        return District.objects.filter(name=spec["district"]).first() if spec.get("district") else None
+
+    @staticmethod
+    def _neighbourhood(spec):
+        if not (spec.get("district") and spec.get("neighbourhood")):
+            return None
+        return Neighbourhood.objects.filter(district__name=spec["district"], name=spec["neighbourhood"]).first()
+
+    @staticmethod
+    def _seo_title(spec):
+        place = f" — {spec['district']}" if spec.get("district") else ""
+        return f"{spec['title']}{place} | Konut Projesi"
+
+    def _refresh(self, page, spec):
+        """Var olan sayfaya kaynaktaki yeni bilgiyi işler; editörün girdiğine dokunmaz.
+
+        - Boş künye alanları (durum, ilçe, mahalle, daire/kat sayısı, görselleştirme notu) doldurulur.
+        - Özet yalnız `replaces_summary` ile birebir aynıysa (editör değiştirmemişse) yenilenir.
+        - Galeri yalnız `replaces_gallery` verilmiş ve galeri hâlâ ilk aktarımın görselleriyse yenilenir.
+        """
+        changed = False
+        for field, value in (
+            ("status", spec.get("status")),
+            ("district", self._district(spec)),
+            ("neighbourhood", self._neighbourhood(spec)),
+            ("unit_count", spec.get("unit_count")),
+            ("floor_count", spec.get("floor_count")),
+            ("is_visualization", spec.get("is_visualization")),
+        ):
+            if value and not getattr(page, field):
+                setattr(page, field, value)
+                changed = True
+        if page.district and page.seo_title == f"{spec['title']} | Konut Projesi":
+            page.seo_title = self._seo_title(spec)
+            changed = True
+        old = spec.get("replaces_summary")
+        if old and page.summary == old:
+            page.summary = spec["summary"]
+            if page.search_description == old[:160]:
+                page.search_description = spec["summary"][:160]
+            changed = True
+        if spec.get("replaces_gallery") and self._gallery_is_first_import(page, spec):
+            legacy_cover = page.cover_image_id in self._gallery_image_ids(page) or page.cover_image_id is None
+            images = self._images(spec, "foto")
+            page.gallery = self._gallery(spec, images)
+            if legacy_cover:
+                page.cover_image = images[0]
+            changed = True
+        if changed:
+            page.save_revision().publish()
+
+    @staticmethod
+    def _gallery_image_ids(page):
+        return {i["image"].pk for b in page.gallery for i in b.value["images"] if i["image"]}
+
+    @staticmethod
+    def _gallery_is_first_import(page, spec):
+        """Galeri yalnız ilk aktarımın '<başlık> — görsel N' görsellerinden oluşuyorsa True."""
+        prefix = f"{spec['title']} — görsel "
+        imgs = [i["image"] for b in page.gallery for i in b.value["images"]]
+        return bool(imgs) and all(im is not None and im.title.startswith(prefix) for im in imgs)
 
     def _put_first(self, index, page):
         """Yeni öne çıkan proje: ağaçta ilk sıraya (liste sırası) ve vitrin listelerinin başına.

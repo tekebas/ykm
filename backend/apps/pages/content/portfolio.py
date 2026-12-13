@@ -1,43 +1,145 @@
-"""Gerçek proje portföyü: biristanbulyapi.com'dan (müşterinin kendi sitesi, 2026-12-10'da alındı).
+"""Gerçek proje portföyü.
 
-Kaynak sitede yalnız proje adı ve görseller var; durum, ilçe (Esenyurt hariç), daire/kat sayısı ve
-tarih yayımlanmamış. Bu yüzden o alanlar BOŞ: doğrulanmamış bilgi eklenmez, panelden doldurulur.
-Görseller `portfolio_images/` altında, kaynak sitedeki dosya adlarıyla (1600x1200 WebP).
+Kaynaklar:
+- biristanbulyapi.com (müşterinin kendi sitesi, 2026-12-10): ilk iki projenin adı ve özet metni.
+- Yenibosna tanıtım filmi (ufuk, 2026-12-11).
+- ufuk'un "PROJELER" klasörü (2026-12-13): klasör adları (bitmiş / planlanan), dosya adları (ilçe, mahalle,
+  apartman adı), İstanbul Rezidans broşürü (99 bağımsız bölüm, 4 işyeri, Doğan Araslı Bulvarı),
+  Bağcılar Kirazlı kat planı (2794 ada, A1 blok, normal katta 6 adet 3+1) ve kesit görseli (16 kat).
+
+Kural: yalnız bu kaynaklarda yazan bilgi girilir. Kaynakta olmayan alan (teslim tarihi, kat sayısı,
+daire sayısı...) BOŞ kalır ve panelden doldurulur. Görsellerin tümü 3D görselleştirmedir.
+Görseller `portfolio_images/` altında; asıllarından en uzun kenar ≤2400 px, WebP q80, EXIF/GPS'siz.
+
+Alanlar: status ("completed" | "ongoing" | "planned" | ""), district, neighbourhood, unit_count,
+floor_count, is_visualization, caption, video_url, first (listede ilk sıraya al).
+Var olan sayfalar için (import_portfolio yeniden çalışınca): boş künye alanları doldurulur;
+`replaces_summary` editör değiştirmediyse özeti, `replaces_gallery` editör değiştirmediyse galeriyi yeniler.
 """
 
-SOURCE = "biristanbulyapi.com"
+SOURCE = "biristanbulyapi.com + PROJELER klasörü"
 COLLECTION = "Projeler"
 
-# Yenibosna: ufuk'un yüklediği tanıtım filminden (2026-12-11). Görseller filmden alınmış 3D
-# görselleştirme kareleridir (is_visualization). Metin yalnız filmdeki başlıklardan; ilçe, durum,
-# daire/kat sayısı filmde yok → boş. "first": proje listesinde ve vitrinde ilk sıraya alınır.
+VIS = "Görselleştirme"
+_IN = {"Esenyurt": "Esenyurt'ta", "Beylikdüzü": "Beylikdüzü'nde"}
+
+
+def _imgs(key, n):
+    return [f"{key}-{i}.webp" for i in range(1, n + 1)]
+
+
+def _apt(slug, title, district, neighbourhood, key, n, summary=None):
+    """Bitmiş apartman projeleri: klasörde yalnız konum ve ad var."""
+    place = f"{district} {neighbourhood} Mahallesi'nde" if neighbourhood else _IN[district]
+    return {
+        "slug": slug,
+        "title": title,
+        "district": district,
+        "neighbourhood": neighbourhood,
+        "status": "completed",
+        "summary": summary or f"{place} tamamladığımız konut projesi {title.split(' (')[0]}.",
+        "images": _imgs(key, n),
+        "caption": VIS,
+        "is_visualization": True,
+    }
+
+
 PROJECTS = [
     {
         "slug": "yenibosna-kentsel-donusum-projesi",
         "title": "Yenibosna Kentsel Dönüşüm Projesi",
-        "district": None,
+        "district": "Bahçelievler",
+        "status": "planned",
         "summary": "Güvenli ve sağlam yapılar, bloklar arasında yeşil bir avlu, ağaçların arasından uzanan "
         "yürüyüş yolları, ahşap pergola altında oturma alanları ve avlu içi çocuk oyun alanı.",
         "images": [f"yenibosna-{i}.webp" for i in range(1, 9)],
-        "caption": "Görselleştirme",
+        "caption": VIS,
         "video_url": "/video/yenibosna-kentsel-donusum.mp4",
         "is_visualization": True,
         "first": True,
     },
     {
+        "slug": "bahcelievler-konut-projesi",
+        "title": "Bahçelievler Konut Projesi",
+        "district": "Bahçelievler",
+        "status": "planned",
+        "summary": "Bahçelievler'de planladığımız iki bloklu konut projesi.",
+        "images": _imgs("bahcelievler-konut", 6),
+        "caption": VIS,
+        "is_visualization": True,
+    },
+    {
+        "slug": "bagcilar-kirazli-konut-projesi",
+        "title": "Bağcılar Kirazlı Konut Projesi",
+        "district": "Bağcılar",
+        "neighbourhood": "Kirazlı",
+        "status": "planned",
+        "floor_count": 16,
+        "summary": "Bağcılar Kirazlı'da planladığımız 16 katlı proje: 2 kat dükkân ve 14 kat konut. A blok "
+        "normal katta 6 adet 3+1 daire (net 78–79 m², brüt 91–92 m²).",
+        "images": _imgs("bagcilar-kirazli", 2),
+        "caption": VIS,
+        "is_visualization": True,
+    },
+    {
         "slug": "elmas-istanbul-konaklari",
         "title": "Elmas İstanbul Konakları",
-        "district": None,
+        "district": "Büyükçekmece",
         "summary": "Estetik yaklaşımı, işlevselliği ve yaşama değer katan detayları bir araya getiren konut "
         "projemiz Elmas İstanbul Konakları'nın görsellerini inceleyin.",
-        "images": ["elmas-1.webp", "elmas-2.webp", "elmas-3.webp", "elmas-4.webp"],
+        "images": _imgs("elmas-ik", 17),
+        "caption": VIS,
+        "is_visualization": True,
+        "replaces_gallery": True,
     },
     {
         "slug": "istanbul-rezidans-esenyurt",
         "title": "İstanbul Rezidans Esenyurt",
         "district": "Esenyurt",
-        "summary": "Esenyurt'taki konut projemiz İstanbul Rezidans'ın görsellerini inceleyin; mimari "
+        "status": "completed",
+        "unit_count": 99,
+        "summary": "Esenyurt'un merkez caddesi Doğan Araslı Bulvarı üzerinde tamamladığımız konut projesi "
+        "(Elysium Evleri): 1+1 ve 2+1 seçenekleriyle 99 bağımsız bölüm ve 4 işyeri; 24 saat kamera ve "
+        "güvenlik, lobi hizmeti, 2 asansör, kapalı ve açık otopark.",
+        "replaces_summary": "Esenyurt'taki konut projemiz İstanbul Rezidans'ın görsellerini inceleyin; mimari "
         "anlayışımızı ve yaşam alanlarına verdiğimiz değeri yakından görün.",
-        "images": ["rezidans-1.webp", "rezidans-2.webp", "rezidans-3.webp"],
+        "images": _imgs("rezidans-esenyurt", 6),
+        "caption": VIS,
+        "is_visualization": True,
+        "replaces_gallery": True,
     },
+    _apt("ecrin-su-evleri", "Ecrin Su Evleri", "Beylikdüzü", None, "ecrin-su-evleri", 2),
+    _apt("bedirhan-apartmani", "Bedirhan Apartmanı", "Beylikdüzü", "Kavaklı", "bedirhan-apt", 1),
+    _apt("sen-apartmani", "Şen Apartmanı", "Beylikdüzü", None, "sen-apt", 2),
+    _apt("irmak-apartmani", "Irmak Apartmanı", "Esenyurt", None, "irmak-apt", 1),
+    _apt("kirac-apartmani", "Kıraç Apartmanı", "Esenyurt", None, "kirac-apt", 1),
+    _apt(
+        "kanca-apartmani-mehmet-akif-ersoy",
+        "Kanca Apartmanı (Mehmet Akif Ersoy)",
+        "Esenyurt",
+        "Mehmet Akif Ersoy",
+        "kanca-apt-mae",
+        2,
+    ),
+    _apt("erten-apartmani", "Erten Apartmanı", "Esenyurt", "Mehmet Akif Ersoy", "erten-apt", 1),
+    _apt("yildiz-apartmani", "Yıldız Apartmanı", "Esenyurt", "Yeşilkent", "yildiz-apt", 2),
+    _apt("hasankeyf-apartmani", "Hasankeyf Apartmanı", "Esenyurt", "Mehterçeşme", "hasankeyf-apt", 2),
+    _apt(
+        "kanca-apartmani-mehtercesme",
+        "Kanca Apartmanı (Mehterçeşme)",
+        "Esenyurt",
+        "Mehterçeşme",
+        "kanca-apt-mehtercesme",
+        2,
+    ),
+    _apt(
+        "mehtercesme-cumhuriyet-caddesi-projesi",
+        "Cumhuriyet Caddesi Projesi",
+        "Esenyurt",
+        "Mehterçeşme",
+        "cumhuriyet-cad",
+        1,
+        summary="Esenyurt Mehterçeşme Mahallesi'nde, Cumhuriyet Caddesi üzerinde tamamladığımız konut projesi.",
+    ),
+    _apt("aktas-apartmani", "Aktaş Apartmanı", "Esenyurt", "Mehterçeşme", "aktas-apt", 1),
 ]
