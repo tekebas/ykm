@@ -8,7 +8,7 @@ const NAV = [
   { href: "/projeler/", label: "Projeler" },
   { href: "/kentsel-donusum/", label: "Kentsel Dönüşüm" },
   { href: "/devlet-destekleri/", label: "Devlet Destekleri", mobileOnly: true },
-  { href: "/hesaplama/", label: "Hesaplama" },
+  { href: "/kentsel-donusum/#hesaplama", label: "Hesaplama" },
   { href: "/hakkimizda/", label: "Hakkımızda" },
   { href: "/sss/", label: "SSS" },
   { href: "/iletisim/", label: "İletişim" },

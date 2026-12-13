@@ -12,6 +12,8 @@ SRC_KIRA = "https://csb.gov.tr/haberler/bakan-kurum-acikladi-istanbul-da-kira-de
 SRC_YARISI = "https://csb.gov.tr/haberler/yarisi-bizden-kampanyasinda-destek-tutarlari-artirildi-301946"
 SRC_PAKET = "https://csb.gov.tr/haberler/bakan-kurum-istanbul-un-donusumu-icin-yeni-destek-paketini-acikladi-304634"
 SRC_AKDM = "http://istanbulakdm.csb.gov.tr/kira-yardimi-i-3822"
+SRC_UZATMA = "https://www.aa.com.tr/tr/ekonomi/bakan-kurumdan-yarisi-bizden-kampanyasi-paylasimi/4050682"
+SRC_IBB = "https://www.karar.com/sehir-haberleri/ibb-kentsel-donusum-mujdesi-1-milyon-300-bin-tl-yapim-ve-es-deger-kira-2086941"
 
 
 def _rt(heading, html, anchor=""):
@@ -34,10 +36,12 @@ SUPPORT = {
         _rt(
             "Kısaca: hangi destekler var?",
             "<ul>"
-            "<li><b>Kira yardımı:</b> İstanbul'da riskli yapısı yıkılan hak sahiplerine aylık <b>8.000 TL</b> "
-            "(2025'ten itibaren).</li>"
+            "<li><b>Kira yardımı:</b> İstanbul'da riskli yapısı yıkılan hak sahiplerine aylık <b>8.000 TL</b>. "
+            "2026'da geçerli olan son resmî tutar budur; 2027 tablosu henüz açıklanmadı.</li>"
+            "<li><b>İBB ek kira desteği (duyuru):</b> İBB, Yarısı Bizden'e uygun maliklere Bakanlığın kira "
+            "yardımı kadar ek kira ödeyeceğini açıkladı; İstanbul'da toplam aylık 16.000 TL'ye çıkabilir.</li>"
             "<li><b>Yarısı Bizden:</b> konut başına <b>875.000 TL hibe + 875.000 TL kredi + 125.000 TL taşınma "
-            "desteği</b>, toplam 1.875.000 TL.</li>"
+            "desteği</b>, toplam 1.875.000 TL. Kampanya <b>31 Aralık 2027</b>'ye kadar uzatıldı.</li>"
             "<li><b>Yeni destek paketi (Nisan 2026):</b> <b>3 milyon TL'ye kadar</b>, 1 yıl ödemesiz, 180 ay "
             "vadeli finansman.</li>"
             "<li><b>Harç ve vergi muafiyetleri:</b> 6306 sayılı Kanun kapsamındaki işlemlerde tapu harcı, noter "
@@ -45,14 +49,22 @@ SUPPORT = {
             "</ul>"
             "<p>Hangi desteğe hak kazandığınız binanızın riskli yapı tespitine, tapudaki hak sahipliğinize ve "
             "başvuru tarihine bağlıdır. Kendi durumunuz için tahmini bir toplam görmek isterseniz "
-            '<a href="/hesaplama/#destek">destek hesaplama aracını</a> kullanabilirsiniz.</p>',
+            '<a href="/kentsel-donusum/#destek">destek hesaplama aracını</a> kullanabilirsiniz.</p>',
             anchor="ozet",
         ),
         _rt(
             "Kira yardımı",
-            "<p>Bakanlığın 22 Aralık 2024'te açıkladığı karara göre İstanbul'da kentsel dönüşüm kira yardımı, "
-            "2025 yılından itibaren aylık <b>5.500 TL'den 8.000 TL'ye</b> çıkarıldı. Ankara, Antalya, Bursa ve "
-            "İzmir'de aylık 6.500 TL, diğer büyükşehirlerde 5.500 TL, kalan illerde 4.500 TL uygulanır.</p>"
+            "<p>İstanbul'da kentsel dönüşüm kira yardımı aylık <b>8.000 TL</b>'dir. Bakanlık bu tutarı 22 Aralık "
+            "2024'te 5.500 TL'den 8.000 TL'ye çıkardı ve 2026 boyunca yeni bir tutar açıklanmadı. Ankara, Antalya, "
+            "Bursa ve İzmir'de aylık 6.500 TL, diğer büyükşehirlerde 5.500 TL, kalan illerde 4.500 TL uygulanır.</p>"
+            f"<p><b>2027:</b> Yeni yılın kira yardımı tablosu {CHECKED} itibarıyla henüz yayımlanmadı. Tablo "
+            "açıklandığında bu sayfayı güncelliyoruz; o zamana kadar geçerli tutar 8.000 TL'dir.</p>"
+            "<p><b>İBB ek kira desteği:</b> İBB 29 Kasım 2026'da, Yarısı Bizden kampanyasına uygun bulunan "
+            "maliklere Bakanlığın ödediği kira yardımı kadar ek kira desteği vereceğini açıkladı. Bu durumda "
+            "İstanbul'da malikin eline geçen toplam kira desteği aylık 16.000 TL'ye çıkar. İBB ayrıca çözüm "
+            "üretilemeyen riskli yapılar için 1.300.000 TL'ye kadar inşaat desteği duyurdu. Desteklerin İBB "
+            "Meclisi'nden Aralık 2026 veya Ocak 2027'de geçmesi bekleniyor; başvuru koşulları karar "
+            "yayımlandığında netleşecek.</p>"
             "<p>Kira yardımı riskli yapının boşaltılıp yıkılmasının ardından, binada oturan malike veya kiracıya "
             "yapılır. Yardımın kaç ay ödeneceği ve kiracıya yapılacak ödeme, başvuru sırasında İstanbul Altyapı ve "
             "Kentsel Dönüşüm Müdürlüğü tarafından belirlenir; başvuru ve belge listesi için "
@@ -71,8 +83,9 @@ SUPPORT = {
             "</ul>"
             "<p>Kredinin geri ödemesi yapı ruhsatından 2 yıl sonra başlar; vade 10 yıla kadardır. İlk yıl faiz "
             "alınmaz, sonraki yıllarda borç TÜFE oranının yarısı kadar güncellenir. Hibe geri ödenmez.</p>"
-            "<p>Başvuru koşulları ve kampanyanın güncel süresi için Bakanlığın duyurularını takip edin; "
-            "sözleşme aşamasında bu süreci sizin adınıza takip ediyoruz.</p>",
+            "<p>Kampanyanın süresi 31 Aralık 2026'da doluyordu; Bakan Murat Kurum 8 Eylül 2026'da bir yıl "
+            "uzatıldığını duyurdu. Yeni son tarih <b>31 Aralık 2027</b>, tutarlar aynı kaldı. Sözleşme aşamasında "
+            "başvuru sürecini sizin adınıza takip ediyoruz.</p>",
             anchor="yarisi-bizden",
         ),
         _rt(
@@ -113,8 +126,9 @@ SUPPORT = {
                 "items": [
                     {
                         "question": "Kentsel dönüşümde kira yardımı ne kadar?",
-                        "answer": "<p>İstanbul'da 2025'ten itibaren aylık 8.000 TL'dir (Bakanlık, 22.12.2024). "
-                        "Ödeme süresi ve kiracıya yapılacak ödeme, başvuru sırasında İl Müdürlüğü tarafından "
+                        "answer": "<p>İstanbul'da aylık 8.000 TL'dir; 2026'da geçerli son resmî tutar budur ve "
+                        "2027 tablosu henüz açıklanmadı. İBB'nin duyurduğu eşdeğer ek destekle toplam aylık "
+                        "16.000 TL'ye çıkabilir. Ödeme süresi ve kiracıya yapılacak ödeme başvuruda "
                         "belirlenir.</p>",
                     },
                     {
@@ -145,6 +159,8 @@ SUPPORT = {
                     (SRC_YARISI, "Bakanlık: Yarısı Bizden destek tutarları artırıldı (30.04.2025)"),
                     (SRC_PAKET, "Bakanlık: İstanbul için yeni destek paketi (03.04.2026)"),
                     (SRC_AKDM, "İstanbul Altyapı ve Kentsel Dönüşüm Müdürlüğü: kira yardımı"),
+                    (SRC_UZATMA, "Anadolu Ajansı: Yarısı Bizden 31 Aralık 2027'ye uzatıldı (08.09.2026)"),
+                    (SRC_IBB, "Karar: İBB'den eşdeğer kira ve 1,3 milyon TL inşaat desteği duyurusu (29.11.2026)"),
                 )
             )
             + "</ul>",

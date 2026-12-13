@@ -84,6 +84,10 @@ const config: NextConfig = {
       ],
     };
   },
+  // Hesaplama araçları Kentsel Dönüşüm sayfasına taşındı (12/2026); eski bağlantılar oraya gider
+  async redirects() {
+    return [{ source: "/hesaplama/", destination: "/kentsel-donusum/#hesaplama", permanent: true }];
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

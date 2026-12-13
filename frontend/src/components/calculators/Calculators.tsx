@@ -15,11 +15,11 @@ import { track } from "@/lib/analytics";
  *  - Kira yardımı İstanbul aylık 8.000 TL (Bakanlık, 22.12.2024; 2025'ten itibaren)
  */
 
-const COST_CLASSES = [
-  { id: "IIIB", label: "21,5 m'ye kadar konut (III-B) · 21.050 TL/m²", value: 21050 },
-  { id: "IVA", label: "30,5–51,5 m yüksek konut (IV-A) · 26.450 TL/m²", value: 26450 },
-  { id: "custom", label: "Kendi birim maliyetim", value: 0 },
-];
+// İstanbul'da güncel piyasa yapım maliyeti için alt sınır (firma kabulü, 12/2026). Bakanlığın 2026 resmî
+// birim maliyetleri (III-B 21.050, IV-A 26.450 TL/m²) harç ve denetim hesabı içindir, piyasa maliyeti değildir.
+const MIN_UNIT_COST = 34000;
+// Bakanlık kira yardımı, İstanbul: 8.000 TL/ay (22.12.2024'ten beri; 13.12.2026 itibarıyla 2027 tablosu yok).
+// İBB 29.11.2026'da Yarısı Bizden'e uygun maliklere aynı tutarda ek kira desteği duyurdu (meclis kararı bekleniyor).
 const RENT_ISTANBUL = 8000;
 const YB = { homeGrant: 875000, homeLoan: 875000, move: 125000, extraHomeLoan: 1750000, shopGrant: 437500, shopLoan: 437500, extraShopLoan: 875000 };
 
@@ -71,9 +71,9 @@ function Tool({ id, n, title, intro, children, result }: { id: string; n: string
       <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-5">
           <p className="eyebrow text-brand">{n}</p>
-          <h2 id={`${id}-baslik`} className="display mt-3 text-3xl leading-tight md:text-[2.6rem]">
+          <h3 id={`${id}-baslik`} className="display mt-3 text-3xl leading-tight md:text-[2.6rem]">
             {title}
-          </h2>
+          </h3>
           <p className="mt-4 text-[15px] font-light leading-relaxed text-stone-600">{intro}</p>
           <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">{children}</div>
         </div>
@@ -109,21 +109,21 @@ export function Calculators() {
 
   // 3) İnşaat maliyeti
   const [area, setArea] = useState("");
-  const [cls, setCls] = useState("IIIB");
-  const [custom, setCustom] = useState("");
+  const [unitInput, setUnitInput] = useState(MIN_UNIT_COST.toLocaleString("tr-TR"));
   const [soft, setSoft] = useState("10");
   const cost = useMemo(() => {
     const a = num(area) || cap.gross;
-    const unitCost = cls === "custom" ? num(custom) : (COST_CLASSES.find((c) => c.id === cls)?.value ?? 0);
+    const unitCost = Math.max(num(unitInput), MIN_UNIT_COST);
     const build = a * unitCost;
     const softCost = (build * num(soft)) / 100;
     return { a, unitCost, build, softCost, total: build + softCost };
-  }, [area, cls, custom, soft, cap.gross]);
+  }, [area, unitInput, soft, cap.gross]);
 
   // 4) Devlet destekleri (Yarısı Bizden + kira yardımı)
   const [homes, setHomes] = useState("1");
   const [shops, setShops] = useState("0");
   const [months, setMonths] = useState("18");
+  const [ibb, setIbb] = useState(false);
   const sup = useMemo(() => {
     const h = Math.floor(num(homes));
     const s = Math.floor(num(shops));
@@ -131,16 +131,20 @@ export function Calculators() {
     const loan = (h ? YB.homeLoan + (h - 1) * YB.extraHomeLoan : 0) + (s ? YB.shopLoan + (s - 1) * YB.extraShopLoan : 0);
     const move = (h ? YB.move : 0) + (s ? YB.move : 0);
     const rent = RENT_ISTANBUL * Math.floor(num(months));
-    return { grant, loan, move, rent, total: grant + loan + move + rent };
-  }, [homes, shops, months]);
+    const ibbRent = ibb ? rent : 0;
+    return { grant, loan, move, rent, ibbRent, total: grant + loan + move + rent + ibbRent };
+  }, [homes, shops, months, ibb]);
 
+  // Yazdırırken yalnız araçlar basılır (sayfanın geri kalanı globals.css'te gizlenir)
   const print = () => {
     track("calculator_print");
+    document.body.classList.add("print-calc");
+    window.addEventListener("afterprint", () => document.body.classList.remove("print-calc"), { once: true });
     window.print();
   };
 
   return (
-    <>
+    <div data-calc>
       {/* Araç listesi: sayfa içi çapalar (parametre yok) */}
       <nav aria-label="Hesaplama araçları" className="flex flex-wrap gap-2 pb-8 print:hidden">
         {[
@@ -208,7 +212,7 @@ export function Calculators() {
         id="maliyet"
         n="03"
         title="İnşaat maliyeti"
-        intro="Brüt inşaat alanı ve birim maliyetle yaklaşık yapım bütçesini görün. Hazır seçenekler Bakanlığın 2026 yapı yaklaşık birim maliyetleridir (KDV hariç); piyasa maliyeti genellikle daha yüksektir."
+        intro="Brüt inşaat alanı ve birim maliyetle yaklaşık yapım bütçesini görün. İstanbul'da bugünkü piyasa koşullarında birim maliyet en az 34.000 TL/m²'den başlar; malzeme ve donatı kalitesi arttıkça yükselir."
         result={
           <Results
             rows={[
@@ -218,22 +222,12 @@ export function Calculators() {
               ["Ek giderler", tl(cost.softCost)],
               ["Tahmini toplam (KDV hariç)", tl(cost.total), true],
             ]}
-            note="Kaynak: Çevre, Şehircilik ve İklim Değişikliği Bakanlığı, 2026 Yılı Yapı Yaklaşık Birim Maliyetleri (RG 03.02.2026/33157). Arsa, peyzaj ve altyapı bu maliyetlere dahil değildir."
+            note="34.000 TL/m² altındaki değerler hesaba 34.000 TL/m² olarak girer. Bakanlığın 2026 resmî birim maliyetleri (21.050–26.450 TL/m²) harç ve denetim ücretleri içindir, gerçek yapım maliyetini göstermez. Arsa, peyzaj ve KDV dahil değildir."
           />
         }
       >
         <Field label="Brüt inşaat alanı" value={area} onChange={setArea} suffix="m²" hint={`Boşsa ${m2(cap.gross)} (kapasite sonucu)`} />
-        <label className="block sm:col-span-2 lg:col-span-1 xl:col-span-2">
-          <span className="text-sm font-medium text-ink">Yapı sınıfı / birim maliyet</span>
-          <select value={cls} onChange={(e) => setCls(e.target.value)} className="mt-2 w-full border border-ink/20 bg-white px-4 py-3 text-base outline-none focus:border-brand">
-            {COST_CLASSES.map((c) => (
-              <option key={c.id} value={c.id}>
-                {c.label}
-              </option>
-            ))}
-          </select>
-        </label>
-        {cls === "custom" ? <Field label="Birim maliyet" value={custom} onChange={setCustom} suffix="TL/m²" /> : null}
+        <Field label="Birim maliyet" value={unitInput} onChange={setUnitInput} suffix="TL/m²" hint="En az 34.000 TL/m²" />
         <Field label="Ek giderler" value={soft} onChange={setSoft} suffix="%" hint="Proje, ruhsat, yıkım, zemin etüdü, yapı denetim" />
       </Tool>
 
@@ -248,20 +242,25 @@ export function Calculators() {
               ["Hibe (geri ödemesiz)", tl(sup.grant)],
               ["Kredi (geri ödemeli)", tl(sup.loan)],
               ["Taşınma desteği", tl(sup.move)],
-              [`Kira yardımı (${Math.floor(num(months))} ay × ${tl(RENT_ISTANBUL)})`, tl(sup.rent)],
+              [`Bakanlık kira yardımı (${Math.floor(num(months))} ay × ${tl(RENT_ISTANBUL)})`, tl(sup.rent)],
+              ...(ibb ? ([["İBB ek kira desteği (aynı tutar)", tl(sup.ibbRent)]] as [string, string][]) : []),
               ["Toplam destek", tl(sup.total), true],
             ]}
-            note="Hibe yalnız ilk konut ve ilk iş yeri için verilir; diğer konutlara 1.750.000 TL, diğer iş yerlerine 875.000 TL kredi. Kira yardımının süresi başvuruda İl Müdürlüğü'nce belirlenir. Kaynaklar ve koşullar Devlet destekleri sayfasında."
+            note="Yarısı Bizden 31 Aralık 2027'ye kadar geçerli. Hibe yalnız ilk konut ve ilk iş yeri için verilir; diğer konutlara 1.750.000 TL, diğer iş yerlerine 875.000 TL kredi. Kira yardımı 2026'daki son resmî tutarla (aylık 8.000 TL) hesaplanır; 2027 tablosu henüz açıklanmadı. İBB ek desteği duyuruldu, meclis kararı bekleniyor."
           />
         }
       >
         <Field label="Riskli yapıdaki konut sayınız" value={homes} onChange={setHomes} />
         <Field label="Riskli yapıdaki iş yeri sayınız" value={shops} onChange={setShops} />
         <Field label="Tahmini inşaat süresi" value={months} onChange={setMonths} suffix="ay" hint="Kira yardımı hesabı için" />
+        <label className="flex items-start gap-3 text-[14px] leading-snug text-ink sm:col-span-2 lg:col-span-1 xl:col-span-2">
+          <input type="checkbox" checked={ibb} onChange={(e) => setIbb(e.target.checked)} className="mt-0.5 size-4 accent-[var(--color-brand)]" />
+          <span>İBB ek kira desteğini de ekle (Bakanlık tutarı kadar; 29.11.2026&apos;da duyuruldu)</span>
+        </label>
         <p className="self-end text-[13px] text-stone-500 sm:col-span-2 lg:col-span-1 xl:col-span-2">
           Ayrıntılar: <Link href="/devlet-destekleri/" className="text-brand underline underline-offset-4">Devlet destekleri</Link>
         </p>
       </Tool>
-    </>
+    </div>
   );
 }

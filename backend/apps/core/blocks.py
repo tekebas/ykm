@@ -284,6 +284,18 @@ class TestimonialBlock(BaseSectionBlock):
         label = "Müşteri yorumu"
 
 
+class CalculatorsBlock(BaseSectionBlock):
+    """Ziyaretçi hesaplama araçları (daire kapasitesi, kat karşılığı, maliyet, destek). Hesap tarayıcıda yapılır;
+    rakamlar kodda (frontend/src/components/calculators/Calculators.tsx), burada yalnız başlık ve giriş metni."""
+
+    heading = blocks.CharBlock(max_length=120, default="Binanız için ön hesaplama")
+    intro = blocks.TextBlock(required=False, max_length=400)
+
+    class Meta:
+        icon = "table"
+        label = "Hesaplama araçları"
+
+
 PAGE_BLOCKS = [
     ("hero", HeroBlock()),
     ("rich_text", RichTextSectionBlock()),
@@ -297,4 +309,5 @@ PAGE_BLOCKS = [
     ("documents", DocumentListBlock()),
     ("cta_banner", CTABannerBlock()),
     ("district_links", DistrictLinksBlock()),
+    ("calculators", CalculatorsBlock()),
 ]

@@ -33,7 +33,7 @@ export async function GET() {
     "## Optional",
     `- [Tüm içerik tek dosyada](${absoluteUrl("/llms-full.txt")}): yukarıdaki sayfaların tam metni (Markdown)`,
     `- [Ücretsiz ön analiz formu](${absoluteUrl("/teklif-al/")})`,
-    `- [Hesaplama araçları](${absoluteUrl("/hesaplama/")}): emsal ve daire kapasitesi, kat karşılığı payı, inşaat maliyeti, devlet destekleri`,
+    `- [Hesaplama araçları](${absoluteUrl("/kentsel-donusum/#hesaplama")}): emsal ve daire kapasitesi, kat karşılığı payı, inşaat maliyeti, devlet destekleri`,
     ...legal,
   ]);
   return new Response(body, { headers: LLMS_HEADERS });

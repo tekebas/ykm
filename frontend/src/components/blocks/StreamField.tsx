@@ -9,6 +9,7 @@ import { withBase } from "@/lib/site";
 import type { Image as Img, StreamBlock } from "@/lib/types";
 
 import { RichText } from "./RichText";
+import { Calculators } from "@/components/calculators/Calculators";
 
 type Cta = { label: string; href: string; variant: "primary" | "secondary" };
 
@@ -547,6 +548,12 @@ export function StreamField({
               </Section>
             );
           }
+          case "calculators":
+            return (
+              <Section key={b.id} anchor={v.anchor} index={idx} heading={v.heading} intro={v.intro} tone="sand">
+                <Calculators />
+              </Section>
+            );
           case "cta_banner":
             return (
               <section key={b.id} id={v.anchor || undefined} className="bg-paper">

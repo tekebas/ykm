@@ -1,6 +1,8 @@
-"""/devlet-destekleri/ sayfasını kurar (yalnız yoksa ya da gövdesi boşsa; editörün içeriği korunur).
+"""/devlet-destekleri/ sayfasını kurar ya da güncel rakamlarla yeniler.
 
-python manage.py seed_support_page
+python manage.py seed_support_page            # yalnız yoksa / boşsa kurar
+python manage.py seed_support_page --refresh  # içerik dosyasındaki güncel metni yazar; editör
+                                              # sayfayı panelden düzenlediyse dokunmaz
 """
 
 from django.core.management.base import BaseCommand
@@ -13,10 +15,13 @@ SLUG = "devlet-destekleri"
 
 
 class Command(BaseCommand):
-    help = "Devlet destekleri sayfasını kurar (idempotent)."
+    help = "Devlet destekleri sayfasını kurar veya yeniler (idempotent)."
+
+    def add_arguments(self, parser):
+        parser.add_argument("--refresh", action="store_true", help="Panelden düzenlenmemişse metni yeniler.")
 
     @transaction.atomic
-    def handle(self, *args, **opts):
+    def handle(self, *args, refresh=False, **opts):
         home = HomePage.objects.first()
         if home is None:
             self.stderr.write("Önce bootstrap_site çalıştırın.")
@@ -27,9 +32,17 @@ class Command(BaseCommand):
             home.add_child(instance=page)
         else:
             page = page.specific
-            if not isinstance(page, FlexPage) or len(page.body):
-                self.stdout.write(f"/{SLUG}/ zaten dolu; dokunulmadı.")
+            if not isinstance(page, FlexPage):
+                self.stdout.write(f"/{SLUG}/ beklenen türde değil; dokunulmadı.")
                 return
+            if len(page.body):
+                # Panelden kaydedilen her sürümün bir kullanıcısı vardır; seed sürümlerinin yoktur.
+                edited = page.revisions.exclude(user=None).exists()
+                if not refresh or edited:
+                    self.stdout.write(
+                        f"/{SLUG}/ zaten dolu{' ve panelden düzenlenmiş' if edited else ''}; dokunulmadı."
+                    )
+                    return
         page.title = SUPPORT["title"]
         page.intro = SUPPORT["intro"]
         page.body = SUPPORT["body"]

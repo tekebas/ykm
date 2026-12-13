@@ -135,3 +135,8 @@ body { font-feature-settings: "kern", "liga"; }
   header, footer, .print\:hidden, [aria-label="WhatsApp"], a[href*="wa.me"] { display: none !important; }
   body { background: #fff !important; }
 }
+@media print {
+  body.print-calc * { visibility: hidden; }
+  body.print-calc [data-calc], body.print-calc [data-calc] * { visibility: visible; }
+  body.print-calc [data-calc] { position: absolute; inset: 0 0 auto 0; }
+}
