@@ -226,9 +226,12 @@ function Section({
   children?: React.ReactNode;
 }) {
   const dark = tone === "night";
+  // İç sayfalar (numarasız bölümler) daha sıkı: art arda gelen metin bölümleri arasında büyük boşluk kalmasın.
+  // Aynı zemin rengindeki ardışık bölümlerde üst boşluk ayrıca kaldırılır (globals.css: .sec + .sec).
+  const compact = index === undefined;
   return (
-    <section id={anchor || undefined} className={`${TONE[tone]} scroll-mt-20`}>
-      <div className="container-x py-16 md:py-36">
+    <section id={anchor || undefined} data-tone={tone} className={`sec ${TONE[tone]} scroll-mt-20`}>
+      <div className={`container-x ${compact ? "py-12 md:py-20" : "py-16 md:py-36"}`}>
         {heading ? (
           <div className="grid gap-8 lg:grid-cols-12">
             <div className="lg:col-span-3">
@@ -252,7 +255,7 @@ function Section({
             </div>
           </div>
         ) : null}
-        <div className={heading ? "mt-10 md:mt-24" : ""}>{children}</div>
+        <div className={heading ? (compact ? "mt-8 md:mt-10" : "mt-10 md:mt-24") : ""}>{children}</div>
       </div>
     </section>
   );

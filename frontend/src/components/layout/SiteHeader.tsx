@@ -7,7 +7,6 @@ import { MobileMenu } from "./MobileMenu";
 const NAV = [
   { href: "/projeler/", label: "Projeler" },
   { href: "/kentsel-donusum/", label: "Kentsel Dönüşüm" },
-  { href: "/kentsel-donusum/istanbul/", label: "İlçeler" },
   { href: "/hakkimizda/", label: "Hakkımızda" },
   { href: "/sss/", label: "SSS" },
   { href: "/iletisim/", label: "İletişim" },

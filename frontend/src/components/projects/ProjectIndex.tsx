@@ -11,11 +11,12 @@ import type { ProjectIndexPage, ProjectStatus } from "@/lib/types";
 import { listProjects, type ProjectSummary } from "./data";
 import { DemoBadge, StatusBadge } from "./ProjectCard";
 
+// Sıra: önce planlanan (satıştaki/yeni projeler öne), sonra devam eden, durumu belirtilmemiş ve tamamlanan
 const GROUPS: { key: ProjectStatus; label: string; anchor: string }[] = [
-  { key: "", label: "Projelerimiz", anchor: "projelerimiz" }, // durumu belirtilmemiş gerçek projeler
-  { key: "ongoing", label: "Devam eden", anchor: "devam-eden" },
-  { key: "completed", label: "Tamamlanan", anchor: "tamamlanan" },
   { key: "planned", label: "Planlanan", anchor: "planlanan" },
+  { key: "ongoing", label: "Devam eden", anchor: "devam-eden" },
+  { key: "", label: "Projelerimiz", anchor: "projelerimiz" }, // durumu belirtilmemiş gerçek projeler
+  { key: "completed", label: "Tamamlanan", anchor: "tamamlanan" },
 ];
 
 const pad = (n: number) => String(n).padStart(2, "0");

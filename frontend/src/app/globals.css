@@ -124,3 +124,8 @@ body { font-feature-settings: "kern", "liga"; }
     @keyframes reveal { from { opacity: 0; transform: translateY(42px); } to { opacity: 1; transform: none; } }
   }
 }
+
+/* Aynı zemindeki ardışık içerik bölümleri: ikinci bölümün üst boşluğu kalkar (çift boşluk olmasın).
+   Katman dışında: Tailwind'in py-* yardımcılarını geçsin. */
+.sec[data-tone="paper"] + .sec[data-tone="paper"] > .container-x,
+.sec[data-tone="sand"] + .sec[data-tone="sand"] > .container-x { padding-top: 0; }
