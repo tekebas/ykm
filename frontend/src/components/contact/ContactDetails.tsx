@@ -32,7 +32,7 @@ export function ContactDetails({ site }: { site: SiteInfo }) {
         {o.phone ? (
           <div className="bg-paper p-8 md:col-span-7 md:p-12">
             <p className="eyebrow text-stone-500">Telefon</p>
-            <a href={`tel:${o.phone}`} className="display mt-4 block text-4xl text-ink hover:text-brand md:text-5xl">
+            <a href={`tel:${o.phone}`} className="phone mt-4 block text-3xl text-ink hover:text-brand md:text-4xl">
               {displayPhone(o.phone)}
             </a>
             {o.whatsapp ? (

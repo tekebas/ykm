@@ -13,7 +13,7 @@ import { RichText } from "./RichText";
 type Cta = { label: string; href: string; variant: "primary" | "secondary" };
 
 /**
- * Başlıkta vurgu: editör `*kelime*` yazarsa italik bronz olur (ör. "İstanbul'da kentsel dönüşüm, *tek elden*").
+ * Başlıkta vurgu: editör `*kelime*` yazarsa italik bronz olur (ör. "Kentsel dönüşümde binanız yenilenir, *komşuluğunuz kalır.*").
  * Yıldızlar metinden düşer; ekran okuyucu ve arama motoru düz metni görür.
  */
 export function Emph({ text, tone = "brand" }: { text: string; tone?: "brand" | "gilt" }) {

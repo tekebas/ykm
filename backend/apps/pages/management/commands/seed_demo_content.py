@@ -443,7 +443,7 @@ class Command(BaseCommand):
                 {
                     **on,
                     "eyebrow": "Kentsel dönüşüm ve yapı · İstanbul",
-                    "heading": "İstanbul'da kentsel dönüşüm, *tek elden.*",
+                    "heading": "Kentsel dönüşümde binanız yenilenir, *komşuluğunuz kalır.*",
                     "subheading": "Riskli yapı tespitinden anahtar teslime; malik toplantısından ruhsata, kira yardımından "
                     "iskâna kadar her adımı tek sözleşme ve şeffaf bir takvimle yönetiyoruz.",
                     "highlights": [

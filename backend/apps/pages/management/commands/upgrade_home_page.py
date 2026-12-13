@@ -2,6 +2,7 @@
 
 python manage.py upgrade_home_page
 
+- Hero başlığı: eski seed metni ("…tek elden.") duruyorsa HERO_HEADING ile değiştirilir.
 - Hero: "Vitrin projeleri" boşsa ya da hâlâ ilk otomatik seçimse (yalnız SHOWCASE_OLD projeleri)
   SHOWCASE'teki projeleri koyar; hero bu projelerin kapaklarından tam ekran gayrimenkul vitrinine
   dönüşür. Editörün seçtiği başka bir vitrine dokunulmaz.
@@ -22,10 +23,11 @@ SHOWCASE = [
     "elmas-istanbul-konaklari",
     "yenibosna-kentsel-donusum-projesi",
     "istanbul-rezidans-esenyurt",
-    "yildiz-apartmani",
-    "kanca-apartmani-mehmet-akif-ersoy",
 ]
 SHOWCASE_OLD = {"yenibosna-kentsel-donusum-projesi", "elmas-istanbul-konaklari", "istanbul-rezidans-esenyurt"}
+# Hero başlığı: eski seed metni duruyorsa (editör değiştirmediyse) yenisiyle değiştirilir
+OLD_HERO_HEADINGS = {"İstanbul'da kentsel dönüşüm, *tek elden.*"}
+HERO_HEADING = "Kentsel dönüşümde binanız yenilenir, *komşuluğunuz kalır.*"
 OLD_PROJECTS_HEADINGS = {"Öne çıkan *projeler*", "Öne çıkan projeler", "Projelerimiz"}
 
 
@@ -48,6 +50,9 @@ class Command(BaseCommand):
         changed = []
 
         for btype, value in blocks:
+            if btype == "hero" and value.get("heading") in OLD_HERO_HEADINGS:
+                value["heading"] = HERO_HEADING
+                changed.append("hero başlığı")
             current = {p.slug for p in value.get("projects", []) if p} if btype == "hero" else set()
             if btype == "hero" and current <= SHOWCASE_OLD and projects and current != {p.slug for p in projects}:
                 value["projects"] = projects

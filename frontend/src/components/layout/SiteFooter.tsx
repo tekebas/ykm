@@ -59,7 +59,7 @@ export function SiteFooter({ site }: { site: SiteInfo }) {
           ) : null}
           <p className="mt-4 flex flex-wrap items-baseline gap-x-6 gap-y-1">
             {o.phone ? (
-              <a href={`tel:${o.phone}`} className="display text-2xl text-[#ede7dc] hover:text-gilt">
+              <a href={`tel:${o.phone}`} className="phone text-xl text-[#ede7dc] hover:text-gilt">
                 {displayPhone(o.phone)}
               </a>
             ) : null}

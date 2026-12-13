@@ -60,6 +60,8 @@ body { font-feature-settings: "kern", "liga"; }
 
   .eyebrow { font-family: var(--font-sans); font-size: 0.6875rem; font-weight: 400; letter-spacing: 0.28em; text-transform: uppercase; }
   .display { font-family: var(--font-serif); font-weight: 300; letter-spacing: -0.01em; text-wrap: balance; }
+  /* Telefon numarası: serif'in eski stil rakamları (inişli/çıkışlı) yerine düz, eşit genişlikte rakamlar */
+  .phone { font-family: var(--font-sans); font-weight: 300; letter-spacing: 0.02em; font-variant-numeric: lining-nums tabular-nums; }
 
   .btn { display: inline-flex; align-items: center; gap: 0.75rem; padding: 1.05rem 1.9rem; font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; transition: background-color .4s var(--ease-out-soft), color .4s var(--ease-out-soft), border-color .4s var(--ease-out-soft); }
   .btn-gilt { background: var(--color-gilt); color: var(--color-night); }

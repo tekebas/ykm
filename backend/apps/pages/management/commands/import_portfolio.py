@@ -21,6 +21,7 @@ from django.db import transaction
 from wagtail.blocks import StreamValue
 from wagtail.images import get_image_model
 from wagtail.models import Collection
+from wagtail.utils.file import hash_filelike
 
 from apps.locations.models import District, Neighbourhood
 from apps.pages.content import portfolio
@@ -57,13 +58,15 @@ class Command(BaseCommand):
 
         with transaction.atomic():
             projects = [self._project(index, spec) for spec in portfolio.PROJECTS]
+            updated = self._sync_files()
             hidden = 0 if keep_demo else self._hide_demo()
             self._index(index)
             self._home(projects)
             self._about()
         self.stdout.write(
             self.style.SUCCESS(
-                f"Portföy hazır: {len(projects)} gerçek proje; {hidden} temsili proje yayından kaldırıldı."
+                f"Portföy hazır: {len(projects)} gerçek proje; {hidden} temsili proje yayından kaldırıldı; "
+                f"{updated} görselin dosyası yenilendi."
             )
         )
 
@@ -113,6 +116,32 @@ class Command(BaseCommand):
         if spec.get("first"):
             self._put_first(index, page)
         return page
+
+    def _sync_files(self):
+        """Depodaki görsel dosyası değiştiyse (ör. iyileştirilmiş kapak) paneldeki görselin dosyasını yeniler.
+
+        Görsel kaydı ve onu kullanan sayfalar aynı kalır; yalnız dosya ve ölçekli kopyaları (rendition) yenilenir.
+        """
+        Image = get_image_model()
+        updated = 0
+        for spec in portfolio.PROJECTS:
+            word = "foto" if spec.get("replaces_gallery") else "görsel"
+            for i, filename in enumerate(spec["images"], start=1):
+                img = Image.objects.filter(
+                    title=f"{spec['title']} — {word} {i}", collection__name=portfolio.COLLECTION
+                ).first()
+                if img is None:
+                    continue
+                with open(IMAGES_DIR / filename, "rb") as fh:
+                    if hash_filelike(fh) == img.get_file_hash():
+                        continue
+                    fh.seek(0)
+                    img.renditions.all().delete()
+                    img.file = ImageFile(fh, name=filename)
+                    img._set_image_file_metadata()
+                    img.save()
+                updated += 1
+        return updated
 
     def _images(self, spec, word):
         return [self._image(f, f"{spec['title']} — {word} {i}") for i, f in enumerate(spec["images"], start=1)]

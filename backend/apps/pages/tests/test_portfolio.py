@@ -234,3 +234,18 @@ class PortfolioImportTests(TestCase):
         set_hero(["aktas-apartmani"])  # editörün seçimi korunur
         call_command("upgrade_home_page", stdout=StringIO())
         self.assertEqual(hero_slugs(), ["aktas-apartmani"])
+
+    def test_changed_repo_file_replaces_image_file(self):
+        page = ProjectPage.objects.get(slug="elmas-istanbul-konaklari")
+        cover = page.cover_image
+        before = cover.get_file_hash()
+        spec = next(s for s in portfolio.PROJECTS if s["slug"] == page.slug)
+        PILImage.new("RGB", (200, 100), (10, 120, 200)).save(IMAGES / spec["images"][0], "WEBP")
+        with mock.patch("apps.pages.management.commands.import_portfolio.IMAGES_DIR", IMAGES):
+            call_command("import_portfolio", verbosity=0)
+            call_command("import_portfolio", verbosity=0)  # ikinci çalıştırma: değişiklik yok
+        cover.refresh_from_db()
+        self.assertNotEqual(cover.get_file_hash(), before)
+        self.assertEqual((cover.width, cover.height), (200, 100))
+        page.refresh_from_db()
+        self.assertEqual(page.cover_image_id, cover.pk)
