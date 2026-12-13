@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useReducer, useRef, useState } from "react";
 
+import { track } from "@/lib/analytics";
 import { withBase } from "@/lib/site";
 import type { LegalVersions } from "@/lib/types";
 
@@ -71,11 +72,6 @@ function reducer(s: State, a: Action): State {
   }
 }
 
-function track(event: string, params: Record<string, unknown> = {}) {
-  // Kişisel veri (ad, telefon, ada/parsel) asla dataLayer'a konmaz
-  const w = window as unknown as { dataLayer?: unknown[] };
-  (w.dataLayer ??= []).push({ event, ...params });
-}
 
 const isLand = (f: Form) => f.building_type === "arsa";
 

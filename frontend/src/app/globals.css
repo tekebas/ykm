@@ -129,3 +129,9 @@ body { font-feature-settings: "kern", "liga"; }
    Katman dışında: Tailwind'in py-* yardımcılarını geçsin. */
 .sec[data-tone="paper"] + .sec[data-tone="paper"] > .container-x,
 .sec[data-tone="sand"] + .sec[data-tone="sand"] > .container-x { padding-top: 0; }
+
+/* Yazdır / PDF: yalnız içerik (üst menü, footer, sabit düğmeler gizli) */
+@media print {
+  header, footer, .print\:hidden, [aria-label="WhatsApp"], a[href*="wa.me"] { display: none !important; }
+  body { background: #fff !important; }
+}

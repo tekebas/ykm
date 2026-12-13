@@ -39,7 +39,7 @@ export function MobileMenu({ nav }: { nav: NavItem[] }) {
   };
 
   return (
-    <details ref={ref} className="group relative lg:hidden">
+    <details ref={ref} className="group relative xl:hidden">
       <summary className="flex h-11 w-11 cursor-pointer list-none items-center justify-center [&::-webkit-details-marker]:hidden" aria-label="Menüyü aç / kapat">
         <span className="relative block h-3 w-6" aria-hidden="true">
           <span className="absolute inset-x-0 top-0 h-px bg-current transition group-open:top-1.5 group-open:rotate-45" />

@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 
+import { track } from "@/lib/analytics";
 import { withBase } from "@/lib/site";
 
 import { ATTACHMENT_KINDS } from "./options";
@@ -64,10 +65,6 @@ function postToStorage(url: string, fields: Record<string, string>, file: File, 
   });
 }
 
-function track(event: string, params: Record<string, unknown>) {
-  const w = window as unknown as { dataLayer?: unknown[] };
-  (w.dataLayer ??= []).push({ event, ...params });
-}
 
 export function AttachmentUploader({ publicRef, uploadToken }: { publicRef: string; uploadToken: string | null }) {
   const [kind, setKind] = useState("photo");

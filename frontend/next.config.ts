@@ -8,6 +8,7 @@ import type { NextConfig } from "next";
  *                     aynı origin'den `/media/...` olarak sunulur (dosya sistemi deposu).
  *   UPLOAD_ORIGIN     Teklif eklerinin tarayıcıdan imzalı POST ile gittiği özel bucket'ın origin'i (CSP connect-src).
  *   NEXT_PUBLIC_BASE_PATH  Alt yolda yayın (ör. /ykm). Alan adına taşınınca boş.
+ *   NEXT_PUBLIC_GA_ID / NEXT_PUBLIC_GTM_ID  Ölçüm kimlikleri (boşsa ölçüm ve çerez bandı yok), bkz. src/lib/analytics.ts
  *   SITE_ENV          production → HSTS + zorunlu CSP. Diğer değerlerde CSP yalnız raporlanır (Report-Only).
  */
 const CMS = (process.env.CMS_API_URL ?? "http://localhost:8000").replace(/\/$/, "");
@@ -17,16 +18,22 @@ const isProd = process.env.SITE_ENV === "production";
 const isDev = process.env.NODE_ENV === "development";
 
 const TURNSTILE = "https://challenges.cloudflare.com";
+// Ölçüm (GA4/GTM) yalnız kimlik verilmişse CSP'ye eklenir; betik çerez onayından sonra yüklenir
+const ANALYTICS = process.env.NEXT_PUBLIC_GA_ID || process.env.NEXT_PUBLIC_GTM_ID;
+const GTAG_SCRIPT = ANALYTICS ? " https://www.googletagmanager.com" : "";
+const GTAG_CONNECT = ANALYTICS
+  ? " https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com"
+  : "";
 
 // Next.js satır içi betik ürettiği (RSC yükü, JSON-LD) için 'unsafe-inline' gerekir; nonce tabanlı CSP tüm
 // sayfaları dinamik yapar ve ISR'ı bozar. Asıl kazanç: üçüncü taraf betik/çerçeve/bağlantı yalnız beyaz listeden.
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline' ${TURNSTILE}${isDev ? " 'unsafe-eval'" : ""}`,
+  `script-src 'self' 'unsafe-inline' ${TURNSTILE}${GTAG_SCRIPT}${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  `img-src 'self' data: blob:${cmsMedia ? ` ${cmsMedia.origin}` : ""}`,
+  `img-src 'self' data: blob:${cmsMedia ? ` ${cmsMedia.origin}` : ""}${GTAG_CONNECT}`,
   "font-src 'self'",
-  `connect-src 'self' ${TURNSTILE}${uploadOrigin ? ` ${uploadOrigin}` : ""}${isDev ? " ws:" : ""}`,
+  `connect-src 'self' ${TURNSTILE}${GTAG_CONNECT}${uploadOrigin ? ` ${uploadOrigin}` : ""}${isDev ? " ws:" : ""}`,
   `frame-src ${TURNSTILE}`,
   "worker-src 'self' blob:",
   "object-src 'none'",

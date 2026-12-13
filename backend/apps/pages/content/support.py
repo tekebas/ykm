@@ -1,0 +1,164 @@
+"""/devlet-destekleri/ sayfasının başlangıç içeriği.
+
+Rakamlar yalnız Çevre, Şehircilik ve İklim Değişikliği Bakanlığı'nın kendi duyurularından alındı
+(kontrol tarihi 13.12.2026). Resmî kaynakta bulunmayan ayrıntı (kira yardımının süresi, kiracıya ödenen
+tutar, kampanyanın son başvuru tarihi) metne yazılmadı: "İl Müdürlüğü'nden teyit edin" denir.
+Tutarlar değişince bu dosya değil, paneldeki sayfa güncellenir (seed yalnız boş sayfayı doldurur).
+"""
+
+CHECKED = "13 Aralık 2026"
+
+SRC_KIRA = "https://csb.gov.tr/haberler/bakan-kurum-acikladi-istanbul-da-kira-destegini-5-bin-500-liradan-8-bin-liraya-cikariyoruz-301746"
+SRC_YARISI = "https://csb.gov.tr/haberler/yarisi-bizden-kampanyasinda-destek-tutarlari-artirildi-301946"
+SRC_PAKET = "https://csb.gov.tr/haberler/bakan-kurum-istanbul-un-donusumu-icin-yeni-destek-paketini-acikladi-304634"
+SRC_AKDM = "http://istanbulakdm.csb.gov.tr/kira-yardimi-i-3822"
+
+
+def _rt(heading, html, anchor=""):
+    return ("rich_text", {"is_active": True, "anchor": anchor, "heading": heading, "body": html})
+
+
+SUPPORT = {
+    "title": "Kentsel Dönüşümde Devlet Destekleri",
+    "seo_title": "Kentsel Dönüşüm Devlet Destekleri: Kira Yardımı, Hibe ve Kredi (İstanbul)",
+    "search_description": (
+        "İstanbul'da kentsel dönüşümde kira yardımı, Yarısı Bizden hibe ve kredi desteği, 3 milyon TL'ye kadar "
+        "yeni destek paketi ve 6306 sayılı Kanun'daki harç ve vergi muafiyetleri; Bakanlık kaynaklarıyla."
+    ),
+    "intro": (
+        "İstanbul'da riskli yapısını yenileyen maliklere devletin sunduğu kira yardımı, hibe, kredi ve vergi "
+        "muafiyetlerini Bakanlık duyurularına dayanarak tek sayfada topladık. Tutarlar dönem dönem güncellenir; "
+        f"son kontrol: {CHECKED}."
+    ),
+    "body": [
+        _rt(
+            "Kısaca: hangi destekler var?",
+            "<ul>"
+            "<li><b>Kira yardımı:</b> İstanbul'da riskli yapısı yıkılan hak sahiplerine aylık <b>8.000 TL</b> "
+            "(2025'ten itibaren).</li>"
+            "<li><b>Yarısı Bizden:</b> konut başına <b>875.000 TL hibe + 875.000 TL kredi + 125.000 TL taşınma "
+            "desteği</b>, toplam 1.875.000 TL.</li>"
+            "<li><b>Yeni destek paketi (Nisan 2026):</b> <b>3 milyon TL'ye kadar</b>, 1 yıl ödemesiz, 180 ay "
+            "vadeli finansman.</li>"
+            "<li><b>Harç ve vergi muafiyetleri:</b> 6306 sayılı Kanun kapsamındaki işlemlerde tapu harcı, noter "
+            "harcı, belediye harçları ve damga vergisi alınmaz.</li>"
+            "</ul>"
+            "<p>Hangi desteğe hak kazandığınız binanızın riskli yapı tespitine, tapudaki hak sahipliğinize ve "
+            "başvuru tarihine bağlıdır. Kendi durumunuz için tahmini bir toplam görmek isterseniz "
+            '<a href="/hesaplama/#destek">destek hesaplama aracını</a> kullanabilirsiniz.</p>',
+            anchor="ozet",
+        ),
+        _rt(
+            "Kira yardımı",
+            "<p>Bakanlığın 22 Aralık 2024'te açıkladığı karara göre İstanbul'da kentsel dönüşüm kira yardımı, "
+            "2025 yılından itibaren aylık <b>5.500 TL'den 8.000 TL'ye</b> çıkarıldı. Ankara, Antalya, Bursa ve "
+            "İzmir'de aylık 6.500 TL, diğer büyükşehirlerde 5.500 TL, kalan illerde 4.500 TL uygulanır.</p>"
+            "<p>Kira yardımı riskli yapının boşaltılıp yıkılmasının ardından, binada oturan malike veya kiracıya "
+            "yapılır. Yardımın kaç ay ödeneceği ve kiracıya yapılacak ödeme, başvuru sırasında İstanbul Altyapı ve "
+            "Kentsel Dönüşüm Müdürlüğü tarafından belirlenir; başvuru ve belge listesi için "
+            f'<a href="{SRC_AKDM}" rel="noopener">müdürlüğün kira yardımı sayfasına</a> bakın.</p>',
+            anchor="kira-yardimi",
+        ),
+        _rt(
+            "Yarısı Bizden: hibe ve kredi",
+            "<p>İstanbul'un tüm ilçelerini kapsayan Yarısı Bizden kampanyasında destek tutarları Nisan 2025'te "
+            "artırıldı:</p>"
+            "<ul>"
+            "<li><b>Konut:</b> 875.000 TL hibe, 875.000 TL kredi ve 125.000 TL taşınma desteği (toplam "
+            "1.875.000 TL). Hak sahibinin diğer konutları için konut başına 1.750.000 TL kredi.</li>"
+            "<li><b>İş yeri:</b> 437.500 TL hibe, 437.500 TL kredi ve 125.000 TL taşınma desteği (toplam "
+            "1.000.000 TL). Diğer iş yerleri için 875.000 TL kredi.</li>"
+            "</ul>"
+            "<p>Kredinin geri ödemesi yapı ruhsatından 2 yıl sonra başlar; vade 10 yıla kadardır. İlk yıl faiz "
+            "alınmaz, sonraki yıllarda borç TÜFE oranının yarısı kadar güncellenir. Hibe geri ödenmez.</p>"
+            "<p>Başvuru koşulları ve kampanyanın güncel süresi için Bakanlığın duyurularını takip edin; "
+            "sözleşme aşamasında bu süreci sizin adınıza takip ediyoruz.</p>",
+            anchor="yarisi-bizden",
+        ),
+        _rt(
+            "3 milyon TL'ye kadar yeni destek paketi",
+            "<p>Bakanlık 3 Nisan 2026'da İstanbul için yeni bir destek paketi açıkladı: acil dönüşmesi gereken "
+            "konutlardan başlayarak hak sahiplerine <b>3 milyon TL'ye kadar</b> destek. Açıklamaya göre inşaat "
+            "süresince <b>1 yıl ödeme yapılmıyor</b>, vade <b>180 ay</b> ve faiz <b>aylık %0,69</b>. Paket, Dünya "
+            "Bankası destekli İklim ve Afetlere Dayanıklı Şehirler Projesi kapsamındadır.</p>"
+            "<p>Paketin Yarısı Bizden ile birlikte kullanılıp kullanılamayacağı ve uygunluk koşulları resmî "
+            "açıklamada ayrıntılı yer almıyor; başvuru öncesinde Bakanlık veya bankadan teyit edilmelidir.</p>",
+            anchor="yeni-paket",
+        ),
+        _rt(
+            "Harç ve vergi muafiyetleri",
+            "<p>6306 sayılı Afet Riski Altındaki Alanların Dönüştürülmesi Hakkında Kanun'un 7. maddesine göre "
+            "riskli yapılarla ilgili işlemlerde <b>noter harcı, tapu ve kadastro harcı, belediye harçları, damga "
+            "vergisi, veraset ve intikal vergisi, banka ve sigorta muameleleri vergisi</b> ile döner sermaye "
+            "ücretleri alınmaz. Belediye harçlarındaki muafiyet, mevcut inşaat alanının 1,5 katına kadar olan yeni "
+            "inşaat alanı için geçerlidir.</p>"
+            "<p>Muafiyetin uygulanması için kat karşılığı ve diğer sözleşmelerin 6306 sayılı Kanun kapsamında "
+            "yapıldığının belgelenmesi gerekir. Yeni konut teslimlerinde indirimli KDV oranı uygulanabilir; güncel "
+            "oran ve koşullar için mali müşavirinize danışın.</p>",
+            anchor="muafiyetler",
+        ),
+        _rt(
+            "Başvuruda nasıl yardımcı oluyoruz?",
+            "<p>Destek başvuruları hak sahibi adına yapılır; biz dosyanın eksiksiz ve zamanında hazırlanması için "
+            "yanınızdayız: riskli yapı raporu, malik kararları ve sözleşmenin 6306 kapsamında düzenlenmesi, kira "
+            "yardımı ve Yarısı Bizden başvurularında gereken belgelerin hazırlanması ve sürecin takibi.</p>",
+            anchor="yardim",
+        ),
+        (
+            "faq",
+            {
+                "is_active": True,
+                "anchor": "sorular",
+                "heading": "Devlet destekleri hakkında sorular",
+                "items": [
+                    {
+                        "question": "Kentsel dönüşümde kira yardımı ne kadar?",
+                        "answer": "<p>İstanbul'da 2025'ten itibaren aylık 8.000 TL'dir (Bakanlık, 22.12.2024). "
+                        "Ödeme süresi ve kiracıya yapılacak ödeme, başvuru sırasında İl Müdürlüğü tarafından "
+                        "belirlenir.</p>",
+                    },
+                    {
+                        "question": "Yarısı Bizden hibesini geri ödemem gerekir mi?",
+                        "answer": "<p>Hayır. Konut için 875.000 TL'lik hibe geri ödenmez; aynı tutardaki kredi ise "
+                        "yapı ruhsatından 2 yıl sonra başlayarak 10 yıla kadar vadeyle geri ödenir.</p>",
+                    },
+                    {
+                        "question": "Kentsel dönüşümde tapu harcı ödenir mi?",
+                        "answer": "<p>6306 sayılı Kanun kapsamındaki işlemlerde tapu ve kadastro harcı alınmaz. "
+                        "Sözleşmenin bu Kanun kapsamında yapıldığının belgelenmesi gerekir.</p>",
+                    },
+                    {
+                        "question": "Destek tutarları değişir mi?",
+                        "answer": "<p>Evet, Bakanlık tutarları dönem dönem günceller. Bu sayfadaki rakamlar "
+                        f"Bakanlık duyurularına dayanır; son kontrol tarihi {CHECKED}.</p>",
+                    },
+                ],
+            },
+        ),
+        _rt(
+            "Kaynaklar",
+            "<ul>"
+            + "".join(
+                f'<li><a href="{url}" rel="noopener">{label}</a></li>'
+                for url, label in (
+                    (SRC_KIRA, "Bakanlık: İstanbul'da kira desteği 8.000 TL (22.12.2024)"),
+                    (SRC_YARISI, "Bakanlık: Yarısı Bizden destek tutarları artırıldı (30.04.2025)"),
+                    (SRC_PAKET, "Bakanlık: İstanbul için yeni destek paketi (03.04.2026)"),
+                    (SRC_AKDM, "İstanbul Altyapı ve Kentsel Dönüşüm Müdürlüğü: kira yardımı"),
+                )
+            )
+            + "</ul>",
+            anchor="kaynaklar",
+        ),
+        (
+            "cta_banner",
+            {
+                "is_active": True,
+                "anchor": "",
+                "heading": "Binanız hangi desteklerden yararlanabilir?",
+                "text": "Ön analizde destek başvurularını da birlikte planlıyoruz; ücretsizdir.",
+                "cta": {"label": "Ücretsiz ön analiz iste", "href": "/teklif-al/", "variant": "primary"},
+            },
+        ),
+    ],
+}

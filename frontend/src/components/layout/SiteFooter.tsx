@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+import { CookieSettingsButton } from "@/components/analytics/Analytics";
+
 import { BRAND_LOGO, displayPhone, withBase } from "@/lib/site";
 import type { SiteInfo } from "@/lib/types";
 
@@ -11,6 +13,8 @@ const COLUMNS: { title: string; links: { href: string; label: string; prefetch?:
     links: [
       { href: "/projeler/", label: "Projelerimiz" },
       { href: "/kentsel-donusum/", label: "Kentsel dönüşüm" },
+      { href: "/devlet-destekleri/", label: "Devlet destekleri" },
+      { href: "/hesaplama/", label: "Hesaplama araçları" },
       { href: "/kentsel-donusum/istanbul/", label: "İlçe rehberleri", prefetch: false },
       { href: "/sss/", label: "Sık sorulan sorular" },
     ],
@@ -107,6 +111,9 @@ export function SiteFooter({ site }: { site: SiteInfo }) {
                 </Link>
               </li>
             ))}
+            <li>
+              <CookieSettingsButton />
+            </li>
           </ul>
         </div>
       </div>

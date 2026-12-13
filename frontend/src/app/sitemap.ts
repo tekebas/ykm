@@ -11,6 +11,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     .filter((p) => !p.noindex)
     .map((p) => ({ url: absoluteUrl(p.path), lastModified: p.lastmod ?? undefined }));
   // Sihirbaz CMS dışı bir route; yalnız parametresiz URL girer
-  entries.push({ url: absoluteUrl("/teklif-al/") });
+  entries.push({ url: absoluteUrl("/teklif-al/") }, { url: absoluteUrl("/hesaplama/") });
   return entries;
 }
