@@ -69,6 +69,7 @@ function Hero({ v, isFirst, showcase = false }: { v: Record<string, unknown>; is
     unit_count?: number | null;
     floor_count?: number | null;
     hero?: Img;
+    hero_square?: Img;
     cover?: Img;
     thumb?: Img;
   };
@@ -86,6 +87,7 @@ function Hero({ v, isFirst, showcase = false }: { v: Record<string, unknown>; is
         p.floor_count ? `${p.floor_count} kat` : "",
       ].filter(Boolean),
       url: (p.hero ?? p.cover ?? p.thumb)!.url,
+      squareUrl: p.hero_square?.url,
     }));
 
   // Ana sayfa: açılış ekranı gayrimenkul projesi vitrini; kentsel dönüşüm mesajı hemen altındaki bölümde
@@ -226,7 +228,7 @@ function Section({
   const dark = tone === "night";
   return (
     <section id={anchor || undefined} className={`${TONE[tone]} scroll-mt-20`}>
-      <div className="container-x py-24 md:py-36">
+      <div className="container-x py-16 md:py-36">
         {heading ? (
           <div className="grid gap-8 lg:grid-cols-12">
             <div className="lg:col-span-3">
@@ -239,18 +241,18 @@ function Section({
             </div>
             <div className="lg:col-span-9">
               <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
-                <h2 className="display max-w-4xl text-[2.6rem] leading-[1.04] md:text-6xl">
+                <h2 className="display max-w-4xl text-[2.2rem] leading-[1.06] md:text-6xl">
                   <Emph text={heading} tone={dark ? "gilt" : "brand"} />
                 </h2>
                 {aside}
               </div>
               {intro ? (
-                <p className={`mt-7 max-w-2xl text-[17px] font-light leading-relaxed ${dark ? "text-[#bdb3a2]" : "text-stone-600"}`}>{intro}</p>
+                <p className={`mt-5 max-w-2xl text-[16px] md:mt-7 md:text-[17px] font-light leading-relaxed ${dark ? "text-[#bdb3a2]" : "text-stone-600"}`}>{intro}</p>
               ) : null}
             </div>
           </div>
         ) : null}
-        <div className={heading ? "mt-16 md:mt-24" : ""}>{children}</div>
+        <div className={heading ? "mt-10 md:mt-24" : ""}>{children}</div>
       </div>
     </section>
   );
@@ -263,16 +265,19 @@ type ServiceItem = { title: string; description: string; href?: string; link_lab
 /** Fotoğraflı hizmet kartları. ("Temsili görsel" notu ufuk'un isteğiyle kaldırıldı, 2026-12-13.) */
 function ServiceCards({ items }: { items: ServiceItem[] }) {
   return (
-    <ul className={`grid gap-x-8 gap-y-14 md:grid-cols-2 ${items.length === 4 ? "xl:grid-cols-4" : "lg:grid-cols-3"}`}>
+    // Mobilde yatay kaydırmalı şerit (sayfa boyunu ~1700 px kısaltır); md'den itibaren ızgara
+    <ul
+      className={`-mx-6 flex snap-x snap-mandatory scroll-px-6 gap-5 overflow-x-auto px-6 pb-2 [scrollbar-width:none] md:mx-0 md:grid md:gap-x-8 md:gap-y-14 md:overflow-visible md:px-0 md:pb-0 md:grid-cols-2 ${items.length === 4 ? "xl:grid-cols-4" : "lg:grid-cols-3"}`}
+    >
       {items.map((it, i) => (
-        <li key={it.title} className="reveal group relative flex flex-col">
+        <li key={it.title} className="reveal group relative flex w-[80%] shrink-0 snap-start flex-col md:w-auto">
           <div className="relative aspect-[4/3] overflow-hidden bg-night">
             {it.image ? (
               <Image
                 src={withBase(it.image.url)}
                 alt={it.image.alt || ""}
                 fill
-                sizes="(min-width: 1280px) 25vw, (min-width: 768px) 50vw, 100vw"
+                sizes="(min-width: 1280px) 25vw, (min-width: 768px) 50vw, 80vw"
                 className="object-cover transition-transform duration-[1.6s] ease-out group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
               />
             ) : (
@@ -350,15 +355,15 @@ export function StreamField({
               <Section key={b.id} anchor={v.anchor} index={idx} heading={v.heading} intro={v.intro} tone="night">
                 <ol className="grid border-t hairline-light md:grid-cols-2 lg:grid-cols-3">
                   {v.steps.map((s: { title: string; description: string; duration?: string }, i: number) => (
-                    <li key={s.title} className="border-b hairline-light py-10 md:pr-10 lg:[&:nth-child(3n+2)]:px-10 lg:[&:nth-child(3n)]:pl-10">
+                    <li key={s.title} className="border-b hairline-light py-6 md:py-10 md:pr-10 lg:[&:nth-child(3n+2)]:px-10 lg:[&:nth-child(3n)]:pl-10">
                       <div className="flex items-baseline justify-between gap-4">
-                        <span className="display text-6xl text-gilt" aria-hidden="true">
+                        <span className="display text-4xl text-gilt md:text-6xl" aria-hidden="true">
                           {String(i + 1).padStart(2, "0")}
                         </span>
                         {s.duration ? <span className="eyebrow text-[#8b8274]">{s.duration}</span> : null}
                       </div>
-                      <h3 className="mt-6 text-[17px] font-normal tracking-wide text-[#ede7dc]">{s.title}</h3>
-                      <p className="mt-3 text-[15px] font-light leading-relaxed text-[#9c9384]">{s.description}</p>
+                      <h3 className="mt-3 text-[17px] font-normal tracking-wide text-[#ede7dc] md:mt-6">{s.title}</h3>
+                      <p className="mt-2 text-[15px] font-light leading-relaxed text-[#9c9384] md:mt-3">{s.description}</p>
                     </li>
                   ))}
                 </ol>
@@ -371,8 +376,8 @@ export function StreamField({
                   {v.items.map((q: { question: string; answer: string }) => (
                     // <details> içerik HTML'de bulunur: tarayıcı ve AI tarayıcıları cevabı okuyabilir
                     <details key={q.question} className="group border-b hairline">
-                      <summary className="flex cursor-pointer list-none items-start justify-between gap-8 py-7 [&::-webkit-details-marker]:hidden">
-                        <h3 className="display text-2xl leading-snug md:text-[1.9rem]">{q.question}</h3>
+                      <summary className="flex cursor-pointer list-none items-start justify-between gap-8 py-5 md:py-7 [&::-webkit-details-marker]:hidden">
+                        <h3 className="display text-[1.35rem] leading-snug md:text-[1.9rem]">{q.question}</h3>
                         <span className="relative mt-3 block h-4 w-4 shrink-0 text-brand" aria-hidden="true">
                           <span className="absolute inset-x-0 top-1/2 h-px bg-current" />
                           <span className="absolute inset-y-0 left-1/2 w-px bg-current transition-transform duration-500 group-open:scale-y-0" />

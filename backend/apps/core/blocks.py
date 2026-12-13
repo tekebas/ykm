@@ -65,6 +65,8 @@ class ProjectChooserBlock(blocks.PageChooserBlock):
             "cover": image_rep(getattr(p, "cover_image", None), "fill-1600x1000"),
             # tam ekran vitrin (hero): geniş ekranda yumuşamasın
             "hero": image_rep(getattr(p, "cover_image", None), "fill-2400x1350"),
+            # mobil vitrin: kare kırpım; 16:9 görseli dar ekranda büyütüp bulanıklaştırmamak için
+            "hero_square": image_rep(getattr(p, "cover_image", None), "fill-1200x1200"),
             "photo_count": getattr(p, "photo_count", 0),
         }
 
