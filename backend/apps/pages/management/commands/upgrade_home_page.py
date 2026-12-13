@@ -2,8 +2,9 @@
 
 python manage.py upgrade_home_page
 
-- Hero: boşsa "Vitrin projeleri" alanına yayındaki gerçek (temsili olmayan) projeleri koyar; hero
-  bu projelerin kapak fotoğraflarından tam ekran vitrine dönüşür.
+- Hero: "Vitrin projeleri" boşsa ya da hâlâ ilk otomatik seçimse (yalnız SHOWCASE_OLD projeleri)
+  SHOWCASE'teki projeleri koyar; hero bu projelerin kapaklarından tam ekran gayrimenkul vitrinine
+  dönüşür. Editörün seçtiği başka bir vitrine dokunulmaz.
 - "Öne çıkan projeler" bölümünü hero'nun hemen arkasına taşır ve başlığını "Projelerimiz" yapar
   (editör başlığı değiştirdiyse korunur).
 - Sıra: hero → projeler → dönüşüm modelleri → süreç → yaklaşım → SSS → CTA (bilinmeyen bloklar
@@ -15,6 +16,16 @@ from django.core.management.base import BaseCommand, CommandError
 from apps.pages.models import HomePage, ProjectPage
 
 ORDER = ["hero", "featured_projects", "services:hizmetler", "process_steps", "services:yaklasim", "faq", "cta_banner"]
+# Açılış vitrini: geniş, yüksek çözünürlüklü kapağı olan projeler (sıra = vitrin sırası)
+SHOWCASE = [
+    "bahcelievler-konut-projesi",
+    "elmas-istanbul-konaklari",
+    "yenibosna-kentsel-donusum-projesi",
+    "istanbul-rezidans-esenyurt",
+    "yildiz-apartmani",
+    "kanca-apartmani-mehmet-akif-ersoy",
+]
+SHOWCASE_OLD = {"yenibosna-kentsel-donusum-projesi", "elmas-istanbul-konaklari", "istanbul-rezidans-esenyurt"}
 OLD_PROJECTS_HEADINGS = {"Öne çıkan *projeler*", "Öne çıkan projeler", "Projelerimiz"}
 
 
@@ -30,12 +41,15 @@ class Command(BaseCommand):
         home = HomePage.objects.first()
         if home is None:
             raise CommandError("Ana sayfa yok: önce bootstrap_site çalıştırın.")
-        projects = list(ProjectPage.objects.live().public().filter(is_demo=False).order_by("title")[:6])
+        live = ProjectPage.objects.live().public().filter(is_demo=False)
+        by_slug = {p.slug: p for p in live.filter(slug__in=SHOWCASE)}
+        projects = [by_slug[s] for s in SHOWCASE if s in by_slug] or list(live.order_by("title")[:6])
         blocks = [(b.block_type, b.value) for b in home.body]
         changed = []
 
         for btype, value in blocks:
-            if btype == "hero" and not [p for p in value.get("projects", []) if p] and projects:
+            current = {p.slug for p in value.get("projects", []) if p} if btype == "hero" else set()
+            if btype == "hero" and current <= SHOWCASE_OLD and projects and current != {p.slug for p in projects}:
                 value["projects"] = projects
                 changed.append("hero vitrini")
             if btype == "featured_projects" and value.get("heading") in OLD_PROJECTS_HEADINGS:

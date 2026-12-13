@@ -5,84 +5,102 @@ import type { SiteInfo } from "@/lib/types";
 
 export { displayPhone } from "@/lib/site";
 
+const COLUMNS: { title: string; links: { href: string; label: string; prefetch?: boolean }[] }[] = [
+  {
+    title: "Keşfedin",
+    links: [
+      { href: "/projeler/", label: "Projelerimiz" },
+      { href: "/kentsel-donusum/", label: "Kentsel dönüşüm" },
+      { href: "/kentsel-donusum/istanbul/", label: "İlçe rehberleri", prefetch: false },
+      { href: "/sss/", label: "Sık sorulan sorular" },
+    ],
+  },
+  {
+    title: "Kurumsal",
+    links: [
+      { href: "/hakkimizda/", label: "Hakkımızda" },
+      { href: "/iletisim/", label: "İletişim" },
+      { href: "/teklif-al/", label: "Ücretsiz ön analiz" },
+    ],
+  },
+];
+
+const LEGAL = [
+  { href: "/kvkk/", label: "KVKK" },
+  { href: "/gizlilik-politikasi/", label: "Gizlilik" },
+  { href: "/cerez-politikasi/", label: "Çerezler" },
+];
+
+/** Sade footer: kısa kapanış çağrısı, marka + iletişim, iki bağlantı sütunu, alt satırda yasal bağlantılar. */
 export function SiteFooter({ site }: { site: SiteInfo }) {
   const o = site.organization;
-  const districts = site.served_districts
-    .filter((d) => !site.serves_all_istanbul || d.guide_path)
-    .sort((a, b) => a.name.localeCompare(b.name, "tr"));
   return (
     <footer className="bg-night text-[#bdb3a2]">
       {/* Kapanış çağrısı: her sayfanın sonunda aynı tek eylem */}
       <div className="container-x">
-      <div className="grid gap-10 border-b border-white/10 py-24 md:grid-cols-[1.4fr_1fr] md:items-end md:py-32">
-        <p className="display text-5xl leading-[1.02] text-[#ede7dc] md:text-7xl">
-          Binanız için <em className="text-gilt">ilk adım</em>, bir konuşma.
-        </p>
-        <div className="flex flex-col items-start gap-6 md:items-end">
-          <p className="max-w-sm text-[15px] leading-relaxed md:text-right">
-            Bina bilgilerinizi paylaşın; uygun dönüşüm modelini ve tahmini takvimi ücretsiz olarak çıkaralım.
+        <div className="flex flex-col gap-8 border-b border-white/10 py-16 md:flex-row md:items-center md:justify-between md:py-20">
+          <p className="display text-4xl leading-[1.05] text-[#ede7dc] md:text-5xl">
+            Binanız için <em className="text-gilt">ilk adım</em>, bir konuşma.
           </p>
-          <Link href="/teklif-al/" className="btn btn-gilt">
+          <Link href="/teklif-al/" className="btn btn-gilt shrink-0">
             Ücretsiz ön analiz <span aria-hidden="true">→</span>
           </Link>
         </div>
       </div>
-      </div>
 
-      <div className="container-x grid gap-12 py-16 text-[14px] md:grid-cols-12">
-        <div className="md:col-span-4">
+      <div className="container-x grid gap-10 py-14 text-[14px] sm:grid-cols-2 md:grid-cols-12">
+        <div className="sm:col-span-2 md:col-span-6">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={withBase(BRAND_LOGO.onDark)} alt={o.brand_name} width={182} height={48} loading="lazy" className="h-12 w-auto" />
-          <p className="mt-6 text-[#ede7dc]">{o.legal_name}</p>
+          <img src={withBase(BRAND_LOGO.onDark)} alt={o.brand_name} width={182} height={48} loading="lazy" className="h-11 w-auto" />
           {o.address.street_address ? (
-            <address className="mt-2 max-w-xs not-italic leading-relaxed">
+            <address className="mt-6 max-w-xs not-italic leading-relaxed">
               {o.address.street_address}, {o.address.district}/{o.address.city}
             </address>
           ) : null}
-          {o.phone ? (
-            <p className="mt-4">
+          <p className="mt-4 flex flex-wrap items-baseline gap-x-6 gap-y-1">
+            {o.phone ? (
               <a href={`tel:${o.phone}`} className="display text-2xl text-[#ede7dc] hover:text-gilt">
                 {displayPhone(o.phone)}
               </a>
-            </p>
-          ) : null}
-          {o.email ? <p className="mt-1"><a href={`mailto:${o.email}`} className="hover:text-gilt">{o.email}</a></p> : null}
+            ) : null}
+            {o.email ? (
+              <a href={`mailto:${o.email}`} className="hover:text-gilt">
+                {o.email}
+              </a>
+            ) : null}
+          </p>
         </div>
 
-        {site.served_districts.length ? (
-          <div className="md:col-span-5">
-            <p className="eyebrow text-gilt">{site.serves_all_istanbul ? "İstanbul'un tüm ilçeleri" : "Hizmet bölgeleri"}</p>
-            <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-2 sm:grid-cols-3">
-              {/* Hepsi hizmet bölgesindeyse yalnız yayında rehberi olan ilçeler listelenir */}
-              {districts.map((d) => (
-                <li key={d.slug}>
-                  {d.guide_path ? <Link href={d.guide_path} prefetch={false} className="hover:text-gilt">{d.name}</Link> : d.name}
+        {COLUMNS.map((col) => (
+          <nav key={col.title} aria-label={col.title} className="md:col-span-3">
+            <p className="eyebrow text-gilt">{col.title}</p>
+            <ul className="mt-5 space-y-2">
+              {col.links.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} prefetch={l.prefetch} className="hover:text-gilt">
+                    {l.label}
+                  </Link>
                 </li>
               ))}
             </ul>
-            {site.serves_all_istanbul ? (
-              <Link href="/kentsel-donusum/istanbul/" className="link-line mt-6 text-[#ede7dc]">
-                Tüm ilçe rehberleri
-              </Link>
-            ) : null}
-          </div>
-        ) : null}
-
-        <div className="md:col-span-3">
-          <p className="eyebrow text-gilt">Kurumsal</p>
-          <ul className="mt-5 space-y-2">
-            <li><Link href="/hakkimizda/" className="hover:text-gilt">Hakkımızda</Link></li>
-            <li><Link href="/iletisim/" className="hover:text-gilt">İletişim</Link></li>
-            <li><Link href="/kvkk/" prefetch={false} className="hover:text-gilt">KVKK Aydınlatma Metni</Link></li>
-            <li><Link href="/gizlilik-politikasi/" prefetch={false} className="hover:text-gilt">Gizlilik Politikası</Link></li>
-            <li><Link href="/cerez-politikasi/" prefetch={false} className="hover:text-gilt">Çerez Politikası</Link></li>
-          </ul>
-        </div>
+          </nav>
+        ))}
       </div>
+
       <div className="container-x">
-        <div className="flex flex-col justify-between gap-2 border-t border-white/10 py-6 text-[12px] text-[#8b8274] md:flex-row">
-          <span>© {new Date().getFullYear()} {o.legal_name}</span>
-          <span className="eyebrow !text-[10px]">Kentsel dönüşüm · İstanbul</span>
+        <div className="flex flex-col justify-between gap-3 border-t border-white/10 py-6 text-[12px] text-[#8b8274] md:flex-row md:items-center">
+          <span>
+            © {new Date().getFullYear()} {o.legal_name}
+          </span>
+          <ul className="flex gap-6">
+            {LEGAL.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} prefetch={false} className="hover:text-gilt">
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </footer>

@@ -21,6 +21,8 @@ class ApplyDecorImagesTests(TestCase):
     def setUpTestData(cls):
         DECOR.mkdir(parents=True, exist_ok=True)
         for filename, _ in cmd.DECOR.values():
+            if filename.startswith(cmd.PROJECT_PREFIX):
+                continue  # gerçek proje görseli: depodaki dosya kullanılır
             PILImage.new("RGB", (160, 120), (90, 80, 70)).save(DECOR / filename, "JPEG")
         call_command("bootstrap_site", "--dev", verbosity=0)
         call_command("seed_demo_content", verbosity=0)
@@ -42,9 +44,34 @@ class ApplyDecorImagesTests(TestCase):
         self.assertTrue(items)
         for it in items:
             self.assertIsNotNone(it["image"], it["title"])
-            self.assertTrue(it["image_is_illustrative"])
             self.assertEqual(it["image"].collection.name, cmd.COLLECTION)
-            self.assertTrue(it["image"].title.startswith("Temsili görsel"))
+            if "anahtar_teslim" in it["href"]:  # Elmas İstanbul Konakları salonu: gerçek proje
+                self.assertFalse(it["image_is_illustrative"])
+                self.assertTrue(it["image"].title.startswith("Elmas İstanbul Konakları"))
+            else:
+                self.assertTrue(it["image_is_illustrative"])
+                self.assertTrue(it["image"].title.startswith("Temsili görsel"))
+
+    def test_disliked_old_image_replaced(self):
+        from wagtail.images import get_image_model
+
+        Image = get_image_model()
+        home = HomePage.objects.first()
+        old = Image.objects.create(title=cmd.REPLACED["anahtar_teslim"], file="x.jpg", width=16, height=12)
+        body = [(b.block_type, b.value) for b in home.body]
+        for t, v in body:
+            if t == "services":
+                for it in v["items"]:
+                    if "anahtar_teslim" in (it.get("href") or ""):
+                        it["image"] = old
+        home.body = body
+        home.save_revision().publish()
+        with mock.patch.object(cmd, "IMAGES_DIR", DECOR):
+            call_command("apply_decor_images", stdout=StringIO())
+        home.refresh_from_db()
+        card = next(it for it in self._items(home) if "anahtar_teslim" in it["href"])
+        self.assertNotEqual(card["image"].pk, old.pk)
+        self.assertTrue(card["image"].title.startswith("Elmas İstanbul Konakları"))
 
     def test_idempotent_and_keeps_editor_choice(self):
         before = HomePage.objects.first().latest_revision_id

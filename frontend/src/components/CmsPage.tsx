@@ -36,7 +36,7 @@ export async function CmsPage({ path, page: given }: { path: string; page?: AnyP
       return (
         <>
           {!hasHero(p.body) ? <h1 className="sr-only">{p.title}</h1> : null}
-          <StreamField blocks={p.body} />
+          <StreamField blocks={p.body} showcase />
           <JsonLd data={faqLd(p.body)} />
         </>
       );

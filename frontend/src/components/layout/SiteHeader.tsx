@@ -5,8 +5,8 @@ import { BRAND_LOGO, withBase } from "@/lib/site";
 import { MobileMenu } from "./MobileMenu";
 
 const NAV = [
-  { href: "/kentsel-donusum/", label: "Kentsel Dönüşüm" },
   { href: "/projeler/", label: "Projeler" },
+  { href: "/kentsel-donusum/", label: "Kentsel Dönüşüm" },
   { href: "/kentsel-donusum/istanbul/", label: "İlçeler" },
   { href: "/hakkimizda/", label: "Hakkımızda" },
   { href: "/sss/", label: "SSS" },

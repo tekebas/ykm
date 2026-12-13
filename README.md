@@ -115,7 +115,7 @@ Tarayıcı ──(imzalı POST, dosyanın kendisi)──► özel S3 bucket
 
 **Dekoratif görseller:** `python manage.py apply_decor_images` hizmet kartlarına Gemini ile üretilmiş
 görselleri (backend/apps/pages/content/decor_images/) bağlar. Bunlar gerçek proje değildir:
-"Dekoratif görseller (yapay zekâ)" koleksiyonunda durur, kartta "Temsili görsel" notuyla çıkar,
+"Dekoratif görseller (yapay zekâ)" koleksiyonunda durur (kartta "Temsili görsel" notu 2026-12-13'ten beri gösterilmiyor),
 proje sayfalarına/JSON-LD'ye girmez. Editör paneldeki kartta görseli değiştirebilir.
 
 ## Testler

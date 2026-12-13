@@ -57,10 +57,14 @@ class ProjectChooserBlock(blocks.PageChooserBlock):
             "summary": getattr(p, "summary", ""),
             "status": getattr(p, "status", ""),
             "district": getattr(getattr(p, "district", None), "name", None),
+            "neighbourhood": getattr(getattr(p, "neighbourhood", None), "name", None),
             "unit_count": getattr(p, "unit_count", None),
+            "floor_count": getattr(p, "floor_count", None),
             "is_demo": getattr(p, "is_demo", False),
             "thumb": image_rep(getattr(p, "cover_image", None), "fill-800x1000"),
             "cover": image_rep(getattr(p, "cover_image", None), "fill-1600x1000"),
+            # tam ekran vitrin (hero): geniş ekranda yumuşamasın
+            "hero": image_rep(getattr(p, "cover_image", None), "fill-2400x1350"),
             "photo_count": getattr(p, "photo_count", 0),
         }
 

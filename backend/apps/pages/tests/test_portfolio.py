@@ -208,3 +208,29 @@ class PortfolioImportTests(TestCase):
         by_anchor = {b.value["anchor"]: b for b in about.body}
         self.assertNotIn("temsili", str(by_anchor["seffaflik"].value["body"]))
         self.assertEqual(by_anchor["ilkeler"].value["heading"], "Editör")
+
+    def test_home_showcase_replaces_first_automatic_choice_only(self):
+        from io import StringIO
+
+        from apps.pages.management.commands.upgrade_home_page import SHOWCASE, SHOWCASE_OLD
+
+        home = HomePage.objects.get()
+
+        def set_hero(slugs):
+            body = [(b.block_type, b.value) for b in home.body]
+            for t, v in body:
+                if t == "hero":
+                    v["projects"] = [ProjectPage.objects.get(slug=s) for s in slugs]
+            home.body = body
+            home.save_revision().publish()
+
+        def hero_slugs():
+            home.refresh_from_db()
+            return [p.slug for b in home.body if b.block_type == "hero" for p in b.value["projects"]]
+
+        set_hero(sorted(SHOWCASE_OLD))
+        call_command("upgrade_home_page", stdout=StringIO())
+        self.assertEqual(hero_slugs(), SHOWCASE)
+        set_hero(["aktas-apartmani"])  # editörün seçimi korunur
+        call_command("upgrade_home_page", stdout=StringIO())
+        self.assertEqual(hero_slugs(), ["aktas-apartmani"])

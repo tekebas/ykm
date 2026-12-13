@@ -4,11 +4,13 @@ python manage.py apply_decor_images
 
 Görseller (apps/pages/content/decor_images/) Gemini ile üretildi; hiçbiri gerçek bir
 Kanca projesi değildir. Bu yüzden "Dekoratif görseller (yapay zekâ)" koleksiyonuna konur, yalnız hizmet
-kartlarında kullanılır ve kartta "Temsili görsel" notu gösterilir. Proje sayfalarına,
+kartlarında kullanılır (sitede "Temsili görsel" notu ufuk'un isteğiyle gösterilmiyor). Proje sayfalarına,
 proje vitrinine veya JSON-LD'ye asla girmez.
 
 Kart eşleşmesi hizmet bağlantısındaki `tur=` değerine göre yapılır; editörün elle
-görsel seçtiği kartlara dokunulmaz.
+görsel seçtiği kartlara dokunulmaz. REPLACED'deki eski dekor görseli kartta duruyorsa yenisiyle
+değiştirilir (2026-12-13: anahtar teslim kartında manzarası beğenilmeyen salon yerine Elmas İstanbul
+Konakları'nın salon görselleştirmesi; gerçek proje olduğundan proje koleksiyonundaki dosya kullanılır).
 """
 
 from pathlib import Path
@@ -21,15 +23,23 @@ from wagtail.models import Collection
 from apps.pages.models import FlexPage, HomePage
 
 IMAGES_DIR = Path(__file__).resolve().parents[2] / "content" / "decor_images"
+PORTFOLIO_DIR = Path(__file__).resolve().parents[2] / "content" / "portfolio_images"
+PROJECT_PREFIX = "proje:"  # gerçek proje görselleştirmesi (portfolio_images); "temsili" değildir
 COLLECTION = "Dekoratif görseller (yapay zekâ)"
 
 # tur= anahtarı → (dosya, görsel başlığı / alt metin)
 DECOR = {
     "kat_karsiligi": ("kanca-dekor-santiye.jpg", "Temsili görsel: İstanbul'da yükselen betonarme bina ve kule vinç"),
-    "anahtar_teslim": ("kanca-dekor-ic-mekan.jpg", "Temsili görsel: teslime hazır, gün ışığı alan yeni salon"),
+    "anahtar_teslim": (
+        f"{PROJECT_PREFIX}elmas-ik-11.webp",
+        "Elmas İstanbul Konakları: teslime hazır salon ve yemek alanı (görselleştirme)",
+    ),
     "riskli_yapi_tespiti": ("kanca-dekor-karot.jpg", "Temsili görsel: eski binada kolondan karot numunesi alınması"),
     "kira_destek_danismanlik": ("kanca-dekor-danismanlik.jpg", "Temsili görsel: masada mimari planlar ve belgeler"),
 }
+
+# Kartlardan kaldırılan eski görseller (başlıkla): kartta duruyorsa DECOR'daki yenisi konur
+REPLACED = {"anahtar_teslim": "Temsili görsel: teslime hazır, gün ışığı alan yeni salon"}
 
 
 def _key(href):
@@ -58,7 +68,9 @@ class Command(BaseCommand):
 
     def _image(self, key):
         filename, title = DECOR[key]
-        path = IMAGES_DIR / filename
+        project = filename.startswith(PROJECT_PREFIX)
+        filename = filename.removeprefix(PROJECT_PREFIX)
+        path = (PORTFOLIO_DIR if project else IMAGES_DIR) / filename
         if not path.exists():
             return None
         Image = get_image_model()
@@ -81,11 +93,14 @@ class Command(BaseCommand):
                 for it in value["items"]:
                     it = dict(it)
                     key = _key(it.get("href"))
-                    if key in DECOR and not it.get("image"):
+                    old = it.get("image")
+                    stale = old is not None and REPLACED.get(key) == old.title
+                    if key in DECOR and (not old or stale):
                         img = self._image(key)
                         if img:
                             it["image"] = img
-                            it["image_is_illustrative"] = True
+                            # proje görselleştirmesi gerçek projedir; yalnız yapay zekâ görselleri "temsili"
+                            it["image_is_illustrative"] = not DECOR[key][0].startswith(PROJECT_PREFIX)
                             changed += 1
                     items.append(it)
                 value = dict(value)
