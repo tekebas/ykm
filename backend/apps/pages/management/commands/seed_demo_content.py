@@ -623,7 +623,9 @@ class Command(BaseCommand):
             (
                 "cta_banner",
                 {
+                    # Kapalı: aynı çağrı her sayfanın footer'ında var (ufuk, 2026-12-13)
                     **on,
+                    "is_active": False,
                     "heading": "Binanız için ilk adımı *bugün atın.*",
                     "text": "Birkaç dakikalık formu doldurun, uzmanımız 2 iş günü içinde size dönsün.",
                     "cta": {"label": "Ücretsiz ön analiz al", "href": "/teklif-al/", "variant": "primary"},

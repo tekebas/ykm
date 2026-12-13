@@ -39,9 +39,14 @@ export function SiteFooter({ site }: { site: SiteInfo }) {
       {/* Kapanış çağrısı: her sayfanın sonunda aynı tek eylem */}
       <div className="container-x">
         <div className="flex flex-col gap-8 border-b border-white/10 py-16 md:flex-row md:items-center md:justify-between md:py-20">
-          <p className="display text-4xl leading-[1.05] text-[#ede7dc] md:text-5xl">
-            Binanız için <em className="text-gilt">ilk adım</em>, bir konuşma.
-          </p>
+          <div>
+            <p className="display text-4xl leading-[1.05] text-[#ede7dc] md:text-5xl">
+              Binanız için ilk adımı <em className="text-gilt">bugün atın.</em>
+            </p>
+            <p className="mt-4 max-w-lg text-[15px] font-light leading-relaxed">
+              Birkaç dakikalık formu doldurun, uzmanımız 2 iş günü içinde size dönsün.
+            </p>
+          </div>
           <Link href="/teklif-al/" className="btn btn-gilt shrink-0">
             Ücretsiz ön analiz <span aria-hidden="true">→</span>
           </Link>
@@ -52,6 +57,7 @@ export function SiteFooter({ site }: { site: SiteInfo }) {
         <div className="sm:col-span-2 md:col-span-6">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={withBase(BRAND_LOGO.onDark)} alt={o.brand_name} width={182} height={48} loading="lazy" className="h-11 w-auto" />
+          <p className="eyebrow mt-4 !text-[10px] text-[#8b8274]">Bir YKM Grup şirketidir</p>
           {o.address.street_address ? (
             <address className="mt-6 max-w-xs not-italic leading-relaxed">
               {o.address.street_address}, {o.address.district}/{o.address.city}

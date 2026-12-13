@@ -2,6 +2,7 @@
 
 python manage.py upgrade_home_page
 
+- Sondaki "Binanız için ilk adımı bugün atın" bandı footer'daki çağrının tekrarı: kapatılır (silinmez).
 - Hero başlığı: eski seed metni ("…tek elden.") duruyorsa HERO_HEADING ile değiştirilir.
 - Hero: "Vitrin projeleri" boşsa ya da hâlâ ilk otomatik seçimse (yalnız SHOWCASE_OLD projeleri)
   SHOWCASE'teki projeleri koyar; hero bu projelerin kapaklarından tam ekran gayrimenkul vitrinine
@@ -20,13 +21,14 @@ ORDER = ["hero", "featured_projects", "services:hizmetler", "process_steps", "se
 # Açılış vitrini: geniş, yüksek çözünürlüklü kapağı olan projeler (sıra = vitrin sırası)
 SHOWCASE = [
     "bahcelievler-konut-projesi",
-    "elmas-istanbul-konaklari",
     "yenibosna-kentsel-donusum-projesi",
     "istanbul-rezidans-esenyurt",
+    "elmas-istanbul-konaklari",
 ]
 SHOWCASE_OLD = {"yenibosna-kentsel-donusum-projesi", "elmas-istanbul-konaklari", "istanbul-rezidans-esenyurt"}
 # Hero başlığı: eski seed metni duruyorsa (editör değiştirmediyse) yenisiyle değiştirilir
 OLD_HERO_HEADINGS = {"İstanbul'da kentsel dönüşüm, *tek elden.*"}
+HOME_CTA_HEADINGS = {"Binanız için ilk adımı *bugün atın.*"}
 HERO_HEADING = "Kentsel dönüşümde binanız yenilenir, *komşuluğunuz kalır.*"
 OLD_PROJECTS_HEADINGS = {"Öne çıkan *projeler*", "Öne çıkan projeler", "Projelerimiz"}
 
@@ -50,11 +52,17 @@ class Command(BaseCommand):
         changed = []
 
         for btype, value in blocks:
+            # Ana sayfa sonundaki çağrı bandı footer'daki çağrıyla aynı: seed metni duruyorsa kapatılır
+            if btype == "cta_banner" and value.get("is_active") and value.get("heading") in HOME_CTA_HEADINGS:
+                value["is_active"] = False
+                changed.append("tekrarlayan çağrı bandı kapatıldı")
             if btype == "hero" and value.get("heading") in OLD_HERO_HEADINGS:
                 value["heading"] = HERO_HEADING
                 changed.append("hero başlığı")
             current = {p.slug for p in value.get("projects", []) if p} if btype == "hero" else set()
-            if btype == "hero" and current <= SHOWCASE_OLD and projects and current != {p.slug for p in projects}:
+            order = [p.slug for p in value.get("projects", []) if p] if btype == "hero" else []
+            auto = current <= SHOWCASE_OLD or current == set(SHOWCASE)  # bizim önceki otomatik seçimimiz
+            if btype == "hero" and auto and projects and order != [p.slug for p in projects]:
                 value["projects"] = projects
                 changed.append("hero vitrini")
             if btype == "featured_projects" and value.get("heading") in OLD_PROJECTS_HEADINGS:

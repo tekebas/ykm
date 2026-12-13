@@ -26,7 +26,8 @@ const STATUS: Record<string, string> = { completed: "Tamamlandı", ongoing: "İn
  * Ana sayfa açılışı: gayrimenkul projesi vitrini. Her kare bir proje: tam ekran kapak, durum etiketi,
  * konum, büyük proje adı, künye (bağımsız bölüm, kat) ve "Projeyi incele". Kentsel dönüşüm mesajı
  * vitrinin hemen altındaki bölümde (StreamField Hero → UrbanIntro).
- * İlk kare sunucuda render edilir (LCP, JS'siz de görünür). Fare üstündeyken ve azaltılmış harekette durur.
+ * İlk kare sunucuda render edilir (LCP, JS'siz de görünür). Klavye odağında ve azaltılmış harekette durur;
+ * sekme arka plandayken zamanlayıcı tarayıcıca yavaşlatılır.
  */
 export function HeroSlider({ slides, eyebrow }: { slides: HeroSlide[]; eyebrow?: string }) {
   const [idx, setIdx] = useState(0);
@@ -69,9 +70,9 @@ export function HeroSlider({ slides, eyebrow }: { slides: HeroSlide[]; eyebrow?:
       aria-roledescription="vitrin"
       aria-label="Konut projelerimiz"
       className="relative isolate overflow-hidden bg-night text-[#ede7dc]"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocusCapture={() => setPaused(true)}
+      // Fare üstündeyken DURMAZ: vitrin tam ekran olduğundan imleç hep üstünde, hiç ilerlemiyordu.
+      // Yalnız klavye odağı içerideyken (okuma/gezinme) durur.
+      onFocusCapture={(e) => setPaused(e.target.matches(":focus-visible"))}
       onBlurCapture={() => setPaused(false)}
     >
       {slides.map((s, i) => (
