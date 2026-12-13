@@ -38,12 +38,12 @@ export function SiteFooter({ site }: { site: SiteInfo }) {
     <footer className="bg-night text-[#bdb3a2]">
       {/* Kapanış çağrısı: her sayfanın sonunda aynı tek eylem */}
       <div className="container-x">
-        <div className="flex flex-col gap-8 border-b border-white/10 py-16 md:flex-row md:items-center md:justify-between md:py-20">
+        <div className="flex flex-col items-center gap-6 border-b border-white/10 py-12 text-center md:flex-row md:items-center md:justify-between md:gap-8 md:py-20 md:text-left">
           <div>
-            <p className="display text-4xl leading-[1.05] text-[#ede7dc] md:text-5xl">
+            <p className="display text-[2rem] leading-[1.08] text-[#ede7dc] md:text-5xl">
               Binanız için ilk adımı <em className="text-gilt">bugün atın.</em>
             </p>
-            <p className="mt-4 max-w-lg text-[15px] font-light leading-relaxed">
+            <p className="mt-4 hidden max-w-lg text-[15px] font-light leading-relaxed md:block">
               Birkaç dakikalık formu doldurun, uzmanımız 2 iş günü içinde size dönsün.
             </p>
           </div>
@@ -53,17 +53,18 @@ export function SiteFooter({ site }: { site: SiteInfo }) {
         </div>
       </div>
 
-      <div className="container-x grid gap-10 py-14 text-[14px] sm:grid-cols-2 md:grid-cols-12">
-        <div className="sm:col-span-2 md:col-span-6">
+      {/* Mobilde ortalı ve kısa: logo + iletişim, bağlantılar tek akışta; md'den itibaren sütunlar */}
+      <div className="container-x grid gap-8 py-10 text-center text-[14px] md:grid-cols-12 md:gap-10 md:py-14 md:text-left">
+        <div className="flex flex-col items-center md:col-span-6 md:items-start">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={withBase(BRAND_LOGO.onDark)} alt={o.brand_name} width={182} height={48} loading="lazy" className="h-11 w-auto" />
           <p className="eyebrow mt-4 !text-[10px] text-[#8b8274]">Bir YKM Grup şirketidir</p>
           {o.address.street_address ? (
-            <address className="mt-6 max-w-xs not-italic leading-relaxed">
+            <address className="mt-5 max-w-xs not-italic leading-relaxed md:mt-6">
               {o.address.street_address}, {o.address.district}/{o.address.city}
             </address>
           ) : null}
-          <p className="mt-4 flex flex-wrap items-baseline gap-x-6 gap-y-1">
+          <p className="mt-4 flex flex-wrap items-baseline justify-center gap-x-6 gap-y-1 md:justify-start">
             {o.phone ? (
               <a href={`tel:${o.phone}`} className="phone text-xl text-[#ede7dc] hover:text-gilt">
                 {displayPhone(o.phone)}
@@ -79,8 +80,8 @@ export function SiteFooter({ site }: { site: SiteInfo }) {
 
         {COLUMNS.map((col) => (
           <nav key={col.title} aria-label={col.title} className="md:col-span-3">
-            <p className="eyebrow text-gilt">{col.title}</p>
-            <ul className="mt-5 space-y-2">
+            <p className="eyebrow hidden text-gilt md:block">{col.title}</p>
+            <ul className="flex flex-wrap justify-center gap-x-5 gap-y-2 md:mt-5 md:block md:space-y-2">
               {col.links.map((l) => (
                 <li key={l.href}>
                   <Link href={l.href} prefetch={l.prefetch} className="hover:text-gilt">
@@ -94,7 +95,7 @@ export function SiteFooter({ site }: { site: SiteInfo }) {
       </div>
 
       <div className="container-x">
-        <div className="flex flex-col justify-between gap-3 border-t border-white/10 py-6 text-[12px] text-[#8b8274] md:flex-row md:items-center">
+        <div className="flex flex-col items-center justify-between gap-3 border-t border-white/10 py-6 text-[12px] text-[#8b8274] md:flex-row">
           <span>
             © {new Date().getFullYear()} {o.legal_name}
           </span>

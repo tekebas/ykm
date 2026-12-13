@@ -161,20 +161,20 @@ function UrbanIntro({ v, H, highlights }: { v: Record<string, unknown>; H: "h1" 
   const ctas = ((v.ctas as Cta[] | undefined) ?? []).filter((c) => !c.href.startsWith("/projeler"));
   return (
     <section id="kentsel-donusum" className="scroll-mt-20 bg-paper text-ink">
-      <div className="container-x py-20 md:py-28">
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
+      <div className="container-x py-14 md:py-28">
+        <div className="grid gap-6 md:gap-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             {v.eyebrow ? <p className="eyebrow text-brand">{String(v.eyebrow)}</p> : null}
-            <H className="display mt-6 text-[2.6rem] leading-[1.02] md:text-6xl xl:text-7xl">
+            <H className="display mt-4 text-[2.3rem] leading-[1.04] md:mt-6 md:text-6xl xl:text-7xl">
               <Emph text={String(v.heading)} />
             </H>
           </div>
           <div className="lg:col-span-5">
             {v.subheading ? (
-              <p className="text-[17px] font-light leading-relaxed text-stone-600">{String(v.subheading)}</p>
+              <p className="text-[16px] font-light leading-relaxed text-stone-600 md:text-[17px]">{String(v.subheading)}</p>
             ) : null}
             {ctas.length ? (
-              <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-5">
+              <div className="mt-7 flex flex-wrap items-center gap-x-8 gap-y-5 md:mt-9">
                 {ctas.map((c, i) => (
                   <CtaLink key={c.href + c.label} cta={i === 0 ? { ...c, variant: "primary" } : c} />
                 ))}
@@ -186,7 +186,7 @@ function UrbanIntro({ v, H, highlights }: { v: Record<string, unknown>; H: "h1" 
           </div>
         </div>
         {highlights.length ? (
-          <ul className={`mt-16 grid gap-x-8 border-t hairline pt-5 sm:grid-cols-2 ${highlights.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
+          <ul className={`mt-10 hidden gap-x-8 border-t hairline pt-5 sm:grid sm:grid-cols-2 md:mt-16 ${highlights.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
             {highlights.map((h, i) => (
               <li key={h} className="eyebrow flex gap-3 py-2 text-stone-600">
                 <span className="text-brand">{String(i + 1).padStart(2, "0")}</span>
@@ -353,9 +353,9 @@ export function StreamField({
           case "process_steps":
             return (
               <Section key={b.id} anchor={v.anchor} index={idx} heading={v.heading} intro={v.intro} tone="night">
-                <ol className="grid border-t hairline-light md:grid-cols-2 lg:grid-cols-3">
+                <ol className="-mx-6 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 [scrollbar-width:none] md:mx-0 md:grid md:gap-0 md:overflow-visible md:border-t md:px-0 hairline-light md:grid-cols-2 lg:grid-cols-3">
                   {v.steps.map((s: { title: string; description: string; duration?: string }, i: number) => (
-                    <li key={s.title} className="border-b hairline-light py-6 md:py-10 md:pr-10 lg:[&:nth-child(3n+2)]:px-10 lg:[&:nth-child(3n)]:pl-10">
+                    <li key={s.title} className="w-[78%] shrink-0 snap-start border hairline-light p-6 md:w-auto md:border-0 md:border-b md:px-0 md:py-10 md:pr-10 lg:[&:nth-child(3n+2)]:px-10 lg:[&:nth-child(3n)]:pl-10">
                       <div className="flex items-baseline justify-between gap-4">
                         <span className="display text-4xl text-gilt md:text-6xl" aria-hidden="true">
                           {String(i + 1).padStart(2, "0")}
@@ -373,9 +373,10 @@ export function StreamField({
             return (
               <Section key={b.id} anchor={v.anchor} index={idx} heading={v.heading}>
                 <div className="border-t hairline lg:ml-[25%]">
-                  {v.items.map((q: { question: string; answer: string }) => (
-                    // <details> içerik HTML'de bulunur: tarayıcı ve AI tarayıcıları cevabı okuyabilir
-                    <details key={q.question} className="group border-b hairline">
+                  {v.items.map((q: { question: string; answer: string }, qi: number) => (
+                    // <details> içerik HTML'de bulunur: tarayıcı ve AI tarayıcıları cevabı okuyabilir.
+                    // Mobilde ilk 4 soru görünür (sayfa boyu); diğerleri HTML'de kalır, "Tüm sorular" ile SSS sayfası.
+                    <details key={q.question} className={`group border-b hairline ${qi >= 4 ? "max-md:hidden" : ""}`}>
                       <summary className="flex cursor-pointer list-none items-start justify-between gap-8 py-5 md:py-7 [&::-webkit-details-marker]:hidden">
                         <h3 className="display text-[1.35rem] leading-snug md:text-[1.9rem]">{q.question}</h3>
                         <span className="relative mt-3 block h-4 w-4 shrink-0 text-brand" aria-hidden="true">
@@ -386,6 +387,11 @@ export function StreamField({
                       <RichText html={q.answer} className="pb-8 pr-12 text-stone-600" />
                     </details>
                   ))}
+                  {v.items.length > 4 ? (
+                    <Link href="/sss/" className="link-line mt-8 text-ink md:hidden">
+                      Tüm sorular <span aria-hidden="true">→</span>
+                    </Link>
+                  ) : null}
                 </div>
               </Section>
             );
@@ -429,6 +435,7 @@ export function StreamField({
                 }
               >
                 <ProjectGrid
+                  scroller
                   items={items.map((p) => ({ id: p.id, title: p.title, path: p.path, summary: p.summary, status: p.status, district: p.district, unitCount: p.unit_count, isDemo: p.is_demo, thumb: p.thumb, cover: p.cover, photoCount: p.photo_count }))}
                 />
               </Section>

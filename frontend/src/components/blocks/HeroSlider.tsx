@@ -2,7 +2,7 @@
 
 import { getImageProps } from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { withBase } from "@/lib/site";
 import type { ProjectStatus } from "@/lib/types";
@@ -83,6 +83,24 @@ export function HeroSlider({ slides, eyebrow }: { slides: HeroSlide[]; eyebrow?:
   }, [idx, paused, count, rest]);
 
   const go = (d: number) => setIdx((i) => (i + d + count) % count);
+  // Parmakla kaydırma: yatay hareket 40 px'i geçerse önceki/sonraki proje (dikey kaydırmaya karışmaz)
+  const touch = useRef<{ x: number; y: number } | null>(null);
+  const swiped = useRef(false);
+  const onTouchStart = (e: React.TouchEvent) => {
+    touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+    swiped.current = false;
+  };
+  const onTouchEnd = (e: React.TouchEvent) => {
+    const t = touch.current;
+    touch.current = null;
+    if (!t || count < 2) return;
+    const dx = e.changedTouches[0].clientX - t.x;
+    const dy = e.changedTouches[0].clientY - t.y;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      swiped.current = true;
+      go(dx < 0 ? 1 : -1);
+    }
+  };
   const cur = slides[idx];
   const next = slides[(idx + 1) % count];
   const place = [cur.neighbourhood, cur.district].filter(Boolean).join(", ");
@@ -93,6 +111,8 @@ export function HeroSlider({ slides, eyebrow }: { slides: HeroSlide[]; eyebrow?:
       aria-roledescription="vitrin"
       aria-label="Konut projelerimiz"
       className="relative isolate overflow-hidden bg-night text-[#ede7dc]"
+      onTouchStart={onTouchStart}
+      onTouchEnd={onTouchEnd}
       // Fare üstündeyken DURMAZ: vitrin tam ekran olduğundan imleç hep üstünde, hiç ilerlemiyordu.
       // Yalnız klavye odağı içerideyken (okuma/gezinme) durur.
       onFocusCapture={(e) => setPaused(e.target.matches(":focus-visible"))}
@@ -111,6 +131,16 @@ export function HeroSlider({ slides, eyebrow }: { slides: HeroSlide[]; eyebrow?:
         ))}
         {/* Mobil: görselin altı koyu zemine yumuşakça karışır */}
         <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-night to-transparent md:hidden" aria-hidden="true" />
+        {/* Görsele dokununca projeye gider (yalnız mobil; geniş ekranda yazı katmanı üstte). Kaydırma tıklama sayılmaz. */}
+        <Link
+          href={cur.path}
+          tabIndex={-1}
+          aria-hidden="true"
+          className="absolute inset-0 md:hidden"
+          onClick={(e) => {
+            if (swiped.current) e.preventDefault();
+          }}
+        />
       </div>
       {/* Geniş ekran okunabilirlik: altta ve solda koyu degrade; görselin üstü ve sağı açık kalır */}
       <div className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-night/80 via-night/30 to-transparent md:block" aria-hidden="true" />

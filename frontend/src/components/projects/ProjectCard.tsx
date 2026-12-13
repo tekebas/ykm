@@ -122,20 +122,36 @@ export function ProjectCard({ p, headingLevel = "h3" }: { p: ProjectCardData; he
 }
 
 /** Ana sayfa / ilgili projeler ızgarası: 1 proje tam genişlik, tek sayıda ilk proje iki sütun kaplar. */
-export function ProjectGrid({ items, headingLevel = "h3" }: { items: ProjectCardData[]; headingLevel?: "h2" | "h3" }) {
+export function ProjectGrid({
+  items,
+  headingLevel = "h3",
+  scroller = false,
+}: {
+  items: ProjectCardData[];
+  headingLevel?: "h2" | "h3";
+  /** Mobilde yatay kaydırmalı şerit (ana sayfa: sayfa boyunu kısaltır) */
+  scroller?: boolean;
+}) {
   const odd = items.length % 2 === 1;
+  const strip = scroller && items.length > 1;
   return (
-    <ul className="grid gap-4 md:gap-6 lg:grid-cols-2">
+    <ul
+      className={
+        strip
+          ? "-mx-6 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 [scrollbar-width:none] md:mx-0 md:grid md:gap-6 md:overflow-visible md:px-0 lg:grid-cols-2"
+          : "grid gap-4 md:gap-6 lg:grid-cols-2"
+      }
+    >
       {items.map((p, i) => {
         const wide = odd && i === 0;
         return (
-          <li key={p.id} className={wide ? "lg:col-span-2" : ""}>
+          <li key={p.id} className={`${wide ? "lg:col-span-2" : ""} ${strip ? "w-[82%] shrink-0 snap-start md:w-auto" : ""}`}>
             <ProjectTile
               p={p}
               headingLevel={headingLevel}
               large={wide}
               aspect={wide ? "aspect-[4/3] md:aspect-[21/9]" : "aspect-[4/3]"}
-              sizes={wide ? "100vw" : "(min-width: 1024px) 50vw, 100vw"}
+              sizes={wide ? "(min-width: 768px) 100vw, 82vw" : "(min-width: 1024px) 50vw, (min-width: 768px) 100vw, 82vw"}
             />
           </li>
         );
