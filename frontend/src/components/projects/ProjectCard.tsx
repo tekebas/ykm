@@ -83,7 +83,7 @@ export function ProjectTile({
       {img ? (
         <Image
           src={withBase(img.url)}
-          alt=""
+          alt={[p.title, p.district].filter(Boolean).join(", ")}
           fill
           sizes={sizes}
           className="object-cover opacity-90 transition-[transform,opacity] duration-[1.6s] ease-out group-hover:scale-[1.05] group-hover:opacity-100 motion-reduce:transition-none motion-reduce:group-hover:scale-100"

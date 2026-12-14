@@ -27,7 +27,9 @@ const INTERVAL = 7000;
  * (16:9 görsel dar ve uzun bir kutuya `cover` ile sığdırılınca ~2 kat büyütülüyordu: mobilde bulanık görünüm.)
  */
 function SlideImage({ s, first, active }: { s: HeroSlide; first: boolean; active: boolean }) {
-  const common = { alt: "", fill: true, priority: first, quality: 80 } as const;
+  // Alt metin: proje adı ve ilçe (Google Görseller + ekran okuyucu); kare başlığıyla aynı bilgi
+  const alt = [s.title, s.district].filter(Boolean).join(", ");
+  const common = { alt, fill: true, priority: first, quality: 80 } as const;
   const wide = getImageProps({ ...common, src: withBase(s.url), sizes: "100vw" }).props;
   const { props: mobile } = getImageProps({
     ...common,
@@ -37,7 +39,7 @@ function SlideImage({ s, first, active }: { s: HeroSlide; first: boolean; active
   return (
     <picture>
       <source media="(min-width: 768px)" srcSet={wide.srcSet} sizes={wide.sizes} />
-      {/* eslint-disable-next-line jsx-a11y/alt-text -- alt="" props içinde */}
+      {/* eslint-disable-next-line jsx-a11y/alt-text -- alt props içinde */}
       <img {...mobile} className={`object-cover ${active ? "hero-kenburns" : ""}`} />
     </picture>
   );

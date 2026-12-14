@@ -291,6 +291,8 @@ class ProjectPage(BasePage):
         APIField("cover_image", serializer=ImageRenditionField("fill-1600x900")),
         APIField("cover_thumb", serializer=ImageRenditionField("fill-800x1000", source="cover_image")),
         APIField("cover_wide", serializer=ImageRenditionField("fill-1600x1000", source="cover_image")),
+        # Paylaşım görseli: editör ayrı görsel seçmediyse WhatsApp/sosyal medyada proje kapağı görünsün
+        APIField("cover_share", serializer=ImageRenditionField("fill-1200x630", source="cover_image")),
         APIField("photo_count"),
         APIField("unit_count"),
         APIField("floor_count"),

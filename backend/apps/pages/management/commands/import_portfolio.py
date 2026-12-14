@@ -43,8 +43,27 @@ INDEX_OLD_DESCRIPTION = (
     "Kanca İnşaat'ın İstanbul'daki konut projeleri: Elmas İstanbul Konakları ve "
     "İstanbul Rezidans Esenyurt; proje görselleri ve bilgileri."
 )
+# Ana sayfa vitrini: yalnız hâlâ önceki otomatik seçimse yenisiyle değişir (editör seçimine dokunulmaz).
+# Açılış karesi tamamlanmış projeyle başlasın; "Projelerimiz" bölümünde 3 yerine 6 proje.
+HOME_LISTS = {
+    "hero": (
+        ["bahcelievler-konut-projesi", "yenibosna-kentsel-donusum-projesi", "istanbul-rezidans-esenyurt",
+         "elmas-istanbul-konaklari"],
+        ["istanbul-rezidans-esenyurt", "elmas-istanbul-konaklari", "yenibosna-kentsel-donusum-projesi",
+         "bahcelievler-konut-projesi"],
+    ),
+    "featured_projects": (
+        ["yenibosna-kentsel-donusum-projesi", "elmas-istanbul-konaklari", "istanbul-rezidans-esenyurt"],
+        ["istanbul-rezidans-esenyurt", "elmas-istanbul-konaklari", "ecrin-su-evleri", "bedirhan-apartmani",
+         "yenibosna-kentsel-donusum-projesi", "bagcilar-kirazli-konut-projesi"],
+    ),
+}  # fmt: skip
 # Hakkımızda: eski seed metninden kalan cümleler (editör değiştirdiyse eşleşmez, dokunulmaz)
-ABOUT_STALE = {"seffaflik": "temsili", "hizmetler": "takvimle uygulama."}
+ABOUT_STALE = {
+    "seffaflik": ("temsili", "doğrulanmamış referans"),  # eski "Şeffaflık notu": proje sayısı vermiyoruz diyordu
+    "hizmetler": "takvimle uygulama.",
+    "ilkeler": "ölçülebilir sonuç",  # genel geçer ilkeler → somut taahhütler
+}
 
 
 class Command(BaseCommand):
@@ -73,6 +92,7 @@ class Command(BaseCommand):
             self._index(index)
             self._home(projects)
             self._about()
+            self._home_lists()
         self.stdout.write(
             self.style.SUCCESS(
                 f"Portföy hazır: {len(projects)} gerçek proje; {hidden} temsili proje yayından kaldırıldı; "
@@ -333,6 +353,27 @@ class Command(BaseCommand):
         index.search_description = INDEX_TEXT["search_description"]
         index.save_revision().publish()
 
+    def _home_lists(self):
+        """HOME_LISTS: ana sayfadaki proje listesi birebir eski seçimse yeni sıraya/listeye geçer."""
+        home = HomePage.objects.first()
+        if home is None:
+            return
+        changed = False
+        for block in home.body:
+            lists = HOME_LISTS.get(block.block_type)
+            if not lists or not isinstance(block.value, dict) or "projects" not in block.value:
+                continue
+            old, new = lists
+            if [p.slug if p else None for p in block.value["projects"]] != old:
+                continue
+            by_slug = {p.slug: p for p in ProjectPage.objects.live().filter(slug__in=new)}
+            if len(by_slug) != len(new):
+                continue
+            block.value["projects"] = [by_slug[s] for s in new]
+            changed = True
+        if changed:
+            home.save_revision().publish()
+
     def _home(self, projects):
         home = HomePage.objects.first()
         if home is None:
@@ -359,8 +400,9 @@ class Command(BaseCommand):
         for item in raw:
             value = item.get("value")
             anchor = value.get("anchor") if isinstance(value, dict) else None
-            marker = ABOUT_STALE.get(anchor)
-            if marker and marker in str(value) and anchor in fresh:
+            markers = ABOUT_STALE.get(anchor) or ()
+            markers = (markers,) if isinstance(markers, str) else markers
+            if any(m in str(value) for m in markers) and anchor in fresh:
                 block_type, native = fresh[anchor]
                 child = stream_block.child_blocks[block_type]
                 item.update(type=block_type, value=child.get_prep_value(child.to_python(native)))

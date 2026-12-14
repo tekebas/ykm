@@ -27,7 +27,8 @@ export function pageMetadata(page: BasePage, path: string, site: SiteInfo | null
   const description = page.meta.search_description || page.search_description || undefined;
   const url = absoluteUrl(path);
   const type = page.meta.type.replace(/^pages\./, "");
-  const image = shareImage(site, page.og_image);
+  // Proje sayfası: ayrı paylaşım görseli yoksa kapak (1200x630) — her proje kendi fotoğrafıyla paylaşılır
+  const image = shareImage(site, page.og_image ?? (page as { cover_share?: Image | null }).cover_share);
   const isArticle = ARTICLE_TYPES.has(type);
   return {
     title,

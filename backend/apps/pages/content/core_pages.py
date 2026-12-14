@@ -103,18 +103,22 @@ ABOUT = {
         _rt(
             "İlkelerimiz",
             "<ul>"
-            "<li><b>Açık iletişim:</b> İş kapsamını, takvimi ve beklentileri baştan netleştiririz.</li>"
-            "<li><b>Teknik yaklaşım:</b> Yetkin ekip, uygun süreç ve ölçülebilir sonuç odaklı çalışırız.</li>"
-            "<li><b>Uzun vadeli iş birliği:</b> Teslim sonrası desteğe ve sürdürülebilir ilişkiye önem veririz.</li>"
+            "<li><b>Tek sözleşme, yazılı takvim:</b> Paylaşım, iş kapsamı ve teslim takvimi en baştan sözleşmede "
+            "netleşir; malikler neyi ne zaman alacağını bilir.</li>"
+            "<li><b>Malik toplantılarında yanınızda:</b> Riskli yapı tespitinden noter sözleşmesine kadar her "
+            "toplantıda soruları yanıtlar, kararı kolaylaştırırız.</li>"
+            "<li><b>Aylık ilerleme raporu:</b> İnşaat boyunca maliklere fotoğraflı ilerleme raporu gönderir, "
+            "teslimden sonra da ulaşılabilir kalırız.</li>"
             "</ul>",
             anchor="ilkeler",
         ),
         _rt(
-            "Şeffaflık notu",
-            "<p>Sitemizde doğrulanmamış referans, tamamlanmış proje sayısı veya faaliyet yılı gibi bilgilere "
-            "yer vermiyoruz; projeler sayfasında yalnızca adı ve görselleriyle yayımladığımız projeler yer "
-            "alır.</p>"
+            "Projelerimiz",
+            "<p>Bahçelievler, Bağcılar, Beylikdüzü, Büyükçekmece ve Esenyurt'ta tamamladığımız ve planladığımız "
+            'konut projelerini künyeleri, görselleri ve kat planlarıyla <a href="/projeler/">Projeler</a> '
+            "sayfasında yayımlıyoruz.</p>"
             '<p>Kentsel dönüşüm sürecinin yasal adımlarını <a href="/kentsel-donusum/">Kentsel Dönüşüm Süreci</a> '
+            'sayfasında, kira yardımı ve hibe tutarlarını <a href="/devlet-destekleri/">Devlet Destekleri</a> '
             'sayfasında, sık sorulan soruları <a href="/sss/">SSS</a> sayfasında bulabilirsiniz.</p>',
             anchor="seffaflik",
         ),

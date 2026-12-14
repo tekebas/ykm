@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from "next";
 import { Analytics } from "@/components/analytics/Analytics";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import { MobileActionBar } from "@/components/layout/MobileActionBar";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { getSiteInfo } from "@/lib/cms";
@@ -39,6 +40,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <SiteFooter site={site} />
         <Analytics />
         <WhatsAppButton number={site.organization.whatsapp} brand={site.organization.brand_name} />
+        <MobileActionBar phone={site.organization.phone} whatsapp={site.organization.whatsapp} />
         {/* Her sayfada: WebPage.isPartOf ve Article.publisher bu düğümlere @id ile bağlanır */}
         <JsonLd data={[organizationLd(site), websiteLd(site)]} />
       </body>

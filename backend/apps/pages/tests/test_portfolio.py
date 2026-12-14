@@ -335,3 +335,74 @@ class SitemapAndLlmsDataTests(TestCase):
         captions = [i["caption"] for i in page.gallery[0].value["images"]]
         self.assertEqual(captions[0], "Havuz alanı")
         self.assertEqual(set(captions[1:]), {""})
+
+
+@override_settings(DEBUG=True, MEDIA_ROOT=MEDIA)
+@mock.patch("apps.pages.management.commands.import_portfolio.IMAGES_DIR", IMAGES)
+class AdReviewFixesTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        _fake_images()
+        call_command("bootstrap_site", "--dev", verbosity=0)
+        call_command("seed_districts", verbosity=0)
+        call_command("seed_demo_content", verbosity=0)
+        with mock.patch("apps.pages.management.commands.import_portfolio.IMAGES_DIR", IMAGES):
+            call_command("import_portfolio", verbosity=0)
+
+    def _run(self):
+        with mock.patch("apps.pages.management.commands.import_portfolio.IMAGES_DIR", IMAGES):
+            call_command("import_portfolio", verbosity=0)
+
+    def test_old_home_selection_reordered_editor_choice_kept(self):
+        from apps.pages.management.commands.import_portfolio import HOME_LISTS
+
+        home = HomePage.objects.get()
+        old = HOME_LISTS["featured_projects"][0]
+        pages = {p.slug: p for p in ProjectPage.objects.filter(slug__in=old)}
+        body = [(b.block_type, b.value) for b in home.body]
+        for _, v in body:
+            if isinstance(v, dict) and "projects" in v and _ == "featured_projects":
+                v["projects"] = [pages[s] for s in old]
+        home.body = body
+        home.save_revision().publish()
+        self._run()
+        home.refresh_from_db()
+        featured = next(b for b in home.body if b.block_type == "featured_projects")
+        self.assertEqual([p.slug for p in featured.value["projects"]], HOME_LISTS["featured_projects"][1])
+        # editör değiştirirse (ör. tek proje) dokunulmaz
+        featured.value["projects"] = [pages[old[0]]]
+        home.save_revision().publish()
+        self._run()
+        home.refresh_from_db()
+        featured = next(b for b in home.body if b.block_type == "featured_projects")
+        self.assertEqual([p.slug for p in featured.value["projects"]], [old[0]])
+
+    def test_featured_block_has_live_portfolio_stats(self):
+        res = self.client.get("/api/v2/pages/find/?html_path=/", follow=True).json()
+        block = next(b for b in res["body"] if b["type"] == "featured_projects")
+        stats = block["value"]["stats"]
+        self.assertEqual(stats["projects"], ProjectPage.objects.live().filter(is_demo=False).count())
+        self.assertGreater(stats["completed"], 0)
+
+    def test_about_transparency_note_replaced(self):
+        about = FlexPage.objects.get(slug="hakkimizda")
+        body = [(b.block_type, b.value) for b in about.body]
+        block = about.body.stream_block.child_blocks["rich_text"]
+        stale = {
+            "is_active": True,
+            "anchor": "seffaflik",
+            "heading": "Şeffaflık notu",
+            "body": "<p>doğrulanmamış referans</p>",
+        }
+        body = [b for b in body if b[1]["anchor"] != "seffaflik"] + [("rich_text", block.to_python(stale))]
+        about.body = body
+        about.save_revision().publish()
+        self._run()
+        about.refresh_from_db()
+        text = str(about.body.raw_data)
+        self.assertNotIn("doğrulanmamış referans", text)
+        self.assertIn("kat planlarıyla", text)
+
+    def test_project_share_image_is_cover(self):
+        res = self.client.get("/api/v2/pages/find/?html_path=/projeler/elmas-istanbul-konaklari/", follow=True).json()
+        self.assertIn("fill-1200x630", res["cover_share"]["url"])

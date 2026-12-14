@@ -242,6 +242,19 @@ class FeaturedProjectsBlock(BaseSectionBlock):
         icon = "home"
         label = "Öne çıkan projeler"
 
+    def get_api_representation(self, value, context=None):
+        """Seçili projelere ek olarak portföy sayaçları (yalnız yayındaki gerçek projeler; elle girilmez)."""
+        from apps.pages.models import ProjectPage  # döngüsel içe aktarmayı önle
+
+        rep = super().get_api_representation(value, context)
+        live = ProjectPage.objects.live().public().filter(is_demo=False)
+        rep["stats"] = {
+            "projects": live.count(),
+            "completed": live.filter(status="completed").count(),
+            "districts": live.exclude(district=None).values("district").distinct().count(),
+        }
+        return rep
+
 
 # Anadolu yakası ilçeleri (slug); geri kalan 25 ilçe Avrupa yakası
 ANATOLIAN_DISTRICTS = {

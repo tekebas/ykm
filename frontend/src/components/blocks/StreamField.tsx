@@ -438,6 +438,7 @@ export function StreamField({
                   </Link>
                 }
               >
+                {v.stats?.projects ? <PortfolioStats stats={v.stats} /> : null}
                 <ProjectGrid
                   scroller
                   items={items.map((p) => ({ id: p.id, title: p.title, path: p.path, summary: p.summary, status: p.status, district: p.district, unitCount: p.unit_count, isDemo: p.is_demo, thumb: p.thumb, cover: p.cover, photoCount: p.photo_count }))}
@@ -580,5 +581,26 @@ export function StreamField({
         }
       })}
     </>
+  );
+}
+
+type Stats = { projects: number; completed: number; districts: number };
+
+/** Portföy sayaçları: backend'in saydığı gerçek, yayındaki projeler (elle yazılmış rakam yok). */
+function PortfolioStats({ stats }: { stats: Stats }) {
+  const rows = [
+    [stats.completed, "tamamlanan proje"],
+    [stats.projects, "proje portföyü"],
+    [stats.districts, "İstanbul ilçesi"],
+  ].filter(([n]) => Number(n) > 0) as [number, string][];
+  return (
+    <dl className="mb-12 grid grid-cols-3 gap-4 border-y hairline py-8 md:mb-16 md:gap-10">
+      {rows.map(([n, label]) => (
+        <div key={label} className="flex flex-col">
+          <dt className="eyebrow order-2 mt-2 block !text-[10px] text-stone-500">{label}</dt>
+          <dd className="phone order-1 text-4xl md:text-6xl">{String(n).padStart(2, "0")}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }
