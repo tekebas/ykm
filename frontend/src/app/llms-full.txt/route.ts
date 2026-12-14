@@ -1,4 +1,4 @@
-import { emptyOnError, getSiteInfo, listLlmsFull, type LlmsFullPage } from "@/lib/cms";
+import { emptyOnError, getSiteInfo, listAllPages, listLlmsFull, type IndexedPage, type LlmsFullPage } from "@/lib/cms";
 import { absolutizeLinks, joinLines, llmsHeader, LLMS_HEADERS } from "@/lib/llms";
 import { absoluteUrl } from "@/lib/site";
 
@@ -12,7 +12,11 @@ const date = (d: string | null) => (d ? d.slice(0, 10) : null);
  * Her bölüm kaynak URL'si ve son güncelleme tarihiyle başlar: yapay zekâ yanıtında atıf yapılabilsin.
  */
 export async function GET() {
-  const [site, pages] = await Promise.all([getSiteInfo(), listLlmsFull().catch(emptyOnError<LlmsFullPage>)]);
+  const [site, pages, index] = await Promise.all([
+    getSiteInfo(),
+    listLlmsFull().catch(emptyOnError<LlmsFullPage>),
+    listAllPages().catch(emptyOnError<IndexedPage>),
+  ]);
   const sections = pages.flatMap((p) => [
     "",
     "---",
@@ -25,5 +29,5 @@ export async function GET() {
     // Backend blok başlıklarını ## ve altından yazar; sayfa başlığı # olarak kalır
     p.markdown ? absolutizeLinks(p.markdown) : p.description,
   ]);
-  return new Response(joinLines([...llmsHeader(site), ...sections]), { headers: LLMS_HEADERS });
+  return new Response(joinLines([...llmsHeader(site, index), ...sections]), { headers: LLMS_HEADERS });
 }

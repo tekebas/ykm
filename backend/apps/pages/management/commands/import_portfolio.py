@@ -35,9 +35,14 @@ INDEX_TEXT = {
     "intro": "<p>İstanbul'daki konut projelerimizden seçkiler. Her projenin görsellerini ve künyesini proje "
     "sayfasında bulabilirsiniz.</p>",
     "seo_title": "Projelerimiz: İstanbul Konut Projeleri",
-    "search_description": "Kanca İnşaat'ın İstanbul'daki konut projeleri: Elmas İstanbul Konakları ve "
-    "İstanbul Rezidans Esenyurt; proje görselleri ve bilgileri.",
+    "search_description": "Kanca İnşaat'ın İstanbul'daki kentsel dönüşüm ve konut projeleri: Bahçelievler, "
+    "Bağcılar, Beylikdüzü, Büyükçekmece ve Esenyurt'ta tamamlanan ve planlanan projeler, kat planlarıyla.",
 }
+# Önceki sürümün açıklaması: proje listesi sayfasında hâlâ buysa yenisiyle değiştirilir
+INDEX_OLD_DESCRIPTION = (
+    "Kanca İnşaat'ın İstanbul'daki konut projeleri: Elmas İstanbul Konakları ve "
+    "İstanbul Rezidans Esenyurt; proje görselleri ve bilgileri."
+)
 # Hakkımızda: eski seed metninden kalan cümleler (editör değiştirdiyse eşleşmez, dokunulmaz)
 ABOUT_STALE = {"seffaflik": "temsili", "hizmetler": "takvimle uygulama."}
 
@@ -228,11 +233,31 @@ class Command(BaseCommand):
             changed = True
         elif spec.get("replaces_gallery") and self._extend_gallery(page, spec):
             changed = True
+        if self._drop_legacy_captions(page):
+            changed = True
         if spec.get("floor_plans") and not len(page.floor_plans):
             page.floor_plans = self._floor_plans(spec)
             changed = True
         if changed:
             page.save_revision().publish()
+
+    @staticmethod
+    def _drop_legacy_captions(page):
+        """Eski aktarımın her fotoğrafa yazdığı 'Görselleştirme' notunu kaldırır; editörün yazdığı alt yazılar kalır."""
+        out, changed = [], False
+        for b in page.gallery:
+            value = dict(b.value)
+            items = []
+            for i in b.value["images"]:
+                caption = i["caption"]
+                if caption == portfolio.LEGACY_CAPTION:
+                    caption, changed = "", True
+                items.append({"image": i["image"], "caption": caption, "alt": i["alt"]})
+            value["images"] = items
+            out.append((b.block_type, value))
+        if changed:
+            page.gallery = out
+        return changed
 
     def _extend_gallery(self, page, spec):
         """Kaynağa yeni görsel eklendiyse (foto N+1...) ve galeri hâlâ aktarımın 'foto 1..N' dizisiyse sona ekler.
@@ -299,6 +324,9 @@ class Command(BaseCommand):
 
     def _index(self, index):
         if index.intro and DEMO_INDEX_MARKER not in index.intro:
+            if index.search_description == INDEX_OLD_DESCRIPTION:
+                index.search_description = INDEX_TEXT["search_description"]
+                index.save_revision().publish()
             return
         index.intro = INDEX_TEXT["intro"]
         index.seo_title = INDEX_TEXT["seo_title"]

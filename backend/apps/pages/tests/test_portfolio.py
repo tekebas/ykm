@@ -15,6 +15,7 @@ IMAGES = Path(tempfile.mkdtemp(prefix="ykm-test-portfolio-"))
 
 
 def _fake_images():
+    IMAGES.mkdir(parents=True, exist_ok=True)  # önceki test sınıfı tearDown'da silmiş olabilir
     for spec in portfolio.PROJECTS:
         for f in spec["images"] + [pl["image"] for pl in spec.get("floor_plans", [])]:
             PILImage.new("RGB", (160, 120), (120, 110, 100)).save(IMAGES / f, "WEBP")
@@ -129,7 +130,7 @@ class PortfolioImportTests(TestCase):
         self.assertEqual(first.video_url, "/video/yenibosna-kentsel-donusum.mp4")
         self.assertEqual(first.district.name, "Bahçelievler")
         captions = {i["caption"] for i in first.gallery[0].value["images"]}
-        self.assertEqual(captions, {"Görselleştirme"})
+        self.assertEqual(captions, {""})  # fotoğraf altına "Görselleştirme" notu yazılmaz
         # Liste API'si (order verilmeden) ağaç sırasını izler → Yenibosna başta
         r = self.client.get("/api/v2/pages/", {"type": "pages.ProjectPage", "fields": "video_url"})
         self.assertEqual(r.json()["items"][0]["meta"]["slug"], first.slug)
@@ -293,3 +294,44 @@ class FloorPlanImportTests(TestCase):
         page.refresh_from_db()
         self.assertEqual(page.photo_count, 20)
         self.assertEqual(len(page.floor_plans), 1)
+
+
+@override_settings(DEBUG=True, MEDIA_ROOT=MEDIA)
+@mock.patch("apps.pages.management.commands.import_portfolio.IMAGES_DIR", IMAGES)
+class SitemapAndLlmsDataTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        _fake_images()
+        call_command("bootstrap_site", "--dev", verbosity=0)
+        call_command("seed_districts", verbosity=0)
+        with mock.patch("apps.pages.management.commands.import_portfolio.IMAGES_DIR", IMAGES):
+            call_command("import_portfolio", verbosity=0)
+
+    def test_index_lists_project_images_and_facts(self):
+        rows = {r["path"]: r for r in self.client.get("/api/v1/pages/index/").json()}
+        elmas = rows["/projeler/elmas-istanbul-konaklari/"]
+        self.assertEqual(elmas["project"]["unit_count"], 80)
+        self.assertEqual(elmas["project"]["plan_count"], 3)
+        self.assertEqual(len(elmas["images"]), 20 + 3)  # kapak galerinin ilk fotoğrafı: tekrar yazılmaz
+        self.assertEqual(rows["/"]["images"], [])
+
+    def test_llms_full_has_floor_plan_areas(self):
+        rows = self.client.get("/api/v1/pages/llms-full/").json()
+        md = next(r["markdown"] for r in rows if r["path"] == "/projeler/bagcilar-kirazli-konut-projesi/")
+        self.assertIn("## Kat planları", md)
+        self.assertIn("net 78,11 m² · brüt 91,39 m²", md)
+        self.assertIn("Salon 20,32 m²", md)
+
+    def test_legacy_visualization_captions_removed(self):
+        page = ProjectPage.objects.get(slug="elmas-istanbul-konaklari")
+        value = dict(page.gallery[0].value)
+        value["images"] = [{"image": i["image"], "caption": "Görselleştirme", "alt": ""} for i in value["images"]]
+        value["images"][0]["caption"] = "Havuz alanı"  # editörün yazdığı kalır
+        page.gallery = [("gallery", value)]
+        page.save_revision().publish()
+        with mock.patch("apps.pages.management.commands.import_portfolio.IMAGES_DIR", IMAGES):
+            call_command("import_portfolio", verbosity=0)
+        page.refresh_from_db()
+        captions = [i["caption"] for i in page.gallery[0].value["images"]]
+        self.assertEqual(captions[0], "Havuz alanı")
+        self.assertEqual(set(captions[1:]), {""})

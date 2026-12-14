@@ -88,7 +88,6 @@ export async function ProjectDetail({ page: p, path }: { page: ProjectPage; path
             {p.district ? <span className="eyebrow text-[#ede7dc]/85">{p.district.name}</span> : null}
             <StatusBadge status={p.status} tone="dark" />
             {p.is_demo ? <DemoBadge /> : null}
-            {p.is_visualization ? <span className="eyebrow !text-[10px] text-[#ede7dc]/70">3D görselleştirme</span> : null}
           </div>
           <div className="flex flex-col justify-between gap-10 lg:flex-row lg:items-end">
             <h1 className="display rise max-w-5xl text-[3rem] leading-[0.98] md:text-[5.6rem]">{p.title}</h1>
@@ -98,7 +97,7 @@ export async function ProjectDetail({ page: p, path }: { page: ProjectPage; path
               </a>
             ) : gallery ? (
               <a href={`#${gallery.anchor}`} className="btn btn-outline-light shrink-0 self-start lg:self-auto">
-                {gallery.items.length} fotoğraf <span aria-hidden="true">↓</span>
+                Galeriyi incele <span aria-hidden="true">↓</span>
               </a>
             ) : null}
           </div>
@@ -220,7 +219,6 @@ export async function ProjectDetail({ page: p, path }: { page: ProjectPage; path
           <div className="container-x py-20 md:py-28">
             <div className="reveal mb-10 flex items-end justify-between gap-6 border-t hairline-light pt-10">
               <h2 id="film-baslik" className="display text-4xl md:text-5xl">Tanıtım filmi</h2>
-              {p.is_visualization ? <p className="eyebrow !text-[10px] text-[#a69d8e]">3D görselleştirme</p> : null}
             </div>
             <video
               controls
@@ -241,7 +239,6 @@ export async function ProjectDetail({ page: p, path }: { page: ProjectPage; path
           <div className="container-x pb-24 md:pb-32">
             <div className="reveal mb-10 flex items-end justify-between gap-6 border-t hairline pt-10">
               <h2 id="galeri-baslik" className="display text-4xl md:text-5xl">{gallery.heading}</h2>
-              <p className="eyebrow !text-[10px] text-stone-500">{String(gallery.items.length).padStart(2, "0")} fotoğraf</p>
             </div>
             <ProjectGallery items={gallery.items} title={p.title} />
           </div>

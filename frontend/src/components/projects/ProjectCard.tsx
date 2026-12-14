@@ -53,9 +53,9 @@ export type ProjectCardData = {
   photoCount?: number;
 };
 
-/** "4 fotoğraf · 120 bağımsız bölüm" gibi kısa künye; yalnız bilinen alanlar. */
-export function projectMeta(p: Pick<ProjectCardData, "unitCount" | "photoCount">) {
-  return [p.unitCount ? `${p.unitCount} bağımsız bölüm` : null, p.photoCount ? `${p.photoCount} fotoğraf` : null].filter(Boolean).join(" · ");
+/** "120 bağımsız bölüm" gibi kısa künye; yalnız bilinen alanlar. */
+export function projectMeta(p: Pick<ProjectCardData, "unitCount">) {
+  return p.unitCount ? `${p.unitCount} bağımsız bölüm` : "";
 }
 
 /**
@@ -90,8 +90,10 @@ export function ProjectTile({
         />
       ) : null}
       <div className="absolute inset-0 bg-gradient-to-t from-night/90 via-night/25 to-transparent" aria-hidden="true" />
+      {/* Üst şerit: açık gökyüzü fotoğraflarında da ilçe ve durum okunsun */}
+      <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-night/60 to-transparent" aria-hidden="true" />
       <div className="absolute inset-x-0 top-0 flex items-start justify-between gap-4 p-6 md:p-8">
-        <span className="eyebrow text-[#ede7dc]/85">{p.district}</span>
+        <span className="eyebrow text-white [text-shadow:0_1px_8px_rgb(0_0_0/0.55)]">{p.district}</span>
         {p.isDemo ? <DemoBadge /> : <StatusBadge status={p.status} tone="dark" />}
       </div>
       <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-6 p-6 md:p-8">

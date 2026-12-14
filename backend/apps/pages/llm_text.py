@@ -133,6 +133,33 @@ def blocks_to_markdown(stream, level: int = 2) -> str:
     return "\n\n".join(p for p in parts if p and p.strip())
 
 
+def _m2(value) -> str:
+    return f"{value:.2f}".rstrip("0").rstrip(".").replace(".", ",") + " m²"
+
+
+def _plans(project) -> str:
+    """Kat planları: daire tipi, adet, net/brüt alan ve mekân alanları (yapay zekâ yanıtlarında alıntılanabilsin)."""
+    lines = []
+    for b in project.floor_plans:
+        v = b.value
+        facts = [
+            v["unit_type"],
+            f"{v['count']} adet" if v["count"] else "",
+            f"net {_m2(v['net_area'])}" if v["net_area"] else "",
+            f"{'kat alanı' if v['kind'] == 'floor' else 'brüt'} {_m2(v['gross_area'])}" if v["gross_area"] else "",
+        ]
+        head = f"### {v['title']}"
+        rooms = ", ".join(f"{r['name']} {_m2(r['area'])}" for r in v["rooms"] if r["name"] and r["area"])
+        lines += [
+            head,
+            " · ".join(f for f in facts if f),
+            f"Mekânlar: {rooms}." if rooms else "",
+            v["note"],
+        ]
+    body = "\n\n".join(s for s in lines if s)
+    return f"## Kat planları\n\n{body}" if body else ""
+
+
 def page_markdown(page) -> str:
     """Sayfanın gövdesi (başlık hariç) Markdown olarak. Tip başına alanlar."""
     from .models import (
@@ -170,5 +197,5 @@ def page_markdown(page) -> str:
             ("Bağımsız bölüm", str(p.unit_count) if p.unit_count else ""),
             ("Kat", str(p.floor_count) if p.floor_count else ""),
         ]
-        out += [p.summary, "\n".join(f"- {k}: {v}" for k, v in facts if v), blocks_to_markdown(p.body)]
+        out += [p.summary, "\n".join(f"- {k}: {v}" for k, v in facts if v), blocks_to_markdown(p.body), _plans(p)]
     return "\n\n".join(s.strip() for s in out if s and s.strip())

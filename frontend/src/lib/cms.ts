@@ -90,6 +90,10 @@ export type IndexedPage = {
   noindex: boolean;
   search_description: string;
   lastmod: string | null;
+  /** Image sitemap için içerik görselleri (site köküne göre yol); yalnız projelerde dolu */
+  images?: string[];
+  /** Yalnız proje sayfalarında: llms.txt künyesi */
+  project?: { district: string | null; status: string | null; unit_count: number | null; plan_count: number } | null;
 };
 
 /** Tüm yayındaki sayfalar (sitemap, llms.txt, generateStaticParams) — tek çağrı. */

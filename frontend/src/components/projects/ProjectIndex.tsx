@@ -52,11 +52,6 @@ function ProjectRow({ p, index, total, flip, priority }: { p: ProjectSummary; in
             {p.isDemo ? <DemoBadge /> : <StatusBadge status={p.status} tone="dark" />}
           </span>
         ) : null}
-        {p.photoCount ? (
-          <span className="eyebrow absolute bottom-5 right-5 hidden bg-night/75 md:block px-3 py-2 !text-[10px] text-[#ede7dc] backdrop-blur-sm">
-            {p.photoCount} fotoğraf
-          </span>
-        ) : null}
       </Link>
       <div className={`lg:col-span-5 ${flip ? "lg:order-1 lg:pr-6" : "lg:pl-6"}`}>
         <div className="hidden items-center gap-6 md:flex">

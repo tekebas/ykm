@@ -25,7 +25,7 @@ Var olan sayfalar için (import_portfolio yeniden çalışınca): boş künye al
 SOURCE = "biristanbulyapi.com + PROJELER klasörü"
 COLLECTION = "Projeler"
 
-VIS = "Görselleştirme"
+LEGACY_CAPTION = "Görselleştirme"  # eski aktarımın her fotoğrafa yazdığı not; yeniden çalışınca silinir
 _IN = {"Esenyurt": "Esenyurt'ta", "Beylikdüzü": "Beylikdüzü'nde"}
 
 
@@ -177,7 +177,6 @@ def _apt(slug, title, district, neighbourhood, key, n, summary=None):
         "status": "completed",
         "summary": summary or f"{place} tamamladığımız konut projesi {title.split(' (')[0]}.",
         "images": _imgs(key, n),
-        "caption": VIS,
         "is_visualization": True,
     }
 
@@ -191,7 +190,6 @@ PROJECTS = [
         "summary": "Güvenli ve sağlam yapılar, bloklar arasında yeşil bir avlu, ağaçların arasından uzanan "
         "yürüyüş yolları, ahşap pergola altında oturma alanları ve avlu içi çocuk oyun alanı.",
         "images": [f"yenibosna-{i}.webp" for i in range(1, 9)],
-        "caption": VIS,
         "video_url": "/video/yenibosna-kentsel-donusum.mp4",
         "is_visualization": True,
         "first": True,
@@ -203,7 +201,6 @@ PROJECTS = [
         "status": "planned",
         "summary": "Bahçelievler'de planladığımız iki bloklu konut projesi.",
         "images": _imgs("bahcelievler-konut", 6),
-        "caption": VIS,
         "is_visualization": True,
     },
     {
@@ -217,7 +214,6 @@ PROJECTS = [
         "normal katta 6 adet 3+1 daire (net 78–79 m², brüt 91–92 m²).",
         # kat planı artık "Kat planları" bölümünde; galeride yalnız kesit görseli kalır
         "images": _imgs("bagcilar-kirazli", 1),
-        "caption": VIS,
         "is_visualization": True,
         "replaces_gallery": True,
         "floor_plans": BAGCILAR_PLANS,
@@ -233,7 +229,6 @@ PROJECTS = [
         "replaces_summary": ELMAS_OLD_SUMMARY,
         "images": _imgs("elmas-ik", 20),
         "floor_plans": ELMAS_PLANS,
-        "caption": VIS,
         "is_visualization": True,
         "replaces_gallery": True,
     },
@@ -249,7 +244,6 @@ PROJECTS = [
         "replaces_summary": "Esenyurt'taki konut projemiz İstanbul Rezidans'ın görsellerini inceleyin; mimari "
         "anlayışımızı ve yaşam alanlarına verdiğimiz değeri yakından görün.",
         "images": _imgs("rezidans-esenyurt", 6),
-        "caption": VIS,
         "is_visualization": True,
         "replaces_gallery": True,
     },

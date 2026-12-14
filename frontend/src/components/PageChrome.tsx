@@ -55,7 +55,6 @@ export async function PhotoHeader({
   intro,
   image,
   eyebrow,
-  updated,
 }: {
   page: AnyPage;
   path: string;
@@ -75,11 +74,6 @@ export async function PhotoHeader({
           {eyebrow ? <p className="eyebrow rise text-gilt">{eyebrow}</p> : null}
           <h1 className="display rise mt-6 text-[3rem] leading-[0.98] md:text-[5.5rem]">{title}</h1>
           {intro ? <p className="rise rise-2 mt-8 max-w-2xl text-lg font-light leading-relaxed text-[#cfc6b6] md:text-xl">{intro}</p> : null}
-          {updated ? (
-            <p className="eyebrow mt-8 !text-[10px] text-[#a69d8e]">
-              Son güncelleme · <time dateTime={updated}>{fmtDate(updated)}</time>
-            </p>
-          ) : null}
         </div>
       </div>
     </header>
@@ -89,7 +83,6 @@ export async function PhotoHeader({
 export function PageHeader({
   title,
   intro,
-  updated,
   children,
 }: {
   title: string;
@@ -102,11 +95,6 @@ export function PageHeader({
       {children}
       <h1 className="display max-w-5xl text-[2.9rem] leading-[1.02] md:text-7xl">{title}</h1>
       {intro ? <p className="mt-8 max-w-2xl text-lg font-light leading-relaxed text-stone-600 md:text-xl">{intro}</p> : null}
-      {updated ? (
-        <p className="eyebrow mt-8 text-stone-500">
-          Son güncelleme · <time dateTime={updated}>{fmtDate(updated)}</time>
-        </p>
-      ) : null}
       <div className="mt-14 h-px bg-ink/15" aria-hidden="true" />
     </header>
   );
