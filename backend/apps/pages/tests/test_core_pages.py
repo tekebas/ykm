@@ -144,3 +144,28 @@ class CorePagesTests(TestCase):
         call_command("seed_core_pages", verbosity=0)
         kvkk = Page.objects.get(url_path="/home/kvkk/").specific
         self.assertIsInstance(kvkk, LegalPage)
+
+
+class AnalyticsTextRefreshTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        call_command("bootstrap_site", verbosity=0)
+
+    def test_old_no_analytics_text_replaced_editor_text_kept(self):
+        cerez = LegalPage.objects.get(legal_kind="cerez")
+        cerez.body = "<p>Sitemizde analiz (istatistik) çerezi kullanılmamaktadır.</p>"
+        cerez.save_revision().publish()
+        gizlilik = LegalPage.objects.get(legal_kind="gizlilik")
+        gizlilik.body = "<p>Avukatımızın yazdığı metin.</p>"
+        gizlilik.save_revision().publish()
+        call_command("seed_core_pages", "--analytics", verbosity=0)
+        cerez.refresh_from_db()
+        gizlilik.refresh_from_db()
+        self.assertIn("Google Analytics 4", cerez.body)
+        self.assertIn("Çerez tercihleri", cerez.body)
+        self.assertEqual(gizlilik.body, "<p>Avukatımızın yazdığı metin.</p>")
+        # ikinci çalıştırma bir şey değiştirmez
+        rev = cerez.latest_revision_id
+        call_command("seed_core_pages", "--analytics", verbosity=0)
+        cerez.refresh_from_db()
+        self.assertEqual(cerez.latest_revision_id, rev)

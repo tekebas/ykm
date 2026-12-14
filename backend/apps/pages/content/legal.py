@@ -149,33 +149,46 @@ CEREZ_INTRO = "Sitemizde hangi çerez ve benzeri tarayıcı teknolojilerinin, ha
 
 CEREZ = """
 <h2>Kısaca</h2>
-<p>Sitemizde şu anda <b>reklam, pazarlama veya analiz (istatistik) çerezi kullanılmamaktadır.</b> Bu nedenle
-çerez onayı istemiyoruz. Yalnızca sitenin ve teklif formunun çalışması için zorunlu olan aşağıdaki teknolojiler
-kullanılır.</p>
+<p>Sitemizde iki tür teknoloji kullanılır: sitenin ve teklif formunun çalışması için <b>zorunlu</b> olanlar ve
+yalnızca <b>açık rızanızla</b> çalışan <b>analiz (istatistik)</b> çerezleri. Siteyi ilk ziyaretinizde çıkan
+bantta "Kabul et" demediğiniz sürece hiçbir analiz betiği yüklenmez. Reklam veya yeniden pazarlama çerezi
+kullanılmamaktadır.</p>
 
-<h2>Kullandığımız zorunlu teknolojiler</h2>
+<h2>Zorunlu teknolojiler</h2>
 <ul>
 <li><b>Tarayıcı oturum depolaması (sessionStorage):</b> Teklif formunu doldururken girdiğiniz bilgileri,
 sayfayı yenilediğinizde kaybolmasın diye yalnızca o tarayıcı sekmesinde tutar. Sekmeyi kapattığınızda silinir;
 gönderim yapana kadar sunucumuza iletilmez. Gönderimden sonra talep numaranız ve belge yükleme bağlantınız da
 aynı şekilde, aynı sekmede tutulur.</li>
+<li><b>Çerez tercihiniz (localStorage):</b> Analiz çerezlerini kabul veya reddettiğinizi hatırlamak için
+tarayıcınızda tek bir kayıt tutulur; bu kayıt kişisel veri içermez.</li>
 <li><b>Cloudflare Turnstile:</b> Otomatik (bot) başvuruları engellemek için yalnızca teklif formunun son
 adımında yüklenir. Cloudflare bu doğrulama için kendi alan adında cihaz ve tarayıcıya ilişkin teknik
 sinyaller işleyebilir. Bu araç olmadan form güvenli biçimde gönderilemez.</li>
 </ul>
 
-<h2>İleride analiz veya pazarlama çerezi eklenirse</h2>
-<p>Ziyaret istatistiği veya reklam ölçümü gibi zorunlu olmayan çerezler eklenirse, bunlar <b>açık rızanız
-alınmadan çalıştırılmaz</b>; tercihlerinizi seçebileceğiniz bir onay paneli sunulur ve bu metin güncellenir.</p>
+<h2>Analiz çerezleri (yalnızca onayınızla)</h2>
+<p>Onay verirseniz, sitenin hangi sayfalarının okunduğunu ve ziyaretçilerin bize nasıl ulaştığını anlamak için
+<b>Google Tag Manager</b> ve <b>Google Analytics 4</b> (Google LLC / Google Ireland Ltd.) yüklenir. Bu araçlar
+tarayıcınıza <code>_ga</code> ve <code>_ga_*</code> gibi çerezler yerleştirir (saklama süresi en çok 2 yıl) ve
+ziyaret edilen sayfa, yaklaşık konum (şehir düzeyi), cihaz ve tarayıcı türü, siteye geliş kaynağı gibi bilgileri
+toplu istatistik olarak işler. Teklif formunun gönderildiği, telefon veya WhatsApp bağlantısına tıklandığı gibi
+olaylar da sayılır; bu olaylarla <b>adınız, telefonunuz, adresiniz veya ada/parsel bilginiz gönderilmez</b>.
+Google'ın sunucuları yurt dışında bulunabilir; bu aktarım açık rızanıza dayanır.</p>
 
-<h2>Çerezleri nasıl yönetebilirsiniz?</h2>
-<p>Tarayıcınızın ayarlarından çerezleri ve site verilerini silebilir veya engelleyebilirsiniz. Oturum
-depolamasını temizlemek için sekmeyi kapatmanız yeterlidir. Zorunlu teknolojileri engellemeniz hâlinde teklif
-formu çalışmayabilir; bu durumda bize telefonla ulaşabilirsiniz.</p>
+<h2>Tercihinizi nasıl değiştirirsiniz?</h2>
+<p>Sayfanın en altındaki <b>"Çerez tercihleri"</b> bağlantısından onayınızı dilediğiniz zaman verebilir veya
+geri alabilirsiniz. Ayrıca tarayıcınızın ayarlarından çerezleri ve site verilerini silebilir veya
+engelleyebilirsiniz. Zorunlu teknolojileri engellemeniz hâlinde teklif formu çalışmayabilir; bu durumda bize
+telefonla ulaşabilirsiniz.</p>
 
 <p>Kişisel verilerinizin işlenmesine ilişkin ayrıntılar için <a href="/kvkk/">KVKK Aydınlatma Metni</a>'ni
 inceleyebilirsiniz.</p>
 """
+
+# Analitik açılmadan önceki metinlerde geçen ifadeler: sayfa hâlâ bunları içeriyorsa (editör değiştirmediyse)
+# seed_core_pages --analytics yeni metni yazar.
+ANALYTICS_STALE_MARKERS = ("analiz (istatistik) çerezi kullanılmamaktadır", "Reklam veya analiz çerezi kullanmıyoruz")
 
 GIZLILIK_INTRO = (
     "Sitemizi ziyaret ettiğinizde ve bizimle iletişime geçtiğinizde bilgilerinizi nasıl koruduğumuzu özetliyoruz."
@@ -185,8 +198,8 @@ GIZLILIK = """
 <h2>Siteyi ziyaret ettiğinizde</h2>
 <p>Sitemizi gezmek için kişisel bilgi vermeniz gerekmez ve hesap açmanız istenmez. Sunucu ve barındırma
 altyapısı, güvenlik ve hata ayıklama amacıyla erişim zamanı, istenen sayfa ve tarayıcı bilgisi gibi teknik
-kayıtlar tutabilir. Reklam veya analiz çerezi kullanmıyoruz; ayrıntılar
-<a href="/cerez-politikasi/">Çerez Politikası</a>'nda.</p>
+kayıtlar tutabilir. Ziyaret istatistiği (Google Analytics) yalnızca çerez bandında onay verirseniz çalışır;
+reklam çerezi kullanmıyoruz. Ayrıntılar <a href="/cerez-politikasi/">Çerez Politikası</a>'nda.</p>
 
 <h2>Teklif formunu doldurduğunuzda</h2>
 <p>Formda hangi bilgilerin istendiği, hangi amaçla ve ne kadar süre işlendiği
@@ -239,7 +252,8 @@ LEGAL_PAGES = [
         "cerez",
         CEREZ_INTRO,
         CEREZ,
-        "Sitede kullanılan zorunlu tarayıcı teknolojileri; reklam ve analiz çerezi kullanılmaz.",
+        "Sitede kullanılan zorunlu tarayıcı teknolojileri ve yalnız açık rızayla çalışan Google Analytics "
+        "çerezleri; tercih nasıl değiştirilir.",
     ),
     (
         "gizlilik-politikasi",

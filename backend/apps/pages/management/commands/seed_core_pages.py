@@ -2,6 +2,7 @@
 
 python manage.py seed_core_pages           # yalnız boş/eksik sayfaları doldurur ve yayınlar (idempotent)
 python manage.py seed_core_pages --force   # bu sayfaları şablon içerikle yeniden yazar
+python manage.py seed_core_pages --analytics  # çerez + gizlilik metni hâlâ "analiz çerezi yok" diyorsa günceller
 
 Hukuki metinler genel şablondur; panelde "Hukukçu kontrolü bekliyor" işaretiyle açılır. Aydınlatma ve
 açık rıza sayfalarının yayını, metin değiştiyse yeni değişmez bir LegalTextVersion (SHA-256) üretir.
@@ -12,7 +13,7 @@ from django.db import transaction
 from wagtail.models import Page
 
 from apps.pages.content.core_pages import ABOUT, CONTACT
-from apps.pages.content.legal import LEGAL_PAGES, REVIEW_NOTE
+from apps.pages.content.legal import ANALYTICS_STALE_MARKERS, LEGAL_PAGES, REVIEW_NOTE
 from apps.pages.management.commands.seed_demo_content import fill_organization
 from apps.pages.models import FlexPage, HomePage, LegalPage
 
@@ -47,9 +48,14 @@ class Command(BaseCommand):
 
     def add_arguments(self, parser):
         parser.add_argument("--force", action="store_true", help="Var olan içeriği şablonla değiştir")
+        parser.add_argument(
+            "--analytics",
+            action="store_true",
+            help="Ölçüm açıldı: eski 'analiz çerezi kullanılmıyor' metnini içeren çerez/gizlilik sayfalarını yenile",
+        )
 
     @transaction.atomic
-    def handle(self, *args, force=False, **opts):
+    def handle(self, *args, force=False, analytics=False, **opts):
         home = HomePage.objects.first()
         if home is None:
             self.stderr.write("Önce bootstrap_site çalıştırın.")
@@ -59,10 +65,16 @@ class Command(BaseCommand):
         self._flex(home, "hakkimizda", "Hakkımızda", "AboutPage", ABOUT, force)
         self._flex(home, "iletisim", "İletişim", "ContactPage", CONTACT, force)
         for slug, title, kind, intro, body, description in LEGAL_PAGES:
-            self._legal(home, slug, title, kind, intro, render(body, ctx), description, force)
+            refresh = force or (analytics and self._mentions_no_analytics(kind))
+            self._legal(home, slug, title, kind, intro, render(body, ctx), description, refresh)
         self.stdout.write(self.style.SUCCESS("Hakkımızda, İletişim ve hukuki metinler hazır."))
 
     # --- yardımcılar -------------------------------------------------------------------
+    @staticmethod
+    def _mentions_no_analytics(kind) -> bool:
+        page = LegalPage.objects.filter(legal_kind=kind).first()
+        return page is not None and any(m in page.body for m in ANALYTICS_STALE_MARKERS)
+
     def _publish(self, page):
         page.save_revision().publish()
 

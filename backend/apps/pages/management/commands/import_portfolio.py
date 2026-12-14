@@ -43,15 +43,9 @@ INDEX_OLD_DESCRIPTION = (
     "Kanca İnşaat'ın İstanbul'daki konut projeleri: Elmas İstanbul Konakları ve "
     "İstanbul Rezidans Esenyurt; proje görselleri ve bilgileri."
 )
-# Ana sayfa vitrini: yalnız hâlâ önceki otomatik seçimse yenisiyle değişir (editör seçimine dokunulmaz).
-# Açılış karesi tamamlanmış projeyle başlasın; "Projelerimiz" bölümünde 3 yerine 6 proje.
+# Ana sayfa "Projelerimiz": yalnız hâlâ önceki otomatik seçimse 3 yerine 6 proje (editör seçimine dokunulmaz).
+# Açılış (hero) 4'lü Bahçelievler sırası ufuk'un tercihi: değiştirilmez.
 HOME_LISTS = {
-    "hero": (
-        ["bahcelievler-konut-projesi", "yenibosna-kentsel-donusum-projesi", "istanbul-rezidans-esenyurt",
-         "elmas-istanbul-konaklari"],
-        ["istanbul-rezidans-esenyurt", "elmas-istanbul-konaklari", "yenibosna-kentsel-donusum-projesi",
-         "bahcelievler-konut-projesi"],
-    ),
     "featured_projects": (
         ["yenibosna-kentsel-donusum-projesi", "elmas-istanbul-konaklari", "istanbul-rezidans-esenyurt"],
         ["istanbul-rezidans-esenyurt", "elmas-istanbul-konaklari", "ecrin-su-evleri", "bedirhan-apartmani",
