@@ -185,6 +185,45 @@ class GalleryBlock(BaseSectionBlock):
         label = "Galeri"
 
 
+class PlanImageChooserBlock(_ImageChooserBlock):
+    """Kat planı görseli: sayfa içi gösterim (max 1600) + büyütme için yüksek çözünürlük (max 2800)."""
+
+    def get_api_representation(self, value, context=None):
+        rep = image_rep(value)
+        if rep:
+            rep["zoom"] = image_rep(value, "max-2800x2800")
+        return rep
+
+
+class PlanRoomBlock(blocks.StructBlock):
+    name = blocks.CharBlock(label="Mekân", max_length=60)
+    area = blocks.DecimalBlock(label="Alan (m²)", min_value=0, max_digits=7, decimal_places=2)
+
+
+class FloorPlanBlock(blocks.StructBlock):
+    """Proje sayfasındaki 'Kat planları' bölümünün bir planı (kat, daire tipi ya da vaziyet planı)."""
+
+    kind = blocks.ChoiceBlock(
+        label="Plan türü",
+        choices=[("unit", "Daire planı"), ("floor", "Kat planı"), ("site", "Vaziyet planı")],
+        default="unit",
+    )
+    title = blocks.CharBlock(label="Başlık", max_length=80, help_text="ör. A Blok · Normal kat, orta daire")
+    unit_type = blocks.CharBlock(label="Daire tipi", required=False, max_length=30, help_text="ör. 3+1, 4+1 dubleks")
+    count = blocks.IntegerBlock(label="Adet", required=False, min_value=1, help_text="Bu tipten kaç daire var")
+    net_area = blocks.DecimalBlock(label="Net alan (m²)", required=False, max_digits=8, decimal_places=2)
+    gross_area = blocks.DecimalBlock(
+        label="Brüt alan (m²)", required=False, max_digits=8, decimal_places=2, help_text="Kat planında: kat alanı"
+    )
+    rooms = blocks.ListBlock(PlanRoomBlock(), label="Mekânlar", required=False, default=[])
+    note = blocks.CharBlock(label="Not", required=False, max_length=200)
+    image = PlanImageChooserBlock(label="Plan görseli")
+
+    class Meta:
+        icon = "table"
+        label = "Plan"
+
+
 class CTABannerBlock(BaseSectionBlock):
     heading = blocks.CharBlock(max_length=120)
     text = blocks.TextBlock(required=False, max_length=300)

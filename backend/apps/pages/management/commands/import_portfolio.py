@@ -52,7 +52,12 @@ class Command(BaseCommand):
         index = ProjectIndexPage.objects.first()
         if index is None:
             raise CommandError("Projeler sayfası yok: önce bootstrap_site çalıştırın.")
-        missing = [f for spec in portfolio.PROJECTS for f in spec["images"] if not (IMAGES_DIR / f).is_file()]
+        files = [
+            f
+            for spec in portfolio.PROJECTS
+            for f in spec["images"] + [pl["image"] for pl in spec.get("floor_plans", [])]
+        ]
+        missing = [f for f in files if not (IMAGES_DIR / f).is_file()]
         if missing:
             raise CommandError(f"Görsel dosyaları eksik ({IMAGES_DIR}): {', '.join(missing)}")
 
@@ -110,6 +115,7 @@ class Command(BaseCommand):
             seo_title=self._seo_title(spec),
             search_description=spec["summary"][:160],
             gallery=self._gallery(spec, images),
+            floor_plans=self._floor_plans(spec),
         )
         index.add_child(instance=page)
         page.save_revision().publish()
@@ -142,6 +148,15 @@ class Command(BaseCommand):
                     img.save()
                 updated += 1
         return updated
+
+    def _floor_plans(self, spec):
+        """portfolio.py'deki plan tanımlarını ProjectPage.floor_plans akışına çevirir (görseller 'plan N')."""
+        out = []
+        for i, pl in enumerate(spec.get("floor_plans", []), start=1):
+            value = {k: v for k, v in pl.items() if k != "image"}
+            value["image"] = self._image(pl["image"], f"{spec['title']} — plan {i}")
+            out.append(("plan", value))
+        return out
 
     def _images(self, spec, word):
         return [self._image(f, f"{spec['title']} — {word} {i}") for i, f in enumerate(spec["images"], start=1)]
@@ -211,8 +226,36 @@ class Command(BaseCommand):
             if legacy_cover:
                 page.cover_image = images[0]
             changed = True
+        elif spec.get("replaces_gallery") and self._extend_gallery(page, spec):
+            changed = True
+        if spec.get("floor_plans") and not len(page.floor_plans):
+            page.floor_plans = self._floor_plans(spec)
+            changed = True
         if changed:
             page.save_revision().publish()
+
+    def _extend_gallery(self, page, spec):
+        """Kaynağa yeni görsel eklendiyse (foto N+1...) ve galeri hâlâ aktarımın 'foto 1..N' dizisiyse sona ekler.
+
+        Editör galeriyi değiştirdiyse (sıra, silme, başka görsel) dokunulmaz.
+        """
+        blocks = [b for b in page.gallery if b.block_type == "gallery"]
+        if len(blocks) != 1:
+            return False
+        items = blocks[0].value["images"]
+        titles = [i["image"].title if i["image"] else None for i in items]
+        n = len(titles)
+        if n >= len(spec["images"]) or titles != [f"{spec['title']} — foto {k}" for k in range(1, n + 1)]:
+            return False
+        caption = spec.get("caption", "")
+        images = self._images(spec, "foto")
+        raw = [{"image": i["image"], "caption": i["caption"], "alt": i["alt"]} for i in items] + [
+            {"image": im, "caption": caption, "alt": ""} for im in images[n:]
+        ]
+        value = dict(blocks[0].value)
+        value["images"] = raw
+        page.gallery = [("gallery", value)]
+        return True
 
     @staticmethod
     def _gallery_image_ids(page):

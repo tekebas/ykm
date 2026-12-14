@@ -8,7 +8,7 @@ from wagtail.models import Page
 from wagtail.search import index
 from wagtail.snippets.models import register_snippet
 
-from apps.core.blocks import PAGE_BLOCKS, FAQBlock, GalleryBlock
+from apps.core.blocks import PAGE_BLOCKS, FAQBlock, FloorPlanBlock, GalleryBlock
 
 from .serializers import (
     ActiveStreamField,
@@ -233,6 +233,13 @@ class ProjectPage(BasePage):
         choices=[("kat_karsiligi", "Kat karşılığı"), ("anahtar_teslim", "Anahtar teslim")],
     )
     gallery = StreamField([("gallery", GalleryBlock())], blank=True, use_json_field=True, max_num=1)
+    floor_plans = StreamField(
+        [("plan", FloorPlanBlock())],
+        blank=True,
+        use_json_field=True,
+        verbose_name="Kat planları",
+        help_text="Proje sayfasında 'Kat planları' bölümü: plan seçilir, büyütülür, mekân alanları tabloda.",
+    )
     video_url = models.CharField(
         "Tanıtım videosu",
         max_length=300,
@@ -269,6 +276,7 @@ class ProjectPage(BasePage):
         FieldPanel("summary"),
         FieldPanel("cover_image"),
         FieldPanel("gallery"),
+        FieldPanel("floor_plans"),
         FieldPanel("video_url"),
         FieldPanel("is_visualization"),
         FieldPanel("body"),
@@ -290,6 +298,7 @@ class ProjectPage(BasePage):
         APIField("delivered_on"),
         APIField("delivery_type"),
         APIField("gallery", serializer=ActiveStreamField()),
+        APIField("floor_plans"),
         APIField("video_url"),
         APIField("is_visualization"),
         APIField("body", serializer=ActiveStreamField()),

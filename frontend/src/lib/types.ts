@@ -45,6 +45,7 @@ export type ProjectPage = BasePage & {
   delivered_on: string | null;
   delivery_type: string;
   gallery: StreamBlock[];
+  floor_plans?: StreamBlock[];
   video_url: string;
   is_visualization: boolean;
   body: StreamBlock[];

@@ -16,7 +16,7 @@ IMAGES = Path(tempfile.mkdtemp(prefix="ykm-test-portfolio-"))
 
 def _fake_images():
     for spec in portfolio.PROJECTS:
-        for f in spec["images"]:
+        for f in spec["images"] + [pl["image"] for pl in spec.get("floor_plans", [])]:
             PILImage.new("RGB", (160, 120), (120, 110, 100)).save(IMAGES / f, "WEBP")
 
 
@@ -190,7 +190,7 @@ class PortfolioImportTests(TestCase):
             "/api/v2/pages/", {"type": "pages.ProjectPage", "fields": "cover_wide,photo_count", "order": "title"}
         )
         items = {i["title"]: i for i in r.json()["items"]}
-        self.assertEqual(items["Elmas İstanbul Konakları"]["photo_count"], 17)
+        self.assertEqual(items["Elmas İstanbul Konakları"]["photo_count"], 20)
         self.assertIn("fill-1600x1000", items["İstanbul Rezidans Esenyurt"]["cover_wide"]["url"])
 
     def test_stale_about_blocks_replaced_but_editor_text_kept(self):
@@ -249,3 +249,47 @@ class PortfolioImportTests(TestCase):
         self.assertEqual((cover.width, cover.height), (200, 100))
         page.refresh_from_db()
         self.assertEqual(page.cover_image_id, cover.pk)
+
+
+@override_settings(DEBUG=True, MEDIA_ROOT=MEDIA)
+@mock.patch("apps.pages.management.commands.import_portfolio.IMAGES_DIR", IMAGES)
+class FloorPlanImportTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        _fake_images()
+        call_command("bootstrap_site", "--dev", verbosity=0)
+        call_command("seed_districts", verbosity=0)
+        with mock.patch("apps.pages.management.commands.import_portfolio.IMAGES_DIR", IMAGES):
+            call_command("import_portfolio", verbosity=0)
+
+    def test_plans_imported_with_room_areas_and_in_api(self):
+        page = ProjectPage.objects.get(slug="bagcilar-kirazli-konut-projesi")
+        plans = [b.value for b in page.floor_plans]
+        self.assertEqual(len(plans), 4)
+        self.assertEqual(plans[1]["unit_type"], "3+1")
+        self.assertEqual(str(plans[1]["net_area"]), "78.11")
+        self.assertEqual(page.photo_count, 1)  # kat planı galeride değil, planlar bölümünde
+        res = self.client.get("/api/v2/pages/find/?html_path=/projeler/bagcilar-kirazli-konut-projesi/", follow=True)
+        api = res.json()["floor_plans"]
+        self.assertEqual(api[1]["value"]["rooms"][0], {"name": "Salon", "area": 20.32})
+        self.assertIn("zoom", api[1]["value"]["image"])
+
+    def test_editor_plans_kept_and_gallery_extended_only_if_untouched(self):
+        page = ProjectPage.objects.get(slug="elmas-istanbul-konaklari")
+        self.assertEqual(
+            page.photo_count,
+            len(
+                portfolio.PROJECTS[[p["slug"] for p in portfolio.PROJECTS].index("elmas-istanbul-konaklari")]["images"]
+            ),
+        )
+        # galeri kısaltılmış (eski aktarım gibi) → yeniden çalışınca eksik fotoğraflar sona eklenir
+        value = dict(page.gallery[0].value)
+        value["images"] = list(value["images"])[:17]
+        page.gallery = [("gallery", value)]
+        page.floor_plans = [("plan", page.floor_plans[0].value)]  # editör planları düzenlemiş
+        page.save_revision().publish()
+        with mock.patch("apps.pages.management.commands.import_portfolio.IMAGES_DIR", IMAGES):
+            call_command("import_portfolio", verbosity=0)
+        page.refresh_from_db()
+        self.assertEqual(page.photo_count, 20)
+        self.assertEqual(len(page.floor_plans), 1)

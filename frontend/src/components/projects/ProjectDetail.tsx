@@ -9,6 +9,7 @@ import { withBase } from "@/lib/site";
 import type { Image as Img, ProjectPage, StreamBlock } from "@/lib/types";
 
 import { listProjects } from "./data";
+import { FloorPlans, type FloorPlan } from "./FloorPlans";
 import { DELIVERY_LABEL, DemoBadge, STATUS_LABEL, StatusBadge } from "./ProjectCard";
 import { ProjectGallery, type GalleryItem } from "./ProjectGallery";
 
@@ -43,8 +44,10 @@ export async function ProjectDetail({ page: p, path }: { page: ProjectPage; path
   ];
   const shownFacts = facts.filter(([, v]) => v !== null && v !== undefined && v !== "");
   const gallery = galleryOf(p.gallery);
+  const plans = (p.floor_plans ?? []).filter((b) => b.type === "plan").map((b) => b.value as unknown as FloorPlan).filter((x) => x.image);
   const sections: [string, string][] = [
     ["proje-hakkinda", "Proje hakkında"],
+    ...(plans.length ? ([["kat-planlari", "Kat planları"]] as [string, string][]) : []),
     ...(p.video_url ? ([["tanitim-filmi", "Tanıtım filmi"]] as [string, string][]) : []),
     ...(gallery ? ([[gallery.anchor, "Galeri"]] as [string, string][]) : []),
     ["bilgi-al", "Bilgi al"],
@@ -176,6 +179,41 @@ export async function ProjectDetail({ page: p, path }: { page: ProjectPage; path
           ) : null}
         </aside>
       </section>
+
+      {plans.length ? (
+        <section id="kat-planlari" aria-labelledby="kat-planlari-baslik" className="scroll-mt-32 bg-sand">
+          <div className="container-x py-20 md:py-28">
+            <div className="reveal mb-10 grid gap-6 border-t hairline pt-10 md:mb-14 lg:grid-cols-12 lg:items-end">
+              <div className="lg:col-span-7">
+                <p className="eyebrow flex items-center gap-4 text-brand">
+                  Kat planları <span className="h-px w-12 bg-brand/40" aria-hidden="true" />
+                </p>
+                <h2 id="kat-planlari-baslik" className="display mt-5 text-4xl leading-[1.05] md:text-6xl">
+                  Yaşayacağınız evi <em className="text-brand">metrekaresiyle</em> görün
+                </h2>
+              </div>
+              <div className="flex flex-wrap gap-x-10 gap-y-4 lg:col-span-5 lg:justify-end">
+                <p className="hidden max-w-xs text-[15px] font-light leading-relaxed text-stone-600 md:block">
+                  Planı seçin, büyütüp inceleyin; mekânların alanları tabloda.
+                </p>
+                <p>
+                  <span className="eyebrow block !text-[10px] text-stone-500">Plan</span>
+                  <span className="phone mt-1 block text-3xl">{String(plans.length).padStart(2, "0")}</span>
+                </p>
+              </div>
+            </div>
+            <FloorPlans plans={plans} title={p.title} />
+            <div className="mt-12 flex flex-col items-start justify-between gap-5 border-t hairline pt-8 md:flex-row md:items-center">
+              <p className="max-w-xl text-[15px] font-light leading-relaxed text-stone-600">
+                Planlar mimari projeden alınmıştır; uygulama projesinde küçük ölçü farkları olabilir. Daire ve fiyat bilgisi için bize yazın.
+              </p>
+              <Link href="/iletisim/" className="btn btn-ink shrink-0">
+                Bu proje için bilgi al <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+          </div>
+        </section>
+      ) : null}
 
       {p.video_url ? (
         <section id="tanitim-filmi" aria-labelledby="film-baslik" className="scroll-mt-32 bg-night text-[#ede7dc]">
