@@ -168,7 +168,11 @@ sinyaller işleyebilir. Bu araç olmadan form güvenli biçimde gönderilemez.</
 </ul>
 
 <h2>Analiz çerezleri (yalnızca onayınızla)</h2>
-<p>Onay verirseniz, sitenin hangi sayfalarının okunduğunu ve ziyaretçilerin bize nasıl ulaştığını anlamak için
+<p>Ziyaret istatistiği için <b>Google Consent Mode</b> kullanıyoruz. Çerez bandında bir seçim yapmadan önce
+tarayıcınıza <b>hiçbir analiz çerezi yerleştirilmez</b>; Google'a yalnızca çerez ve kalıcı kimlik içermeyen,
+sayfanın görüntülendiğini bildiren anonim sinyaller gönderilir. "Reddet" derseniz sonraki ziyaretlerinizde bu
+sinyaller de gönderilmez.</p>
+<p>"Kabul et" derseniz, sitenin hangi sayfalarının okunduğunu ve ziyaretçilerin bize nasıl ulaştığını anlamak için
 <b>Google Tag Manager</b> ve <b>Google Analytics 4</b> (Google LLC / Google Ireland Ltd.) yüklenir. Bu araçlar
 tarayıcınıza <code>_ga</code> ve <code>_ga_*</code> gibi çerezler yerleştirir (saklama süresi en çok 2 yıl) ve
 ziyaret edilen sayfa, yaklaşık konum (şehir düzeyi), cihaz ve tarayıcı türü, siteye geliş kaynağı gibi bilgileri
@@ -188,7 +192,13 @@ inceleyebilirsiniz.</p>
 
 # Analitik açılmadan önceki metinlerde geçen ifadeler: sayfa hâlâ bunları içeriyorsa (editör değiştirmediyse)
 # seed_core_pages --analytics yeni metni yazar.
-ANALYTICS_STALE_MARKERS = ("analiz (istatistik) çerezi kullanılmamaktadır", "Reklam veya analiz çerezi kullanmıyoruz")
+ANALYTICS_STALE_MARKERS = (
+    "analiz (istatistik) çerezi kullanılmamaktadır",
+    "Reklam veya analiz çerezi kullanmıyoruz",
+    # Consent Mode öncesi (12/2026) metinler
+    "<p>Onay verirseniz, sitenin hangi sayfalarının",
+    "yalnızca çerez bandında onay verirseniz çalışır;",
+)
 
 GIZLILIK_INTRO = (
     "Sitemizi ziyaret ettiğinizde ve bizimle iletişime geçtiğinizde bilgilerinizi nasıl koruduğumuzu özetliyoruz."
@@ -198,8 +208,9 @@ GIZLILIK = """
 <h2>Siteyi ziyaret ettiğinizde</h2>
 <p>Sitemizi gezmek için kişisel bilgi vermeniz gerekmez ve hesap açmanız istenmez. Sunucu ve barındırma
 altyapısı, güvenlik ve hata ayıklama amacıyla erişim zamanı, istenen sayfa ve tarayıcı bilgisi gibi teknik
-kayıtlar tutabilir. Ziyaret istatistiği (Google Analytics) yalnızca çerez bandında onay verirseniz çalışır;
-reklam çerezi kullanmıyoruz. Ayrıntılar <a href="/cerez-politikasi/">Çerez Politikası</a>'nda.</p>
+kayıtlar tutabilir. Ziyaret istatistiği (Google Analytics) çerezleri yalnızca çerez bandında onay verirseniz
+yerleştirilir; onaydan önce yalnızca çerezsiz, anonim sayfa görüntüleme sinyalleri gönderilir. Reklam çerezi
+kullanmıyoruz. Ayrıntılar <a href="/cerez-politikasi/">Çerez Politikası</a>'nda.</p>
 
 <h2>Teklif formunu doldurduğunuzda</h2>
 <p>Formda hangi bilgilerin istendiği, hangi amaçla ve ne kadar süre işlendiği
@@ -252,8 +263,8 @@ LEGAL_PAGES = [
         "cerez",
         CEREZ_INTRO,
         CEREZ,
-        "Sitede kullanılan zorunlu tarayıcı teknolojileri ve yalnız açık rızayla çalışan Google Analytics "
-        "çerezleri; tercih nasıl değiştirilir.",
+        "Sitede kullanılan zorunlu tarayıcı teknolojileri, Google Consent Mode ve yalnız açık rızayla "
+        "yerleştirilen Google Analytics çerezleri; tercih nasıl değiştirilir.",
     ),
     (
         "gizlilik-politikasi",

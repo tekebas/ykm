@@ -7,30 +7,47 @@ import { ANALYTICS_ENABLED, CONSENT_EVENT, CONSENT_KEY, GA_ID, GTM_ID, track } f
 
 type W = Window & { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void };
 
-function load() {
+/** Banner bu kadar ms gezindikten sonra açılır (ilk ekranı kapatmasın) */
+const ASK_DELAY_MS = 15_000;
+
+function gtagFn(w: W) {
+  w.dataLayer ??= [];
+  w.gtag ??= function gtag() {
+    // eslint-disable-next-line prefer-rest-params
+    w.dataLayer!.push(arguments);
+  };
+  return w.gtag;
+}
+
+/** Consent Mode: varsayılan izinler betikten ÖNCE dataLayer'a girmeli */
+function load(granted: boolean) {
   const w = window as W;
   if (document.getElementById("kanca-analytics")) return;
-  w.dataLayer ??= [];
+  const gtag = gtagFn(w);
+  gtag("consent", "default", {
+    analytics_storage: granted ? "granted" : "denied",
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    wait_for_update: 500,
+  });
   const s = document.createElement("script");
   s.id = "kanca-analytics";
   s.async = true;
   if (GTM_ID) {
-    w.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+    w.dataLayer!.push({ "gtm.start": Date.now(), event: "gtm.js" });
     s.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(GTM_ID)}`;
   } else {
-    w.gtag = function gtag() {
-      // eslint-disable-next-line prefer-rest-params
-      w.dataLayer!.push(arguments);
-    };
-    w.gtag("js", new Date());
-    w.gtag("config", GA_ID, { anonymize_ip: true });
+    gtag("js", new Date());
+    gtag("config", GA_ID, { anonymize_ip: true });
     s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_ID)}`;
   }
   document.head.appendChild(s);
 }
 
 /**
- * Çerez onayı + ölçüm betiği. Onay yoksa hiçbir Google betiği yüklenmez. Telefon, WhatsApp ve e-posta
+ * Çerez onayı + ölçüm betiği (Consent Mode). Kararsız ziyaretçide betik çerezsiz modda yüklenir ve bant
+ * 15 sn sonra açılır; "Reddet" demiş ziyaretçide hiçbir Google betiği yüklenmez. Telefon, WhatsApp ve e-posta
  * tıklamaları "contact_click" olayı olarak (yalnız kanal adı) ölçülür.
  */
 export function Analytics() {
@@ -39,9 +56,9 @@ export function Analytics() {
   useEffect(() => {
     if (!ANALYTICS_ENABLED) return;
     const choice = localStorage.getItem(CONSENT_KEY);
-    if (choice === "granted") load();
-    // Band istemcide açılır (sunucuda localStorage yok); setState zamanlayıcıyla: efekt içinde zincirleme render olmasın
-    const t = choice === "granted" || choice === "denied" ? 0 : window.setTimeout(() => setAsk(true), 0);
+    if (choice !== "denied") load(choice === "granted");
+    // Band istemcide açılır (sunucuda localStorage yok); kararsız ziyaretçiye 15 sn gezindikten sonra sorulur
+    const t = choice === "granted" || choice === "denied" ? 0 : window.setTimeout(() => setAsk(true), ASK_DELAY_MS);
     const reopen = () => setAsk(true);
     window.addEventListener(CONSENT_EVENT, reopen);
     const onClick = (e: MouseEvent) => {
@@ -64,14 +81,19 @@ export function Analytics() {
   const decide = (granted: boolean) => {
     localStorage.setItem(CONSENT_KEY, granted ? "granted" : "denied");
     setAsk(false);
-    if (granted) load();
+    const w = window as W;
+    if (document.getElementById("kanca-analytics")) {
+      gtagFn(w)("consent", "update", { analytics_storage: granted ? "granted" : "denied" });
+    } else if (granted) {
+      load(true);
+    }
   };
 
   return (
     <div role="dialog" aria-label="Çerez tercihleri" className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-xl bg-night p-5 text-[14px] text-[#cfc6b6] shadow-2xl md:inset-x-auto md:left-6 md:mx-0 print:hidden">
       <p className="leading-relaxed">
-        Siteyi geliştirmek için ziyaret istatistiği (Google Analytics) kullanmak istiyoruz. Bu çerezler yalnız onayınızla
-        çalışır. Ayrıntılar:{" "}
+        Siteyi geliştirmek için ziyaret istatistiği (Google Analytics) kullanıyoruz. Onayınız olmadan çerez
+        yazılmaz, yalnız anonim sayfa sinyali gönderilir. Ayrıntılar:{" "}
         <Link href="/cerez-politikasi/" className="text-gilt underline underline-offset-4">
           Çerez politikası
         </Link>

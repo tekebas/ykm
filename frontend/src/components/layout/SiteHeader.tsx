@@ -29,7 +29,7 @@ export function SiteHeader({ brand }: { brand: string }) {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={withBase(BRAND_LOGO.onDark)} alt={brand} width={155} height={41} className="h-10 w-auto" />
           {/* Grup adı, logodaki yazının başladığı yerden hizalı (amblem genişliği ≈ %31) */}
-          <span aria-hidden="true" className="eyebrow mt-1 pl-[31%] !text-[9px] !tracking-[0.42em] text-gilt">
+          <span aria-hidden="true" className="eyebrow mt-0.5 pl-[31%] !text-[7px] !leading-none !tracking-[0.34em] text-gilt">
             YKM Grup
           </span>
         </Link>

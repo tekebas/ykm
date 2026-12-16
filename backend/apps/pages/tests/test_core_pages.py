@@ -169,3 +169,23 @@ class AnalyticsTextRefreshTests(TestCase):
         call_command("seed_core_pages", "--analytics", verbosity=0)
         cerez.refresh_from_db()
         self.assertEqual(cerez.latest_revision_id, rev)
+
+    def test_pre_consent_mode_text_refreshed(self):
+        """Canlıdaki 12/2026 metni (Consent Mode öncesi) yenilenir."""
+        from apps.pages.content.legal import CEREZ, GIZLILIK
+
+        old_cerez = (
+            CEREZ.replace('<p>"Kabul et" derseniz, sitenin', "<p>Onay verirseniz, sitenin").split(
+                "<p>Ziyaret istatistiği için"
+            )[0]
+            + "<p>Onay verirseniz, sitenin hangi sayfalarının okunduğunu</p>"
+        )
+        old_gizlilik = "<p>Ziyaret istatistiği (Google Analytics) yalnızca çerez bandında onay verirseniz çalışır;</p>"
+        for kind, body in (("cerez", old_cerez), ("gizlilik", old_gizlilik)):
+            page = LegalPage.objects.get(legal_kind=kind)
+            page.body = body
+            page.save_revision().publish()
+        call_command("seed_core_pages", "--analytics", verbosity=0)
+        self.assertIn("Google Consent Mode", LegalPage.objects.get(legal_kind="cerez").body)
+        self.assertIn("çerezsiz, anonim", LegalPage.objects.get(legal_kind="gizlilik").body)
+        self.assertTrue(GIZLILIK)
