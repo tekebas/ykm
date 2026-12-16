@@ -158,17 +158,14 @@ def purge_abandoned_uploads():
 
 @db_periodic_task(crontab(minute="*/15"))
 def sla_alert():
-    """`new` durumunda SLA süresini aşan talepler için uyarı. VARSAYIM: iş saati takvimi yok, düz saat."""
+    """`new` durumunda SLA süresini aşan talepleri günlüğe yazar. E-posta GÖNDERMEZ (12/2026: her 15 dakikada
+    aynı uyarının gelmesi istenmedi; yeni talep e-postası zaten anında gidiyor)."""
     limit = timezone.now() - timedelta(hours=settings.LEADS_SLA_HOURS)
-    late = QuoteRequest.objects.filter(status=c.Status.NEW, created_at__lt=limit).values_list("public_ref", flat=True)
-    late = list(late[:50])
-    if late and settings.LEADS_NOTIFY_EMAILS:
-        send_mail(
-            subject=f"SLA: {len(late)} talep yanıtsız",
-            message="\n".join(late),
-            from_email=settings.DEFAULT_FROM_EMAIL,
-            recipient_list=settings.LEADS_NOTIFY_EMAILS,
-        )
+    late = list(
+        QuoteRequest.objects.filter(status=c.Status.NEW, created_at__lt=limit).values_list("public_ref", flat=True)[:50]
+    )
+    if late:
+        log.info("SLA: %d talep yanıtsız: %s", len(late), ", ".join(late))
 
 
 @db_periodic_task(crontab(hour="3", minute="20"))
