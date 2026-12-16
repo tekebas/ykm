@@ -46,6 +46,7 @@ services:
         CMS_MEDIA_HOST: ${CMS_MEDIA_HOST:-}
         UPLOAD_ORIGIN: ${UPLOAD_ORIGIN:-}
         HSTS_MAX_AGE: ${HSTS_MAX_AGE:-2592000}
+        SITE_INDEXABLE: ${SITE_INDEXABLE:-}
     restart: unless-stopped
     # Yalnız gereken değerler (Django/DB sırları frontend'e verilmez)
     environment:
@@ -55,6 +56,7 @@ services:
       CMS_API_URL: http://backend:8000
       NEXT_PUBLIC_SITE_URL: https://${SITE_DOMAIN}
       SITE_ENV: ${SITE_ENV:-production}
+      SITE_INDEXABLE: ${SITE_INDEXABLE:-}
       TRUSTED_PROXY_COUNT: ${TRUSTED_PROXY_COUNT:-1}
     volumes: ["next_cache:/app/.next/cache"]
     healthcheck:

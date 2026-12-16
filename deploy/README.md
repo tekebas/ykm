@@ -36,6 +36,7 @@ docker compose -f docker-compose.prod.yml --env-file .env.prod exec backend pyth
 |---|---|---|
 | 1 | DNS: `ALANADI`, `www.ALANADI`, `panel.ALANADI` sunucuyu gösteriyor | Caddy sertifikayı ilk istekte alır |
 | 2 | İlk deneme `SITE_ENV=staging` ile (robots her şeyi kapatır), sonra `production` + yeniden build | `curl https://ALANADI/robots.txt` |
+| 2b | Alan adı yayında ama Turnstile henüz yoksa: `SITE_ENV=staging` + `SITE_INDEXABLE=1` (yalnız indeksleme açılır; CSP raporlar, form Turnstile'sız çalışır) + yeniden build | `curl -sI https://ALANADI/ \| grep -i x-robots` boş olmalı |
 | 3 | Panelde **Kurum bilgileri**: ticari unvan, telefon, adres, e-posta, logo, paylaşım görseli | JSON-LD ve footer buradan beslenir |
 | 4 | Hukuki metinler yayında; KVKK m.10 aydınlatma metni hukukçu kontrolü | Yayında aydınlatma metni yoksa form talep almaz (503) |
 | 5 | Turnstile anahtarları, alan adı Cloudflare panelinde tanımlı | Formu gerçek tarayıcıdan gönderin |

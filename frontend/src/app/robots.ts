@@ -7,7 +7,8 @@ export const dynamic = "force-dynamic";
 
 export default function robots(): MetadataRoute.Robots {
   const isProd = process.env.VERCEL_ENV ? process.env.VERCEL_ENV === "production" : process.env.SITE_ENV === "production";
-  if (!isProd) return { rules: [{ userAgent: "*", disallow: "/" }] }; // staging/preview indekslenmez
+  const indexable = isProd || process.env.SITE_INDEXABLE === "1";
+  if (!indexable) return { rules: [{ userAgent: "*", disallow: "/" }] }; // staging/preview indekslenmez
   return {
     // Yapay zekâ arama botları (OAI-SearchBot, PerplexityBot, Google-Extended, ClaudeBot…) "*" kuralıyla
     // içeriğe erişir: GEO için kaynak gösterilebilir olmak istiyoruz. Sihirbaz adımları ayrı URL üretmez;

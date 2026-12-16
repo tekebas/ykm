@@ -15,6 +15,8 @@ const CMS = (process.env.CMS_API_URL ?? "http://localhost:8000").replace(/\/$/, 
 const cmsMedia = process.env.CMS_MEDIA_HOST ? new URL(process.env.CMS_MEDIA_HOST) : null;
 const uploadOrigin = process.env.UPLOAD_ORIGIN ? new URL(process.env.UPLOAD_ORIGIN).origin : "";
 const isProd = process.env.SITE_ENV === "production";
+// Arama motorlarına açık mı: canlı ortam ya da SITE_INDEXABLE=1 (alan adı yayında, ortam henüz staging)
+const indexable = isProd || process.env.SITE_INDEXABLE === "1";
 const isDev = process.env.NODE_ENV === "development";
 
 const TURNSTILE = "https://challenges.cloudflare.com";
@@ -92,7 +94,7 @@ const config: NextConfig = {
     return [
       { source: "/:path*", headers: securityHeaders },
       // Önizleme/staging: robots.txt'ye ek olarak her yanıt noindex (dışarıdan link verilse bile indekslenmez)
-      ...(isProd ? [] : [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }]),
+      ...(indexable ? [] : [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }]),
       // Teşekkür ekranı ve API asla indekslenmez
       { source: "/api/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
       // Müşteriye özel ön teklif linki: indekslenmez, önbelleğe alınmaz, başka siteye Referer sızdırmaz
