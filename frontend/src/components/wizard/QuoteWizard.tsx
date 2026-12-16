@@ -75,11 +75,19 @@ function reducer(s: State, a: Action): State {
 
 const isLand = (f: Form) => f.building_type === "arsa";
 
-function stepErrors(step: number, f: Form): Partial<Record<keyof Form, string>> {
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+/** hasNeighbourhoods: seçilen ilçenin mahalle listesi geldiyse mahalle zorunlu (liste yoksa kilitlemeyiz) */
+function stepErrors(step: number, f: Form, hasNeighbourhoods = true): Partial<Record<keyof Form, string>> {
   const e: Partial<Record<keyof Form, string>> = {};
   const req = (k: keyof Form, msg = "Lütfen seçin.") => { if (!f[k]) e[k] = msg; };
   if (step === 0) req("primary_type");
-  if (step === 1) req("district", "İlçe seçin.");
+  if (step === 1) {
+    req("district", "İlçe seçin.");
+    if (f.district && hasNeighbourhoods) req("neighbourhood", "Mahalle seçin.");
+    if (!f.ada.trim()) e.ada = "Ada no girin.";
+    if (!f.parsel.trim()) e.parsel = "Parsel no girin.";
+  }
   if (step === 2) {
     req("building_type"); req("construction_year"); req("risk_report_status");
     if (!isLand(f)) {
@@ -92,6 +100,7 @@ function stepErrors(step: number, f: Form): Partial<Record<keyof Form, string>> 
   if (step === 4) {
     if (f.full_name.trim().length < 2) e.full_name = "Adınızı girin.";
     if (f.phone.replace(/\D/g, "").length < 10) e.phone = "Geçerli bir telefon girin.";
+    if (!EMAIL_RE.test(f.email.trim())) e.email = "Geçerli bir e-posta girin.";
     if (!f.kvkk_notice_ack) e.kvkk_notice_ack = "Devam etmek için onaylayın.";
   }
   return e;
@@ -189,7 +198,7 @@ export function QuoteWizard({ districts, legal: initialLegal }: { districts: Dis
   }
 
   function next() {
-    const e = stepErrors(s.step, f);
+    const e = stepErrors(s.step, f, neighbourhoods.length > 0);
     setErrors(e);
     if (Object.keys(e).length) return;
     if (!started.current) { started.current = true; track("wizard_start", { primary_type: f.primary_type }); }
@@ -198,7 +207,7 @@ export function QuoteWizard({ districts, legal: initialLegal }: { districts: Dis
   }
 
   async function submit() {
-    const e = stepErrors(4, f);
+    const e = stepErrors(4, f, neighbourhoods.length > 0);
     setErrors(e);
     if (Object.keys(e).length) return;
     if (!legal.aydinlatma) {
@@ -313,16 +322,21 @@ export function QuoteWizard({ districts, legal: initialLegal }: { districts: Dis
               {districts.map((d) => <option key={d.slug} value={d.slug}>{d.name}</option>)}
             </select>
           </Field>
-          <Field label="Mahalle (opsiyonel)">
+          <Field label="Mahalle *" error={errors.neighbourhood}>
             <select className={inputCls} value={f.neighbourhood} onChange={(e) => set("neighbourhood", e.target.value)} disabled={!neighbourhoods.length}>
               <option value="">{neighbourhoods.length ? "Seçin" : "—"}</option>
               {neighbourhoods.map((n) => <option key={n.slug} value={n.slug}>{n.name}</option>)}
             </select>
           </Field>
           <div className="grid grid-cols-2 gap-2">
-            <Field label="Ada (ops.)"><input className={inputCls} inputMode="numeric" maxLength={10} value={f.ada} onChange={(e) => set("ada", e.target.value)} /></Field>
-            <Field label="Parsel (ops.)"><input className={inputCls} maxLength={10} value={f.parsel} onChange={(e) => set("parsel", e.target.value)} /></Field>
+            <Field label="Ada *" error={errors.ada}><input className={inputCls} inputMode="numeric" maxLength={10} value={f.ada} onChange={(e) => set("ada", e.target.value)} /></Field>
+            <Field label="Parsel *" error={errors.parsel}><input className={inputCls} maxLength={10} value={f.parsel} onChange={(e) => set("parsel", e.target.value)} /></Field>
           </div>
+          <p className="text-[13px] leading-relaxed text-stone-600">
+            Ada ve parsel numarası tapunuzda yazar. Elinizde yoksa{" "}
+            <a href="https://parselsorgu.tkgm.gov.tr/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">TKGM Parsel Sorgu</a>{" "}
+            veya e-Devlet&apos;ten öğrenebilirsiniz.
+          </p>
         </div>
       )}
 
@@ -364,7 +378,7 @@ export function QuoteWizard({ districts, legal: initialLegal }: { districts: Dis
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="Ad soyad *" error={errors.full_name}><input className={inputCls} autoComplete="name" maxLength={80} value={f.full_name} onChange={(e) => set("full_name", e.target.value)} /></Field>
           <Field label="Telefon *" error={errors.phone}><input className={inputCls} type="tel" autoComplete="tel" inputMode="tel" placeholder="05xx xxx xx xx" value={f.phone} onChange={(e) => set("phone", e.target.value)} /></Field>
-          <Field label="E-posta (opsiyonel; talep özetiniz gönderilir)" error={errors.email}><input className={inputCls} type="email" autoComplete="email" value={f.email} onChange={(e) => set("email", e.target.value)} /></Field>
+          <Field label="E-posta * (talep özetiniz gönderilir)" error={errors.email}><input className={inputCls} type="email" autoComplete="email" value={f.email} onChange={(e) => set("email", e.target.value)} /></Field>
           <Field label="Size nasıl ulaşalım?">
             <select className={inputCls} value={f.preferred_channel} onChange={(e) => set("preferred_channel", e.target.value)}>
               <option value="">Fark etmez</option>

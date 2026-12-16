@@ -17,6 +17,10 @@ def payload(**over):
         "primary_type": "kat_karsiligi",
         "extra_types": ["riskli_yapi_tespiti", "kat_karsiligi"],
         "district": "kadikoy",
+        "neighbourhood": "caferaga",
+        "ada": "123",
+        "parsel": "4",
+        "email": "ayse@example.com",
         "building_type": "apartman",
         "construction_year": "before_2000",
         "floor_count": 5,
@@ -51,6 +55,12 @@ class QuoteRequestApiTests(TestCase):
 
     def post(self, data, key="k" * 20):
         return self.c.post("/api/v1/quote-requests/", data, format="json", HTTP_IDEMPOTENCY_KEY=key)
+
+    def test_neighbourhood_ada_parsel_email_required(self):
+        r = self.post(payload(neighbourhood=None, ada=" ", parsel="", email=""))
+        self.assertEqual(r.status_code, 400)
+        for f in ("neighbourhood", "ada", "parsel", "email"):
+            self.assertIn(f, r.json())
 
     def test_creates_request_with_consent_and_audit(self):
         r = self.post(payload())

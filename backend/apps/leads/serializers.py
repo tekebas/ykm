@@ -84,6 +84,16 @@ class QuoteRequestCreateSerializer(serializers.ModelSerializer):
         nb = attrs.get("neighbourhood")
         if nb and nb.district_id != attrs["district"].id:
             raise serializers.ValidationError({"neighbourhood": "Mahalle seçilen ilçeye ait değil."})
+        # Mahalle, ada, parsel ve e-posta zorunlu (12/2026). Mahalle listesi olmayan ilçede mahalle aranmaz.
+        req = {}
+        if not nb and Neighbourhood.objects.filter(district=attrs["district"]).exists():
+            req["neighbourhood"] = "Mahalle seçin."
+        for f, msg in (("ada", "Ada no girin."), ("parsel", "Parsel no girin."), ("email", "E-posta adresi girin.")):
+            attrs[f] = (attrs.get(f) or "").strip()
+            if not attrs[f]:
+                req[f] = msg
+        if req:
+            raise serializers.ValidationError(req)
 
         if attrs["building_type"] == c.BuildingType.ARSA:
             attrs["floor_count"] = None
