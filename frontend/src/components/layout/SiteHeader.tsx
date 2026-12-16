@@ -24,10 +24,14 @@ export function SiteHeader({ brand }: { brand: string }) {
   return (
     <header className="sticky top-0 z-40 border-b border-white/10 bg-night text-[#ede7dc]">
       <div className="container-x flex h-20 items-center justify-between gap-6">
-        <Link href="/" className="shrink-0" aria-label={`${brand} ana sayfa`}>
+        <Link href="/" className="flex shrink-0 flex-col" aria-label={`${brand} ana sayfa, YKM Grup`}>
           {/* Vektör logo; sabit boyut: CLS yok */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={withBase(BRAND_LOGO.onDark)} alt={brand} width={155} height={41} className="h-10 w-auto" />
+          {/* Grup adı, logodaki yazının başladığı yerden hizalı (amblem genişliği ≈ %31) */}
+          <span aria-hidden="true" className="eyebrow mt-1 pl-[31%] !text-[9px] !tracking-[0.42em] text-gilt">
+            YKM Grup
+          </span>
         </Link>
         <nav aria-label="Ana menü" className="hidden items-center gap-9 whitespace-nowrap xl:flex">
           {NAV.filter((n) => !n.mobileOnly).map((n) => (
