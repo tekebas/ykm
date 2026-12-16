@@ -18,7 +18,7 @@ from apps.leads.choices import ActivityType, LegalTextKind, ScanStatus
 from apps.leads.models import Activity, Attachment, LegalTextVersion, UploadToken
 from apps.leads.scanning import clamav_scan, strip_image_metadata
 from apps.leads.tasks import purge_abandoned_uploads
-from apps.locations.models import District
+from apps.locations.models import District, Neighbourhood
 
 from .test_api import NOTICE_BODY, TOKEN, payload
 
@@ -110,7 +110,8 @@ class AttachmentFlowTests(TestCase):
 
     @classmethod
     def setUpTestData(cls):
-        District.objects.create(name="Kadıköy", slug="kadikoy", is_served=True)
+        d = District.objects.create(name="Kadıköy", slug="kadikoy", is_served=True)
+        Neighbourhood.objects.create(district=d, name="Caferağa", slug="caferaga")
         LegalTextVersion.objects.create(
             kind=LegalTextKind.AYDINLATMA, version="1", body=NOTICE_BODY, published_at=timezone.now()
         )

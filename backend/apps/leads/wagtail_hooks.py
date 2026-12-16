@@ -77,7 +77,17 @@ class QuoteRequestViewSet(ModelViewSet):
     url_prefix = "leads/quoterequest"
     icon = "mail"
     menu_label = "Teklif talepleri"
-    list_display = ["public_ref", "full_name", "district", "primary_type", "status", "lead_score", "created_at"]
+    list_display = [
+        "public_ref",
+        "full_name",
+        "phone",
+        "email",
+        "district",
+        "neighbourhood",
+        "primary_type",
+        "status",
+        "created_at",
+    ]
     list_filter = ["status", "primary_type", "district", "building_type", "assigned_to", "anonymized_at"]
     search_fields = ["public_ref", "full_name", "phone", "email"]
     ordering = ["-created_at"]
