@@ -364,7 +364,7 @@ export function QuoteWizard({ districts, legal: initialLegal }: { districts: Dis
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="Ad soyad *" error={errors.full_name}><input className={inputCls} autoComplete="name" maxLength={80} value={f.full_name} onChange={(e) => set("full_name", e.target.value)} /></Field>
           <Field label="Telefon *" error={errors.phone}><input className={inputCls} type="tel" autoComplete="tel" inputMode="tel" placeholder="05xx xxx xx xx" value={f.phone} onChange={(e) => set("phone", e.target.value)} /></Field>
-          <Field label="E-posta (opsiyonel)" error={errors.email}><input className={inputCls} type="email" autoComplete="email" value={f.email} onChange={(e) => set("email", e.target.value)} /></Field>
+          <Field label="E-posta (opsiyonel; talep özetiniz gönderilir)" error={errors.email}><input className={inputCls} type="email" autoComplete="email" value={f.email} onChange={(e) => set("email", e.target.value)} /></Field>
           <Field label="Size nasıl ulaşalım?">
             <select className={inputCls} value={f.preferred_channel} onChange={(e) => set("preferred_channel", e.target.value)}>
               <option value="">Fark etmez</option>

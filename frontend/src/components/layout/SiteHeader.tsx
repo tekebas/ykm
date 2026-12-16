@@ -7,16 +7,14 @@ import { MobileMenu } from "./MobileMenu";
 const NAV = [
   { href: "/projeler/", label: "Projeler" },
   { href: "/kentsel-donusum/", label: "Kentsel Dönüşüm" },
-  { href: "/devlet-destekleri/", label: "Devlet Destekleri", mobileOnly: true },
-  { href: "/kentsel-donusum/#hesaplama", label: "Hesaplama" },
   { href: "/hakkimizda/", label: "Hakkımızda" },
   { href: "/sss/", label: "SSS" },
   { href: "/iletisim/", label: "İletişim" },
 ];
 
 /**
- * Masaüstü menü 1280 px'te tek satıra sığmalı: "Devlet Destekleri" yalnız mobil menüde (masaüstünde
- * footer'da ve Hesaplama / Kentsel Dönüşüm sayfalarından bağlı).
+ * Masaüstü ve mobil menü aynı öğeler (12/2026). Devlet Destekleri ve hesaplama araçları footer'dan ve
+ * Kentsel Dönüşüm sayfasından bağlı.
  *
  * Koyu, ince üst bar (beyaz logo yalnız koyu zeminde kullanılabilir). Mobil menü <details> (JS'siz de açılır), bkz. MobileMenu.
  */
@@ -33,7 +31,7 @@ export function SiteHeader({ brand }: { brand: string }) {
           </span>
         </Link>
         <nav aria-label="Ana menü" className="hidden items-center gap-9 whitespace-nowrap xl:flex">
-          {NAV.filter((n) => !n.mobileOnly).map((n) => (
+          {NAV.map((n) => (
             <Link key={n.href} href={n.href} className="eyebrow text-[#cfc6b6] transition-colors hover:text-gilt">
               {n.label}
             </Link>

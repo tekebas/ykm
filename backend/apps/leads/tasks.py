@@ -31,22 +31,18 @@ def sniff_mime(head: bytes) -> str:
     return "application/octet-stream"
 
 
-@db_task(retries=2, retry_delay=30)
+@db_task(retries=2, retry_delay=60)
 def notify_new_lead(request_id: str):
-    qr = QuoteRequest.objects.select_related("district").get(pk=request_id)
-    if not settings.LEADS_NOTIFY_EMAILS:
+    """Ekibe (LEADS_NOTIFY_EMAILS) ve e-posta verdiyse başvuru sahibine antetli bildirim (bkz. emails.py)."""
+    from .emails import build_messages
+
+    qr = QuoteRequest.objects.select_related("district", "neighbourhood").get(pk=request_id)
+    msgs = build_messages(qr)
+    if not msgs:
         log.info("Yeni talep %s (bildirim alıcısı tanımlı değil)", qr.public_ref)
         return
-    # Kişisel veri e-postaya yazılmaz; panel linki gönderilir.
-    send_mail(
-        subject=f"Yeni teklif talebi {qr.public_ref} · {qr.district.name} · puan {qr.lead_score}",
-        message=(
-            f"{qr.get_primary_type_display()} — {qr.district.name}\n"
-            f"Panel: {settings.WAGTAILADMIN_BASE_URL}/cms/leads/quoterequest/inspect/{qr.pk}/\n"
-        ),
-        from_email=settings.DEFAULT_FROM_EMAIL,
-        recipient_list=settings.LEADS_NOTIFY_EMAILS,
-    )
+    for m in msgs:
+        m.send()
 
 
 @db_task()
