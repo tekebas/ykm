@@ -24,13 +24,13 @@ export function SiteHeader({ brand }: { brand: string }) {
   return (
     <header className="sticky top-0 z-40 border-b border-white/10 bg-night text-[#ede7dc]">
       <div className="container-x flex h-20 items-center justify-between gap-6">
-        <Link href="/" className="flex shrink-0 flex-col" aria-label={`${brand} ana sayfa, YKM Grup`}>
-          {/* Vektör logo; sabit boyut: CLS yok */}
+        <Link href="/" className="relative shrink-0" aria-label={`${brand} ana sayfa, YKM Grup`}>
+          {/* Amblem + KANCA (vektör, sabit boyut: CLS yok). İNŞAAT ve YKM GRUP alt satırları KANCA genişliğine yayılır */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={withBase(BRAND_LOGO.onDark)} alt={brand} width={155} height={41} className="h-10 w-auto" />
-          {/* Grup adı, logodaki yazının başladığı yerden hizalı (amblem genişliği ≈ %31) */}
-          <span aria-hidden="true" className="eyebrow mt-0.5 pl-[31%] !text-[7px] !leading-none !tracking-[0.34em] text-gilt">
-            YKM Grup
+          <img src={withBase("/brand/logo-header-on-dark.svg")} alt={brand} width={182} height={48} className="h-12 w-auto" />
+          <span aria-hidden="true" className="absolute left-[31.7%] top-[70%] flex w-[67.8%] flex-col gap-[3px] font-sans text-[8px] font-medium leading-none">
+            <Spread text="İNŞAAT" className="text-gilt" />
+            <Spread text="YKM GRUP" className="text-[#cfc6b6]" />
           </span>
         </Link>
         <nav aria-label="Ana menü" className="hidden items-center gap-9 whitespace-nowrap xl:flex">
@@ -48,5 +48,16 @@ export function SiteHeader({ brand }: { brand: string }) {
         </div>
       </div>
     </header>
+  );
+}
+
+/** Harfleri kapsayıcının tam genişliğine eşit aralıkla yayar (boşluk da bir aralık sayılır) */
+function Spread({ text, className }: { text: string; className: string }) {
+  return (
+    <span className={`flex justify-between ${className}`}>
+      {[...text].map((ch, i) => (
+        <span key={i}>{ch === " " ? "\u00a0" : ch}</span>
+      ))}
+    </span>
   );
 }
