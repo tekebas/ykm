@@ -25,12 +25,11 @@ export function SiteHeader({ brand }: { brand: string }) {
     <header className="sticky top-0 z-40 border-b border-white/10 bg-night text-[#ede7dc]">
       <div className="container-x flex h-20 items-center justify-between gap-6">
         <Link href="/" className="relative shrink-0" aria-label={`${brand} ana sayfa, YKM Grup`}>
-          {/* Amblem + KANCA (vektör, sabit boyut: CLS yok). İNŞAAT ve YKM GRUP alt satırları KANCA genişliğine yayılır */}
+          {/* Amblem + KANCA (vektör, sabit boyut: CLS yok). altında tek satır "İNŞAAT · YKM GRUP", KANCA genişliğinde */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={withBase("/brand/logo-header-on-dark.svg")} alt={brand} width={182} height={48} className="h-12 w-auto" />
-          <span aria-hidden="true" className="absolute left-[31.7%] top-[70%] flex w-[67.8%] flex-col gap-[3px] font-sans text-[8px] font-medium leading-none">
-            <Spread text="İNŞAAT" className="text-gilt" />
-            <Spread text="YKM GRUP" className="text-[#cfc6b6]" />
+          <span aria-hidden="true" className="absolute left-[31.7%] top-[72%] w-[67.8%] font-sans text-[7px] font-medium leading-none">
+            <Spread text="İNŞAAT · YKM GRUP" className="text-gilt" />
           </span>
         </Link>
         <nav aria-label="Ana menü" className="hidden items-center gap-9 whitespace-nowrap xl:flex">
