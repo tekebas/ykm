@@ -28,13 +28,8 @@ class QuoteRequestCreateSerializer(serializers.ModelSerializer):
         queryset=District.objects.filter(is_served=True),
         error_messages={"does_not_exist": "Bu ilçede henüz hizmet vermiyoruz."},
     )
-    neighbourhood = serializers.SlugRelatedField(
-        slug_field="slug",
-        queryset=Neighbourhood.objects.all(),
-        required=False,
-        allow_null=True,
-        error_messages={"does_not_exist": "Mahalle bulunamadı."},
-    )
+    # Mahalle slug'ı yalnız ilçe içinde tekildir ("cumhuriyet" birçok ilçede var): validate() ilçeyle birlikte çözer
+    neighbourhood = serializers.SlugField(max_length=120, required=False, allow_null=True, allow_blank=True)
     phone = serializers.CharField(max_length=30)  # normalize edilmeden önceki ham giriş
     extra_types = serializers.ListField(
         child=serializers.ChoiceField(choices=c.RequestType.choices), required=False, max_length=4
@@ -81,9 +76,12 @@ class QuoteRequestCreateSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError("Geçersiz istek.")  # bot
         attrs.pop("kvkk_notice_ack", None)
 
-        nb = attrs.get("neighbourhood")
-        if nb and nb.district_id != attrs["district"].id:
-            raise serializers.ValidationError({"neighbourhood": "Mahalle seçilen ilçeye ait değil."})
+        nb = None
+        if slug := attrs.get("neighbourhood"):
+            nb = Neighbourhood.objects.filter(district=attrs["district"], slug=slug).first()
+            if nb is None:
+                raise serializers.ValidationError({"neighbourhood": "Mahalle seçilen ilçeye ait değil."})
+        attrs["neighbourhood"] = nb
         # Mahalle, ada, parsel ve e-posta zorunlu (12/2026). Mahalle listesi olmayan ilçede mahalle aranmaz.
         req = {}
         if not nb and Neighbourhood.objects.filter(district=attrs["district"]).exists():

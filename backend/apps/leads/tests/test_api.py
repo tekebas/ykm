@@ -62,6 +62,16 @@ class QuoteRequestApiTests(TestCase):
         for f in ("neighbourhood", "ada", "parsel", "email"):
             self.assertIn(f, r.json())
 
+    def test_same_neighbourhood_slug_in_two_districts(self):
+        """Canlı hata (12/2026): aynı adlı mahalle başka ilçede de varken MultipleObjectsReturned → 500."""
+        other = District.objects.create(name="Üsküdar", slug="uskudar", is_served=True)
+        Neighbourhood.objects.create(district=other, name="Caferağa", slug="caferaga")
+        r = self.post(payload())
+        self.assertEqual(r.status_code, 201, r.content)
+        self.assertEqual(QuoteRequest.objects.get().neighbourhood.district, self.kadikoy)
+        r = self.post(payload(district="kadikoy", neighbourhood="yok-boyle"), key="z" * 20)
+        self.assertEqual(r.status_code, 400)
+
     def test_creates_request_with_consent_and_audit(self):
         r = self.post(payload())
         self.assertEqual(r.status_code, 201, r.content)
