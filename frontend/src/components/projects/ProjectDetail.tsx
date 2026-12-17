@@ -127,8 +127,8 @@ export async function ProjectDetail({ page: p, path }: { page: ProjectPage; path
               </li>
             ))}
           </ul>
-          <Link href={quoteHref} className="eyebrow hidden shrink-0 !text-[10px] text-brand md:block">
-            Ücretsiz ön analiz →
+          <Link href="/iletisim/" className="eyebrow hidden shrink-0 !text-[10px] text-brand md:block">
+            İletişime geç →
           </Link>
         </div>
       </nav>
@@ -162,13 +162,18 @@ export async function ProjectDetail({ page: p, path }: { page: ProjectPage; path
         <aside className="space-y-8 lg:col-span-4 lg:col-start-9">
           <div id="bilgi-al" className="scroll-mt-40 bg-night p-8 text-[#ede7dc] md:p-10">
             <p className="eyebrow text-gilt">Bilgi al</p>
-            <p className="display mt-4 text-3xl leading-tight">Benzer bir binanız mı var?</p>
+            <p className="display mt-4 text-3xl leading-tight">Bu proje hakkında bilgi alın</p>
             <p className="mt-3 text-sm font-light leading-relaxed text-[#bdb3a2]">
-              Bina bilgilerinizi paylaşın, size uygun dönüşüm modelini birlikte çıkaralım.
+              Daire, fiyat ve teslim bilgisi için bize ulaşın; ekibimiz size dönüş yapsın.
             </p>
-            <Link href={quoteHref} className="btn btn-gilt mt-8">
-              Ücretsiz ön analiz <span aria-hidden="true">→</span>
+            <Link href="/iletisim/" className="btn btn-gilt mt-8">
+              İletişime geç <span aria-hidden="true">→</span>
             </Link>
+            <div className="mt-6">
+              <Link href={quoteHref} className="link-line text-[#cfc6b6] hover:text-gilt">
+                Kendi binanız için ön analiz
+              </Link>
+            </div>
           </div>
           {p.district?.guide_path ? (
             <Link href={p.district.guide_path} className="group block border-t hairline pt-6">
