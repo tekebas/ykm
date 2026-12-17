@@ -61,6 +61,16 @@ function Results({ rows, note }: { rows: [string, string, boolean?][]; note?: st
         ))}
       </dl>
       {note ? <p className="mt-4 text-[13px] leading-relaxed text-[#a69d8e] print:text-black">{note}</p> : null}
+      {/* Her sonuçta: kesin veri değildir, kesin hesap için iletişim */}
+      <div className="mt-6 flex flex-col gap-3 border-t border-white/15 pt-5 sm:flex-row sm:items-center sm:justify-between print:border-black/30">
+        <p className="text-[13px] leading-relaxed text-[#ede7dc] print:text-black">
+          <b className="font-medium text-gilt print:text-black">Bu sonuç kesin değildir.</b> Yalnızca ön fikir vermek içindir;
+          binanıza özel kesin değerler için bizimle iletişime geçin.
+        </p>
+        <Link href="/iletisim/" className="btn btn-gilt shrink-0 !px-5 !py-3 print:hidden">
+          İletişime geç <span aria-hidden="true">→</span>
+        </Link>
+      </div>
     </div>
   );
 }
@@ -161,6 +171,13 @@ export function Calculators() {
           Yazdır / PDF kaydet
         </button>
       </nav>
+
+      <div role="note" className="mb-4 border-l-2 border-gilt bg-sand px-5 py-4 text-[14px] leading-relaxed text-ink print:border-black print:bg-white">
+        <b className="font-medium">Önemli:</b> Bu hesaplama araçları genel varsayımlarla çalışır ve <b className="font-medium">kesin veri
+        sunmaz</b>; sonuçlar teklif veya taahhüt yerine geçmez. İmar durumu, arsa payları, zemin ve güncel maliyetlere göre
+        gerçek değerler farklı olabilir. Kesin bilgi için{" "}
+        <Link href="/iletisim/" className="text-brand underline underline-offset-4 print:text-black">bizimle iletişime geçiniz</Link>.
+      </div>
 
       <Tool
         id="kapasite"
