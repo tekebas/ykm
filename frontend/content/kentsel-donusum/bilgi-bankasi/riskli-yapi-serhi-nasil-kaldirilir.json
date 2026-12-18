@@ -1,0 +1,106 @@
+{
+  "slug": "riskli-yapi-serhi-nasil-kaldirilir",
+  "title": "Tapudaki riskli yapı şerhi nasıl kaldırılır?",
+  "category": "riskli-yapi",
+  "order": 25,
+  "summary": "Tapudaki riskli yapı belirtmesi üç yolla kalkar: tespite yapılan itirazın kabul edilmesi, tespitin mahkemece iptal edilmesi veya binanın usulüne uygun güçlendirilmesi. Güçlendirme bittikten sonra belirtmenin kaldırılması için Müdürlüğe başvurulur.",
+  "updated": "2026-12-18",
+  "tags": [
+    "riskli yapı şerhi",
+    "belirtme",
+    "tapu",
+    "kaldırma",
+    "güçlendirme",
+    "itiraz"
+  ],
+  "legal_basis": [
+    "6306 sayılı Kanun md. 3",
+    "Uygulama Yönetmeliği md. 7, 8"
+  ],
+  "body": [
+    {
+      "type": "table",
+      "head": [
+        "Yol",
+        "Koşul",
+        "Süre"
+      ],
+      "rows": [
+        [
+          "İtiraz",
+          "Malik veya kanuni temsilcisi Müdürlüğe dilekçeyle itiraz eder; itirazı teknik heyet inceler",
+          "İlanın son gününden itibaren 15 gün"
+        ],
+        [
+          "Dava",
+          "İdare mahkemesinde iptal davası",
+          "Tebliğden itibaren 30 gün"
+        ],
+        [
+          "Güçlendirme",
+          "Teknik olarak mümkün olduğunun tespiti, arsa payının beşte dördüyle karar, proje ve ruhsat",
+          "Yıkım için verilen süre içinde"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Güçlendirmeyle kaldırma"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Yıkım için maliklere verilen süre içinde güçlendirmenin teknik olarak mümkün olduğu tespit ettirilir.",
+        "Kat Mülkiyeti Kanunu'nun 19. maddesindeki çoğunlukla (arsa payının beşte dördü) güçlendirme kararı alınır.",
+        "Güçlendirme projesi hazırlatılır ve ruhsat alınır.",
+        "İş, ruhsatı veren idarenin belirlediği sürede tamamlanınca tapudaki belirtmenin kaldırılması için Müdürlüğe başvurulur."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Ayrıntı için [güçlendirme mi, yeniden yapım mı](/kentsel-donusum/bilgi-bankasi/guclendirme-mi-yeniden-yapim-mi/) maddesine bakın."
+    },
+    {
+      "type": "note",
+      "text": "Süreler hak düşürücüdür. Şerhi kaldırmak için başka bir kuruluştan ikinci rapor almak mümkün değildir; her yapı için tek rapor düzenlenir."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Riskli yapı şerhi kendiliğinden kalkar mı?",
+      "a": "Hayır. İtirazın kabulü, mahkeme kararı veya güçlendirmenin tamamlanması gerekir."
+    },
+    {
+      "q": "Güçlendirme için hangi çoğunluk gerekir?",
+      "a": "Arsa payının beşte dördü."
+    }
+  ],
+  "sources": [
+    {
+      "title": "6306 sayılı Kanunun Uygulama Yönetmeliği (son değişiklik: 4 Şubat 2026)",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16849&MevzuatTur=7&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "date": "2026-02-04",
+      "kind": "resmi"
+    },
+    {
+      "title": "6306 sayılı Afet Riski Altındaki Alanların Dönüştürülmesi Hakkında Kanun",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6306&MevzuatTur=1&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "kind": "resmi"
+    },
+    {
+      "title": "634 sayılı Kat Mülkiyeti Kanunu",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=634&MevzuatTur=1&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "kind": "resmi"
+    }
+  ],
+  "review": {
+    "status": "yayinda",
+    "checked_on": "2026-12-18",
+    "checked_by": "Kanca İnşaat editörü",
+    "note": "Mevzuat metni (mevzuat.gov.tr) ve Bakanlık kılavuzlarıyla karşılaştırıldı. Hukuki görüş değildir."
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "slug": "dukkan-ve-is-yeri-sahipleri-kentsel-donusum",
+  "title": "Dükkân ve iş yeri sahipleri kentsel dönüşümde ne hak alır?",
+  "category": "hak-sahipleri",
+  "order": 36,
+  "summary": "İş yeri maliki de konut maliki gibi karara arsa payıyla katılır ve kira yardımı alır. Yarısı Bizden'de iş yeri için 437.500 TL hibe, 437.500 TL kredi ve 125.000 TL taşınma desteği vardır. İş yeri kiracısına aylık kira yardımının iki katı tek seferde ödenir.",
+  "updated": "2026-12-18",
+  "tags": [
+    "dükkân",
+    "iş yeri",
+    "ticari",
+    "kira yardımı",
+    "esnaf"
+  ],
+  "legal_basis": [
+    "Uygulama Yönetmeliği md. 16",
+    "Kira Yardımı Kılavuzu md. 6, 11"
+  ],
+  "body": [
+    {
+      "type": "table",
+      "head": [
+        "Konu",
+        "İş yeri maliki",
+        "İş yeri kiracısı"
+      ],
+      "rows": [
+        [
+          "Karar",
+          "Arsa payı oranında oy kullanır",
+          "Oyu yoktur"
+        ],
+        [
+          "Kira yardımı",
+          "Aylık tutar, 18 ay",
+          "Aylık tutarın 2 katı, tek seferde"
+        ],
+        [
+          "Yarısı Bizden",
+          "437.500 TL hibe + 437.500 TL kredi + 125.000 TL taşınma",
+          "Yok"
+        ],
+        [
+          "Başvuru belgesi",
+          "Dilekçe, tapu, IBAN",
+          "Dilekçe, oda sicil kaydı veya vergi dairesi yazısı, IBAN"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Hem dairesi hem dükkânı olanlar"
+    },
+    {
+      "type": "p",
+      "text": "Kira yardımı aynı türden yalnız bir bağımsız bölüm için ödenir. Aynı riskli binada bir konutu ve bir iş yeri olan malik **ikisi için ayrı ayrı** başvurabilir."
+    },
+    {
+      "type": "h",
+      "text": "Yeni binada dükkân olacak mı?"
+    },
+    {
+      "type": "p",
+      "text": "Bu, parselin imar durumuna ve maliklerin müteahhitle yaptığı anlaşmaya bağlıdır. Yeni binadaki dükkânın yeri, cephesi ve büyüklüğü sözleşmenin ekindeki projede ve paylaşım listesinde açıkça gösterilmelidir. Belediye harç muafiyeti de yeni binadaki konut ve iş yeri alanlarının oranına göre uygulanır."
+    },
+    {
+      "type": "note",
+      "text": "6306 sayılı Kanun'un Uygulama Yönetmeliği, iş yerinin kapalı kaldığı dönem için kira yardımı dışında ayrı bir ödeme saymaz. Bu konu, müteahhitle yapılacak sözleşmede pazarlık edilebilecek bir kalemdir."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Dükkân sahibi kira yardımı alır mı?",
+      "a": "Evet. İş yeri maliki 18 ay boyunca aylık kira yardımı alır."
+    },
+    {
+      "q": "Dükkân kiracısına ne ödenir?",
+      "a": "Aylık kira yardımı tutarının iki katı, tek seferde. Başvuruda oda sicil kaydı veya vergi dairesi yazısı istenir."
+    },
+    {
+      "q": "İş yeri için Yarısı Bizden desteği ne kadar?",
+      "a": "437.500 TL hibe, 437.500 TL kredi ve 125.000 TL taşınma desteği; toplam 1.000.000 TL."
+    }
+  ],
+  "sources": [
+    {
+      "title": "6306 sayılı Kanunun Uygulama Yönetmeliği (son değişiklik: 4 Şubat 2026)",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16849&MevzuatTur=7&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "date": "2026-02-04",
+      "kind": "resmi"
+    },
+    {
+      "title": "Kira Yardımı Başvuru Kılavuzu (2024)",
+      "url": "https://webdosya.csb.gov.tr/db/altyapi/icerikler/kira-yardim-kilavuzu-2024-20240506155234.pdf",
+      "publisher": "ÇŞB Kentsel Dönüşüm Başkanlığı",
+      "date": "2024-05-06",
+      "kind": "resmi"
+    },
+    {
+      "title": "Bakanlık: Yarısı Bizden kampanyasında destek tutarları artırıldı",
+      "url": "https://csb.gov.tr/haberler/yarisi-bizden-kampanyasinda-destek-tutarlari-artirildi-301946",
+      "publisher": "ÇŞB",
+      "kind": "resmi"
+    }
+  ],
+  "review": {
+    "status": "yayinda",
+    "checked_on": "2026-12-18",
+    "checked_by": "Kanca İnşaat editörü",
+    "note": "Mevzuat metni (mevzuat.gov.tr) ve Bakanlık kılavuzlarıyla karşılaştırıldı. Hukuki görüş değildir."
+  }
+}

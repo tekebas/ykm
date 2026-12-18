@@ -1,0 +1,100 @@
+{
+  "slug": "kentsel-donusumde-tasinma-yardimi-ne-kadar",
+  "title": "Kentsel dönüşümde taşınma yardımı ne kadar?",
+  "category": "kredi-destek",
+  "order": 73,
+  "summary": "Yarısı Bizden kampanyasında İstanbul'daki riskli konut ve iş yerleri için 125.000 TL taşınma desteği verilir. Kiracıya ayrı bir taşınma yardımı tanımlı değildir; kiracı, aylık kira yardımının iki katını (İstanbul'da 16.000 TL) tek seferde alır.",
+  "updated": "2026-12-18",
+  "tags": [
+    "taşınma yardımı",
+    "125 bin TL",
+    "Yarısı Bizden",
+    "kiracı",
+    "nakliye"
+  ],
+  "legal_basis": [
+    "Uygulama Yönetmeliği md. 16"
+  ],
+  "body": [
+    {
+      "type": "table",
+      "head": [
+        "Destek",
+        "Kime",
+        "Tutar"
+      ],
+      "rows": [
+        [
+          "Yarısı Bizden taşınma desteği",
+          "Kampanya kapsamındaki riskli konut veya iş yeri maliki",
+          "125.000 TL"
+        ],
+        [
+          "Kiracıya kira yardımı",
+          "Riskli yapıda oturan veya iş yeri işleten kiracı",
+          "Aylık tutarın 2 katı, tek seferde (İstanbul'da 16.000 TL)"
+        ],
+        [
+          "Taşınma yardımı (Kanun md. 6/A uygulamaları)",
+          "Malik, kiracı ve binada oturan sınırlı ayni hak sahibi",
+          "Aylık kira yardımının 3 katı, tek seferde"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "text": "125.000 TL kimlere verilir?"
+    },
+    {
+      "type": "p",
+      "text": "125.000 TL'lik taşınma desteği [Yarısı Bizden](/kentsel-donusum/bilgi-bankasi/yarisi-bizden-hibe-ve-kredi/) kampanyasının parçasıdır: konut için 875.000 TL hibe ve 875.000 TL krediyle birlikte, iş yeri için 437.500 TL hibe ve 437.500 TL krediyle birlikte verilir. Kampanyanın kapsamadığı diğer konut ve iş yerlerinde taşınma desteği yoktur."
+    },
+    {
+      "type": "h",
+      "text": "Kiracıya taşınma yardımı var mı?"
+    },
+    {
+      "type": "p",
+      "text": "Olağan riskli yapı dönüşümünde kiracı için ayrı bir taşınma yardımı yoktur; kiracıya aylık kira yardımının iki katı tek seferde ödenir. Yönetmelik yalnız Kanun'un 6/A maddesine göre Başkanlıkça resen yürütülen uygulamalarda maliklere, kiracılara ve binada oturan sınırlı ayni hak sahiplerine aylık tutarın üç katı kadar taşınma yardımı yapılabileceğini düzenler."
+    },
+    {
+      "type": "note",
+      "text": "Yarısı Bizden kampanyası 31 Aralık 2027'ye kadar uzatılmıştır. Tutarlar Bakanlık duyurularıyla değişebilir."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Taşınma yardımı 125 bin TL kimlere verilir?",
+      "a": "Yarısı Bizden kampanyasından yararlanan İstanbul'daki riskli konut ve iş yeri maliklerine."
+    },
+    {
+      "q": "Kiracıya taşınma yardımı ne kadar?",
+      "a": "Kiracı için ayrı bir taşınma yardımı yoktur; aylık kira yardımının iki katı (İstanbul'da 16.000 TL) tek seferde ödenir."
+    },
+    {
+      "q": "Taşınma yardımı geri ödenir mi?",
+      "a": "Yarısı Bizden'de geri ödenen yalnız kredi kısmıdır; hibe geri ödenmez."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Bakanlık: Yarısı Bizden kampanyasında destek tutarları artırıldı",
+      "url": "https://csb.gov.tr/haberler/yarisi-bizden-kampanyasinda-destek-tutarlari-artirildi-301946",
+      "publisher": "ÇŞB",
+      "kind": "resmi"
+    },
+    {
+      "title": "6306 sayılı Kanunun Uygulama Yönetmeliği (son değişiklik: 4 Şubat 2026)",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16849&MevzuatTur=7&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "date": "2026-02-04",
+      "kind": "resmi"
+    }
+  ],
+  "review": {
+    "status": "yayinda",
+    "checked_on": "2026-12-18",
+    "checked_by": "Kanca İnşaat editörü",
+    "note": "Mevzuat metni (mevzuat.gov.tr) ve Bakanlık kılavuzlarıyla karşılaştırıldı. Hukuki görüş değildir."
+  }
+}

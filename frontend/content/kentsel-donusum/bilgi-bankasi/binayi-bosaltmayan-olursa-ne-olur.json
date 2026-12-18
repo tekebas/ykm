@@ -1,0 +1,88 @@
+{
+  "slug": "binayi-bosaltmayan-olursa-ne-olur",
+  "title": "Riskli binayı boşaltmayan olursa ne olur?",
+  "category": "tahliye",
+  "order": 52,
+  "summary": "Maliklere riskli yapıyı boşaltıp yıktırmaları için 90 günden fazla olmamak üzere süre verilir. Süre sonunda boşaltılmayan bina mülki amire bildirilir; tahliye ve yıkım kolluk desteğiyle idarece yapılır. Tahliyeyi engelleyenler hakkında suç duyurusunda bulunulur.",
+  "updated": "2026-12-18",
+  "tags": [
+    "tahliye",
+    "boşaltmayan",
+    "kolluk",
+    "90 gün",
+    "zorla tahliye",
+    "kiracı çıkmıyor"
+  ],
+  "legal_basis": [
+    "6306 sayılı Kanun md. 5",
+    "Uygulama Yönetmeliği md. 8"
+  ],
+  "body": [
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "**Tebligat.** Tahliye ve yıkım bildirimi binaya asılır, maliklere e-Devlet'ten bildirilir ve muhtarlıkta 15 gün ilan edilir. İlanın son günü, malik, kiracı ve diğer hak sahiplerinin tamamına tebliğ edilmiş sayılır.",
+        "**Süre.** Maliklere, binayı boşaltıp yıktırmaları için 90 günden fazla olmamak üzere süre verilir.",
+        "**Süre dolarsa.** Yıkılmayan bina mülki amire bildirilir; tahliye ve yıkım kolluk kuvveti desteğiyle yapılır veya yaptırılır.",
+        "**Engelleme olursa.** Kapıların kilitlenmesi, içeri girilmesine izin verilmemesi veya görevlilerin tehdit edilmesi hâlinde mülki amirin yazılı izniyle kapalı kapılar açtırılarak tahliye yapılır.",
+        "**Yaptırım.** Tahliye ve yıkımı engelleyenler hakkında tutanak tutulur ve Cumhuriyet başsavcılığına suç duyurusunda bulunulur."
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Çıkmayan kiracı"
+    },
+    {
+      "type": "p",
+      "text": "Tahliye süresi binadaki herkes için geçerlidir; kiracıya ayrıca tahliye davası açılması gerekmez. Kiracı, binada oturduğunu belgeleyerek [tek seferlik kira yardımına](/kentsel-donusum/bilgi-bankasi/kentsel-donusumde-kiracinin-haklari/) başvurabilir."
+    },
+    {
+      "type": "h",
+      "text": "Çıkmayan malik"
+    },
+    {
+      "type": "p",
+      "text": "Karara katılmayan malik de binayı boşaltmak zorundadır. Hissesiyle ilgili süreç ayrıca işler: [anlaşmayan malikin hissesi nasıl satılır](/kentsel-donusum/bilgi-bankasi/anlasmayan-malikin-hissesi-nasil-satilir/)."
+    },
+    {
+      "type": "note",
+      "text": "Yaşlı, hasta veya taşınmakta güçlük çeken komşular için süreyi beklemeden ilçe belediyesinin sosyal hizmet birimiyle görüşün; tahliye günü sürpriz olmamalıdır."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Kentsel dönüşümde evden çıkmayan olursa ne olur?",
+      "a": "Süre sonunda tahliye ve yıkım, mülki amirin sağladığı kolluk desteğiyle idarece yapılır."
+    },
+    {
+      "q": "Kiracıyı çıkarmak için dava açmak gerekir mi?",
+      "a": "Hayır. 6306 kapsamındaki tahliye süresi kiracı dâhil binadaki herkes için geçerlidir."
+    },
+    {
+      "q": "Tahliye için ne kadar süre verilir?",
+      "a": "90 günden fazla olmamak üzere."
+    }
+  ],
+  "sources": [
+    {
+      "title": "6306 sayılı Kanunun Uygulama Yönetmeliği (son değişiklik: 4 Şubat 2026)",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16849&MevzuatTur=7&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "date": "2026-02-04",
+      "kind": "resmi"
+    },
+    {
+      "title": "6306 sayılı Afet Riski Altındaki Alanların Dönüştürülmesi Hakkında Kanun",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6306&MevzuatTur=1&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "kind": "resmi"
+    }
+  ],
+  "review": {
+    "status": "yayinda",
+    "checked_on": "2026-12-18",
+    "checked_by": "Kanca İnşaat editörü",
+    "note": "Mevzuat metni (mevzuat.gov.tr) ve Bakanlık kılavuzlarıyla karşılaştırıldı. Hukuki görüş değildir."
+  }
+}

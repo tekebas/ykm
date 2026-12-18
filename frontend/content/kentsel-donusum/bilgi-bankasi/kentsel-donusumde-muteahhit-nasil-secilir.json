@@ -1,0 +1,102 @@
+{
+  "slug": "kentsel-donusumde-muteahhit-nasil-secilir",
+  "title": "Kentsel dönüşümde müteahhit firma nasıl seçilir?",
+  "category": "sozlesme",
+  "order": 39,
+  "summary": "Müteahhidi malikler seçer; karar hisseleri oranında salt çoğunlukla alınır. Seçerken firmanın müteahhitlik yetki belgesini, bitirdiği binaları, teklifin teslim süresi ve teminat hükümlerini karşılaştırın. Bakanlığın 3 milyon TL'lik kredisi için müteahhidin yetki belgesi en az G grubu olmalıdır.",
+  "updated": "2026-12-18",
+  "tags": [
+    "müteahhit seçimi",
+    "firma",
+    "yetki belgesi",
+    "teklif",
+    "kentsel dönüşüm firmaları"
+  ],
+  "legal_basis": [
+    "6306 sayılı Kanun md. 6",
+    "Uygulama Yönetmeliği md. 15"
+  ],
+  "body": [
+    {
+      "type": "h",
+      "text": "Kontrol listesi"
+    },
+    {
+      "type": "list",
+      "items": [
+        "**Yetki belgesi.** Firmanın müteahhitlik yetki belgesi numarasını ve grubunu isteyin. Malikler Bakanlığın 3 milyon TL'lik kredisini kullanacaksa belge en az G grubu olmalıdır.",
+        "**Bitmiş işler.** Firmanın teslim ettiği binaları yerinde görün; orada oturan maliklerle konuşun.",
+        "**Teklifin kapsamı.** Teklifleri aynı kalemlerle karşılaştırın: size düşecek dairenin katı, cephesi, brüt ve net metrekaresi, otopark, kira katkısı, teslim süresi.",
+        "**Teknik içerik.** Beton sınıfı, yalıtım, doğrama ve tesisat gibi kalemlerin teklifin ekinde yazılı olmasını isteyin.",
+        "**Güvenceler.** Gecikme cezası, teminat, müteahhidin kendi payındaki daireleri hangi aşamada satabileceği.",
+        "**Masraflar.** Proje, ruhsat, yıkım, tapu ve iskân masraflarını kimin üstleneceği."
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Karar nasıl alınır?"
+    },
+    {
+      "type": "p",
+      "text": "Malikler toplantıda teklifleri görüşür ve hisseleri oranında salt çoğunlukla karar verir. Karar tutanağa bağlanır; teklif katılmayan maliklere bildirilir. Adımlar için [toplantı nasıl yapılır](/kentsel-donusum/bilgi-bankasi/kentsel-donusum-toplantisi-nasil-yapilir/) maddesine bakın."
+    },
+    {
+      "type": "h",
+      "text": "Kanun'un sağladığı korumalar"
+    },
+    {
+      "type": "list",
+      "items": [
+        "[Müteahhit payındaki dairelerin satışı](/kentsel-donusum/bilgi-bankasi/muteahhit-kendi-payindaki-daireleri-ne-zaman-satabilir/) inşaatın ilerlemesine bağlıdır.",
+        "[Müteahhit bir yıl içinde işe başlamazsa](/kentsel-donusum/bilgi-bankasi/muteahhit-insaata-baslamazsa-sozlesme-feshi/) sözleşme salt çoğunlukla feshedilebilir.",
+        "[Müteahhidin borçlarına karşı](/kentsel-donusum/bilgi-bankasi/muteahhidin-borcu-yuzunden-arsaya-haciz-gelir-mi/) sınırlı süreli haciz koruması vardır."
+      ]
+    },
+    {
+      "type": "note",
+      "text": "Kanca İnşaat olarak kendi yaptığımız dairelerde kullandığımız malzeme ve yöntemleri [Daire Yapılarımız](/kentsel-donusum/daire-yapilari/) sayfasında açıkça yazıyoruz. Binanız için [ücretsiz ön analiz](/teklif-al/) isteyebilirsiniz."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Müteahhidi kim seçer?",
+      "a": "Malikler, hisseleri oranında salt çoğunlukla."
+    },
+    {
+      "q": "Müteahhitte hangi belge aranır?",
+      "a": "Müteahhitlik yetki belgesi. Bakanlığın 3 milyon TL'lik kredisi için en az G grubu yetki belgesi gerekir."
+    },
+    {
+      "q": "Birden fazla firmadan teklif almak gerekir mi?",
+      "a": "Yasal bir zorunluluk yoktur; ancak teklifleri aynı kalemlerle karşılaştırmak maliklerin lehinedir."
+    }
+  ],
+  "sources": [
+    {
+      "title": "6306 sayılı Afet Riski Altındaki Alanların Dönüştürülmesi Hakkında Kanun",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6306&MevzuatTur=1&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "kind": "resmi"
+    },
+    {
+      "title": "6306 sayılı Kanunun Uygulama Yönetmeliği (son değişiklik: 4 Şubat 2026)",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16849&MevzuatTur=7&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "date": "2026-02-04",
+      "kind": "resmi"
+    },
+    {
+      "title": "Riskli Yapı Malikleri Kılavuzu (İklim ve Afetlere Dayanıklı Şehirler Projesi)",
+      "url": "https://webdosya.csb.gov.tr/v2/kentseldirenclilik/2026/06/riskli-yap-malikleri-k-lavuz-1-20260608115904.pdf",
+      "publisher": "ÇŞB",
+      "date": "2026-06-08",
+      "kind": "resmi"
+    }
+  ],
+  "review": {
+    "status": "yayinda",
+    "checked_on": "2026-12-18",
+    "checked_by": "Kanca İnşaat editörü",
+    "note": "Mevzuat metni (mevzuat.gov.tr) ve Bakanlık kılavuzlarıyla karşılaştırıldı. Hukuki görüş değildir."
+  }
+}

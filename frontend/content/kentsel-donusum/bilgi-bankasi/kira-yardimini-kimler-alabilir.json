@@ -1,0 +1,131 @@
+{
+  "slug": "kira-yardimini-kimler-alabilir",
+  "title": "Kentsel dönüşümde kira yardımını kimler alabilir?",
+  "category": "kira-yardimi",
+  "order": 62,
+  "summary": "Kira yardımını riskli yapının malikleri, kiracıları, sınırlı ayni hak sahipleri ve kapıcı dairesinde oturan kapıcı alabilir. Malikte binada oturma şartı aranmaz; her kişi aynı türden yalnız bir bağımsız bölüm için yardım alır.",
+  "updated": "2026-12-18",
+  "tags": [
+    "kira yardımı",
+    "kimler alabilir",
+    "malik",
+    "kiracı",
+    "kapıcı",
+    "şartlar"
+  ],
+  "legal_basis": [
+    "Uygulama Yönetmeliği md. 16",
+    "Kira Yardımı Kılavuzu md. 9, 11"
+  ],
+  "body": [
+    {
+      "type": "table",
+      "head": [
+        "Kim",
+        "Şart",
+        "Yardım"
+      ],
+      "rows": [
+        [
+          "Malik",
+          "Binada oturması gerekmez; aynı türden en fazla bir bağımsız bölüm",
+          "Aylık tutar, 18 ay"
+        ],
+        [
+          "Kiracı (konut)",
+          "Riskli yapıda kiracı olarak oturmak",
+          "Aylık tutarın 2 katı, tek seferde"
+        ],
+        [
+          "Kiracı (iş yeri)",
+          "Riskli yapıda iş yeri işletmek",
+          "Aylık tutarın 2 katı, tek seferde"
+        ],
+        [
+          "Sınırlı ayni hak sahibi",
+          "Binada oturmak veya iş yeri işletmek",
+          "Aylık tutarın 5 katı, tek seferde"
+        ],
+        [
+          "Kapıcı",
+          "Kapıcı dairesinde oturmak",
+          "Aylık tutarın 5 katı, tek seferde"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Bilinmesi gereken kurallar"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Yardım, **anlaşmayla tahliye edilen** yapılar için verilir ve ödemelerin başlaması için binanın yıkılmış olması gerekir.",
+        "Bir malik aynı türden yalnız **bir** bağımsız bölüm için yardım alır. Bir konutu ve bir iş yeri olan malik ikisi için ayrı ayrı başvurabilir.",
+        "Hisseli dairede her hissedar **hissesi oranında** yararlanır.",
+        "Aynı dairede birinci, ikinci ve üçüncü derece hısımlar biri malik biri kiracı olarak ayrı ayrı yardım alamaz. Malik o binada oturmuyorsa, dairede oturan yakını kiracı olarak yararlanabilir.",
+        "Yıkımdan önce daireyi satın alan yeni malik başvurabilir. Bina yıkılıp arsaya dönüştükten sonra satın alanın başvurusu dikkate alınmaz.",
+        "Ödemeler sürerken hak sahibi vefat ederse kalan taksitler mirasçılarına ödenir.",
+        "Aynı kişi hem kira yardımından hem konut kredisi faiz desteğinden yararlanamaz."
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Tapusu olmayanlar"
+    },
+    {
+      "type": "p",
+      "text": "Yönetmelik, binayı malik, kiracı veya sınırlı ayni hak sahibi olmadan kullananlara ve gecekondu sahiplerine de ilgili Bakanlar Kurulu Kararı çerçevesinde kira yardımı yapılabileceğini düzenler. Ayrıntı: [tapusuz ev ve gecekondu](/kentsel-donusum/bilgi-bankasi/tapusuz-ev-gecekondu-kira-yardimi/)."
+    },
+    {
+      "type": "note",
+      "text": "Mümkün olan yerlerde idare, kira yardımı yerine yeni konut teslim edilene kadar geçici konut veya iş yeri de tahsis edebilir."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Ev sahibi o evde oturmuyorsa kira yardımı alır mı?",
+      "a": "Evet. Maliklerde ikamet şartı aranmaz; aynı türden en fazla bir bağımsız bölüm için ödenir."
+    },
+    {
+      "q": "İki dairem var, ikisi için de kira yardımı alabilir miyim?",
+      "a": "Hayır. Aynı türden yalnız bir bağımsız bölüm için ödenir. Bir konut ve bir iş yeri için ayrı ayrı başvurulabilir."
+    },
+    {
+      "q": "Hem ev sahibi hem kiracı aynı daire için yardım alabilir mi?",
+      "a": "Evet; malik aylık yardımı, kiracı tek seferlik yardımı alır. Ancak üçüncü dereceye kadar hısım olan malik ile kiracı aynı daire için ikisi birden yararlanamaz."
+    },
+    {
+      "q": "Binayı yıkımdan sonra satın aldım, kira yardımı alabilir miyim?",
+      "a": "Hayır. Yapı yıkılıp arsaya dönüştükten sonra satın alan yeni malikin başvurusu dikkate alınmaz."
+    }
+  ],
+  "sources": [
+    {
+      "title": "6306 sayılı Kanunun Uygulama Yönetmeliği (son değişiklik: 4 Şubat 2026)",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16849&MevzuatTur=7&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "date": "2026-02-04",
+      "kind": "resmi"
+    },
+    {
+      "title": "Kira Yardımı Başvuru Kılavuzu (2024)",
+      "url": "https://webdosya.csb.gov.tr/db/altyapi/icerikler/kira-yardim-kilavuzu-2024-20240506155234.pdf",
+      "publisher": "ÇŞB Kentsel Dönüşüm Başkanlığı",
+      "date": "2024-05-06",
+      "kind": "resmi"
+    },
+    {
+      "title": "Bakanlık İstanbul sayfası: kira yardımı",
+      "url": "https://istanbulakdm.csb.gov.tr/kira-yardimi-i-104466",
+      "publisher": "ÇŞB",
+      "kind": "resmi"
+    }
+  ],
+  "review": {
+    "status": "yayinda",
+    "checked_on": "2026-12-18",
+    "checked_by": "Kanca İnşaat editörü",
+    "note": "Mevzuat metni (mevzuat.gov.tr) ve Bakanlık kılavuzlarıyla karşılaştırıldı. Hukuki görüş değildir."
+  }
+}

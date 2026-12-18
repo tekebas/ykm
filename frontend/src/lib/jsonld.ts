@@ -98,21 +98,17 @@ export function breadcrumbLd(items: { name: string; path: string }[]): Json {
 
 const stripHtml = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 
+/** Sayfada görünen SSS bloklarındaki soru-cevap çiftleri (düz metin). */
+export function faqItems(blocks: StreamBlock[]): { q: string; a: string }[] {
+  return blocks
+    .filter((b) => b.type === "faq")
+    .flatMap((b) => (b.value as { items: { question: string; answer: string }[] }).items ?? [])
+    .map((i) => ({ q: i.question, a: stripHtml(i.answer) }));
+}
+
 /** FAQPage yalnız sayfada GÖRÜNEN SSS bloklarından üretilir. */
 export function faqLd(blocks: StreamBlock[]): Json | null {
-  const items = blocks
-    .filter((b) => b.type === "faq")
-    .flatMap((b) => (b.value as { items: { question: string; answer: string }[] }).items ?? []);
-  if (!items.length) return null;
-  return {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: items.map((q) => ({
-      "@type": "Question",
-      name: q.question,
-      acceptedAnswer: { "@type": "Answer", text: stripHtml(q.answer) },
-    })),
-  };
+  return faqPairsLd(faqItems(blocks));
 }
 
 /** İlçe rehberinin konusu olan yer: AdministrativeArea (Place alt tipi), İstanbul'un içinde. */
