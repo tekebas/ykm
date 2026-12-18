@@ -48,7 +48,7 @@ export function SiteFooter({ site }: { site: SiteInfo }) {
   return (
     <footer className="bg-night text-stone-600">
       {/* Kapanış çağrısı: her sayfanın sonunda aynı tek eylem */}
-      <div className="tone-gold">
+      <div className="closing-cta tone-gold">
         <div className="container-x flex flex-col gap-6 py-10 md:flex-row md:items-center md:justify-between md:gap-8 md:py-14">
           <div>
             <p className="eyebrow flex items-center gap-3 text-fg md:hidden">

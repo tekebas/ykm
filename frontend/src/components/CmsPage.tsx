@@ -209,8 +209,8 @@ export async function CmsPage({ path, page: given }: { path: string; page?: AnyP
             </nav>
           ) : null}
           {p.district ? (
-            <div className="bg-night">
-              <div className="container-x flex flex-col justify-between gap-8 py-20 md:flex-row md:items-center">
+            <div className={`bg-night ${p.sources ? "" : "hidden md:block"}`}>
+              <div className="container-x flex flex-col justify-between gap-8 py-14 md:flex-row md:items-center md:py-20">
                 <p className="display text-4xl leading-tight text-fg md:text-5xl">
                   {p.district.name} · binanız için ilk adım
                 </p>
