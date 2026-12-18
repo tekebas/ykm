@@ -93,6 +93,55 @@ export async function PhotoHeader({
   );
 }
 
+/** Kentsel Dönüşüm girişindeki fotoğraf: aynı sokakta eski bina ile yenisi yan yana (dekoratif, yapay zekâ üretimi; proje olarak sunulmaz). */
+const KD_HERO_IMAGE = "/decor/kentsel-donusum-eski-yeni.webp";
+
+/**
+ * Kentsel Dönüşüm sayfasının girişi: konuyu tek bakışta anlatan canlı fotoğraf (eski bina, yanında yenisi).
+ * Mobilde fotoğraf ekranı enine doldurur, başlık alt degradeye oturur; geniş ekranda sayfa ikiye bölünür,
+ * fotoğraf sağ yarıyı kenara kadar kaplar. Fotoğraf karartılmaz, yalnız mobilde yazının altına degrade gelir.
+ */
+export async function ProcessHeader({
+  page,
+  path,
+  title,
+  intro,
+  steps,
+  stepsAnchor,
+}: {
+  page: AnyPage;
+  path: string;
+  title: string;
+  intro?: string;
+  steps: number;
+  stepsAnchor: string;
+}) {
+  return (
+    <header className="relative bg-night text-fg md:grid md:min-h-[38rem] md:grid-cols-2 xl:min-h-[44rem]">
+      <div className="relative aspect-[10/9] w-full overflow-hidden md:order-2 md:aspect-auto md:h-full">
+        <Image src={withBase(KD_HERO_IMAGE)} alt="" fill priority sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+        <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-night to-transparent md:hidden" aria-hidden="true" />
+      </div>
+      <div className="container-x relative -mt-16 flex flex-col pb-10 md:order-1 md:mt-0 md:max-w-none md:justify-center md:py-16 md:pl-12 md:pr-12 xl:pl-16">
+        {/* Sayfa yolu: geniş ekranda başlığın üstünde, mobilde düğmelerin altında (ilk ekran fotoğraf ve başlığa kalsın) */}
+        <div className="order-last mt-8 md:order-first md:mt-0">
+          <Breadcrumbs page={page} path={path} tone="dark" />
+        </div>
+        <h1 className="display text-[3.4rem] font-semibold leading-[0.92] md:mt-10 md:text-7xl xl:text-[6.25rem]">{title}</h1>
+        {intro ? <p className="mt-5 max-w-xl text-lg leading-relaxed text-stone-700 md:mt-7">{intro}</p> : null}
+        <div className="mt-6 flex gap-3 md:mt-9">
+          <Link href="/teklif-al/" className="btn btn-gilt flex-1 justify-center whitespace-nowrap !px-4 sm:flex-none sm:!px-6">
+            Ön analiz iste
+          </Link>
+          <a href={`#${stepsAnchor}`} className="btn btn-outline-light flex-1 justify-center whitespace-nowrap !px-4 sm:flex-none sm:!px-6">
+            {steps} adımı gör
+          </a>
+        </div>
+      </div>
+    </header>
+  );
+}
+
 export function PageHeader({
   title,
   intro,
