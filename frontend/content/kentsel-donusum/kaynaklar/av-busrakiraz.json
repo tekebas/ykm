@@ -5,7 +5,7 @@
   "platform": "Instagram",
   "profile_url": "https://www.instagram.com/av.busrakiraz/",
   "collected_on": "2026-12-18",
-  "collection_note": "Profil 18 Aralık 2026'da oturum açıkken tarandı: Ocak - Aralık 2026 arasındaki 262 paylaşımın başlığı okundu, kentsel dönüşümle doğrudan ilgili 57 video taslak olarak kaydedildi. Kişisel paylaşımlar ve konu dışı videolar (kira hukuku, miras, aile içi devir, genel tapu konuları) alınmadı. Başlıklar kendi cümlelerimizle yeniden yazıldı; anlatımın kendisi videoda olduğu için özetler boş. Döküm eklemek için: scripts/kb-ingest.mjs.",
+  "collection_note": "Profil 18 Aralık 2026'da oturum açıkken tarandı: Ocak - Aralık 2026 arasındaki 262 paylaşımın başlığı okundu, kentsel dönüşümle doğrudan ilgili 57 video kaydedildi. Kişisel ve konu dışı paylaşımlar alınmadı. 51 videonun özeti, videodaki gömülü altyazı okunarak kendi cümlelerimizle yazıldı; kalanlar altyazısız, güncelliğini yitirmiş ya da izlenmemiş olarak işaretli (review.note). Hepsi taslaktır.",
   "items": [
     {
       "id": "Dg-YZmtC97H",
@@ -344,7 +344,7 @@
       ],
       "review": {
         "status": "taslak",
-        "note": "Özet videodaki gömülü altyazıdan çıkarıldı (18 Aralık 2026). Yayından önce hukuki doğruluğu bir insan tarafından kontrol edilmeli."
+        "note": "Özet videodaki gömülü altyazıdan çıkarıldı (18 Aralık 2026); altyazının bir kısmı okunamadı. Yayından önce hukuki doğruluğu bir insan tarafından kontrol edilmeli."
       }
     },
     {
@@ -409,7 +409,7 @@
       ],
       "review": {
         "status": "taslak",
-        "note": "Özet videodaki gömülü altyazıdan çıkarıldı (18 Aralık 2026). Yayından önce hukuki doğruluğu bir insan tarafından kontrol edilmeli."
+        "note": "Özet videodaki gömülü altyazıdan çıkarıldı (18 Aralık 2026); altyazının bir kısmı okunamadı. Yayından önce hukuki doğruluğu bir insan tarafından kontrol edilmeli."
       }
     },
     {
@@ -482,14 +482,18 @@
       "format": "reel",
       "topic": "Kentsel dönüşüm sürecinde avukat seçimi usulü",
       "category": "surec",
-      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
-      "key_points": [],
+      "summary": "Binanın tamamını temsil edecek avukat, kat maliklerinin salt çoğunluğuyla seçilir ve karar defterine yazılır. Bu avukatın ücreti ortak gider sayılır ve tüm maliklerce ödenir.",
+      "key_points": [
+        "Her malik ayrıca kendi avukatını tutabilir.",
+        "Çoğunluğun seçtiği avukat tüm binayı temsil eder.",
+        "Ücret, aidat gibi paylaştırılır."
+      ],
       "related_entries": [
         "kentsel-donusum-sureci-adim-adim"
       ],
       "review": {
         "status": "taslak",
-        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+        "note": "Özet videodaki gömülü altyazıdan çıkarıldı (18 Aralık 2026). Yayından önce hukuki doğruluğu bir insan tarafından kontrol edilmeli."
       }
     },
     {
@@ -559,14 +563,18 @@
       "format": "reel",
       "topic": "Müteahhidin aynı daireyi birden fazla kişiye satması",
       "category": "sozlesme",
-      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
-      "key_points": [],
+      "summary": "Müteahhit aynı daireyi önce yazılı sözleşmeyle bir kişiye, sonra tapu devriyle bir başkasına satarsa, anlatıma göre yargı kararlarında daireyi fiilen kullanan kişinin hakkı öne çıkar.",
+      "key_points": [
+        "İlk alıcı çoğu zaman yalnız adi yazılı sözleşmeye sahiptir.",
+        "Tapuyu sonradan alan kişinin, dairenin kullanıldığını bilebilecek durumda olduğu kabul edilebilir.",
+        "Bu durumda tapunun iptali ve fiili kullanıcı adına tescili gündeme gelir."
+      ],
       "related_entries": [
         "muteahhit-sozlesmesinde-dikkat-edilecekler"
       ],
       "review": {
         "status": "taslak",
-        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+        "note": "Özet videodaki gömülü altyazıdan çıkarıldı (18 Aralık 2026). Yayından önce hukuki doğruluğu bir insan tarafından kontrol edilmeli."
       }
     },
     {
@@ -576,14 +584,18 @@
       "format": "reel",
       "topic": "Arsa payı davası sürerken binanın yıkılması",
       "category": "hak-sahipleri",
-      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
-      "key_points": [],
+      "summary": "Arsa payı düzeltme davası sürerken binanın yıkılması, anlatılan yeni yaklaşıma göre davayı kendiliğinden sona erdirmez. Bunun için yıkımdan önce payın yanlış olduğunu gösteren bir değerleme ya da bilirkişi raporu alınmış olmalıdır.",
+      "key_points": [
+        "Eski uygulamada bina yıkılınca dava konusuz sayılıyordu.",
+        "Yeni yaklaşımda paydaşların hukuki yararının sürdüğü kabul ediliyor.",
+        "Yıkım öncesi alınmış rapor davanın sürdürülebilmesinin anahtarıdır."
+      ],
       "related_entries": [
         "hak-sahipleri-rehberi"
       ],
       "review": {
         "status": "taslak",
-        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+        "note": "Özet videodaki gömülü altyazıdan çıkarıldı (18 Aralık 2026). Yayından önce hukuki doğruluğu bir insan tarafından kontrol edilmeli."
       }
     },
     {
@@ -593,14 +605,18 @@
       "format": "reel",
       "topic": "Dönüşüm projelerinde esas olan arsa payı mı metrekare mi",
       "category": "hak-sahipleri",
-      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
-      "key_points": [],
+      "summary": "Dönüşüm projelerinde paylaşımın esası arsa payıdır; ancak arsa payının kendisi bağımsız bölümün büyüklüğü ve konumuna göre belirlenmek zorundadır. Bu nedenle esas alınması gereken, tapuda yazan değil doğru arsa payıdır.",
+      "key_points": [
+        "Arsa payı metrekare ve şerefiye değerine göre belirlenir.",
+        "Tapudaki pay bu ölçülere uymuyorsa düzeltilmesi istenebilir.",
+        "Mahkemeler düzeltmede dairenin büyüklüğünü, konumunu ve belediyedeki projeyi esas alır."
+      ],
       "related_entries": [
         "hak-sahipleri-rehberi"
       ],
       "review": {
         "status": "taslak",
-        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+        "note": "Özet videodaki gömülü altyazıdan çıkarıldı (18 Aralık 2026). Yayından önce hukuki doğruluğu bir insan tarafından kontrol edilmeli."
       }
     },
     {
@@ -610,14 +626,19 @@
       "format": "reel",
       "topic": "Müteahhitle yapılan satış vaadi sözleşmesinin arsa sahibine etkisi",
       "category": "sozlesme",
-      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
-      "key_points": [],
+      "summary": "Müteahhitten inşaat aşamasında daire alan kişinin noterde yapılmış ve tapuya şerh edilmiş satış vaadi sözleşmesi bile, arsa sahipleri müteahhitle sözleşmeyi geriye dönük feshettiğinde daireyi almasını sağlamaz.",
+      "key_points": [
+        "Fesihte müteahhide ayrılan bağımsız bölümler arsa sahiplerine döner.",
+        "Alıcı yalnız müteahhitten ödediği bedeli ve zararını isteyebilir.",
+        "Müteahhit ödeme güçlüğündeyse bu alacağın tahsili zordur.",
+        "Satış vaadi yapılırken müteahhitten ayrıca teminat istenmesi önerilir."
+      ],
       "related_entries": [
         "muteahhit-sozlesmesinde-dikkat-edilecekler"
       ],
       "review": {
         "status": "taslak",
-        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+        "note": "Özet videodaki gömülü altyazıdan çıkarıldı (18 Aralık 2026). Yayından önce hukuki doğruluğu bir insan tarafından kontrol edilmeli."
       }
     },
     {
@@ -627,14 +648,18 @@
       "format": "reel",
       "topic": "Kat karşılığı sözleşmede imzalar tamamlanmadan önceki durum",
       "category": "hak-sahipleri",
-      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
-      "key_points": [],
+      "summary": "Kat karşılığı inşaat sözleşmesi kural olarak tüm maliklerin imzasıyla geçerli olur. Riskli yapı kararı kesinleşmiş, 6306 sayılı Kanun kapsamındaki binalar bunun istisnasıdır: burada salt çoğunlukla imzalanan sözleşme geçerlidir.",
+      "key_points": [
+        "Kanun kapsamı dışındaki binalarda eksik imza, sözleşmenin geçersizliği sonucunu doğurabilir.",
+        "Riskli yapılarda hisseleri oranında salt çoğunluk yeterlidir.",
+        "Kalan malikler için kanundaki ayrı süreç işletilir."
+      ],
       "related_entries": [
         "malik-karari-salt-cogunluk"
       ],
       "review": {
         "status": "taslak",
-        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+        "note": "Özet videodaki gömülü altyazıdan çıkarıldı (18 Aralık 2026); videonun yalnız ilk 85 saniyesi okundu. Yayından önce hukuki doğruluğu bir insan tarafından kontrol edilmeli."
       }
     },
     {
@@ -644,14 +669,18 @@
       "format": "reel",
       "topic": "Riskli yapı kararının kesinleşmesi",
       "category": "riskli-yapi",
-      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
-      "key_points": [],
+      "summary": "Noter sözleşmesi, riskli yapı kararı kesinleşmeden imzalanmamalıdır. Harç ve vergi muafiyetinden yararlanabilmek için kararın kesinleşmiş olması gerekir.",
+      "key_points": [
+        "Muafiyet, kentsel dönüşüm kapsamında yapılan sözleşme ve işlemler için geçerlidir.",
+        "Karar kesinleşmeden yapılan sözleşmede harç ve vergi ödenir.",
+        "Sıra: önce riskli yapı tespiti ve kesinleşme, sonra noter sözleşmesi."
+      ],
       "related_entries": [
         "riskli-yapi-tespitine-itiraz"
       ],
       "review": {
         "status": "taslak",
-        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+        "note": "Özet videodaki gömülü altyazıdan çıkarıldı (18 Aralık 2026). Yayından önce hukuki doğruluğu bir insan tarafından kontrol edilmeli."
       }
     },
     {
@@ -661,14 +690,18 @@
       "format": "reel",
       "topic": "Müteahhitle yapılan sözleşme nasıl feshedilir",
       "category": "sozlesme",
-      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
-      "key_points": [],
+      "summary": "Noterde imzalanan müteahhit sözleşmesi, müteahhit yükümlülüklerine aykırı davransa bile yalnız ihtarname gönderilerek sona erdirilemez. Anlatıma göre iki yol vardır: mahkemeden fesih kararı almak ya da tüm maliklerin birlikte idareye başvurması.",
+      "key_points": [
+        "Sözleşmede fesih yetkisi yazması tek başına yeterli değildir.",
+        "Dava yolunda aykırılığın delillerle ortaya konması gerekir.",
+        "İdare yoluyla fesih için maliklerin tamamının iradesi aranır."
+      ],
       "related_entries": [
         "muteahhit-sozlesmesinde-dikkat-edilecekler"
       ],
       "review": {
         "status": "taslak",
-        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+        "note": "Özet videodaki gömülü altyazıdan çıkarıldı (18 Aralık 2026). Yayından önce hukuki doğruluğu bir insan tarafından kontrol edilmeli."
       }
     },
     {
@@ -678,14 +711,18 @@
       "format": "reel",
       "topic": "Müteahhidin iskân alınmasını imkânsız kılan eksiklikleri",
       "category": "sozlesme",
-      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
-      "key_points": [],
+      "summary": "Müteahhit projeye aykırı imalat yaparak iskân alınmasını engellediyse malikler, gecikme süresinin kira kaybını, sözleşmedeki cezai şartı ve dairenin değer kaybını talep edebilir.",
+      "key_points": [
+        "İskân alınamaması için sözleşmeye cezai şart konması önerilir.",
+        "Düzeltilemeyen aykırılıkta değer kaybı tazmin edilir.",
+        "Düzeltilebilen aykırılığı malikler giderip masrafını müteahhitten isteyebilir."
+      ],
       "related_entries": [
         "muteahhit-sozlesmesinde-dikkat-edilecekler"
       ],
       "review": {
         "status": "taslak",
-        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+        "note": "Özet videodaki gömülü altyazıdan çıkarıldı (18 Aralık 2026). Yayından önce hukuki doğruluğu bir insan tarafından kontrol edilmeli."
       }
     },
     {
@@ -695,14 +732,18 @@
       "format": "reel",
       "topic": "Müteahhit sözleşmesinde sürelerin başlangıç tarihleri",
       "category": "sozlesme",
-      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
-      "key_points": [],
+      "summary": "Sözleşmedeki sürelerin hangi tarihten başladığı, sürenin uzunluğu kadar önemlidir. Başlangıç müteahhidin yapacağı bir işleme (örneğin cins değişikliği) bağlanırsa, o işlem yapılmadıkça hiçbir süre işlemeye başlamaz.",
+      "key_points": [
+        "İnşaat süresi genellikle yapı ruhsatı tarihinden başlar.",
+        "Ruhsat alınması için de ayrı bir süre ve cezai şart belirlenmeli.",
+        "Sürelerin başlangıcı müteahhidin iradesine bağlı olmayan belirli bir tarih olmalı."
+      ],
       "related_entries": [
         "muteahhit-sozlesmesinde-dikkat-edilecekler"
       ],
       "review": {
         "status": "taslak",
-        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+        "note": "Özet videodaki gömülü altyazıdan çıkarıldı (18 Aralık 2026); videonun yalnız ilk 85 saniyesi okundu. Yayından önce hukuki doğruluğu bir insan tarafından kontrol edilmeli."
       }
     },
     {
@@ -712,14 +753,19 @@
       "format": "reel",
       "topic": "Riskli yapı kararına itiraz süreci ve yıkım",
       "category": "riskli-yapi",
-      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
-      "key_points": [],
+      "summary": "Riskli yapı kararına tebliğden itibaren 15 gün içinde itiraz edilir. İtiraz reddedilirse iptal davası açılabilir; ancak dava süreci kendiliğinden durdurmaz, yürütmenin durdurulması ayrıca ve teknik gerekçeyle istenmelidir.",
+      "key_points": [
+        "İtirazı önce idare kendi içinde inceler.",
+        "İptal davası idare mahkemesinde açılır.",
+        "Yürütmenin durdurulması talebi gerekçesizse reddedilir.",
+        "Dilekçeye bağımsız bir teknik görüş eklenmesi önerilir."
+      ],
       "related_entries": [
         "riskli-yapi-tespitine-itiraz"
       ],
       "review": {
         "status": "taslak",
-        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+        "note": "Özet videodaki gömülü altyazıdan çıkarıldı (18 Aralık 2026). Yayından önce hukuki doğruluğu bir insan tarafından kontrol edilmeli."
       }
     },
     {
@@ -729,14 +775,19 @@
       "format": "reel",
       "topic": "Dönüşüme giren binalar için 3 milyon TL'lik kredi",
       "category": "kredi-destek",
-      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
-      "key_points": [],
+      "summary": "3 milyon TL'ye kadar olan kredide de başvuru ve onay Bakanlık üzerinden yürür. Kredi tutarı malikin hesabında blokeli durur ve müteahhide inşaat ilerledikçe dilimler halinde aktarılır.",
+      "key_points": [
+        "Başvuru noter sözleşmesi ve projeyle yapılır.",
+        "Onaydan sonra malik bankaya yönlendirilir.",
+        "Malik blokeli tutarı kendisi harcayamaz.",
+        "Ödeme dilimlerinin oranları için Bakanlık kılavuzu esas alınmalı."
+      ],
       "related_entries": [
         "dunya-bankasi-destekli-3-milyon-tl-kredi"
       ],
       "review": {
         "status": "taslak",
-        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+        "note": "Özet videodaki gömülü altyazıdan çıkarıldı (18 Aralık 2026); videonun yalnız ilk 85 saniyesi okundu. Yayından önce hukuki doğruluğu bir insan tarafından kontrol edilmeli."
       }
     },
     {
@@ -746,14 +797,18 @@
       "format": "reel",
       "topic": "Müteahhit vaat ettiği daireyi teslim etmezse",
       "category": "sozlesme",
-      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
-      "key_points": [],
+      "summary": "Müteahhit daireyi sözleşmedekinden küçük ya da teknik şartnamedekinden düşük kalitede teslim ettiyse, bu tek başına binanın yeniden yapılmasını istemeye yetmez. Düzeltilebilen eksikler giderilir, düzeltilemeyenlerin bedeli tazmin edilir.",
+      "key_points": [
+        "Önce sözleşmeye uygun hale getirme talep edilir.",
+        "Malzeme kalitesi sorunlarında değişim istenebilir.",
+        "Metrekare eksikliği gibi düzeltilemeyen farklar için zarar hesaplanır."
+      ],
       "related_entries": [
         "muteahhit-sozlesmesinde-dikkat-edilecekler"
       ],
       "review": {
         "status": "taslak",
-        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+        "note": "Özet videodaki gömülü altyazıdan çıkarıldı (18 Aralık 2026); videonun yalnız ilk 85 saniyesi okundu. Yayından önce hukuki doğruluğu bir insan tarafından kontrol edilmeli."
       }
     },
     {
@@ -763,14 +818,18 @@
       "format": "reel",
       "topic": "Müteahhide verilen vekâletnamelerde dikkat edilecekler",
       "category": "sozlesme",
-      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
-      "key_points": [],
+      "summary": "Müteahhide verilen geniş yetkili iş takip vekâletnamesi, noter sözleşmesi imzalanmadan verilmemelidir. Vekâlet ancak sözleşmeyle birlikte ve onunla sınırlı olarak verilmelidir.",
+      "key_points": [
+        "Bazı müteahhitler şartlar konuşulmadan vekâlet toplamak ister.",
+        "Bu vekâletnameler çok geniş yetkiler içerir.",
+        "Vekâletin tüm maliklerin sözleşmeyi imzalamasıyla birlikte verileceği baştan söylenmeli."
+      ],
       "related_entries": [
         "muteahhit-sozlesmesinde-dikkat-edilecekler"
       ],
       "review": {
         "status": "taslak",
-        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+        "note": "Özet videodaki gömülü altyazıdan çıkarıldı (18 Aralık 2026); videonun yalnız ilk 85 saniyesi okundu. Yayından önce hukuki doğruluğu bir insan tarafından kontrol edilmeli."
       }
     },
     {
@@ -780,14 +839,19 @@
       "format": "reel",
       "topic": "3 milyon TL'ye varan kredinin başvurusu",
       "category": "kredi-destek",
-      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
-      "key_points": [],
+      "summary": "3 milyon TL'lik kredinin başvurusu e-Devlet'teki ARAAD uygulaması üzerinden yürür: önce müteahhit sözleşme ve projeyi yükler, Bakanlık onayından sonra malikler ön başvuru yapar ve bankaya yönlendirilir.",
+      "key_points": [
+        "Müteahhitle noter sözleşmesi yapılmış olmalı.",
+        "Müteahhit Bakanlık sistemine kayıtlı olmalı.",
+        "Malik ön başvurusunu vatandaş girişinden yapar.",
+        "Kullanılabilecek tutarı banka belirler."
+      ],
       "related_entries": [
         "dunya-bankasi-destekli-3-milyon-tl-kredi"
       ],
       "review": {
         "status": "taslak",
-        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+        "note": "Özet videodaki gömülü altyazıdan çıkarıldı (18 Aralık 2026); videonun yalnız ilk 85 saniyesi okundu. Yayından önce hukuki doğruluğu bir insan tarafından kontrol edilmeli."
       }
     },
     {
@@ -797,14 +861,18 @@
       "format": "reel",
       "topic": "Yarısı Bizden'den yararlananlar 3 milyon TL'lik krediyi kullanabilir mi",
       "category": "kredi-destek",
-      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
-      "key_points": [],
+      "summary": "Yarısı Bizden desteğinden yararlanan bir hak sahibi, aynı bağımsız bölüm için ayrıca 3 milyon TL'lik krediyi kullanamaz. Anlatıma göre emsalin yüksek olduğu yerlerde, Yarısı Bizden'deki metrekare sınırı nedeniyle kredi daha uygun bir seçenek olabilir.",
+      "key_points": [
+        "İki destek ayrı kaynaklardır ve birlikte kullanılamaz.",
+        "Yarısı Bizden'de inşaat alanına ilişkin sınırlar vardır.",
+        "Hangi desteğin uygun olduğu parselin imar durumuna göre değişir."
+      ],
       "related_entries": [
         "dunya-bankasi-destekli-3-milyon-tl-kredi"
       ],
       "review": {
         "status": "taslak",
-        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+        "note": "Özet videodaki gömülü altyazıdan çıkarıldı (18 Aralık 2026). Yayından önce hukuki doğruluğu bir insan tarafından kontrol edilmeli."
       }
     },
     {
@@ -814,14 +882,18 @@
       "format": "reel",
       "topic": "Bina tamamlama sigortası önerilen bir teminat türü mü",
       "category": "sozlesme",
-      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
-      "key_points": [],
+      "summary": "Bina tamamlama sigortası ancak kat irtifakı kurulduktan sonra yapılabildiği için, noter sözleşmesi ile kat irtifakı arasındaki aylarda malikler teminatsız kalır.",
+      "key_points": [
+        "Arada aylar süren bir boşluk oluşur.",
+        "Sigorta şirketi poliçeyi düzenlememeyi tercih edebilir.",
+        "Müteahhit açısından da maliyetli bir teminattır."
+      ],
       "related_entries": [
         "muteahhit-sozlesmesinde-dikkat-edilecekler"
       ],
       "review": {
         "status": "taslak",
-        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+        "note": "Özet videodaki gömülü altyazıdan çıkarıldı (18 Aralık 2026); videonun yalnız ilk 85 saniyesi okundu. Yayından önce hukuki doğruluğu bir insan tarafından kontrol edilmeli."
       }
     },
     {
@@ -838,7 +910,7 @@
       ],
       "review": {
         "status": "taslak",
-        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+        "note": "Güncelliğini yitirdi: Nisan 2026'da kampanyanın yıl sonunda biteceği varsayımıyla anlatılmış. Yayına alınmaz."
       }
     },
     {
@@ -848,14 +920,19 @@
       "format": "reel",
       "topic": "Kira yardımı ve taşınma desteği",
       "category": "kira-yardimi",
-      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
-      "key_points": [],
+      "summary": "Kira yardımı ile Yarısı Bizden kapsamındaki taşınma desteği birlikte alınamaz. Kira yardımı yıkımla başlar; taşınma desteğine ise ruhsattan sonra başvurulur ve bu desteğe geçildiğinde o güne kadar alınan kira yardımı geri istenir.",
+      "key_points": [
+        "İki destekten biri tercih edilir.",
+        "Aralarında aylarla ölçülen bir zamanlama farkı vardır.",
+        "Kira yardımı maliklere, taşınma desteği kiracılara da verilebilir.",
+        "Güncel tutarlar Bakanlığın duyurularından teyit edilmeli."
+      ],
       "related_entries": [
         "kira-yardimi"
       ],
       "review": {
         "status": "taslak",
-        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+        "note": "Özet videodaki gömülü altyazıdan çıkarıldı (18 Aralık 2026); videonun yalnız ilk 85 saniyesi okundu. Yayından önce hukuki doğruluğu bir insan tarafından kontrol edilmeli."
       }
     },
     {
@@ -872,7 +949,7 @@
       ],
       "review": {
         "status": "taslak",
-        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+        "note": "İzlenmedi. Başlığı DXpFYIjDFOe ile aynı konu (müteahhide vekâletname)."
       }
     },
     {
@@ -882,14 +959,18 @@
       "format": "reel",
       "topic": "Müteahhitle imzalanan ön sözleşmenin hukuki geçerliliği",
       "category": "sozlesme",
-      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
-      "key_points": [],
+      "summary": "Riskli yapı tespitinden önce imzalanan ön sözleşme, inşaat yapılmasını sağlayan bir sözleşme değildir. İşlevi, müteahhit ile imzalayan malikleri karar kesinleştikten sonra noter sözleşmesine gelme konusunda birbirine bağlamaktır.",
+      "key_points": [
+        "Çoğunluk kuralı yalnız riskli yapı kararı kesinleşmiş binalarda geçerlidir.",
+        "Karar öncesinde inşaat sözleşmesi için tüm maliklerin imzası gerekir.",
+        "Ön sözleşme tarafların caymasını zorlaştırır."
+      ],
       "related_entries": [
         "muteahhit-sozlesmesinde-dikkat-edilecekler"
       ],
       "review": {
         "status": "taslak",
-        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+        "note": "Özet videodaki gömülü altyazıdan çıkarıldı (18 Aralık 2026); videonun yalnız ilk 85 saniyesi okundu. Yayından önce hukuki doğruluğu bir insan tarafından kontrol edilmeli."
       }
     },
     {
@@ -899,14 +980,18 @@
       "format": "reel",
       "topic": "Aynı parselde birden fazla bina varsa kentsel dönüşüm",
       "category": "hak-sahipleri",
-      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
-      "key_points": [],
+      "summary": "Aynı parselde birden fazla bina varsa riskli yapı kararı ve muafiyet yazısı her bina için ayrı alınmalıdır. Bir binanın muafiyet yazısıyla diğer binalar için sözleşme yapılması, sonradan harç ve verginin cezasıyla istenmesine yol açabilir.",
+      "key_points": [
+        "Muafiyet yazısı yalnız ait olduğu bina için geçerlidir.",
+        "Tespit halinde harç ve vergi geriye dönük tahsil edilir.",
+        "Sorumluluk hem malikleri hem müteahhidi kapsar."
+      ],
       "related_entries": [
         "hak-sahipleri-rehberi"
       ],
       "review": {
         "status": "taslak",
-        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+        "note": "Özet videodaki gömülü altyazıdan çıkarıldı (18 Aralık 2026); videonun yalnız ilk 85 saniyesi okundu. Yayından önce hukuki doğruluğu bir insan tarafından kontrol edilmeli."
       }
     },
     {
@@ -916,14 +1001,18 @@
       "format": "reel",
       "topic": "Temsilciler heyetine verilen vekâlet",
       "category": "hak-sahipleri",
-      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
-      "key_points": [],
+      "summary": "Çok malikli binalarda süreci müteahhitle yürütmek üzere temsilciler heyeti seçilir ve heyete vekâlet verilir. Vekâletnamede heyete malik adına ek sözleşme yapma yetkisi tanınıyorsa, şartlar malike sorulmadan değiştirilebilir.",
+      "key_points": [
+        "Heyet günlük işlerin takibini kolaylaştırır.",
+        "Vekâletin kapsamı dikkatle okunmalı.",
+        "Ek sözleşme ve proje değişikliği yetkisi sınırlandırılmalı."
+      ],
       "related_entries": [
         "malik-karari-salt-cogunluk"
       ],
       "review": {
         "status": "taslak",
-        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+        "note": "Özet videodaki gömülü altyazıdan çıkarıldı (18 Aralık 2026); videonun yalnız ilk 85 saniyesi okundu. Yayından önce hukuki doğruluğu bir insan tarafından kontrol edilmeli."
       }
     },
     {
@@ -950,14 +1039,17 @@
       "format": "reel",
       "topic": "Teminat mektubu tutarı nasıl hesaplanır",
       "category": "sozlesme",
-      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
-      "key_points": [],
+      "summary": "Teminat mektubu inşaatı tamamlamak için değil, müteahhidin işi bırakması ile yeni müteahhitle anlaşılması arasında geçen sürede maliklerin uğradığı zararı karşılamak için alınır.",
+      "key_points": [
+        "Yaygın yanılgı, teminatın kalan inşaat maliyetini karşılayacağı düşüncesidir.",
+        "Tutar, olası gecikme süresindeki zarara göre hesaplanmalı."
+      ],
       "related_entries": [
         "muteahhit-sozlesmesinde-dikkat-edilecekler"
       ],
       "review": {
         "status": "taslak",
-        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+        "note": "Özet videodaki gömülü altyazıdan çıkarıldı (18 Aralık 2026); videonun yalnız ilk 85 saniyesi okundu. Yayından önce hukuki doğruluğu bir insan tarafından kontrol edilmeli."
       }
     },
     {
@@ -967,14 +1059,19 @@
       "format": "reel",
       "topic": "Yeni yönetmelikle pay satış sürecindeki değişiklik",
       "category": "hak-sahipleri",
-      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
-      "key_points": [],
+      "summary": "Anlatılan yeni düzenlemeye göre, çoğunluğun imzaladığı sözleşme ve karar tutanağı azınlıktaki maliklere tek tek tebliğ edilmiyor; muhtarlığa bırakılıyor ve 15 gün sonunda tebliğ edilmiş sayılıyor.",
+      "key_points": [
+        "Ardından imza için 15 günlük süre işler.",
+        "Bu sürede imzalamayanların payı için satış süreci başlar.",
+        "Binası dönüşüme girebilecek malikler muhtarlık duyurularını izlemeli.",
+        "Güncel yönetmelik metninden teyit edilmeli."
+      ],
       "related_entries": [
         "malik-karari-salt-cogunluk"
       ],
       "review": {
         "status": "taslak",
-        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+        "note": "Özet videodaki gömülü altyazıdan çıkarıldı (18 Aralık 2026). Yayından önce hukuki doğruluğu bir insan tarafından kontrol edilmeli."
       }
     },
     {
@@ -984,14 +1081,18 @@
       "format": "reel",
       "topic": "Kentsel dönüşümde müktesep hak nedir",
       "category": "hak-sahipleri",
-      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
-      "key_points": [],
+      "summary": "Müktesep hak, bina yapıldığı tarihteki imar kurallarına göre kazanılmış haktır; örneğin sonradan kat sınırı düşürülen bir bölgedeki fazla katlar. Bina yıkılıp yeniden yapılırken bu hakkın korunup korunmayacağı önceden belediyeden öğrenilmelidir.",
+      "key_points": [
+        "Sonradan yapılan aleyhe imar değişiklikleri mevcut binayı etkilemez.",
+        "Yıkım, bu hakkın akıbetini belirsiz hale getirebilir.",
+        "Dönüşüm kararı verilmeden önce belediyeden yazılı bilgi alınmalı."
+      ],
       "related_entries": [
         "hak-sahipleri-rehberi"
       ],
       "review": {
         "status": "taslak",
-        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+        "note": "Özet videodaki gömülü altyazıdan çıkarıldı (18 Aralık 2026). Yayından önce hukuki doğruluğu bir insan tarafından kontrol edilmeli."
       }
     },
     {
@@ -1001,14 +1102,18 @@
       "format": "reel",
       "topic": "Çoğunluğu sağlayan müteahhidin kalan maliklere karşı konumu",
       "category": "hak-sahipleri",
-      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
-      "key_points": [],
+      "summary": "Müteahhit çoğunluğu sağlamak için ilk imzalayan maliklere daha iyi şartlar verip kalanlara aynı şartları sunmadıysa, azınlıktaki malik bu eşitsizliği mahkemede tespit ettirerek zararını isteyebilir.",
+      "key_points": [
+        "Fark metrekare ya da konum üstünlüğü biçiminde ortaya çıkabilir.",
+        "Sözleşmeyi imzalamak zorunda kalmak hak aramaya engel değildir.",
+        "Talep, eşitsizliğin yarattığı değer kaybı kadardır."
+      ],
       "related_entries": [
         "malik-karari-salt-cogunluk"
       ],
       "review": {
         "status": "taslak",
-        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+        "note": "Özet videodaki gömülü altyazıdan çıkarıldı (18 Aralık 2026). Yayından önce hukuki doğruluğu bir insan tarafından kontrol edilmeli."
       }
     },
     {
@@ -1025,7 +1130,7 @@
       ],
       "review": {
         "status": "taslak",
-        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+        "note": "İzlenmedi. Başlığı DXpFYIjDFOe ile aynı konu (müteahhide vekâletname)."
       }
     },
     {
@@ -1035,14 +1140,17 @@
       "format": "reel",
       "topic": "Dönüşüme giren binadaki kiracının hakları",
       "category": "tahliye",
-      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
-      "key_points": [],
+      "summary": "Riskli yapı nedeniyle evi boşaltan kiracıya, bina yeniden yapıldığında kiralama önceliği tanınmalıdır. Ev sahibi teklif etmeden başka bir kiracıyla anlaşırsa eski kiracı bir yıllık kira bedeli tutarında tazminat isteyebilir.",
+      "key_points": [
+        "Öncelik, tahliyeyi gerçekleştiren son kiracıya aittir.",
+        "Kiracının yeni binadaki durumu izlemesi önerilir."
+      ],
       "related_entries": [
         "tahliye-ve-yikim-sureci"
       ],
       "review": {
         "status": "taslak",
-        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+        "note": "Özet videodaki gömülü altyazıdan çıkarıldı (18 Aralık 2026). Yayından önce hukuki doğruluğu bir insan tarafından kontrol edilmeli."
       }
     },
     {
@@ -1052,14 +1160,18 @@
       "format": "reel",
       "topic": "Müteahhit sözleşmesini imzalamayan malikin durumu",
       "category": "hak-sahipleri",
-      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
-      "key_points": [],
+      "summary": "Payı satışa çıkarılan malik, bedelin düşük olduğu gerekçesiyle dava açsa bile satış çoğunlukla tümden iptal edilmez. Mahkeme daha yüksek bir değer belirlerse, farkın ödenmesi koşuluyla satış geçerli kalır.",
+      "key_points": [
+        "Dava payın değerinin yeniden hesaplanmasını sağlar.",
+        "Sonuç genellikle iptal değil, fark bedelinin ödenmesidir.",
+        "Satışın iptal edileceği beklentisiyle imzadan kaçınmak risklidir."
+      ],
       "related_entries": [
         "malik-karari-salt-cogunluk"
       ],
       "review": {
         "status": "taslak",
-        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+        "note": "Özet videodaki gömülü altyazıdan çıkarıldı (18 Aralık 2026). Yayından önce hukuki doğruluğu bir insan tarafından kontrol edilmeli."
       }
     },
     {
@@ -1069,14 +1181,19 @@
       "format": "reel",
       "topic": "Sözleşme çoğunlukla imzalandığında imzalamayan malikler",
       "category": "hak-sahipleri",
-      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
-      "key_points": [],
+      "summary": "Sözleşmeyi süresinde imzalamayan malikin payı açık artırmayla satılır. İlk satışa yalnız diğer malikler katılabilir ve bedel bağımsız bölümün değil arsa payının değeri üzerinden belirlenir.",
+      "key_points": [
+        "Satış günü tüm maliklere bildirilir.",
+        "En yüksek teklifi veren bedeli 7 gün içinde yatırmazsa sıradaki teklife geçilir.",
+        "İlk satış sonuçsuz kalırsa ikinci satışa herkes katılabilir.",
+        "Arsa payı esas alındığı için bedel dairenin piyasa değerinin altında kalabilir."
+      ],
       "related_entries": [
         "malik-karari-salt-cogunluk"
       ],
       "review": {
         "status": "taslak",
-        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+        "note": "Özet videodaki gömülü altyazıdan çıkarıldı (18 Aralık 2026); videonun yalnız ilk 85 saniyesi okundu. Yayından önce hukuki doğruluğu bir insan tarafından kontrol edilmeli."
       }
     }
   ]
