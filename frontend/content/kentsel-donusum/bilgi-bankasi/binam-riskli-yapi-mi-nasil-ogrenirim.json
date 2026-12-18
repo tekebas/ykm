@@ -1,0 +1,107 @@
+{
+  "slug": "binam-riskli-yapi-mi-nasil-ogrenirim",
+  "title": "Binamın riskli yapı olup olmadığını nasıl öğrenirim?",
+  "category": "riskli-yapi",
+  "order": 19,
+  "summary": "Bir bina ancak 6306 sayılı Kanun'a göre yapılan tespitle resmen riskli sayılır. Tespit yapılmışsa tapu kütüğünün beyanlar hanesinde görünür, binaya tutanak asılır, maliklere e-Devlet üzerinden bildirilir ve muhtarlıkta 15 gün ilan edilir.",
+  "updated": "2026-12-18",
+  "tags": [
+    "riskli yapı",
+    "sorgulama",
+    "e-Devlet",
+    "tapu",
+    "beyanlar hanesi"
+  ],
+  "legal_basis": [
+    "6306 sayılı Kanun md. 3",
+    "Uygulama Yönetmeliği md. 7"
+  ],
+  "body": [
+    {
+      "type": "h",
+      "text": "Tespit yapılmış mı, nereden anlaşılır?"
+    },
+    {
+      "type": "list",
+      "items": [
+        "**Tapu kaydı.** Riskli yapı, tapu kütüğünün beyanlar hanesinde belirtilir. Güncel tapu kaydınızı e-Devlet'ten veya tapu müdürlüğünden görebilirsiniz.",
+        "**e-Devlet bildirimi.** Tespit maliklere e-Devlet Kapısı üzerinden bildirilir.",
+        "**Binaya asılan tutanak.** Tespite ilişkin tutanak binaya asılır.",
+        "**Muhtarlık ilanı.** Tespit muhtarlıkta 15 gün ilan edilir; ilanın son günü tebliğ tarihi sayılır.",
+        "**Başkanlığın internet sayfası.** Riskli yapılar ayrıca 15 gün süreyle burada ilan edilir."
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Hiç tespit yapılmadıysa"
+    },
+    {
+      "type": "p",
+      "text": "Binanın yaşı, görünen çatlaklar ya da belediyenin hızlı tarama sonucu tek başına hukuki sonuç doğurmaz. Resmî sonuç için maliklerden birinin Bakanlıkça lisanslandırılmış bir kuruluşa başvurması gerekir. Adımlar: [riskli yapı tespiti nasıl yapılır](/kentsel-donusum/bilgi-bankasi/riskli-yapi-tespiti-nasil-yapilir/)."
+    },
+    {
+      "type": "h",
+      "text": "Tespit çıktıysa süreler"
+    },
+    {
+      "type": "table",
+      "head": [
+        "İşlem",
+        "Süre"
+      ],
+      "rows": [
+        [
+          "Tespitin tapu müdürlüğüne bildirilmesi",
+          "En geç 10 iş günü"
+        ],
+        [
+          "Tespite itiraz",
+          "İlanın son gününden itibaren 15 gün"
+        ],
+        [
+          "Yıkım için verilen süre",
+          "90 günden fazla olmamak üzere"
+        ]
+      ]
+    },
+    {
+      "type": "note",
+      "text": "Satın almayı düşündüğünüz bir dairede de aynı kontrolü yapın: tapu kaydındaki beyanlar hanesi riskli yapı belirtmesini gösterir."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Binam riskli mi, e-Devlet'ten sorgulanır mı?",
+      "a": "Tespit yapılmışsa maliklere e-Devlet üzerinden bildirilir ve tapu kaydının beyanlar hanesinde görünür. Hiç tespit yapılmamışsa e-Devlet'te bir sonuç çıkmaz."
+    },
+    {
+      "q": "Eski bina olması riskli sayılması için yeterli mi?",
+      "a": "Hayır. Riskli yapı, mevzuattaki esaslara göre yapılan teknik inceleme ve idarenin onayıyla belirlenir."
+    },
+    {
+      "q": "Belediyenin hızlı tarama sonucu yeterli mi?",
+      "a": "Hayır. Hukuki sonuç doğuran, 6306 sayılı Kanun'a göre yapılan ve onaylanan tespittir."
+    }
+  ],
+  "sources": [
+    {
+      "title": "6306 sayılı Kanunun Uygulama Yönetmeliği (son değişiklik: 4 Şubat 2026)",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16849&MevzuatTur=7&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "date": "2026-02-04",
+      "kind": "resmi"
+    },
+    {
+      "title": "6306 sayılı Afet Riski Altındaki Alanların Dönüştürülmesi Hakkında Kanun",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6306&MevzuatTur=1&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "kind": "resmi"
+    }
+  ],
+  "review": {
+    "status": "yayinda",
+    "checked_on": "2026-12-18",
+    "checked_by": "Kanca İnşaat editörü",
+    "note": "Mevzuat metni (mevzuat.gov.tr) ve Bakanlık kılavuzlarıyla karşılaştırıldı. Hukuki görüş değildir."
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "slug": "yikim-ruhsati-nasil-alinir",
+  "title": "Yıkım ruhsatı nasıl alınır?",
+  "category": "tahliye",
+  "order": 53,
+  "summary": "Riskli yapıda yıkım ruhsatı, maliklerden birinin veya vekilinin başvurusuyla, diğer maliklerin onayı aranmadan altı iş günü içinde düzenlenir. Başvuruda binanın tahliye edildiğini ve elektrik, su, doğal gaz hizmetlerinin kapatıldığını gösteren belgeler istenir.",
+  "updated": "2026-12-18",
+  "tags": [
+    "yıkım ruhsatı",
+    "yıkım",
+    "ilçe belediyesi",
+    "6 iş günü",
+    "abonelik"
+  ],
+  "legal_basis": [
+    "Uygulama Yönetmeliği md. 8/3-b"
+  ],
+  "body": [
+    {
+      "type": "table",
+      "head": [
+        "Konu",
+        "Kural"
+      ],
+      "rows": [
+        [
+          "Kim başvurur?",
+          "Maliklerden biri veya birkaçı ya da vekilleri"
+        ],
+        [
+          "Diğer maliklerin onayı",
+          "Aranmaz"
+        ],
+        [
+          "Nereye?",
+          "Ruhsat vermeye yetkili idare; İstanbul'da ilçe belediyesi"
+        ],
+        [
+          "Süre",
+          "Altı iş günü içinde düzenlenir"
+        ],
+        [
+          "Yüksek binalar",
+          "Bina yüksekliği 21,50 metreden fazlaysa yıkım sorumlusu olarak statik fenni mesul belirlenir"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "text": "İstenen belgeler"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Binanın **tahliye edildiğine** dair belge.",
+        "**Elektrik, su ve doğal gaz** hizmetlerinin kapatıldığına dair ilgili kurumlardan alınmış belgeler.",
+        "Bu belgeler yoksa, tahliyenin ve hizmetlerin fiilen kapatıldığının idarece tespit edilip tutanağa bağlanması da yeterlidir."
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Yıkımdan sonra"
+    },
+    {
+      "type": "p",
+      "text": "Yıkım bilgisi idarece elektronik sisteme işlenir. Bu kayıt önemlidir: [kira yardımı ödemeleri](/kentsel-donusum/bilgi-bankasi/kira-yardimi-ne-zaman-baslar-ne-zaman-yatar/) yıkım sisteme işlenmeden başlamaz. Tapuda da kat mülkiyeti silinerek taşınmaz arsa olarak malikler adına tescil edilir."
+    },
+    {
+      "type": "note",
+      "text": "Yıkımı kimin yaptıracağı ve masrafını kimin karşılayacağı müteahhitle yapılan sözleşmede yazılmalıdır."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Yıkım ruhsatı kaç günde çıkar?",
+      "a": "Belgeler tamamsa altı iş günü içinde düzenlenir."
+    },
+    {
+      "q": "Yıkım ruhsatı için tüm maliklerin imzası gerekir mi?",
+      "a": "Hayır. Maliklerden birinin veya vekilinin başvurusu yeterlidir; diğer maliklerin muvafakati aranmaz."
+    },
+    {
+      "q": "Yıkım ruhsatı nereden alınır?",
+      "a": "İstanbul'da binanın bulunduğu ilçe belediyesinden."
+    }
+  ],
+  "sources": [
+    {
+      "title": "6306 sayılı Kanunun Uygulama Yönetmeliği (son değişiklik: 4 Şubat 2026)",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16849&MevzuatTur=7&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "date": "2026-02-04",
+      "kind": "resmi"
+    }
+  ],
+  "review": {
+    "status": "yayinda",
+    "checked_on": "2026-12-18",
+    "checked_by": "Kanca İnşaat editörü",
+    "note": "Mevzuat metni (mevzuat.gov.tr) ve Bakanlık kılavuzlarıyla karşılaştırıldı. Hukuki görüş değildir."
+  }
+}

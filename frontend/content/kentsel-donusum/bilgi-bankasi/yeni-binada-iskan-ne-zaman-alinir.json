@@ -1,0 +1,108 @@
+{
+  "slug": "yeni-binada-iskan-ne-zaman-alinir",
+  "title": "Yeni binada iskân (yapı kullanma izni) ne zaman alınır?",
+  "category": "surec",
+  "order": 14,
+  "summary": "İskân, yani yapı kullanma izni, bina ruhsatına ve eklerine uygun olarak tamamlandığında ruhsatı veren idareden alınır. İdare başvuruyu en geç 30 gün içinde sonuçlandırmak zorundadır. İskânı alınmayan yapıya elektrik, su ve kanalizasyon hizmeti verilmez.",
+  "updated": "2026-12-18",
+  "tags": [
+    "iskân",
+    "yapı kullanma izni",
+    "teslim",
+    "kat mülkiyeti",
+    "abonelik"
+  ],
+  "legal_basis": [
+    "İmar Kanunu md. 30, 31",
+    "Kat Mülkiyeti Kanunu md. 3"
+  ],
+  "body": [
+    {
+      "type": "table",
+      "head": [
+        "Konu",
+        "Kural"
+      ],
+      "rows": [
+        [
+          "Kim verir?",
+          "Yapı ruhsatını veren belediye veya valilik"
+        ],
+        [
+          "Koşul",
+          "Yapının ruhsat ve eklerine uygun olduğunun ve kullanılmasında fen bakımından sakınca bulunmadığının tespiti"
+        ],
+        [
+          "Süre",
+          "Başvuru en geç 30 gün içinde sonuçlandırılır; aksi hâlde izin verilmiş sayılır"
+        ],
+        [
+          "İskân yoksa",
+          "Elektrik, su ve kanalizasyon hizmetlerinden yararlandırılmaz"
+        ],
+        [
+          "İnşaatın bitiş günü",
+          "Kullanma izninin verildiği tarih"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "text": "İskân neden önemli?"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Kalıcı aboneliklerin açılabilmesi için gerekir.",
+        "Kat irtifakı, yapı kullanma izin belgesine dayanılarak **kat mülkiyetine** çevrilir.",
+        "İnşaatın hukuken bittiği tarih iskân tarihidir; sözleşmedeki teslim ve gecikme hükümlerini buna göre yazmak gerekir."
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Sözleşmeye ne yazılmalı?"
+    },
+    {
+      "type": "p",
+      "text": "Teslim tarihinin \"anahtar teslimi\" mi yoksa \"iskânı alınmış teslim\" mi olduğu açıkça yazılmalıdır. İskân masraflarını ve varsa eksikliklerin giderilmesini kimin üstleneceği de sözleşmede yer almalıdır. Diğer başlıklar: [sözleşmede dikkat edilecekler](/kentsel-donusum/bilgi-bankasi/muteahhit-sozlesmesinde-dikkat-edilecekler/)."
+    },
+    {
+      "type": "note",
+      "text": "Kanca İnşaat projelerinde hedef teslim süresi yapı ruhsatından itibaren 12 aydır."
+    }
+  ],
+  "faq": [
+    {
+      "q": "İskân ne demek?",
+      "a": "Yapı kullanma izni. Binanın ruhsatına uygun tamamlandığını ve kullanılabileceğini gösteren belgedir."
+    },
+    {
+      "q": "İskân kaç günde çıkar?",
+      "a": "İdare başvuruyu en geç 30 gün içinde sonuçlandırmak zorundadır."
+    },
+    {
+      "q": "İskânsız daireye taşınılır mı?",
+      "a": "İskânı alınmayan yapı elektrik, su ve kanalizasyon hizmetlerinden yararlandırılmaz; teslimi iskân şartına bağlamak malikin lehinedir."
+    }
+  ],
+  "sources": [
+    {
+      "title": "3194 sayılı İmar Kanunu",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3194&MevzuatTur=1&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "kind": "resmi"
+    },
+    {
+      "title": "634 sayılı Kat Mülkiyeti Kanunu",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=634&MevzuatTur=1&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "kind": "resmi"
+    }
+  ],
+  "review": {
+    "status": "yayinda",
+    "checked_on": "2026-12-18",
+    "checked_by": "Kanca İnşaat editörü",
+    "note": "Mevzuat metni (mevzuat.gov.tr) ve Bakanlık kılavuzlarıyla karşılaştırıldı. Hukuki görüş değildir."
+  }
+}

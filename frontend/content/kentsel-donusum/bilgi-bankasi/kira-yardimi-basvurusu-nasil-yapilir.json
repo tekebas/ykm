@@ -1,0 +1,128 @@
+{
+  "slug": "kira-yardimi-basvurusu-nasil-yapilir",
+  "title": "Kira yardımı başvurusu nasıl yapılır, hangi evraklar gerekir?",
+  "category": "kira-yardimi",
+  "order": 63,
+  "summary": "İstanbul'da kira yardımı başvurusu, riskli yapının bulunduğu ilçe belediyesine tahliye veya yıkımdan itibaren bir yıl içinde yapılır. Malikten dilekçe, tapu ve Ziraat Bankası IBAN'ı; kiracıdan dilekçe, eski ve yeni adresini gösteren adres bilgileri raporu ve IBAN istenir.",
+  "updated": "2026-12-18",
+  "tags": [
+    "kira yardımı",
+    "başvuru",
+    "gerekli evraklar",
+    "e-Devlet",
+    "Ziraat Bankası",
+    "ilçe belediyesi"
+  ],
+  "legal_basis": [
+    "Uygulama Yönetmeliği md. 16",
+    "Kira Yardımı Kılavuzu md. 4-10"
+  ],
+  "body": [
+    {
+      "type": "h",
+      "text": "Kim hangi belgeyle başvurur?"
+    },
+    {
+      "type": "table",
+      "head": [
+        "Başvuran",
+        "İstenen belgeler"
+      ],
+      "rows": [
+        [
+          "Malik",
+          "Başvuru dilekçesi, tapu ve güncel taşınmaz kaydı, yıkımın sisteme işlendiğini gösteren kayıt, Ziraat Bankası IBAN bilgisi (tüzel kişilerde ayrıca imza sirküleri)"
+        ],
+        [
+          "Konut kiracısı",
+          "Başvuru dilekçesi, eski ve yeni adresi gösteren adres bilgileri raporu, yıkım kaydı, IBAN bilgisi"
+        ],
+        [
+          "İş yeri kiracısı",
+          "Başvuru dilekçesi, oda sicil kaydı veya vergi dairesi yazısı, yıkım kaydı, IBAN bilgisi"
+        ],
+        [
+          "Sınırlı ayni hak sahibi",
+          "Başvuru dilekçesi, hakkın işlendiği tapu kaydı, adres bilgileri raporu, yıkım kaydı, IBAN bilgisi"
+        ],
+        [
+          "Kapıcı",
+          "Yukarıdakilere ek olarak noter onaylı karar defteri veya SGK aylık hizmet listesi"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Başvuru adımları"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Binayı boşaltın; ödemelerin başlaması için binanın **yıkılmış** ve yıkımın sisteme işlenmiş olması gerekir.",
+        "Belgelerinizi hazırlayın. Ödeme yalnız **T.C. Ziraat Bankası** vadesiz TL hesabına yapılır; hesabınız yoksa açtırın.",
+        "İstanbul'da başvuruyu riskli yapının bulunduğu **ilçe belediyesine** yapın. İşlemler ilçe belediyelerine devredilmiştir.",
+        "E-imzanız veya mobil imzanız varsa e-Devlet'teki **Kentsel Dönüşüm Kira Yardımı Başvurusu** hizmetini de kullanabilirsiniz.",
+        "Başvurunuza evrak kayıt tarihi ve sayısı verilir; takibi bu numarayla yapın."
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Süre"
+    },
+    {
+      "type": "p",
+      "text": "Başvuru, tahliye tarihinden veya binanın yıktırıldığı tarihten itibaren **bir yıl** içinde yapılmalıdır. Hisseli dairelerde her hissedar kendi dilekçesiyle başvurur."
+    },
+    {
+      "type": "note",
+      "text": "Eksik belgeyle yapılan başvuru da kabul edilir ve kayda alınır; ödeme eksikler tamamlanınca başlar. Sürenin son günlerini beklemeden başvurun."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Kira yardımı için hangi evraklar gerekli?",
+      "a": "Malik için dilekçe, tapu ve güncel taşınmaz kaydı, yıkım kaydı ve Ziraat Bankası IBAN'ı. Kiracı için dilekçe, eski ve yeni adresi gösteren adres bilgileri raporu, yıkım kaydı ve IBAN."
+    },
+    {
+      "q": "Kira yardımı başvurusu e-Devlet'ten yapılır mı?",
+      "a": "E-imzası veya mobil imzası olanlar e-Devlet'teki Kentsel Dönüşüm Kira Yardımı Başvurusu hizmetini kullanabilir. İstanbul'da başvurular ilçe belediyelerince alınır."
+    },
+    {
+      "q": "Kira yardımı hangi bankaya yatar?",
+      "a": "T.C. Ziraat Bankası hesabına. Bu bankada hesabı olmayan hak sahiplerine ödeme yapılmaz."
+    },
+    {
+      "q": "Başvuru süresi ne kadar?",
+      "a": "Tahliye veya yıkım tarihinden itibaren bir yıl."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Kira Yardımı Başvuru Kılavuzu (2024)",
+      "url": "https://webdosya.csb.gov.tr/db/altyapi/icerikler/kira-yardim-kilavuzu-2024-20240506155234.pdf",
+      "publisher": "ÇŞB Kentsel Dönüşüm Başkanlığı",
+      "date": "2024-05-06",
+      "kind": "resmi"
+    },
+    {
+      "title": "6306 sayılı Kanunun Uygulama Yönetmeliği (son değişiklik: 4 Şubat 2026)",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16849&MevzuatTur=7&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "date": "2026-02-04",
+      "kind": "resmi"
+    },
+    {
+      "title": "Bakanlık İstanbul sayfası: kira yardımı",
+      "url": "https://istanbulakdm.csb.gov.tr/kira-yardimi-i-104466",
+      "publisher": "ÇŞB",
+      "kind": "resmi"
+    }
+  ],
+  "review": {
+    "status": "yayinda",
+    "checked_on": "2026-12-18",
+    "checked_by": "Kanca İnşaat editörü",
+    "note": "Mevzuat metni (mevzuat.gov.tr) ve Bakanlık kılavuzlarıyla karşılaştırıldı. Hukuki görüş değildir."
+  }
+}

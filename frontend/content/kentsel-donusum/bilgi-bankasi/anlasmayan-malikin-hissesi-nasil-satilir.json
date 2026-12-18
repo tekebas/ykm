@@ -1,0 +1,91 @@
+{
+  "slug": "anlasmayan-malikin-hissesi-nasil-satilir",
+  "title": "Anlaşmayan malikin hissesi nasıl satılır? Açık artırma adımları",
+  "category": "hak-sahipleri",
+  "order": 38,
+  "summary": "Salt çoğunluk kararına katılmayan malikin arsa payı, il müdürlüğüne yapılan başvuru üzerine değerleme raporuyla belirlenen rayiç değerden az olmamak üzere açık artırmayla satılır. İlk satışa yalnız anlaşan paydaşlar katılır; alıcı bedeli yedi gün içinde yatırır.",
+  "updated": "2026-12-18",
+  "tags": [
+    "hisse satışı",
+    "açık artırma",
+    "anlaşmayan malik",
+    "rayiç bedel",
+    "satış komisyonu"
+  ],
+  "legal_basis": [
+    "6306 sayılı Kanun md. 6/1",
+    "Uygulama Yönetmeliği md. 15, 15/A"
+  ],
+  "body": [
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "**Başvuru.** Anlaşan malikler toplantı davetini, toplantı tutanağını, salt çoğunluk kararını ve teklifin katılmayan malike bildirildiğini gösteren belgelerle Müdürlüğe (yetki devri varsa idareye) başvurur. Binanın yıkılmış olması şartı aranmaz.",
+        "**Değerleme.** Satılacak payın rayiç değeri, lisanslı değerleme kuruluşunun raporuna dayanılarak Bedel Tespiti Komisyonunca belirlenir.",
+        "**Tapu belirtmesi.** Payın tapu kaydına satış işlemine tabi olduğu yazılır.",
+        "**Açık artırma.** En az üç kişilik Satış Komisyonu satışı yapar. İlk satışa yalnız anlaşan paydaşlar katılabilir. Tek katılımcı olsa bile, rayiç değerden az olmamak üzere verdiği teklif geçerlidir.",
+        "**Tekrar.** Paydaşlara satış yapılamazsa işlem tekrarlanır; riskli yapılarda sonraki satışlara, yapılan anlaşmaya uymayı kabul eden üçüncü kişiler de katılabilir.",
+        "**Ödeme ve devir.** Alıcı yedi gün içinde bedeli yatırır ve anlaşan maliklerin imzaladığı sözleşmeyi imzalar; pay tapuda alıcı adına tescil edilir."
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Payın üzerinde ipotek veya haciz varsa"
+    },
+    {
+      "type": "p",
+      "text": "İpotek, haciz ve benzeri kayıtlar satışa engel değildir. Bu haklar satış bedeli üzerinde devam eder; bedel alacaklılar bakımından bloke edilir."
+    },
+    {
+      "type": "h",
+      "text": "Payı satılan malik ne yapabilir?"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Satış yapılana kadar teklifi kabul ederek sürece katılabilir.",
+        "Bedelin eksik belirlendiğini düşünüyorsa dava açabilir; mahkeme bedeli eksik bulursa satış iptal edilmez, fark alıcıdan tahsil edilir."
+      ]
+    },
+    {
+      "type": "note",
+      "text": "Şubat 2026'dan itibaren, salt çoğunluk kararına dayanan yapı ruhsatı başvurusundan önce teklifin katılmayan maliklere tebliğ edilmiş ve satış için Müdürlüğe başvurulmuş olması gerekir."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Anlaşmayan malikin hissesini kim satın alabilir?",
+      "a": "Önce anlaşan diğer paydaşlar. Onlara satış yapılamazsa riskli yapılarda, yapılan anlaşmaya uymayı kabul eden üçüncü kişiler."
+    },
+    {
+      "q": "Hisse hangi bedelle satılır?",
+      "a": "Lisanslı değerleme raporuna dayanılarak belirlenen rayiç değerden az olmamak üzere, açık artırmayla."
+    },
+    {
+      "q": "Hisse satışı için binanın yıkılmış olması gerekir mi?",
+      "a": "Hayır. Satış başvurusu için yıkım şartı aranmaz."
+    }
+  ],
+  "sources": [
+    {
+      "title": "6306 sayılı Afet Riski Altındaki Alanların Dönüştürülmesi Hakkında Kanun",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6306&MevzuatTur=1&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "kind": "resmi"
+    },
+    {
+      "title": "6306 sayılı Kanunun Uygulama Yönetmeliği (son değişiklik: 4 Şubat 2026)",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16849&MevzuatTur=7&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "date": "2026-02-04",
+      "kind": "resmi"
+    }
+  ],
+  "review": {
+    "status": "yayinda",
+    "checked_on": "2026-12-18",
+    "checked_by": "Kanca İnşaat editörü",
+    "note": "Mevzuat metni (mevzuat.gov.tr) ve Bakanlık kılavuzlarıyla karşılaştırıldı. Hukuki görüş değildir."
+  }
+}

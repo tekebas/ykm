@@ -1,0 +1,81 @@
+{
+  "slug": "muteahhidin-borcu-yuzunden-arsaya-haciz-gelir-mi",
+  "title": "Müteahhidin borcu yüzünden arsamıza haciz gelir mi?",
+  "category": "sozlesme",
+  "order": 43,
+  "summary": "6306 sayılı Kanun'a göre taşınmaz, satış vaadi veya arsa payı karşılığı inşaat sözleşmesiyle müteahhide devredilmişse, malikler adına kat irtifakı kuruluncaya kadar müteahhidin üçüncü kişilere olan borçları nedeniyle bu taşınmaza haciz ve tedbir uygulanamaz. Koruma, yapım işine başlanmasından itibaren altı ay içinde kat irtifakı kurulmazsa sona erer.",
+  "updated": "2026-12-18",
+  "tags": [
+    "haciz",
+    "müteahhit borcu",
+    "tedbir",
+    "kat irtifakı",
+    "arsa devri"
+  ],
+  "legal_basis": [
+    "6306 sayılı Kanun md. 6/10"
+  ],
+  "body": [
+    {
+      "type": "table",
+      "head": [
+        "Durum",
+        "Sonuç"
+      ],
+      "rows": [
+        [
+          "Taşınmaz müteahhide devredildi, kat irtifakı henüz kurulmadı",
+          "Müteahhidin üçüncü kişilere borçları nedeniyle haciz ve tedbir uygulanamaz"
+        ],
+        [
+          "Alacak, o inşaat için verilen malzeme veya işçilikten doğuyor",
+          "Koruma bu alacakları kapsamaz"
+        ],
+        [
+          "Yapım işine başlanmasından itibaren 6 ay geçti, kat irtifakı kurulmadı",
+          "Koruma sona erer; haciz uygulanabilir"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Malikler ne yapmalı?"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Arsayı müteahhide devretmek yerine, mümkünse mülkiyet maliklerde kalırken kat irtifakı kurulmasını ve müteahhide payının inşaat ilerledikçe devredilmesini görüşün.",
+        "Devir yapılacaksa sözleşmeye kat irtifakının kurulacağı tarihi yazın ve altı aylık süreyi takip edin.",
+        "Tapu kaydını inşaat boyunca belirli aralıklarla kontrol edin."
+      ]
+    },
+    {
+      "type": "note",
+      "text": "Bu madde yalnız 6306 sayılı Kanun kapsamındaki uygulamalar için geçerlidir. Sözleşmenin devir ve teminat hükümlerini imzadan önce bir avukata inceletin; ayrıca [sözleşmede dikkat edilecekler](/kentsel-donusum/bilgi-bankasi/muteahhit-sozlesmesinde-dikkat-edilecekler/) maddesine bakın."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Müteahhit batarsa arsamız elimizden gider mi?",
+      "a": "Kanun, kat irtifakı kuruluncaya kadar müteahhidin üçüncü kişilere borçları yüzünden taşınmaza haciz ve tedbir uygulanmasını engeller. Bu koruma, yapım işine başlanmasından itibaren altı ay içinde kat irtifakı kurulmazsa sona erer."
+    },
+    {
+      "q": "Hangi alacaklar korumanın dışında?",
+      "a": "O inşaat için sağlanan malzeme ve işçilikten doğan alacaklar."
+    }
+  ],
+  "sources": [
+    {
+      "title": "6306 sayılı Afet Riski Altındaki Alanların Dönüştürülmesi Hakkında Kanun",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6306&MevzuatTur=1&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "kind": "resmi"
+    }
+  ],
+  "review": {
+    "status": "yayinda",
+    "checked_on": "2026-12-18",
+    "checked_by": "Kanca İnşaat editörü",
+    "note": "Mevzuat metni (mevzuat.gov.tr) ve Bakanlık kılavuzlarıyla karşılaştırıldı. Hukuki görüş değildir."
+  }
+}

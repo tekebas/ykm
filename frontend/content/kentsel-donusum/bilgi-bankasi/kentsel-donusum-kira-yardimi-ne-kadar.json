@@ -1,0 +1,136 @@
+{
+  "slug": "kentsel-donusum-kira-yardimi-ne-kadar",
+  "title": "Kentsel dönüşümde kira yardımı ne kadar?",
+  "category": "kira-yardimi",
+  "order": 61,
+  "summary": "İstanbul'da kentsel dönüşüm kira yardımı aylık 8.000 TL'dir. Malik 18 ay boyunca toplam 144.000 TL alır; kiracıya tek seferde 16.000 TL, kapıcıya ve sınırlı ayni hak sahibine tek seferde 40.000 TL ödenir. 2027 tutarı henüz açıklanmadı.",
+  "updated": "2026-12-18",
+  "tags": [
+    "kira yardımı",
+    "ne kadar",
+    "8.000 TL",
+    "İstanbul",
+    "2026"
+  ],
+  "legal_basis": [
+    "Uygulama Yönetmeliği md. 16"
+  ],
+  "body": [
+    {
+      "type": "table",
+      "head": [
+        "Kim",
+        "Hesap",
+        "İstanbul'da tutar"
+      ],
+      "rows": [
+        [
+          "Malik",
+          "Aylık tutar x 18 ay",
+          "8.000 TL x 18 = 144.000 TL"
+        ],
+        [
+          "Kiracı (konut veya iş yeri)",
+          "Aylık tutarın 2 katı, tek seferde",
+          "16.000 TL"
+        ],
+        [
+          "Sınırlı ayni hak sahibi, kapıcı dairesinde oturan kapıcı",
+          "Aylık tutarın 5 katı, tek seferde",
+          "40.000 TL"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Aylık tutarı Kentsel Dönüşüm Başkanlığı belirler ve illere göre değişir. Bakanlık İstanbul'daki tutarı 22 Aralık 2024'te 5.500 TL'den 8.000 TL'ye çıkardı; açıklanan son resmî tutar budur."
+    },
+    {
+      "type": "table",
+      "head": [
+        "Bölge",
+        "Aylık kira yardımı"
+      ],
+      "rows": [
+        [
+          "İstanbul",
+          "8.000 TL"
+        ],
+        [
+          "Ankara, Antalya, Bursa, İzmir",
+          "6.500 TL"
+        ],
+        [
+          "Diğer büyükşehirler",
+          "5.500 TL"
+        ],
+        [
+          "Diğer iller",
+          "4.500 TL"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Hisseli tapuda tutar nasıl bölünür?"
+    },
+    {
+      "type": "p",
+      "text": "Bir dairenin birden fazla maliki varsa her malik kira yardımını **hissesi oranında** alır. Yarı yarıya iki malikli bir dairede her birine ayda 4.000 TL düşer."
+    },
+    {
+      "type": "h",
+      "text": "Riskli alanda tutar farklı mı?"
+    },
+    {
+      "type": "p",
+      "text": "Riskli alan ve rezerv yapı alanlarında kira yardımının süresini ve tutarını, 48 ayı geçmemek üzere uygulamayı yürüten kurum belirler. Tek binanın riskli bulunduğu olağan durumda süre 18 aydır."
+    },
+    {
+      "type": "note",
+      "text": "Rakamlar 18 Aralık 2026 itibarıyla geçerli son resmî tutarlardır. Kimlerin alabileceği için [kira yardımını kimler alabilir](/kentsel-donusum/bilgi-bankasi/kira-yardimini-kimler-alabilir/), başvuru için [başvuru rehberi](/kentsel-donusum/bilgi-bankasi/kira-yardimi-basvurusu-nasil-yapilir/) maddelerine bakın."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Kentsel dönüşüm kira yardımı 2026'da ne kadar?",
+      "a": "İstanbul'da aylık 8.000 TL. Malike 18 ay ödenir; kiracıya iki katı (16.000 TL) tek seferde verilir."
+    },
+    {
+      "q": "Kira yardımı toplamda ne kadar eder?",
+      "a": "İstanbul'da tek malikli bir daire için 18 ayda toplam 144.000 TL."
+    },
+    {
+      "q": "2027 kira yardımı ne kadar olacak?",
+      "a": "18 Aralık 2026 itibarıyla 2027 tutarı açıklanmadı. Açıklandığında bu sayfa güncellenecek."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Bakanlık: İstanbul'da kira desteği 8.000 TL",
+      "url": "https://csb.gov.tr/haberler/bakan-kurum-acikladi-istanbul-da-kira-destegini-5-bin-500-liradan-8-bin-liraya-cikariyoruz-301746",
+      "publisher": "ÇŞB",
+      "date": "2024-12-22",
+      "kind": "resmi"
+    },
+    {
+      "title": "6306 sayılı Kanunun Uygulama Yönetmeliği (son değişiklik: 4 Şubat 2026)",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16849&MevzuatTur=7&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "date": "2026-02-04",
+      "kind": "resmi"
+    },
+    {
+      "title": "Bakanlık İstanbul sayfası: kira yardımı",
+      "url": "https://istanbulakdm.csb.gov.tr/kira-yardimi-i-104466",
+      "publisher": "ÇŞB",
+      "kind": "resmi"
+    }
+  ],
+  "review": {
+    "status": "yayinda",
+    "checked_on": "2026-12-18",
+    "checked_by": "Kanca İnşaat editörü",
+    "note": "Mevzuat metni (mevzuat.gov.tr) ve Bakanlık kılavuzlarıyla karşılaştırıldı. Hukuki görüş değildir."
+  }
+}

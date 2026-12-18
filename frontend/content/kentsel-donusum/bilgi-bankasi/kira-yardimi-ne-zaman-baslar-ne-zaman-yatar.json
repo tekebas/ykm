@@ -1,0 +1,91 @@
+{
+  "slug": "kira-yardimi-ne-zaman-baslar-ne-zaman-yatar",
+  "title": "Kira yardımı ne zaman başlar, ne zaman yatar?",
+  "category": "kira-yardimi",
+  "order": 64,
+  "summary": "Kira yardımı ödemeleri bina yıkıldıktan ve başvurunuz onaylandıktan sonra başlar; yıkım gerçekleşmeden ödeme yapılmaz. Ödemeler Ziraat Bankası hesabınıza yatırılır. Malike 18 ay boyunca aylık, kiracıya tek seferde ödenir.",
+  "updated": "2026-12-18",
+  "tags": [
+    "kira yardımı",
+    "ne zaman yatar",
+    "ne zaman başlar",
+    "ödeme",
+    "yıkım"
+  ],
+  "legal_basis": [
+    "Uygulama Yönetmeliği md. 16",
+    "Kira Yardımı Kılavuzu md. 9, 10"
+  ],
+  "body": [
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "**Tahliye.** Bina anlaşmayla boşaltılır.",
+        "**Yıkım.** Ödemelerin başlatılabilmesi için riskli yapının yıkılmış olması gerekir.",
+        "**Başvuru.** Tahliye veya yıkımdan itibaren bir yıl içinde ilçe belediyesine başvurulur.",
+        "**Onay ve ödeme.** Başvuru uygun bulunup onaylanınca ödeme Ziraat Bankası hesabına yapılır."
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Peşin ödeme olur mu?"
+    },
+    {
+      "type": "p",
+      "text": "Yönetmelik, Başkanlık uygun görürse kira yardımının **bir yıla kadar olan kısmının peşin** ödenebileceğini düzenler. Bu bir hak değil, idarenin finansman durumuna göre kullanabileceği bir yetkidir."
+    },
+    {
+      "type": "h",
+      "text": "Ödeme gecikirse"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Başvurunuzda eksik belge olup olmadığını evrak kayıt numaranızla ilçe belediyesinden sorun.",
+        "Yıkımın elektronik sisteme işlendiğini teyit edin; işlenmemişse ödeme başlamaz.",
+        "IBAN'ın Ziraat Bankası'na ve başvuru sahibinin kendi adına ait olduğunu kontrol edin."
+      ]
+    },
+    {
+      "type": "note",
+      "text": "Kılavuzda başvurunun kaç günde sonuçlandırılacağına dair bir süre yazmaz. Bu yüzden taşınma planınızı ilk ödemenin hemen geleceği varsayımıyla yapmayın."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Kira yardımı ne zaman yatar?",
+      "a": "Bina yıkıldıktan ve başvuru onaylandıktan sonra Ziraat Bankası hesabına yatar. Yıkım yapılmadan ödeme başlamaz."
+    },
+    {
+      "q": "Kira yardımı tahliyeden mi yıkımdan mı başlar?",
+      "a": "Riskli yapılarda ödemelerin başlatılması için yıkımın gerçekleşmiş olması gerekir."
+    },
+    {
+      "q": "Kira yardımı toplu ödenir mi?",
+      "a": "Kiracıya tek seferde ödenir. Maliklerde Başkanlık uygun görürse bir yıla kadar olan kısım peşin ödenebilir; aksi hâlde aylık ödenir."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Kira Yardımı Başvuru Kılavuzu (2024)",
+      "url": "https://webdosya.csb.gov.tr/db/altyapi/icerikler/kira-yardim-kilavuzu-2024-20240506155234.pdf",
+      "publisher": "ÇŞB Kentsel Dönüşüm Başkanlığı",
+      "date": "2024-05-06",
+      "kind": "resmi"
+    },
+    {
+      "title": "6306 sayılı Kanunun Uygulama Yönetmeliği (son değişiklik: 4 Şubat 2026)",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16849&MevzuatTur=7&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "date": "2026-02-04",
+      "kind": "resmi"
+    }
+  ],
+  "review": {
+    "status": "yayinda",
+    "checked_on": "2026-12-18",
+    "checked_by": "Kanca İnşaat editörü",
+    "note": "Mevzuat metni (mevzuat.gov.tr) ve Bakanlık kılavuzlarıyla karşılaştırıldı. Hukuki görüş değildir."
+  }
+}

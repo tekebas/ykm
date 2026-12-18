@@ -84,6 +84,66 @@ export const KEY_FACTS: { q: string; a: string; path: string }[] = [
     path: "/kentsel-donusum/bilgi-bankasi/istanbulda-kentsel-donusum-icin-nereye-basvurulur/",
   },
   {
+    q: "Kentsel dönüşümde kira yardımını kimler alabilir?",
+    a: "Riskli yapının malikleri, kiracıları, sınırlı ayni hak sahipleri ve kapıcı dairesinde oturan kapıcı. Malikte binada oturma şartı aranmaz; her kişi aynı türden yalnız bir bağımsız bölüm için yardım alır.",
+    path: "/kentsel-donusum/bilgi-bankasi/kira-yardimini-kimler-alabilir/",
+  },
+  {
+    q: "Kira yardımı başvurusu nasıl yapılır, hangi evraklar gerekir?",
+    a: "İstanbul'da riskli yapının bulunduğu ilçe belediyesine, tahliye veya yıkımdan itibaren bir yıl içinde başvurulur. Malikten dilekçe, tapu ve Ziraat Bankası IBAN'ı; kiracıdan dilekçe, eski ve yeni adresini gösteren adres bilgileri raporu ve IBAN istenir. Ödemeler bina yıkıldıktan sonra başlar.",
+    path: "/kentsel-donusum/bilgi-bankasi/kira-yardimi-basvurusu-nasil-yapilir/",
+  },
+  {
+    q: "Evde oturmayan ev sahibi kira yardımı alabilir mi?",
+    a: "Evet. Bakanlığın Kira Yardımı Kılavuzu'na göre maliklerde ikamet şartı aranmaz; kiracısı da ayrıca tek seferlik yardım alabilir.",
+    path: "/kentsel-donusum/bilgi-bankasi/evde-oturmayan-ev-sahibi-kira-yardimi-alabilir-mi/",
+  },
+  {
+    q: "Kentsel dönüşümde taşınma yardımı ne kadar?",
+    a: "Yarısı Bizden kampanyasında İstanbul'daki riskli konut ve iş yerleri için 125.000 TL taşınma desteği verilir. Kiracıya ayrı taşınma yardımı yoktur; aylık kira yardımının iki katını tek seferde alır.",
+    path: "/kentsel-donusum/bilgi-bankasi/kentsel-donusumde-tasinma-yardimi-ne-kadar/",
+  },
+  {
+    q: "Tek bir malik riskli yapı tespiti yaptırabilir mi?",
+    a: "Evet. Maliklerden herhangi biri, diğerlerinin onayı olmadan lisanslı kuruluşa başvurabilir; masraf başvurana aittir. Tespit engellenirse idare kolluk desteğiyle yaptırır.",
+    path: "/kentsel-donusum/bilgi-bankasi/tek-malik-riskli-yapi-tespiti-yaptirabilir-mi/",
+  },
+  {
+    q: "Anlaşmayan malikin hissesi nasıl satılır?",
+    a: "Salt çoğunluk kararına katılmayan malikin arsa payı, lisanslı değerleme raporuyla belirlenen rayiç değerden az olmamak üzere açık artırmayla önce anlaşan paydaşlara satılır; alıcı bedeli yedi gün içinde yatırır.",
+    path: "/kentsel-donusum/bilgi-bankasi/anlasmayan-malikin-hissesi-nasil-satilir/",
+  },
+  {
+    q: "Müteahhit kendi payındaki daireleri ne zaman satabilir?",
+    a: "6306 sayılı Kanun'a göre ancak inşaatın ilerleme seviyesine göre ve idarenin izniyle: idare tamamlanma oranını belirler ve bu oranın yüzde on altındaki oranda satışa izin verir. Daha fazlası için bütün maliklerin muvafakati gerekir.",
+    path: "/kentsel-donusum/bilgi-bankasi/muteahhit-kendi-payindaki-daireleri-ne-zaman-satabilir/",
+  },
+  {
+    q: "Müteahhidin borcu yüzünden arsaya haciz gelir mi?",
+    a: "Taşınmaz müteahhide devredilmişse, malikler adına kat irtifakı kuruluncaya kadar müteahhidin üçüncü kişilere borçları nedeniyle haciz ve tedbir uygulanamaz. Yapım işine başlanmasından itibaren altı ay içinde kat irtifakı kurulmazsa koruma sona erer.",
+    path: "/kentsel-donusum/bilgi-bankasi/muteahhidin-borcu-yuzunden-arsaya-haciz-gelir-mi/",
+  },
+  {
+    q: "Yıkım ruhsatı nasıl alınır?",
+    a: "Maliklerden birinin veya vekilinin başvurusuyla, diğer maliklerin onayı aranmadan altı iş günü içinde düzenlenir. Binanın tahliye edildiğini ve elektrik, su, doğal gazın kapatıldığını gösteren belgeler istenir.",
+    path: "/kentsel-donusum/bilgi-bankasi/yikim-ruhsati-nasil-alinir/",
+  },
+  {
+    q: "Riskli yapıda elektrik, su ve doğal gaz kesilir mi?",
+    a: "Yönetmelik'in süresinde yıkılmayan riskli yapılarda hizmetlerin kesilmesini öngören hükmünün yürütmesi Danıştay Dördüncü Dairesince 12 Şubat 2026'da durduruldu. Yıkım ruhsatı için aboneliklerin kapatılmış olması yine aranır.",
+    path: "/kentsel-donusum/bilgi-bankasi/riskli-yapida-elektrik-su-dogalgaz-kesilir-mi/",
+  },
+  {
+    q: "Yeni binada iskân ne zaman alınır?",
+    a: "Bina ruhsatına uygun tamamlandığında ruhsatı veren idareden alınır; idare başvuruyu en geç 30 gün içinde sonuçlandırır. İskânı alınmayan yapıya elektrik, su ve kanalizasyon hizmeti verilmez.",
+    path: "/kentsel-donusum/bilgi-bankasi/yeni-binada-iskan-ne-zaman-alinir/",
+  },
+  {
+    q: "İstanbul'un bir ilçesinde kentsel dönüşüm için hangi kuruma gidilir?",
+    a: "Riskli yapı tespiti için lisanslı kuruluşa; yıkım ruhsatı, yapı ruhsatı ve kira yardımı için binanın bulunduğu ilçe belediyesine; tespite itiraz ve hisse satışı için Bakanlığın İstanbul'daki Kentsel Dönüşüm Müdürlüğü'ne.",
+    path: "/kentsel-donusum/bilgi-bankasi/kentsel-donusum-baskanligi-ve-il-mudurlugu-ne-yapar/",
+  },
+  {
     q: "Riskli yapı ne kadar sürede boşaltılır?",
     a: "Yıktırma için maliklere 90 günü geçmemek üzere süre verilir; kira yardımı bina boşaltılıp yıkıldıktan sonra başlar.",
     path: "/kentsel-donusum/",

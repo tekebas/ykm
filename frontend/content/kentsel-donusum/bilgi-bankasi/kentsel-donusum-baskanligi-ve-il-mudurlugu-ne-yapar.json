@@ -1,0 +1,117 @@
+{
+  "slug": "kentsel-donusum-baskanligi-ve-il-mudurlugu-ne-yapar",
+  "title": "Kentsel Dönüşüm Başkanlığı, il müdürlüğü ve ilçe belediyesi ne yapar?",
+  "category": "surec",
+  "order": 16,
+  "summary": "Kentsel Dönüşüm Başkanlığı kuralları ve kira yardımı tutarını belirler. Bakanlığın ildeki Kentsel Dönüşüm Müdürlüğü riskli yapı raporlarını inceler, itirazları alır ve hisse satışlarını yürütür. İlçe belediyesi yıkım ve yapı ruhsatını verir; İstanbul'da kira yardımı başvurularını da alır.",
+  "updated": "2026-12-18",
+  "tags": [
+    "Kentsel Dönüşüm Başkanlığı",
+    "kentsel dönüşüm müdürlüğü",
+    "ilçe belediyesi",
+    "kentsel dönüşüm ofisi",
+    "ALO 181"
+  ],
+  "legal_basis": [
+    "6306 sayılı Kanun md. 2",
+    "Uygulama Yönetmeliği md. 7, 8, 15/A, 16"
+  ],
+  "body": [
+    {
+      "type": "table",
+      "head": [
+        "Kurum",
+        "Görevi",
+        "Malik ne için gider?"
+      ],
+      "rows": [
+        [
+          "Kentsel Dönüşüm Başkanlığı (Bakanlığa bağlı)",
+          "Aylık kira yardımı tutarını belirler, bankalarla kredi protokollerini yapar, riskli alan ve rezerv yapı alanı süreçlerini yürütür",
+          "Doğrudan başvuru nadiren gerekir; duyurular buradan yapılır"
+        ],
+        [
+          "Kentsel Dönüşüm Müdürlüğü (İstanbul'da Bakanlığın il teşkilatı)",
+          "Riskli yapı tespit raporlarını inceler, tespite itirazları alır, karara katılmayan maliklerin hisse satışını yürütür",
+          "Tespite itiraz, hisse satışı başvurusu, güçlendirme sonrası belirtmenin kaldırılması"
+        ],
+        [
+          "İlçe belediyesi",
+          "Yıkım ruhsatı ve yapı ruhsatı verir, tahliye ve yıkım tebligatlarını yapar; İstanbul'da kira yardımı başvurularını alır",
+          "Yıkım ruhsatı, yapı ruhsatı, kira yardımı, iskân"
+        ],
+        [
+          "Lisanslı kuruluş",
+          "Riskli yapı tespitini yapar ve raporu sisteme yükler",
+          "Riskli yapı tespiti başvurusu"
+        ],
+        [
+          "Tapu müdürlüğü",
+          "Riskli yapı belirtmesini işler, yıkımdan sonra arsa tescilini ve yeni binanın kat irtifakını yapar",
+          "Tapu kayıtları"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "text": "İstanbul'da iletişim"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Bakanlık çağrı hattı: **ALO 181**",
+        "Bakanlığın İstanbul'daki müdürlüğü: Altunizade Mah. Ord. Prof. Fahrettin Kerim Gökay Cad. No: 34 Üsküdar, (0216) 547 21 00",
+        "İlçe belediyelerinde işlemlerin yürütüldüğü birimin adı ilçeye göre değişir; belediyenin çağrı merkezinden kentsel dönüşüm işlemlerine bakan birimi sorun."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "İşlem bazında kısa yol haritası için [İstanbul'da nereye başvurulur](/kentsel-donusum/bilgi-bankasi/istanbulda-kentsel-donusum-icin-nereye-basvurulur/) maddesine bakın."
+    },
+    {
+      "type": "note",
+      "text": "Yetki devri yapılan yerlerde Müdürlüğün bazı görevlerini ilçe belediyesi yürütür. Hangi işlemin nerede yapıldığını gitmeden önce telefonla teyit edin."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Kentsel dönüşüm müdürlüğü nerede?",
+      "a": "Bakanlığın İstanbul'daki müdürlüğü Üsküdar Altunizade'dedir. Ruhsat ve kira yardımı işlemleri için binanın bulunduğu ilçe belediyesine gidilir."
+    },
+    {
+      "q": "Kentsel dönüşüm için ilk nereye gidilir?",
+      "a": "Riskli yapı tespiti için Bakanlıkça lisanslandırılmış bir kuruluşa. Ruhsat ve kira yardımı işlemleri ilçe belediyesinde yürür."
+    },
+    {
+      "q": "Kentsel Dönüşüm Başkanlığı'na nasıl ulaşılır?",
+      "a": "Bakanlığın ALO 181 çağrı hattından ve il müdürlüğünden."
+    }
+  ],
+  "sources": [
+    {
+      "title": "6306 sayılı Afet Riski Altındaki Alanların Dönüştürülmesi Hakkında Kanun",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6306&MevzuatTur=1&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "kind": "resmi"
+    },
+    {
+      "title": "6306 sayılı Kanunun Uygulama Yönetmeliği (son değişiklik: 4 Şubat 2026)",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16849&MevzuatTur=7&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "date": "2026-02-04",
+      "kind": "resmi"
+    },
+    {
+      "title": "Bakanlık İstanbul sayfası: kira yardımı",
+      "url": "https://istanbulakdm.csb.gov.tr/kira-yardimi-i-104466",
+      "publisher": "ÇŞB",
+      "kind": "resmi"
+    }
+  ],
+  "review": {
+    "status": "yayinda",
+    "checked_on": "2026-12-18",
+    "checked_by": "Kanca İnşaat editörü",
+    "note": "Mevzuat metni (mevzuat.gov.tr) ve Bakanlık kılavuzlarıyla karşılaştırıldı. Hukuki görüş değildir."
+  }
+}

@@ -26,13 +26,60 @@ const FEATURED = [
   "kentsel-donusumde-kiracinin-haklari",
   "kentsel-donusumu-istemeyen-malik-olursa",
   "istanbulda-kentsel-donusum-icin-nereye-basvurulur",
-  "kira-yardimi",
+  "kentsel-donusum-kira-yardimi-ne-kadar",
+  "kentsel-donusumde-devlet-destegi-ne-kadar",
+  "kentsel-donusumde-muteahhit-nasil-secilir",
   "muteahhit-sozlesmesinde-dikkat-edilecekler",
+];
+
+/** Devlet destekleri sayfasında gösterilen sorular. */
+export const SUPPORT_QUESTIONS = [
+  "kentsel-donusumde-devlet-destegi-ne-kadar",
+  "kentsel-donusum-kira-yardimi-ne-kadar",
+  "kira-yardimini-kimler-alabilir",
+  "kira-yardimi-basvurusu-nasil-yapilir",
+  "kentsel-donusumde-tasinma-yardimi-ne-kadar",
+  "kira-yardimi-mi-faiz-destegi-mi",
 ];
 
 export function kbFeatured(limit = FEATURED.length): KbEntry[] {
   const all = kbEntries();
   return FEATURED.map((s) => all.find((e) => e.slug === s)).filter((e): e is KbEntry => Boolean(e)).slice(0, limit);
+}
+
+/** Verilen sırayla, yalnız yayındaki maddeler. */
+export function kbBySlugs(slugs: string[]): KbEntry[] {
+  const all = kbEntries();
+  return slugs.map((s) => all.find((e) => e.slug === s)).filter((e): e is KbEntry => Boolean(e));
+}
+
+/** Kategori sırasıyla gruplanmış tüm maddeler (SSS dizini, site içi bağlantılar). */
+export function kbByCategory(): { key: KbCategory; label: string; entries: KbEntry[] }[] {
+  const all = kbEntries();
+  return KB_CATEGORIES.map((c) => ({ key: c.key, label: c.label, entries: all.filter((e) => e.category === c.key) })).filter((g) => g.entries.length);
+}
+
+/**
+ * İlgili maddeler: metninde bağlantı verilenler önce, sonra ortak etiket ve aynı kategori.
+ * Site içi bağlantı ağı her maddeden en yakın konulara gider.
+ */
+export function kbRelated(e: KbEntry, limit = 4): KbEntry[] {
+  const text = JSON.stringify(e.body) + JSON.stringify(e.faq);
+  const tags = new Set(e.tags.map((t) => t.toLocaleLowerCase("tr")));
+  return kbEntries()
+    .filter((x) => x.slug !== e.slug)
+    .map((x, i) => ({
+      x,
+      i,
+      score:
+        (text.includes(`${KB_BASE}/${x.slug}/`) ? 6 : 0) +
+        x.tags.filter((t) => tags.has(t.toLocaleLowerCase("tr"))).length * 2 +
+        (x.category === e.category ? 1 : 0),
+    }))
+    .filter((r) => r.score > 0)
+    .sort((a, b) => b.score - a.score || a.i - b.i)
+    .slice(0, limit)
+    .map((r) => r.x);
 }
 
 export const kbEntry = (slug: string) => kbEntries().find((e) => e.slug === slug) ?? null;

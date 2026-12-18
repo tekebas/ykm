@@ -1,0 +1,88 @@
+{
+  "slug": "kentsel-donusum-toplantisi-nasil-yapilir",
+  "title": "Kentsel dönüşüm için malikler toplantısı nasıl yapılır?",
+  "category": "hak-sahipleri",
+  "order": 39,
+  "summary": "Toplantıya maliklerden birinin istemiyle tüm malikler çağrılır; yer ve zaman muhtarlıkta veya bina kapısında 15 gün ilan edilir ya da noterle bildirilir. Toplantı ve karar için hisseleri oranında paydaşların en az salt çoğunluğu gerekir; karar imzalı tutanağa bağlanır.",
+  "updated": "2026-12-18",
+  "tags": [
+    "toplantı",
+    "karar tutanağı",
+    "çağrı",
+    "salt çoğunluk",
+    "ilan"
+  ],
+  "legal_basis": [
+    "6306 sayılı Kanun md. 6/1",
+    "Uygulama Yönetmeliği md. 15"
+  ],
+  "body": [
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "**Çağrı.** Maliklerden herhangi biri toplantı isteyebilir. Toplantının yeri ve zamanı Yönetmelik'in ekindeki formla muhtarlıkta, bina henüz yıkılmadıysa bina kapısında veya duyuru panosunda **15 gün** ilan edilir ya da noterle bildirilir.",
+        "**Tebliğ.** İlanla yapılan çağrıda toplantı yeri ve zamanı, ilanın son günü tüm paydaşlara tebliğ edilmiş sayılır.",
+        "**Toplantı yeter sayısı.** Toplantı, hisseleri oranında paydaşların en az salt çoğunluğuyla yapılır.",
+        "**Karar.** Yine en az salt çoğunlukla alınan karar taraflarca imzalanarak tutanağa bağlanır.",
+        "**Katılmayanlara bildirim.** Karar ve anlaşma şartlarını içeren teklif, katılmayan maliklere elektronik tebligatla, noterle veya muhtarlıkta 15 günlük ilanla bildirilir.",
+        "**15 gün.** Bildirimden itibaren 15 gün içinde teklifi kabul etmeyenlerin payları için satış yolu açılır."
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Toplantıda neye karar verilir?"
+    },
+    {
+      "type": "p",
+      "text": "Yeniden bina yaptırılmasına, parsellerin birleştirilmesine, payların satışına, kat karşılığı veya hasılat paylaşımı gibi usullerden hangisiyle ilerleneceğine. Yıkım ve yapım için gereken izin ve ruhsat işlemleri de bu karara dayanılarak yürütülür; tüm maliklerin ayrı ayrı imzası aranmaz."
+    },
+    {
+      "type": "h",
+      "text": "Toplantı yapmadan sözleşme imzalanabilir mi?"
+    },
+    {
+      "type": "p",
+      "text": "İdareye salt çoğunlukla alınan kararı göstermek için imzalı karar tutanağı sunulabileceği gibi, anlaşan maliklere ait sözleşme veya vekâletname örnekleri de sunulabilir. Yine de katılmayan maliklerin payının satışı istenecekse başvuru dosyasında toplantı daveti ve tutanağı aranır; bu yüzden toplantıyı usulüne uygun yapmak en güvenli yoldur."
+    },
+    {
+      "type": "note",
+      "text": "Çoğunluğun nasıl hesaplandığı için [salt çoğunluk](/kentsel-donusum/bilgi-bankasi/malik-karari-salt-cogunluk/) maddesine bakın."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Kentsel dönüşüm toplantısına kimler çağrılır?",
+      "a": "Riskli yapının bulunduğu parselin tüm malikleri. Çağrıyı maliklerden herhangi biri başlatabilir."
+    },
+    {
+      "q": "Toplantı çağrısı nasıl yapılır?",
+      "a": "Muhtarlıkta veya bina kapısında 15 gün ilanla ya da noter aracılığıyla."
+    },
+    {
+      "q": "Toplantıya katılmayan malik karardan nasıl haberdar olur?",
+      "a": "Karar ve teklif kendisine elektronik tebligatla, noterle veya muhtarlıkta 15 günlük ilanla bildirilir."
+    }
+  ],
+  "sources": [
+    {
+      "title": "6306 sayılı Afet Riski Altındaki Alanların Dönüştürülmesi Hakkında Kanun",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6306&MevzuatTur=1&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "kind": "resmi"
+    },
+    {
+      "title": "6306 sayılı Kanunun Uygulama Yönetmeliği (son değişiklik: 4 Şubat 2026)",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16849&MevzuatTur=7&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "date": "2026-02-04",
+      "kind": "resmi"
+    }
+  ],
+  "review": {
+    "status": "yayinda",
+    "checked_on": "2026-12-18",
+    "checked_by": "Kanca İnşaat editörü",
+    "note": "Mevzuat metni (mevzuat.gov.tr) ve Bakanlık kılavuzlarıyla karşılaştırıldı. Hukuki görüş değildir."
+  }
+}
