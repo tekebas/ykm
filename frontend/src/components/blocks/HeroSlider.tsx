@@ -22,7 +22,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 const INTERVAL = 7000;
 /**
  * Kapak. Mobilde vitrin ekranı dolduran dikey sahnedir; fotoğraf yatay olduğundan etkin karede
- * soldan sağa yavaşça gezinir (hero-kenburns, mobilde "pan"), böylece binanın tamamı görünür.
+ * ortalanmış durur ve yerinde çok hafif yakınlaşır (yana gezinme efekti yok).
  */
 function SlideImage({ s, first, active }: { s: HeroSlide; first: boolean; active: boolean }) {
   // Alt metin: proje adı ve ilçe (Google Görseller + ekran okuyucu); kare başlığıyla aynı bilgi
@@ -147,7 +147,7 @@ export function HeroSlider({ slides, eyebrow }: { slides: HeroSlide[]; eyebrow?:
       {/* Okunabilirlik: üstte menü için ince, altta yazı için koyu degrade; fotoğrafın ortası açık kalır */}
       <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-60 bg-gradient-to-b from-night/90 via-night/55 to-transparent md:h-44 md:from-night/85 md:via-night/40" aria-hidden="true" />
       <div className="pointer-events-none absolute inset-0 -z-10 hidden bg-gradient-to-r from-night/65 via-night/10 to-transparent md:block" aria-hidden="true" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[55%] bg-gradient-to-t from-night via-night/60 to-transparent md:h-1/2 md:from-night/95 md:via-night/45" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[58%] bg-gradient-to-t from-night via-night/70 to-transparent md:h-1/2 md:from-night/95 md:via-night/45" aria-hidden="true" />
       {/* Fotoğrafa dokununca projeye gider (yalnız mobil). Kaydırma tıklama sayılmaz. */}
       <Link
         href={cur.path}
@@ -184,10 +184,9 @@ export function HeroSlider({ slides, eyebrow }: { slides: HeroSlide[]; eyebrow?:
           {/* Proje künyesi: mobilde buzlu cam panel; kare değişince yeniden canlanır (key) */}
           <div
             key={cur.id}
-            className="pointer-events-auto relative max-w-5xl max-md:border max-md:border-white/15 max-md:bg-night/50 max-md:p-4 max-md:backdrop-blur-md"
+            className="pointer-events-auto relative max-w-5xl"
             aria-live="polite"
           >
-            <span className="absolute -top-px left-0 h-[2px] w-16 bg-gilt md:hidden" aria-hidden="true" />
             {eyebrow ? (
               <p className="eyebrow mb-5 hidden items-center gap-4 text-gilt md:flex">
                 <span className="h-px w-10 bg-current" aria-hidden="true" />

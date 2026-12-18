@@ -84,6 +84,7 @@
   --color-gilt: var(--gold-400);
   --color-accent: var(--gold-400);
   --color-accent-strong: var(--gold-300);
+  --color-emph: var(--gold-400);
   --color-stone-900: #f2f5fa;
   --color-stone-800: #e1e7f0;
   --color-stone-700: #ccd5e4;
@@ -109,6 +110,7 @@
   --color-gilt: var(--gold-700);
   --color-accent: var(--gold-700);
   --color-accent-strong: var(--gold-600);
+  --color-emph: var(--navy-500); /* açık zeminde başlık vurgusu: altın italik okunmuyordu, canlı lacivert */
   --color-stone-900: #0f1640;
   --color-stone-800: #1c2452;
   --color-stone-700: #2c3560;
@@ -130,6 +132,7 @@
 .bg-night, .tone-navy { color: var(--color-fg); }
 /* Altın bant: kapanış çağrısı ve kayan şerit */
 .tone-gold {
+  --color-emph: var(--navy-950);
   --color-fg: var(--navy-950);
   --color-stone-700: #2a2f55;
   --color-stone-600: #33385c;
@@ -206,11 +209,11 @@ body { font-feature-settings: "kern", "liga"; font-size: 1.0625rem; line-height:
 /* Ana sayfa vitrini: yavaş yakınlaşma (yalnız geniş ekran) + ilerleme çubuğu */
 @media (prefers-reduced-motion: no-preference) {
   /* Mobilde yakınlaşma çok hafif: fotoğrafın kenarları kesilmesin */
-  /* Mobil: dikey sahnede yatay fotoğraf soldan sağa gezinir, binanın tamamı görünür */
-  .hero-kenburns { animation: heropan 9s ease-in-out both; }
+  /* Mobilde fotoğraf yana gezinmez; yerinde, çok hafif ve yavaş yakınlaşır */
+  .hero-kenburns { animation: herozoom 9s ease-out both; }
   @media (min-width: 768px) { .hero-kenburns { animation: kenburns 9s ease-out both; --kb-from: 1.1; } }
+  @keyframes herozoom { from { transform: scale(1); } to { transform: scale(1.07); } }
   @keyframes kenburns { from { transform: scale(var(--kb-from)); } to { transform: scale(1); } }
-  @keyframes heropan { from { object-position: 12% 50%; transform: scale(1.06); } to { object-position: 88% 50%; transform: scale(1); } }
   /* Mobil vitrin: kare değişince künye aşağıdan kısa bir süzülüşle gelir (geniş ekranda .rise var) */
   @media (max-width: 1023px) {
     .hero-in { animation: heroin .7s var(--ease-out-soft) both; }
@@ -270,3 +273,6 @@ body:has([data-hero-overlay]) .site-header:not([data-scrolled]) .link-nav { text
 
 /* Ön analiz sayfasının kendisinde alt bilgideki "ön analiz" bandı gösterilmez (sayfa zaten o form) */
 body:has([data-quote-page]) .closing-cta { display: none; }
+
+/* Başlık vurgusu (*kelime*): renk tona göre döner. Koyu zeminde altın, fildişinde canlı lacivert. */
+.display em.text-accent, .display em.text-gilt { color: var(--color-emph); }

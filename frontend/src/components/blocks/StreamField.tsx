@@ -9,9 +9,15 @@ import { withBase } from "@/lib/site";
 import type { Image as Img, StreamBlock } from "@/lib/types";
 
 import { RichText } from "./RichText";
-import { Calculators } from "@/components/calculators/Calculators";
 import { FOUNDING } from "@/lib/brands";
 import { CountUp } from "@/components/motion/CountUp";
+
+/** Kentsel Dönüşüm sayfasındaki hesaplama girişi: araçların kendisi /kentsel-donusum/hesaplama/ sayfasında. */
+const CALC_TOOLS = [
+  { href: "/kentsel-donusum/hesaplama/#kapasite", title: "Daire kapasitesi", desc: "Arsanıza emsale göre kaç daire sığar?" },
+  { href: "/kentsel-donusum/hesaplama/#maliyet", title: "İnşaat maliyeti", desc: "Yeni binanın kabaca yapım bedeli." },
+  { href: "/kentsel-donusum/hesaplama/#destek", title: "Devlet destekleri", desc: "Kira yardımı, hibe ve kredi taksiti." },
+] as const;
 
 type Cta = { label: string; href: string; variant: "primary" | "secondary" };
 
@@ -587,7 +593,25 @@ export function StreamField({
           case "calculators":
             return (
               <Section key={b.id} anchor={v.anchor} index={idx} heading={v.heading} intro={v.intro} tone="raised">
-                <Calculators />
+                {/* Araçlar ayrı sayfada (/kentsel-donusum/hesaplama/): bu sayfa mobilde çok uzuyordu. Burada yalnız üç kısa giriş kartı. */}
+                <ul className="grid gap-3 md:grid-cols-3 md:gap-4">
+                  {CALC_TOOLS.map((t, i) => (
+                    // id: CMS metinlerindeki eski /kentsel-donusum/#destek gibi bağlantılar bu karta iner
+                    <li key={t.href} id={t.href.split("#")[1]} className="scroll-mt-28">
+                      <Link href={t.href} className="group flex h-full items-start gap-4 border hairline bg-surface p-5 transition-colors hover:border-gilt md:flex-col md:p-7">
+                        <span className="eyebrow pt-1 text-accent" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                        <span className="flex-1">
+                          <span className="display block text-2xl font-semibold leading-tight md:text-3xl">{t.title}</span>
+                          <span className="mt-1.5 block text-base leading-snug text-stone-700">{t.desc}</span>
+                        </span>
+                        <span className="pt-1 text-accent transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+                <Link href="/kentsel-donusum/hesaplama/" className="btn btn-gilt mt-7">
+                  Hesaplama araçlarını aç <span aria-hidden="true">→</span>
+                </Link>
               </Section>
             );
           case "cta_banner":

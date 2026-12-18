@@ -43,7 +43,7 @@ export const KD_SECTIONS = [
   { href: "/kentsel-donusum/daire-yapilari/", label: "Daire yapılarımız", desc: "Beton, yalıtım, doğrama ve tesisat standartlarımız" },
   { href: "/kentsel-donusum/bilgi-bankasi/", label: "Bilgi bankası", desc: "Ne kadar sürer, ne öderim, kaç metrekare alırım: soru soru cevaplar" },
   { href: "/devlet-destekleri/", label: "Destekler ve kredi", desc: "Yarısı Bizden, 3 milyon TL kredi, muafiyetler" },
-  { href: "/kentsel-donusum/#hesaplama", label: "Hesaplama", desc: "Daire kapasitesi, maliyet, destek ve taksit" },
+  { href: "/kentsel-donusum/hesaplama/", label: "Hesaplama", desc: "Daire kapasitesi, maliyet, destek ve taksit" },
   { href: "/kentsel-donusum/istanbul/", label: "İlçe rehberleri", desc: "İstanbul'un 39 ilçesi için rehber" },
 ] as const;
 
@@ -79,15 +79,17 @@ export function KdHub() {
         <h2 id="bilgi-deposu" className="display mt-4 max-w-3xl text-[2.2rem] leading-[1.06] md:text-5xl">
           Kentsel dönüşümde aradığınız her şey, <em className="text-gilt">tek yerde.</em>
         </h2>
-        <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 md:mt-12">
+        <ul className="mt-7 grid gap-2.5 sm:grid-cols-2 md:mt-12 md:gap-3 lg:grid-cols-3">
           {KD_SECTIONS.slice(1).map((s, i) => (
             <li key={s.href}>
-              <Link href={s.href} className="group flex h-full flex-col border border-white/15 bg-ground p-6 transition-colors hover:border-gilt md:p-7">
+              {/* Mobilde sıkı satır (numara, ad, ok): sayfa uzamasın; geniş ekranda açıklamalı kart */}
+              <Link href={s.href} className="group flex h-full items-center gap-4 border border-white/15 bg-ground px-5 py-4 transition-colors hover:border-gilt md:flex-col md:items-stretch md:gap-0 md:p-7">
                 <span className="eyebrow text-stone-500">{String(i + 1).padStart(2, "0")}</span>
-                <span className="display mt-3 text-[1.75rem] leading-tight">{s.label}</span>
-                <span className="mt-2 text-[17px] leading-relaxed text-stone-600">{s.desc}</span>
-                <span className="mt-auto pt-5 text-base font-medium text-gilt" aria-hidden="true">
-                  İncele <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
+                <span className="display flex-1 text-2xl leading-tight md:mt-3 md:flex-none md:text-[1.75rem]">{s.label}</span>
+                <span className="mt-2 hidden text-[17px] leading-relaxed text-stone-600 md:block">{s.desc}</span>
+                <span className="text-base font-medium text-gilt md:mt-auto md:pt-5" aria-hidden="true">
+                  <span className="hidden md:inline">İncele </span>
+                  <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
                 </span>
               </Link>
             </li>
@@ -136,11 +138,12 @@ export function KbQuestions({
             : "Ne kadar sürer, para öder miyim, kaç metrekare daire alırım? Cevapları 6306 sayılı Kanun'a ve Bakanlık kaynaklarına dayanarak yazdık."}
         </p>
         <ul className="mt-8 grid gap-3 md:mt-10 md:grid-cols-2 md:gap-4">
-          {items.map((e) => (
-            <li key={e.slug}>
+          {/* Mobilde ilk 4 soru; kalanı alttaki "Tüm sorular" düğmesinde (uzun sayfa şikâyeti) */}
+          {items.map((e, i) => (
+            <li key={e.slug} className={i >= 4 ? "hidden md:block" : ""}>
               <Link href={kbPath(e.slug)} className="group flex h-full flex-col border hairline bg-surface p-6 transition-colors hover:border-gilt md:p-7">
                 <h3 className="display text-[1.6rem] leading-tight md:text-[1.75rem]">{e.title}</h3>
-                <p className="mt-3 text-[17px] leading-relaxed text-stone-700">{plain(e.summary)}</p>
+                <p className="mt-3 line-clamp-3 text-[17px] leading-relaxed text-stone-700 md:line-clamp-none">{plain(e.summary)}</p>
                 <span className="mt-auto pt-4 text-base font-medium text-accent" aria-hidden="true">
                   Devamını oku <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
                 </span>

@@ -28,6 +28,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const kb = kbEntries();
   entries.push(
     { url: absoluteUrl("/kentsel-donusum/daire-yapilari/"), lastModified: spec.updated },
+    { url: absoluteUrl("/kentsel-donusum/hesaplama/") },
     { url: absoluteUrl(`${KB_BASE}/`), lastModified: kb.map((e) => e.updated).sort().at(-1) },
     ...kb.map((e) => ({ url: absoluteUrl(kbPath(e.slug)), lastModified: e.updated })),
   );

@@ -35,7 +35,7 @@ export async function GET() {
     ...llmsHeader(site, pages),
     ...section("Kentsel dönüşüm rehberi", [
       ...core.filter((p) => !support.includes(p)).map(line),
-      `- [Kentsel dönüşüm hesaplama araçları](${absoluteUrl("/kentsel-donusum/#hesaplama")}): emsal ve daire kapasitesi, inşaat maliyeti, devlet desteği ve 3 milyon TL kredi taksiti hesaplayıcıları.`,
+      `- [Kentsel dönüşüm hesaplama araçları](${absoluteUrl("/kentsel-donusum/hesaplama/")}): emsal ve daire kapasitesi, inşaat maliyeti, devlet desteği ve 3 milyon TL kredi taksiti hesaplayıcıları.`,
     ]),
     ...section("Devlet destekleri", support.map(line)),
     ...section("Kentsel dönüşüm bilgi bankası", [
