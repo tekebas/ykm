@@ -27,7 +27,7 @@ export async function GET() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 80,
-          background: "#050e20",
+          background: "#0a0f2e",
           color: "white",
           fontFamily: "sans-serif",
         }}

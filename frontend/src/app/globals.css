@@ -19,12 +19,12 @@
  * `stone` ölçeği koyu temaya göre TERS kuruludur: büyük numara = daha açık (metin), küçük numara = daha koyu (çizgi/zemin).
  */
 :root {
-  --navy-950: #050e20;
-  --navy-900: #081730;
-  --navy-800: #0b1e3d;
-  --navy-700: #10284d;
-  --navy-600: #173560;
-  --navy-500: #24487c;
+  --navy-950: #0a0f2e;
+  --navy-900: #0f1640;
+  --navy-800: #151d52;
+  --navy-700: #1c2664;
+  --navy-600: #243078;
+  --navy-500: #33429a;
   --gold-400: #d6b57c;
   --gold-300: #e7cfa3;
   --gold-600: #a8854c;
@@ -47,10 +47,10 @@
   --color-stone-600: #b7c2d6;
   --color-stone-500: #9dabc3;
   --color-stone-400: #7c8cab;
-  --color-stone-300: #40557c;
-  --color-stone-200: #293e66;
-  --color-stone-100: #162b50;
-  --color-stone-50: #102445;
+  --color-stone-300: #46528a;
+  --color-stone-200: #2f3a72;
+  --color-stone-100: #1e285c;
+  --color-stone-50: #182050;
 
   --radius-sm: 0;
   --radius: 0;

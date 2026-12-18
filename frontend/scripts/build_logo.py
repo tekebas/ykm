@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 WORD = json.loads((Path(__file__).with_name("logo-wordmark.json")).read_text(encoding="utf8"))
 
-NAVY = "#050e20"
+NAVY = "#0a0f2e"
 FG = "#f2f5fa"
 GOLD = "#d6b57c"
 GOLD_ON_LIGHT = "#8a6a34"

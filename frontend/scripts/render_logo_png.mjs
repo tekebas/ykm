@@ -9,10 +9,10 @@ const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const jobs = [
-  ["public/brand/logo-on-dark.svg", "public/brand/logo-on-dark.png", 1200, 341, "#050e20", 0],
+  ["public/brand/logo-on-dark.svg", "public/brand/logo-on-dark.png", 1200, 341, "#0a0f2e", 0],
   ["public/brand/logo-on-light.svg", "public/brand/logo-on-light.png", 1200, 341, "#ffffff", 0],
-  ["public/brand/mark-on-dark.svg", "public/brand/mark-512.png", 512, 512, "#050e20", 96],
-  ["src/app/icon.svg", "src/app/apple-icon.png", 180, 180, "#050e20", 0],
+  ["public/brand/mark-on-dark.svg", "public/brand/mark-512.png", 512, 512, "#0a0f2e", 96],
+  ["src/app/icon.svg", "src/app/apple-icon.png", 180, 180, "#0a0f2e", 0],
 ];
 const browser = await chromium.launch();
 for (const [src, out, w, h, bg, pad] of jobs) {

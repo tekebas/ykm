@@ -5,7 +5,7 @@ Bu dosyadaki kurallar her oturumda geçerlidir. Bir kural değişecekse önce bu
 
 ## 1. Tema: koyu lacivert, tek kaynaktan
 - Renkler yalnız `frontend/src/app/globals.css` içindeki tokenlardan gelir. Bileşenlerde hex renk yazılmaz.
-- Palet (`:root`): `--navy-950 #050e20`, `--navy-900 #081730` (sayfa zemini), `--navy-800 #0b1e3d` (yükseltilmiş bölüm), `--navy-700 #10284d` (kart), `--navy-600 #173560`, `--navy-500 #24487c`; altın `--gold-400 #d6b57c`, `--gold-300 #e7cfa3`, `--gold-600 #a8854c`.
+- Palet (`:root`): `--navy-950 #0a0f2e`, `--navy-900 #0f1640` (sayfa zemini), `--navy-800 #151d52` (yükseltilmiş bölüm), `--navy-700 #1c2664` (kart), `--navy-600 #243078`, `--navy-500 #33429a`; altın `--gold-400 #d6b57c`, `--gold-300 #e7cfa3`, `--gold-600 #a8854c`.
 - Anlamsal sınıflar: `bg-ground` (sayfa), `bg-raised` (bölüm), `bg-surface` (kart), `bg-night` (en koyu bant), `text-fg` (metin), `text-stone-*` (ikincil metin; sayı büyüdükçe AÇILIR), `text-accent` / `text-gilt` (vurgu), `hairline` çizgiler.
 - Kullanılmayacak eski sınıflar: `bg-paper`, `bg-sand`, `text-ink`, `text-brand`, `bg-white`, `btn-ink`, `btn-outline`. Düğmeler: `btn btn-gilt`, `btn btn-outline-light`.
 - Köşeler düz (radius 0). Yazı tipleri: Cormorant Garamond (başlık), Jost (metin).

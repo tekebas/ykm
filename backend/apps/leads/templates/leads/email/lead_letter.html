@@ -25,11 +25,11 @@
   <tr><td style="padding:30px 40px 6px;">
     {% if for_team %}
     <p style="margin:0 0 6px;font-size:11px;letter-spacing:.22em;color:#a8885a;">YENİ ÖN ANALİZ TALEBİ</p>
-    <h1 style="margin:0 0 14px;font-family:Georgia,'Times New Roman',serif;font-weight:normal;font-size:26px;line-height:1.25;color:#081730;">{{ qr.full_name }} · {{ qr.district.name }}</h1>
+    <h1 style="margin:0 0 14px;font-family:Georgia,'Times New Roman',serif;font-weight:normal;font-size:26px;line-height:1.25;color:#0f1640;">{{ qr.full_name }} · {{ qr.district.name }}</h1>
     <p style="margin:0;font-size:14px;line-height:1.65;color:#4a463f;">Siteden yeni bir ücretsiz ön analiz talebi geldi. Formdaki bilgiler aşağıda. Yanıtla düğmesiyle doğrudan başvuru sahibine yazabilirsiniz{% if not qr.email %} (e-posta adresi vermedi, telefonla dönüş yapın){% endif %}.</p>
     {% else %}
     <p style="margin:0 0 6px;font-size:11px;letter-spacing:.22em;color:#a8885a;">ÜCRETSİZ ÖN ANALİZ</p>
-    <h1 style="margin:0 0 14px;font-family:Georgia,'Times New Roman',serif;font-weight:normal;font-size:26px;line-height:1.25;color:#081730;">Sayın {{ qr.full_name }}, talebiniz bize ulaştı.</h1>
+    <h1 style="margin:0 0 14px;font-family:Georgia,'Times New Roman',serif;font-weight:normal;font-size:26px;line-height:1.25;color:#0f1640;">Sayın {{ qr.full_name }}, talebiniz bize ulaştı.</h1>
     <p style="margin:0;font-size:14px;line-height:1.65;color:#4a463f;">Binanız için ücretsiz ön analiz talebiniz kaydedildi. Uzmanımız bilgilerinizi inceleyip en kısa sürede, tercih ettiğiniz kanaldan sizinle iletişime geçecek. Bilgilerinizin özetini kayıtlarınız için aşağıda bulabilirsiniz.</p>
     {% endif %}
   </td></tr>
@@ -50,10 +50,10 @@
 
   <tr><td style="padding:30px 40px 8px;">
     {% if for_team %}
-    <a href="{{ panel_url }}" style="display:inline-block;background:#081730;color:#f3efe8;text-decoration:none;font-size:12px;letter-spacing:.2em;padding:14px 24px;">PANELDE AÇ</a>
+    <a href="{{ panel_url }}" style="display:inline-block;background:#0f1640;color:#f3efe8;text-decoration:none;font-size:12px;letter-spacing:.2em;padding:14px 24px;">PANELDE AÇ</a>
     {% else %}
     <p style="margin:0 0 16px;font-size:14px;line-height:1.65;color:#4a463f;">Bilgilerde düzeltmek istediğiniz bir şey varsa bu e-postayı yanıtlamanız veya bizi aramanız yeterli.</p>
-    {% if org_phone %}<a href="tel:{{ org.phone }}" style="display:inline-block;background:#c9a878;color:#081730;text-decoration:none;font-size:12px;letter-spacing:.2em;padding:14px 24px;">BİZİ ARAYIN · {{ org_phone }}</a>{% endif %}
+    {% if org_phone %}<a href="tel:{{ org.phone }}" style="display:inline-block;background:#c9a878;color:#0f1640;text-decoration:none;font-size:12px;letter-spacing:.2em;padding:14px 24px;">BİZİ ARAYIN · {{ org_phone }}</a>{% endif %}
     {% endif %}
   </td></tr>
 
