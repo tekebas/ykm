@@ -1,0 +1,77 @@
+{
+  "slug": "muteahhit-kendi-payindaki-daireleri-ne-zaman-satabilir",
+  "title": "Müteahhit kendi payındaki daireleri ne zaman satabilir?",
+  "category": "sozlesme",
+  "order": 42,
+  "summary": "6306 sayılı Kanun'a göre müteahhit, payına düşen bağımsız bölümleri ancak inşaatın ilerleme seviyesine göre ve idarenin izniyle satabilir. İdare inşaatın tamamlanma oranını belirler ve satışa bu oranın yüzde on altındaki oranda izin verir; daha fazlası için bütün maliklerin muvafakati gerekir.",
+  "updated": "2026-12-18",
+  "tags": [
+    "müteahhit",
+    "daire satışı",
+    "ilerleme seviyesi",
+    "yüzde 10",
+    "maket satış"
+  ],
+  "legal_basis": [
+    "6306 sayılı Kanun md. 6/13"
+  ],
+  "body": [
+    {
+      "type": "p",
+      "text": "Bu kural, müteahhidin inşaatı bitirmeden kendi payındaki dairelerin tamamını satıp işi yarım bırakması riskine karşı getirilmiştir."
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Müteahhit, payına düşen bağımsız bölümlerin satışına izin verilmesi için idareye başvurur.",
+        "İdare, yerinde tespit yaparak veya yapı denetimi sisteminden kontrol ederek inşaatın **tamamlanma oranını** belirler.",
+        "İdare, bu oranın **yüzde on altındaki oranda** müteahhit payının satılabileceğini tapu müdürlüğüne bildirir.",
+        "Tamamlanma oranında veya bunun üstünde bir oranda satış için **bütün maliklerin** muvafakati gerekir."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Yani müteahhidin satabileceği pay her aşamada inşaatın geldiği seviyenin gerisinde kalır; inşaat ilerlemeden müteahhit payının tamamı satılamaz."
+    },
+    {
+      "type": "h",
+      "text": "Uygulamada"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Satış izni tapu müdürlüğüne bildirilir; tapudaki satış işlemleri bu izne göre yürür.",
+        "Sözleşmenize, müteahhidin payındaki dairelerin hangi aşamada serbest kalacağını ayrıca yazabilirsiniz; Kanun'daki sınır alt güvencedir."
+      ]
+    },
+    {
+      "type": "note",
+      "text": "Müteahhitten daire alacaksanız, satın almak istediğiniz dairenin müteahhit payında olup olmadığını ve satış izninin bulunduğunu tapu müdürlüğünden teyit edin."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Müteahhit inşaat başlamadan daire satabilir mi?",
+      "a": "6306 kapsamındaki işlerde müteahhit payına düşen daireleri ancak inşaatın ilerleme seviyesine göre ve idarenin izniyle satabilir; idare, belirlediği tamamlanma oranının yüzde on altındaki oranda satışa izin verir."
+    },
+    {
+      "q": "Maliklerin izniyle daha fazla satış yapılabilir mi?",
+      "a": "Evet, ancak bunun için tüm maliklerin muvafakati gerekir."
+    }
+  ],
+  "sources": [
+    {
+      "title": "6306 sayılı Afet Riski Altındaki Alanların Dönüştürülmesi Hakkında Kanun",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6306&MevzuatTur=1&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "kind": "resmi"
+    }
+  ],
+  "review": {
+    "status": "yayinda",
+    "checked_on": "2026-12-18",
+    "checked_by": "Kanca İnşaat editörü",
+    "note": "Mevzuat metni (mevzuat.gov.tr) ve Bakanlık kılavuzlarıyla karşılaştırıldı. Hukuki görüş değildir."
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "slug": "ayni-parselde-birden-fazla-bina-kentsel-donusum",
+  "title": "Aynı parselde birden fazla bina varsa kentsel dönüşüm kararı nasıl alınır?",
+  "category": "surec",
+  "order": 15,
+  "summary": "Aynı parseldeki binaların tamamı riskliyse karar, parseldeki bütün paydaşların hisseleri oranında salt çoğunluğuyla alınır. Yalnız bazıları riskliyse karar riskli binaların paydaşlarının salt çoğunluğuyla alınır ve tapuya yalnız o binalar için riskli yapı belirtmesi işlenir.",
+  "updated": "2026-12-18",
+  "tags": [
+    "site",
+    "blok",
+    "aynı parsel",
+    "birden fazla bina",
+    "tevhit",
+    "parsel birleştirme"
+  ],
+  "legal_basis": [
+    "Uygulama Yönetmeliği md. 15/2, 15/6, 15/7"
+  ],
+  "body": [
+    {
+      "type": "table",
+      "head": [
+        "Durum",
+        "Karar çoğunluğu",
+        "Tapu ve ruhsat"
+      ],
+      "rows": [
+        [
+          "Parseldeki tüm binalar riskli",
+          "Hangi binanın paydaşı olduklarına bakılmadan, parseldeki bütün paydaşların hisseleri oranında salt çoğunluğu",
+          "Tüm parsel için işlem yapılır"
+        ],
+        [
+          "Binalardan bazıları riskli",
+          "Riskli bulunan binaların paydaşlarının hisseleri oranında salt çoğunluğu",
+          "Belirtme yalnız riskli binalara işlenir; yapı ruhsatı, diğer maliklerin hakları olumsuz etkilenmemek şartıyla yalnız riskli binaların maliklerinin talebiyle düzenlenir"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Komşu parselle birleşme (tevhit)"
+    },
+    {
+      "type": "p",
+      "text": "Malikler, parsellerin birleştirilmesine, tek tek veya birleştirilerek ya da imar adası bazında uygulama yapılmasına da hisseleri oranında salt çoğunlukla karar verebilir. Şubat 2026'daki değişiklikle bu karar için binaların yıkılmış olması şartı aranmaz."
+    },
+    {
+      "type": "p",
+      "text": "Riskli yapının bulunduğu parsel boş parsellerle birleştirilirse, tapu harcı ve ücret istisnalarından riskli parselin alanının yeni parselin alanına oranı kadar yararlanılır."
+    },
+    {
+      "type": "h",
+      "text": "Sitelerde pratik sonuç"
+    },
+    {
+      "type": "p",
+      "text": "Çok bloklu sitelerde önce tapuya bakılır: bloklar aynı parselde mi, ayrı parsellerde mi? Aynı parseldeyse ve yalnız bir blok riskli çıktıysa, o blok kendi maliklerinin çoğunluğuyla yenilenebilir; ancak ortak alanlar ve imar hakkının paylaşımı diğer blokların haklarını etkileyeceği için proje buna göre hazırlanmalıdır."
+    },
+    {
+      "type": "note",
+      "text": "Birleştirme çoğu zaman daha verimli bir proje sağlar, ama her parselin imar durumu farklıdır. Karardan önce imar durumunu ve paylaşımı yazılı olarak görün."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Sitede tek blok riskli çıkarsa diğer bloklar da yıkılır mı?",
+      "a": "Hayır. Tapuya yalnız riskli bulunan binalar için belirtme işlenir ve karar o binaların paydaşlarının çoğunluğuyla alınır."
+    },
+    {
+      "q": "Parsel birleştirmek için tüm maliklerin onayı gerekir mi?",
+      "a": "Hayır. 6306 kapsamında parsellerin birleştirilmesine hisseleri oranında salt çoğunlukla karar verilebilir."
+    },
+    {
+      "q": "Tevhit için binaların yıkılmış olması gerekir mi?",
+      "a": "Hayır. Yıkım şartı aranmaz."
+    }
+  ],
+  "sources": [
+    {
+      "title": "6306 sayılı Kanunun Uygulama Yönetmeliği (son değişiklik: 4 Şubat 2026)",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16849&MevzuatTur=7&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "date": "2026-02-04",
+      "kind": "resmi"
+    },
+    {
+      "title": "6306 sayılı Afet Riski Altındaki Alanların Dönüştürülmesi Hakkında Kanun",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6306&MevzuatTur=1&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "kind": "resmi"
+    }
+  ],
+  "review": {
+    "status": "yayinda",
+    "checked_on": "2026-12-18",
+    "checked_by": "Kanca İnşaat editörü",
+    "note": "Mevzuat metni (mevzuat.gov.tr) ve Bakanlık kılavuzlarıyla karşılaştırıldı. Hukuki görüş değildir."
+  }
+}

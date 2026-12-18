@@ -1,0 +1,97 @@
+{
+  "slug": "riskli-yapi-tespitinin-masrafini-kim-oder",
+  "title": "Riskli yapı tespitinin masrafını kim öder?",
+  "category": "riskli-yapi",
+  "order": 23,
+  "summary": "Riskli yapı tespitini malikler kendi masraflarıyla yaptırır. Malikler yaptırmadığı için tespiti Başkanlık veya idare yaparsa masraftan malikler hisseleri oranında sorumlu olur ve tebligattan itibaren bir ay içinde öder.",
+  "updated": "2026-12-18",
+  "tags": [
+    "riskli yapı tespiti",
+    "ücret",
+    "masraf",
+    "karot",
+    "kim öder"
+  ],
+  "legal_basis": [
+    "6306 sayılı Kanun md. 3",
+    "Uygulama Yönetmeliği md. 7"
+  ],
+  "body": [
+    {
+      "type": "table",
+      "head": [
+        "Tespiti kim yaptırdı?",
+        "Masraf"
+      ],
+      "rows": [
+        [
+          "Malik veya kanuni temsilcisi",
+          "Başvuran malike aittir; ücret lisanslı kuruluşla kararlaştırılır"
+        ],
+        [
+          "Başkanlık veya idare (malikler verilen sürede yaptırmadığı için)",
+          "Malikler hisseleri oranında sorumludur; tebligatı izleyen bir ay içinde ödenir"
+        ],
+        [
+          "Süresinde ödenmezse",
+          "Kamu alacağı olarak 6183 sayılı Kanun'a göre takip ve tahsil edilir"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Masraf malikler arasında nasıl paylaşılır?"
+    },
+    {
+      "type": "p",
+      "text": "Tek bir malik tespiti kendi adına yaptırabilir; diğer maliklerin katılması zorunlu değildir. Uygulamada malikler masrafı çoğu zaman arsa payı oranında bölüşür ya da anlaşılan müteahhit üstlenir. Bu bir yasal kural değil, taraflar arasındaki anlaşmadır; müteahhit üstleniyorsa sözleşmeye yazılmalıdır."
+    },
+    {
+      "type": "h",
+      "text": "İkinci bir rapor alınabilir mi?"
+    },
+    {
+      "type": "p",
+      "text": "Hayır. İtiraz veya yargı kararı üzerine yenilenmesi gibi sınırlı hâller dışında her yapı için yalnız **bir** riskli yapı tespit raporu düzenlenebilir. Lisanslı kuruluş, talep geldiğinde o yapı için daha önce rapor düzenlenip düzenlenmediğini elektronik sistemden kontrol eder."
+    },
+    {
+      "type": "note",
+      "text": "Tespit ücretleri kuruluşa ve binanın büyüklüğüne göre değişir; mevzuatta sabit bir tutar yazmaz. Birkaç lisanslı kuruluştan fiyat alın."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Riskli yapı tespiti ücretli mi?",
+      "a": "Evet. Malik başvurusuyla yapılan tespitin masrafı başvuran malike aittir."
+    },
+    {
+      "q": "Devlet tespiti kendisi yaparsa para öder miyim?",
+      "a": "Evet. Malikler yaptırmadığı için idarenin yaptığı tespitin masrafından malikler hisseleri oranında sorumludur."
+    },
+    {
+      "q": "Beğenmediğim raporun yerine başka kuruluştan rapor alabilir miyim?",
+      "a": "Hayır. Sınırlı istisnalar dışında her yapı için tek rapor düzenlenir; rapora karşı yol itirazdır."
+    }
+  ],
+  "sources": [
+    {
+      "title": "6306 sayılı Kanunun Uygulama Yönetmeliği (son değişiklik: 4 Şubat 2026)",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16849&MevzuatTur=7&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "date": "2026-02-04",
+      "kind": "resmi"
+    },
+    {
+      "title": "6306 sayılı Afet Riski Altındaki Alanların Dönüştürülmesi Hakkında Kanun",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6306&MevzuatTur=1&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "kind": "resmi"
+    }
+  ],
+  "review": {
+    "status": "yayinda",
+    "checked_on": "2026-12-18",
+    "checked_by": "Kanca İnşaat editörü",
+    "note": "Mevzuat metni (mevzuat.gov.tr) ve Bakanlık kılavuzlarıyla karşılaştırıldı. Hukuki görüş değildir."
+  }
+}

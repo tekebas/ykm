@@ -1,0 +1,73 @@
+{
+  "slug": "tapusuz-ev-gecekondu-kira-yardimi",
+  "title": "Tapusuz ev veya gecekondu sahibi kira yardımı alabilir mi?",
+  "category": "kira-yardimi",
+  "order": 67,
+  "summary": "Yönetmelik, 6306 kapsamındaki yapıları malik, kiracı veya sınırlı ayni hak sahibi olmadan kullananlara ve gecekondu sahiplerine de kira yardımı yapılabileceğini düzenler. Riskli yapılarda gecekondu sahibine aylık kira yardımı tutarının iki katı kadar yardım öngörülür.",
+  "updated": "2026-12-18",
+  "tags": [
+    "gecekondu",
+    "tapusuz",
+    "kira yardımı",
+    "hak sahibi"
+  ],
+  "legal_basis": [
+    "Uygulama Yönetmeliği md. 16/2",
+    "2016/8663 sayılı Bakanlar Kurulu Kararı"
+  ],
+  "body": [
+    {
+      "type": "p",
+      "text": "Dayanak, 6306 sayılı Kanun kapsamındaki yapıları malik, kiracı veya sınırlı ayni hak sahibi olmaksızın kullananlara yardım yapılmasına dair 2016/8663 sayılı Bakanlar Kurulu Kararı'dır. Yönetmelik bu karara göre şu yardımları sayar:"
+    },
+    {
+      "type": "table",
+      "head": [
+        "Kim",
+        "Riskli yapıda",
+        "Riskli alan veya rezerv yapı alanında"
+      ],
+      "rows": [
+        [
+          "Karara göre hak sahibi sayılanlar",
+          "18 ay",
+          "48 ayı geçmemek üzere ilgili kurumun belirlediği süre ve tutar"
+        ],
+        [
+          "Gecekondu sahipleri",
+          "Aylık kira yardımı tutarının 2 katı",
+          "Hak sahipleri için belirlenen süre ve tutarın üçte ikisini geçmemek üzere"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Kimin hak sahibi sayılacağı anılan Karar'daki şartlara göre belirlenir; başvuru yine ilgili idareye yapılır."
+    },
+    {
+      "type": "note",
+      "text": "Tapusuz yapılarda mülkiyet ve hak sahipliği sorunları kira yardımından ayrı ve daha karmaşık bir konudur. Kendi durumunuz için ilçe belediyenizin kentsel dönüşüm birimine ve bir avukata danışın."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Gecekondu sahibine kira yardımı verilir mi?",
+      "a": "Yönetmeliğe göre riskli yapılarda gecekondu sahiplerine aylık kira yardımı tutarının iki katı kadar yardım yapılabilir."
+    }
+  ],
+  "sources": [
+    {
+      "title": "6306 sayılı Kanunun Uygulama Yönetmeliği (son değişiklik: 4 Şubat 2026)",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16849&MevzuatTur=7&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "date": "2026-02-04",
+      "kind": "resmi"
+    }
+  ],
+  "review": {
+    "status": "yayinda",
+    "checked_on": "2026-12-18",
+    "checked_by": "Kanca İnşaat editörü",
+    "note": "Mevzuat metni (mevzuat.gov.tr) ve Bakanlık kılavuzlarıyla karşılaştırıldı. Hukuki görüş değildir."
+  }
+}

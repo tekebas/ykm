@@ -2,7 +2,8 @@ import Link from "next/link";
 
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbLd } from "@/lib/jsonld";
-import { KB_BASE, kbEntries, kbFeatured, kbPath, plain } from "@/lib/kb";
+import { KB_BASE, kbByCategory, kbBySlugs, kbEntries, kbFeatured, kbPath, plain } from "@/lib/kb";
+import { districtQuestions } from "@/lib/kb/district";
 
 export type Crumb = { name: string; path: string };
 
@@ -101,8 +102,23 @@ export function KdHub() {
  * Bilgi bankasını öne çıkaran soru listesi: ana sayfa, Kentsel Dönüşüm, SSS ve ilçe rehberlerinde.
  * `district` verilirse başlık ilçe adıyla kurulur; cevaplar her ilçede aynı mevzuata dayanır.
  */
-export function KbQuestions({ district, limit = 6, tone = "tone-ivory" }: { district?: string; limit?: number; tone?: string }) {
-  const items = kbFeatured(limit);
+export function KbQuestions({
+  district,
+  limit = 6,
+  tone = "tone-ivory",
+  slugs,
+  title,
+  lead,
+}: {
+  district?: string;
+  limit?: number;
+  tone?: string;
+  /** Verilirse öne çıkanlar yerine bu maddeler gösterilir. */
+  slugs?: string[];
+  title?: string;
+  lead?: string;
+}) {
+  const items = slugs ? kbBySlugs(slugs).slice(0, limit) : kbFeatured(limit);
   if (!items.length) return null;
   const total = kbEntries().length;
   return (
@@ -110,10 +126,12 @@ export function KbQuestions({ district, limit = 6, tone = "tone-ivory" }: { dist
       <div className="container-x py-12 md:py-20">
         <p className="eyebrow text-accent">Bilgi bankası</p>
         <h2 id="kb-sorular" className="display mt-4 max-w-3xl text-[2.2rem] font-semibold leading-[1.06] md:text-5xl">
-          {district ? `${district} kentsel dönüşümünde en çok sorulanlar` : "Kentsel dönüşümde en çok sorulanlar"}
+          {title ?? (district ? `${district} kentsel dönüşümünde en çok sorulanlar` : "Kentsel dönüşümde en çok sorulanlar")}
         </h2>
         <p className="mt-4 max-w-2xl text-[17px] leading-relaxed text-stone-700 md:text-lg">
-          {district
+          {lead
+            ? lead
+            : district
             ? `Kurallar İstanbul'un her ilçesinde aynıdır; ${district} için değişen, parselin imar durumu ve belediye işlemleridir. Cevaplar 6306 sayılı Kanun'a ve Bakanlık kaynaklarına dayanır.`
             : "Ne kadar sürer, para öder miyim, kaç metrekare daire alırım? Cevapları 6306 sayılı Kanun'a ve Bakanlık kaynaklarına dayanarak yazdık."}
         </p>
@@ -132,6 +150,80 @@ export function KbQuestions({ district, limit = 6, tone = "tone-ivory" }: { dist
         </ul>
         <Link href={`${KB_BASE}/`} className="btn btn-gilt mt-8">
           Tüm sorular ve cevaplar ({total}) <span aria-hidden="true">→</span>
+        </Link>
+      </div>
+    </section>
+  );
+}
+
+/** İlçe rehberi: ilçe adıyla sorulan sorular ve kısa cevapları (FAQPage verisi sayfadaki bu metinden üretilir). */
+export function DistrictQuestions({ district }: { district: string }) {
+  const items = districtQuestions(district);
+  return (
+    <section aria-labelledby="ilce-sorular" className="tone-ivory bg-ground text-fg">
+      <div className="container-x py-12 md:py-20">
+        <p className="eyebrow text-accent">{district} · soru ve cevap</p>
+        <h2 id="ilce-sorular" className="display mt-4 max-w-3xl text-[2.2rem] font-semibold leading-[1.06] md:text-5xl">
+          {district} ilçesinde kentsel dönüşüm: en çok sorulanlar
+        </h2>
+        <p className="mt-4 max-w-2xl text-[17px] leading-relaxed text-stone-700 md:text-lg">
+          Kurallar İstanbul&apos;un her ilçesinde aynıdır; {district} için değişen, başvurulacak belediye ve parselin imar durumudur.
+        </p>
+        <dl className="mt-8 grid gap-3 md:mt-10 md:grid-cols-2 md:gap-4">
+          {items.map((it) => (
+            <div key={it.q} className="flex h-full flex-col border hairline bg-surface p-6 md:p-7">
+              <dt>
+                <h3 className="display text-[1.6rem] leading-tight md:text-[1.75rem]">{it.q}</h3>
+              </dt>
+              <dd className="mt-3 flex grow flex-col text-[17px] leading-relaxed text-stone-700">
+                <p>{it.a}</p>
+                <Link href={it.more.path} className="mt-auto inline-flex min-h-11 items-center pt-3 text-base font-medium text-accent hover:underline">
+                  {it.more.label} <span className="ml-1.5" aria-hidden="true">→</span>
+                </Link>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  );
+}
+
+/** Tüm bilgi bankası soruları, konu başlıklarına göre (SSS sayfası ve site içi bağlantı ağı). */
+export function KbIndex({ tone = "tone-ivory" }: { tone?: string }) {
+  const groups = kbByCategory();
+  if (!groups.length) return null;
+  const total = groups.reduce((n, g) => n + g.entries.length, 0);
+  return (
+    <section aria-labelledby="kb-dizin" className={`${tone} bg-ground text-fg`}>
+      <div className="container-x py-12 md:py-20">
+        <p className="eyebrow text-accent">Bilgi bankası</p>
+        <h2 id="kb-dizin" className="display mt-4 max-w-3xl text-[2.2rem] font-semibold leading-[1.06] md:text-5xl">
+          Konu konu tüm sorular ({total})
+        </h2>
+        <p className="mt-4 max-w-2xl text-[17px] leading-relaxed text-stone-700 md:text-lg">
+          Aradığınız soru yukarıda yoksa buradan bulun. Her cevap 6306 sayılı Kanun&apos;a ve Bakanlık kaynaklarına dayanır; kaynaklar
+          maddenin sonundadır.
+        </p>
+        <div className="mt-8 grid gap-x-12 gap-y-10 md:mt-12 md:grid-cols-2">
+          {groups.map((g) => (
+            <div key={g.key}>
+              <h3 className="display border-b hairline pb-3 text-[1.7rem] leading-tight">{g.label}</h3>
+              <ul>
+                {g.entries.map((e) => (
+                  <li key={e.slug} className="border-b hairline">
+                    <Link href={kbPath(e.slug)} className="group flex min-h-12 items-center justify-between gap-4 py-3 text-[17px] leading-snug text-fg hover:text-accent">
+                      {e.title}
+                      <span className="shrink-0 text-accent transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <Link href={`${KB_BASE}/`} className="btn btn-gilt mt-10">
+          Bilgi bankasında ara <span aria-hidden="true">→</span>
         </Link>
       </div>
     </section>

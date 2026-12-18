@@ -1,0 +1,90 @@
+{
+  "slug": "ev-sahibi-kentsel-donusum-icin-kiraciyi-nasil-cikarir",
+  "title": "Ev sahibi kentsel dönüşüm için kiracıyı nasıl çıkarır?",
+  "category": "tahliye",
+  "order": 54,
+  "summary": "Riskli yapı tespiti kesinleşince idare binanın boşaltılması için 90 günden fazla olmamak üzere süre verir; bu süre kiracı için de geçerlidir. Ev sahibinin ayrıca tahliye davası açması gerekmez. Kiracı, aylık kira yardımının iki katını tek seferde alabilir.",
+  "updated": "2026-12-18",
+  "tags": [
+    "kiracı",
+    "tahliye",
+    "ev sahibi",
+    "kiracıyı çıkarma",
+    "90 gün"
+  ],
+  "legal_basis": [
+    "6306 sayılı Kanun md. 5",
+    "Uygulama Yönetmeliği md. 8, 16"
+  ],
+  "body": [
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "**Tespit kesinleşir.** İtiraz edilmez veya itiraz reddedilirse Müdürlük binanın yıktırılmasını idareden ister.",
+        "**Tebligat yapılır.** Tahliye ve yıkım bildirimi binaya asılır ve muhtarlıkta 15 gün ilan edilir. İlanın son günü, kiracılar dâhil tüm ayni ve şahsi hak sahiplerine tebliğ edilmiş sayılır.",
+        "**Süre işler.** Binanın boşaltılması için 90 günden fazla olmamak üzere süre verilir.",
+        "**Kiracı taşınır.** Kiracı, bir yıl içinde ilçe belediyesine başvurarak tek seferlik kira yardımını alır."
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Ev sahibi için öneriler"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Tespit başvurusu yaptığınızı kiracınıza baştan yazılı olarak bildirin; süre sürpriz olmasın.",
+        "Depozito ve peşin alınmış kiraları tahliye tarihine göre hesaplayıp yazılı olarak kapatın.",
+        "Kiracınıza kira yardımı hakkını ve başvuru yerini hatırlatın; bu, taşınmayı kolaylaştırır."
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Tespit yapılmadan kiracı çıkarılabilir mi?"
+    },
+    {
+      "type": "p",
+      "text": "6306 sayılı Kanun'daki tahliye süresi, riskli yapı tespiti kesinleşip idare tebligat yaptıktan sonra işler. Tespit yokken \"binayı yıkacağım\" gerekçesiyle tahliye, genel kira hukukuna (Türk Borçlar Kanunu) tabidir ve farklı koşullara bağlıdır; bu durumda bir avukata danışın."
+    },
+    {
+      "type": "note",
+      "text": "Kiracının hakları için [kiracının hakları](/kentsel-donusum/bilgi-bankasi/kentsel-donusumde-kiracinin-haklari/) maddesine bakın."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Kentsel dönüşümde kiracı kaç günde çıkmak zorunda?",
+      "a": "İdarenin verdiği süre içinde; bu süre 90 günden fazla olamaz."
+    },
+    {
+      "q": "Kiracıya tazminat ödenir mi?",
+      "a": "6306 sayılı Kanun kiracı için tek seferlik kira yardımı öngörür (aylık tutarın iki katı). Kira sözleşmesinden doğan diğer talepler genel kira hukukuna tabidir."
+    },
+    {
+      "q": "Kiracı riskli yapı kararına itiraz edebilir mi?",
+      "a": "Hayır. İtiraz hakkı maliklere ve kanuni temsilcilerine aittir."
+    }
+  ],
+  "sources": [
+    {
+      "title": "6306 sayılı Afet Riski Altındaki Alanların Dönüştürülmesi Hakkında Kanun",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6306&MevzuatTur=1&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "kind": "resmi"
+    },
+    {
+      "title": "6306 sayılı Kanunun Uygulama Yönetmeliği (son değişiklik: 4 Şubat 2026)",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16849&MevzuatTur=7&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "date": "2026-02-04",
+      "kind": "resmi"
+    }
+  ],
+  "review": {
+    "status": "yayinda",
+    "checked_on": "2026-12-18",
+    "checked_by": "Kanca İnşaat editörü",
+    "note": "Mevzuat metni (mevzuat.gov.tr) ve Bakanlık kılavuzlarıyla karşılaştırıldı. Hukuki görüş değildir."
+  }
+}

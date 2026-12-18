@@ -1,0 +1,99 @@
+{
+  "slug": "evde-oturmayan-ev-sahibi-kira-yardimi-alabilir-mi",
+  "title": "Evde oturmayan ev sahibi kira yardımı alabilir mi?",
+  "category": "kira-yardimi",
+  "order": 65,
+  "summary": "Evet. Bakanlığın Kira Yardımı Kılavuzu'na göre maliklerde ikamet şartı aranmaz; dairesini kiraya vermiş veya boş tutan malik de kira yardımı alır. Sınır şudur: her malik aynı türden en fazla bir bağımsız bölüm için yardım alabilir.",
+  "updated": "2026-12-18",
+  "tags": [
+    "kira yardımı",
+    "evde oturmayan",
+    "ev sahibi",
+    "kiradaki daire",
+    "ikamet şartı"
+  ],
+  "legal_basis": [
+    "Kira Yardımı Kılavuzu md. 11",
+    "Uygulama Yönetmeliği md. 16"
+  ],
+  "body": [
+    {
+      "type": "table",
+      "head": [
+        "Durum",
+        "Malik",
+        "Dairede oturan"
+      ],
+      "rows": [
+        [
+          "Malik kendi dairesinde oturuyor",
+          "Aylık yardım, 18 ay",
+          "Aynı kişi"
+        ],
+        [
+          "Daire kirada",
+          "Aylık yardım, 18 ay",
+          "Kiracıya aylık tutarın 2 katı, tek seferde"
+        ],
+        [
+          "Daire boş",
+          "Aylık yardım, 18 ay",
+          "Yok"
+        ],
+        [
+          "Dairede malikin yakını oturuyor",
+          "Aylık yardım, 18 ay",
+          "Üçüncü dereceye kadar hısımlar aynı daire için hem malik hem kiracı olarak ikisi birden yararlanamaz"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Kılavuza göre malik o binada oturmuyorsa, dairede oturan yakını kiracı olarak yararlanabilir. Bu durumda malikin ayrıca yardım alıp alamayacağını başvurudan önce ilçe belediyesinden teyit edin."
+    },
+    {
+      "type": "h",
+      "text": "Birden fazla dairesi olanlar"
+    },
+    {
+      "type": "p",
+      "text": "Aynı binada veya farklı riskli binalarda birden fazla konutu olan malik yalnız **bir konut** için kira yardımı alır. Bir konutu ve bir iş yeri varsa ikisi için ayrı ayrı başvurabilir."
+    },
+    {
+      "type": "note",
+      "text": "Kira yardımı ile konut kredisi faiz desteği birlikte alınamaz. Hangisinin daha uygun olduğu için [kira yardımı mı, faiz desteği mi](/kentsel-donusum/bilgi-bankasi/kira-yardimi-mi-faiz-destegi-mi/) maddesine bakın."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Kiradaki evim kentsel dönüşüme girdi, kira yardımı alabilir miyim?",
+      "a": "Evet. Malikte oturma şartı aranmaz. Kiracınız da ayrıca tek seferlik yardım alabilir."
+    },
+    {
+      "q": "Boş duran dairem için kira yardımı alabilir miyim?",
+      "a": "Kılavuz maliklerde ikamet şartı aramaz; aynı türden en fazla bir bağımsız bölüm için yardım ödenir."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Kira Yardımı Başvuru Kılavuzu (2024)",
+      "url": "https://webdosya.csb.gov.tr/db/altyapi/icerikler/kira-yardim-kilavuzu-2024-20240506155234.pdf",
+      "publisher": "ÇŞB Kentsel Dönüşüm Başkanlığı",
+      "date": "2024-05-06",
+      "kind": "resmi"
+    },
+    {
+      "title": "6306 sayılı Kanunun Uygulama Yönetmeliği (son değişiklik: 4 Şubat 2026)",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16849&MevzuatTur=7&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "date": "2026-02-04",
+      "kind": "resmi"
+    }
+  ],
+  "review": {
+    "status": "yayinda",
+    "checked_on": "2026-12-18",
+    "checked_by": "Kanca İnşaat editörü",
+    "note": "Mevzuat metni (mevzuat.gov.tr) ve Bakanlık kılavuzlarıyla karşılaştırıldı. Hukuki görüş değildir."
+  }
+}

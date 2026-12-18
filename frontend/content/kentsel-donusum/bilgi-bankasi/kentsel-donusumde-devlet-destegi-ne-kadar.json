@@ -1,0 +1,136 @@
+{
+  "slug": "kentsel-donusumde-devlet-destegi-ne-kadar",
+  "title": "Kentsel dönüşümde devlet desteği ne kadar?",
+  "category": "kredi-destek",
+  "order": 69,
+  "summary": "İstanbul'da riskli konut malikine başlıca dört destek vardır: 18 ay boyunca aylık 8.000 TL kira yardımı, Yarısı Bizden'de 875.000 TL hibe, 875.000 TL kredi ve 125.000 TL taşınma desteği, bağımsız bölüm başına 3 milyon TL'ye kadar kredi ve harç ile vergi istisnaları.",
+  "updated": "2026-12-18",
+  "tags": [
+    "devlet desteği",
+    "hibe",
+    "kredi",
+    "kira yardımı",
+    "ne kadar"
+  ],
+  "legal_basis": [
+    "6306 sayılı Kanun md. 7",
+    "Uygulama Yönetmeliği md. 16"
+  ],
+  "body": [
+    {
+      "type": "table",
+      "head": [
+        "Destek",
+        "Tutar",
+        "Ayrıntı"
+      ],
+      "rows": [
+        [
+          "Kira yardımı",
+          "Aylık 8.000 TL, 18 ay (toplam 144.000 TL)",
+          "[Kira yardımı](/kentsel-donusum/bilgi-bankasi/kira-yardimi/)"
+        ],
+        [
+          "Yarısı Bizden (konut)",
+          "875.000 TL hibe + 875.000 TL kredi + 125.000 TL taşınma = 1.875.000 TL",
+          "[Yarısı Bizden](/kentsel-donusum/bilgi-bankasi/yarisi-bizden-hibe-ve-kredi/)"
+        ],
+        [
+          "Yarısı Bizden (iş yeri)",
+          "437.500 TL hibe + 437.500 TL kredi + 125.000 TL taşınma = 1.000.000 TL",
+          "[Yarısı Bizden](/kentsel-donusum/bilgi-bankasi/yarisi-bizden-hibe-ve-kredi/)"
+        ],
+        [
+          "3 milyon TL'ye kadar kredi",
+          "Aylık %0,69 faiz, ilk 12 ay ödemesiz, 180 aya kadar vade",
+          "[3 milyon TL kredi](/kentsel-donusum/bilgi-bankasi/dunya-bankasi-destekli-3-milyon-tl-kredi/)"
+        ],
+        [
+          "Faiz desteği",
+          "Banka kredisinin faizinin bir kısmı",
+          "[Kira yardımı mı, faiz desteği mi](/kentsel-donusum/bilgi-bankasi/kira-yardimi-mi-faiz-destegi-mi/)"
+        ],
+        [
+          "Harç ve vergi istisnaları",
+          "Noter, tapu, belediye harçları, damga vergisi ve diğerleri",
+          "[Harç ve vergi muafiyetleri](/kentsel-donusum/bilgi-bankasi/harc-ve-vergi-muafiyetleri/)"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Hangileri birlikte alınamaz?"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Aynı kişi **Yarısı Bizden** ile **3 milyon TL'lik krediden** birlikte yararlanamaz.",
+        "Aynı kişi **kira yardımı** ile **faiz desteğinden** birlikte yararlanamaz.",
+        "Aynı binadaki malikler farklı destekleri seçebilir."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Kendi durumunuz için toplamı ve kredi taksitini [destek hesaplama aracında](/kentsel-donusum/#destek) görebilirsiniz."
+    },
+    {
+      "type": "note",
+      "text": "Tutarlar 18 Aralık 2026 itibarıyla açıklanmış son resmî rakamlardır. Devlet desteği inşaat maliyetinin tamamını karşılamayabilir; kalan kısım için [para öder miyim](/kentsel-donusum/bilgi-bankasi/kentsel-donusumde-para-oder-miyim/) maddesine bakın."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Kentsel dönüşümde devlet ne kadar para veriyor?",
+      "a": "İstanbul'da riskli konut için Yarısı Bizden'de 875.000 TL hibe, 875.000 TL kredi ve 125.000 TL taşınma desteği; ayrıca 18 ay boyunca aylık 8.000 TL kira yardımı."
+    },
+    {
+      "q": "Kentsel dönüşüm hibesi geri ödenir mi?",
+      "a": "Hayır, hibe geri ödenmez. Geri ödenen yalnız kredi kısmıdır."
+    },
+    {
+      "q": "Hem hibe hem 3 milyon TL kredi alınır mı?",
+      "a": "Hayır. Aynı kişi Yarısı Bizden ile 3 milyon TL'lik krediden birlikte yararlanamaz."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Bakanlık: Yarısı Bizden kampanyasında destek tutarları artırıldı",
+      "url": "https://csb.gov.tr/haberler/yarisi-bizden-kampanyasinda-destek-tutarlari-artirildi-301946",
+      "publisher": "ÇŞB",
+      "kind": "resmi"
+    },
+    {
+      "title": "Bakanlık: İstanbul'da kira desteği 8.000 TL",
+      "url": "https://csb.gov.tr/haberler/bakan-kurum-acikladi-istanbul-da-kira-destegini-5-bin-500-liradan-8-bin-liraya-cikariyoruz-301746",
+      "publisher": "ÇŞB",
+      "date": "2024-12-22",
+      "kind": "resmi"
+    },
+    {
+      "title": "Riskli Yapı Malikleri Kılavuzu (İklim ve Afetlere Dayanıklı Şehirler Projesi)",
+      "url": "https://webdosya.csb.gov.tr/v2/kentseldirenclilik/2026/06/riskli-yap-malikleri-k-lavuz-1-20260608115904.pdf",
+      "publisher": "ÇŞB",
+      "date": "2026-06-08",
+      "kind": "resmi"
+    },
+    {
+      "title": "6306 sayılı Afet Riski Altındaki Alanların Dönüştürülmesi Hakkında Kanun",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6306&MevzuatTur=1&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "kind": "resmi"
+    },
+    {
+      "title": "6306 sayılı Kanunun Uygulama Yönetmeliği (son değişiklik: 4 Şubat 2026)",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16849&MevzuatTur=7&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "date": "2026-02-04",
+      "kind": "resmi"
+    }
+  ],
+  "review": {
+    "status": "yayinda",
+    "checked_on": "2026-12-18",
+    "checked_by": "Kanca İnşaat editörü",
+    "note": "Mevzuat metni (mevzuat.gov.tr) ve Bakanlık kılavuzlarıyla karşılaştırıldı. Hukuki görüş değildir."
+  }
+}

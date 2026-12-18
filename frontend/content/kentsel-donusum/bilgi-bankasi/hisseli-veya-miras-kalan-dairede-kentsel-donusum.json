@@ -1,0 +1,120 @@
+{
+  "slug": "hisseli-veya-miras-kalan-dairede-kentsel-donusum",
+  "title": "Hisseli veya miras kalan dairede kentsel dönüşüm nasıl yürür?",
+  "category": "hak-sahipleri",
+  "order": 37,
+  "summary": "Hisseli dairede her hissedar karara kendi hissesi oranında katılır ve kira yardımını hissesi oranında alır. Mirasçılar arasında açılmış bir ortaklığın giderilmesi davası, maliklerin salt çoğunlukla karar almasını engellemez.",
+  "updated": "2026-12-18",
+  "tags": [
+    "hisseli tapu",
+    "miras",
+    "mirasçı",
+    "veraset",
+    "ortaklığın giderilmesi",
+    "izale-i şüyu"
+  ],
+  "legal_basis": [
+    "6306 sayılı Kanun md. 6, 7",
+    "Uygulama Yönetmeliği md. 15, 16"
+  ],
+  "body": [
+    {
+      "type": "table",
+      "head": [
+        "Konu",
+        "Hisseli veya miras kalan dairede"
+      ],
+      "rows": [
+        [
+          "Karar",
+          "Her paydaş hissesi oranında sayılır; çoğunluk kişi sayısına göre değil hisse oranına göre hesaplanır"
+        ],
+        [
+          "Kira yardımı",
+          "Her hissedar hissesi oranında alır ve ayrı dilekçeyle başvurur"
+        ],
+        [
+          "Vefat",
+          "Ödemeler sürerken hak sahibi vefat ederse kalan taksitler mirasçılara ödenir"
+        ],
+        [
+          "Vergi",
+          "6306 kapsamındaki işlemlerde veraset ve intikal vergisi istisnası vardır"
+        ],
+        [
+          "Ortaklığın giderilmesi davası",
+          "Açılmış olması salt çoğunlukla karar alınmasına engel değildir"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Miras henüz tapuya işlenmediyse"
+    },
+    {
+      "type": "p",
+      "text": "Tapuda hâlâ vefat eden kişi malik görünüyorsa, mirasçıların sözleşme imzalayabilmesi ve desteklere başvurabilmesi için önce mirasçılık belgesiyle intikal işlemini yaptırmaları gerekir. Bu adımı tespit aşamasında başlatmak süreci kısaltır."
+    },
+    {
+      "type": "h",
+      "text": "3 milyon TL'lik kredi için"
+    },
+    {
+      "type": "p",
+      "text": "Bakanlığın kılavuzuna göre iştirak hâlindeki (elbirliği) mülkiyet, kredi başvurusundan önce **paylı mülkiyete** çevrilmelidir; kredi tapudaki hisse oranında kullandırılır."
+    },
+    {
+      "type": "note",
+      "text": "Bir hissedara ulaşılamıyor veya hissedarlar anlaşamıyorsa süreç durmaz: karara katılmayan paydaşın hissesi için [anlaşmayan malik](/kentsel-donusum/bilgi-bankasi/kentsel-donusumu-istemeyen-malik-olursa/) maddesindeki yol işler."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Hisseli tapuda kentsel dönüşüm kararı nasıl alınır?",
+      "a": "Paydaşların hisseleri oranında salt çoğunluğuyla. Bir dairenin hissedarları o dairenin arsa payını kendi hisseleri oranında temsil eder."
+    },
+    {
+      "q": "Mirasçılardan biri imzalamazsa ne olur?",
+      "a": "Binadaki toplam arsa payının salt çoğunluğu sağlanıyorsa karar alınır; katılmayan paydaşın hissesi Kanun'daki usulle satılabilir."
+    },
+    {
+      "q": "Hisseli dairede kira yardımı kime ödenir?",
+      "a": "Her hissedara hissesi oranında; her biri ayrı dilekçeyle başvurur."
+    }
+  ],
+  "sources": [
+    {
+      "title": "6306 sayılı Afet Riski Altındaki Alanların Dönüştürülmesi Hakkında Kanun",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6306&MevzuatTur=1&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "kind": "resmi"
+    },
+    {
+      "title": "6306 sayılı Kanunun Uygulama Yönetmeliği (son değişiklik: 4 Şubat 2026)",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16849&MevzuatTur=7&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "date": "2026-02-04",
+      "kind": "resmi"
+    },
+    {
+      "title": "Kira Yardımı Başvuru Kılavuzu (2024)",
+      "url": "https://webdosya.csb.gov.tr/db/altyapi/icerikler/kira-yardim-kilavuzu-2024-20240506155234.pdf",
+      "publisher": "ÇŞB Kentsel Dönüşüm Başkanlığı",
+      "date": "2024-05-06",
+      "kind": "resmi"
+    },
+    {
+      "title": "Riskli Yapı Malikleri Kılavuzu (İklim ve Afetlere Dayanıklı Şehirler Projesi)",
+      "url": "https://webdosya.csb.gov.tr/v2/kentseldirenclilik/2026/06/riskli-yap-malikleri-k-lavuz-1-20260608115904.pdf",
+      "publisher": "ÇŞB",
+      "date": "2026-06-08",
+      "kind": "resmi"
+    }
+  ],
+  "review": {
+    "status": "yayinda",
+    "checked_on": "2026-12-18",
+    "checked_by": "Kanca İnşaat editörü",
+    "note": "Mevzuat metni (mevzuat.gov.tr) ve Bakanlık kılavuzlarıyla karşılaştırıldı. Hukuki görüş değildir."
+  }
+}

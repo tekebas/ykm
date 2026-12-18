@@ -1,0 +1,85 @@
+{
+  "slug": "tek-malik-riskli-yapi-tespiti-yaptirabilir-mi",
+  "title": "Tek malik riskli yapı tespiti yaptırabilir mi? Komşular engel olabilir mi?",
+  "category": "riskli-yapi",
+  "order": 24,
+  "summary": "Evet. Riskli yapı tespitini maliklerden herhangi biri, diğerlerinin onayı olmadan yaptırabilir. Tespitin dairelere girilmesine izin vermeyerek engellenmesi hâlinde idare, mülki amirin yazılı izniyle ve kolluk desteğiyle tespiti yaptırır.",
+  "updated": "2026-12-18",
+  "tags": [
+    "riskli yapı tespiti",
+    "tek malik",
+    "komşu",
+    "engelleme",
+    "kolluk"
+  ],
+  "legal_basis": [
+    "6306 sayılı Kanun md. 3",
+    "Uygulama Yönetmeliği md. 7"
+  ],
+  "body": [
+    {
+      "type": "list",
+      "items": [
+        "Talep, lisanslı kuruluş aracılığıyla **elektronik yazılım sistemi** üzerinden açılır.",
+        "Başvuru için diğer maliklerin, yöneticinin veya kiracıların izni gerekmez.",
+        "Kat mülkiyeti kurulmamış, arsa paylı tapularda tespiti, arsa üzerindeki yapının sahibi olan arsa payı sahibi yaptırır.",
+        "Sistemde yapı kaydı açıldıktan sonra tespit iki ay içinde yapılmazsa maliklerden birinin talebiyle, altı ay içinde yapılmazsa Başkanlıkça resen kayıt silinir."
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Komşular numune alınmasına izin vermezse"
+    },
+    {
+      "type": "p",
+      "text": "Yapıya veya bağımsız bölüme girilmesine izin verilmemesi, kapıların kilitlenmesi ya da görevlilerin tehdit edilmesi gibi durumlarda idare, mülki idare amirinden yazılı izin ve kolluk kuvveti ister. Tespit, gerekirse kapalı kapılar açtırılarak kolluk eşliğinde yapılır. Tespiti engelleyenler hakkında tutanak tutulur ve Cumhuriyet başsavcılığına suç duyurusunda bulunulur."
+    },
+    {
+      "type": "h",
+      "text": "Hangi yapılar tespite konu olmaz?"
+    },
+    {
+      "type": "p",
+      "text": "İnşaat hâlinde olup içinde oturulmayan yapılar ile metruk olması veya başka bir nedenle statik bakımdan yapı bütünlüğü bozulmuş olan yapılar riskli yapı tespitine konu edilmez."
+    },
+    {
+      "type": "note",
+      "text": "Tek başına başvurmak hukuken mümkündür; ancak sürecin devamında salt çoğunluk gerekeceği için komşularınızı baştan bilgilendirmek işleri kolaylaştırır."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Riskli yapı tespiti için kat maliklerinin çoğunluğu gerekir mi?",
+      "a": "Hayır. Tek bir malik başvurabilir. Çoğunluk, tespitten sonra binanın nasıl yenileneceğine karar verilirken aranır."
+    },
+    {
+      "q": "Komşum karot alınmasına izin vermiyor, ne olur?",
+      "a": "İdare, mülki amirin yazılı izni ve kolluk desteğiyle tespiti yaptırabilir."
+    },
+    {
+      "q": "Kiracı tespit yaptırabilir mi?",
+      "a": "Hayır. Başvuru hakkı maliklere ve kanuni temsilcilerine aittir."
+    }
+  ],
+  "sources": [
+    {
+      "title": "6306 sayılı Kanunun Uygulama Yönetmeliği (son değişiklik: 4 Şubat 2026)",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16849&MevzuatTur=7&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "date": "2026-02-04",
+      "kind": "resmi"
+    },
+    {
+      "title": "6306 sayılı Afet Riski Altındaki Alanların Dönüştürülmesi Hakkında Kanun",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6306&MevzuatTur=1&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "kind": "resmi"
+    }
+  ],
+  "review": {
+    "status": "yayinda",
+    "checked_on": "2026-12-18",
+    "checked_by": "Kanca İnşaat editörü",
+    "note": "Mevzuat metni (mevzuat.gov.tr) ve Bakanlık kılavuzlarıyla karşılaştırıldı. Hukuki görüş değildir."
+  }
+}

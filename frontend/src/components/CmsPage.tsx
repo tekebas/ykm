@@ -4,14 +4,16 @@ import { notFound } from "next/navigation";
 import { StreamField } from "@/components/blocks/StreamField";
 import { RichText } from "@/components/blocks/RichText";
 import { Brands, HistoryTeaser } from "@/components/brand/Brands";
-import { KbQuestions, KdHub, KdSubnav } from "@/components/kb/KbChrome";
+import { DistrictQuestions, KbIndex, KbQuestions, KdHub, KdSubnav } from "@/components/kb/KbChrome";
 import { ContactDetails } from "@/components/contact/ContactDetails";
 import { JsonLd } from "@/components/JsonLd";
 import { Breadcrumbs, PageHeader, PhotoHeader } from "@/components/PageChrome";
 import { ProjectDetail } from "@/components/projects/ProjectDetail";
 import { ProjectIndex } from "@/components/projects/ProjectIndex";
 import { getPageByPath, getSiteInfo, listPages, pageType, toPath } from "@/lib/cms";
-import { articleLd, faqLd, itemListLd, placeLd, serviceLd, webPageLd } from "@/lib/jsonld";
+import { articleLd, faqItems, faqLd, faqPairsLd, itemListLd, placeLd, serviceLd, webPageLd } from "@/lib/jsonld";
+import { SUPPORT_QUESTIONS } from "@/lib/kb";
+import { districtQuestions } from "@/lib/kb/district";
 import type {
   AnyPage,
   DistrictGuidePage,
@@ -87,7 +89,19 @@ export async function CmsPage({ path, page: given }: { path: string; page?: AnyP
           ) : (
             <StreamField blocks={p.body} hasH1={!heroFirst} />
           )}
-          {path === "/sss/" ? <KbQuestions /> : null}
+          {path === "/sss/" ? (
+            <>
+              <KbQuestions />
+              <KbIndex tone="tone-navy" />
+            </>
+          ) : null}
+          {isSupport ? (
+            <KbQuestions
+              slugs={SUPPORT_QUESTIONS}
+              title="Devlet destekleriyle ilgili en çok sorulanlar"
+              lead="Kira yardımı ne kadar, kimler alabilir, başvuru nereye yapılır, taşınma desteği kime verilir? Cevaplar Bakanlık kaynaklarına dayanır."
+            />
+          ) : null}
           {isAbout ? <Brands /> : null}
           <JsonLd
             data={[
@@ -186,7 +200,8 @@ export async function CmsPage({ path, page: given }: { path: string; page?: AnyP
           </p>
           <StreamField blocks={p.body} hasH1 />
           <StreamField blocks={p.faq} hasH1 />
-          <KbQuestions district={p.district?.name} />
+          {p.district ? <DistrictQuestions district={p.district.name} /> : null}
+          <KbQuestions district={p.district?.name} limit={4} tone="tone-navy" />
           {p.nearby_guides?.length ? (
             <nav aria-labelledby="komsu-ilceler" className="container-x border-t hairline py-16">
               <h2 id="komsu-ilceler" className="eyebrow mb-6 text-stone-600">
@@ -238,7 +253,8 @@ export async function CmsPage({ path, page: given }: { path: string; page?: AnyP
                 datePublished: p.meta.first_published_at,
               }),
               serviceLd({ name: `${p.district?.name ?? ""} kentsel dönüşüm`, description: p.answer_summary, path, areaId: placeId }),
-              faqLd(p.faq),
+              // Tek FAQPage: paneldeki SSS + sayfada görünen ilçe soruları
+              faqPairsLd([...faqItems(p.faq), ...(p.district ? districtQuestions(p.district.name).map(({ q, a }) => ({ q, a })) : [])]),
             ]}
           />
         </>

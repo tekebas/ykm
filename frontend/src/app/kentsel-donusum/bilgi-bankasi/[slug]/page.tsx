@@ -8,7 +8,7 @@ import { Crumbs, KbFooterCta, KdSubnav } from "@/components/kb/KbChrome";
 import { fmtDate } from "@/components/PageChrome";
 import { getSiteInfo } from "@/lib/cms";
 import { articleLd, faqPairsLd } from "@/lib/jsonld";
-import { categoryLabel, expertNotesFor, KB_BASE, kbEntries, kbEntry, kbPath, plain } from "@/lib/kb";
+import { categoryLabel, expertNotesFor, KB_BASE, kbEntries, kbEntry, kbPath, kbRelated, plain } from "@/lib/kb";
 import { staticMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -36,7 +36,7 @@ export default async function Page({ params }: Props) {
   const e = kbEntry((await params).slug);
   if (!e) notFound();
   const path = kbPath(e.slug);
-  const related = kbEntries().filter((x) => x.category === e.category && x.slug !== e.slug).slice(0, 3);
+  const related = kbRelated(e, 5);
   const notes = expertNotesFor(e.slug);
   return (
     <>
@@ -134,7 +134,7 @@ export default async function Page({ params }: Props) {
 
           {related.length ? (
             <nav aria-labelledby="ilgili" className="mt-14">
-              <h2 id="ilgili" className="eyebrow text-gilt">İlgili maddeler</h2>
+              <h2 id="ilgili" className="eyebrow text-gilt">İlgili sorular</h2>
               <ul className="mt-4 grid gap-3">
                 {related.map((r) => (
                   <li key={r.slug}>

@@ -1,0 +1,92 @@
+{
+  "slug": "riskli-yapida-elektrik-su-dogalgaz-kesilir-mi",
+  "title": "Riskli yapıda elektrik, su ve doğal gaz kesilir mi?",
+  "category": "tahliye",
+  "order": 51,
+  "summary": "Yönetmelik, verilen sürede yıkılmayan riskli yapıların elektrik, su ve doğal gazının idarenin talebiyle kesilmesini öngörüyordu. Danıştay Dördüncü Dairesi 12 Şubat 2026'da bu hükmün yürütmesini durdurdu. Yıkım ruhsatı için ise aboneliklerin kapatılmış olması hâlâ aranır.",
+  "updated": "2026-12-18",
+  "tags": [
+    "elektrik",
+    "su",
+    "doğal gaz",
+    "abonelik",
+    "Danıştay",
+    "yürütmeyi durdurma"
+  ],
+  "legal_basis": [
+    "Uygulama Yönetmeliği md. 8/3",
+    "Danıştay 4. Daire, 12.02.2026, E. 2025/5279"
+  ],
+  "body": [
+    {
+      "type": "table",
+      "head": [
+        "Konu",
+        "18 Aralık 2026 itibarıyla durum"
+      ],
+      "rows": [
+        [
+          "Süresinde yıkılmayan riskli yapıda hizmetlerin idarece kestirilmesi (Yönetmelik md. 8/3-c)",
+          "Danıştay Dördüncü Dairesinin 12.02.2026 tarihli kararıyla yürütmesi durduruldu"
+        ],
+        [
+          "Yıkım ruhsatı için aboneliklerin kapatılması",
+          "Geçerli: tahliye ve elektrik, su, doğal gazın kapatıldığına dair belgeler veya idarenin tutanağı aranır"
+        ],
+        [
+          "Tahliye ve yıkımın kolluk desteğiyle yapılması",
+          "Geçerli"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Bu ne anlama geliyor?"
+    },
+    {
+      "type": "p",
+      "text": "Yürütmenin durdurulması, davanın sonuna kadar o hükmün uygulanmaması demektir; nihai karar değildir. Dava sonuçlandığında veya Yönetmelik yeniden düzenlendiğinde durum değişebilir."
+    },
+    {
+      "type": "h",
+      "text": "Tahliyeden önce abonelikler"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Elektrik, su ve doğal gaz aboneliklerinizi kapattırın ve kapatma belgelerini saklayın; yıkım ruhsatı başvurusunda istenir.",
+        "Güvence bedellerinin iadesini isteyin.",
+        "Kiracınız varsa abonelik kimin üzerineyse kapatma başvurusunu onun yapması gerekir."
+      ]
+    },
+    {
+      "type": "note",
+      "text": "Bu maddedeki bilgi mevzuat.gov.tr'deki Yönetmelik metninde yer alan Danıştay notuna dayanır. Güncel durumu ilçe belediyenizden teyit edin."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Riskli binada elektrik ve su kesilir mi?",
+      "a": "Yönetmelik'in bunu öngören hükmünün yürütmesi Danıştay tarafından 12 Şubat 2026'da durduruldu."
+    },
+    {
+      "q": "Yıkım için abonelikleri kapatmak zorunlu mu?",
+      "a": "Evet. Yıkım ruhsatı için binanın tahliye edildiğini ve elektrik, su, doğal gazın kapatıldığını gösteren belgeler aranır."
+    }
+  ],
+  "sources": [
+    {
+      "title": "6306 sayılı Kanunun Uygulama Yönetmeliği (son değişiklik: 4 Şubat 2026)",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16849&MevzuatTur=7&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "date": "2026-02-04",
+      "kind": "resmi"
+    }
+  ],
+  "review": {
+    "status": "yayinda",
+    "checked_on": "2026-12-18",
+    "checked_by": "Kanca İnşaat editörü",
+    "note": "Mevzuat metni (mevzuat.gov.tr) ve Bakanlık kılavuzlarıyla karşılaştırıldı. Hukuki görüş değildir."
+  }
+}
