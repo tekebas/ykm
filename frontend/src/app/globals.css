@@ -206,9 +206,19 @@ body { font-feature-settings: "kern", "liga"; font-size: 1.0625rem; line-height:
 /* Ana sayfa vitrini: yavaş yakınlaşma (yalnız geniş ekran) + ilerleme çubuğu */
 @media (prefers-reduced-motion: no-preference) {
   /* Mobilde yakınlaşma çok hafif: fotoğrafın kenarları kesilmesin */
-  .hero-kenburns { animation: kenburns 9s ease-out both; --kb-from: 1.03; }
-  @media (min-width: 768px) { .hero-kenburns { --kb-from: 1.1; } }
+  /* Mobil: dikey sahnede yatay fotoğraf soldan sağa gezinir, binanın tamamı görünür */
+  .hero-kenburns { animation: heropan 9s ease-in-out both; }
+  @media (min-width: 768px) { .hero-kenburns { animation: kenburns 9s ease-out both; --kb-from: 1.1; } }
   @keyframes kenburns { from { transform: scale(var(--kb-from)); } to { transform: scale(1); } }
+  @keyframes heropan { from { object-position: 12% 50%; transform: scale(1.06); } to { object-position: 88% 50%; transform: scale(1); } }
+  /* Mobil vitrin: kare değişince künye aşağıdan kısa bir süzülüşle gelir (geniş ekranda .rise var) */
+  @media (max-width: 1023px) {
+    .hero-in { animation: heroin .7s var(--ease-out-soft) both; }
+    .hero-in-2 { animation-delay: .08s; }
+    .hero-in-3 { animation-delay: .16s; }
+    .hero-in-4 { animation-delay: .24s; }
+    @keyframes heroin { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
   .hero-progress { animation: progress linear both; }
@@ -261,6 +271,5 @@ body:has([data-hero-overlay]) .site-header:not([data-scrolled]) .link-nav { text
 /* Ön analiz sayfasının kendisinde alt bilgideki "ön analiz" bandı gösterilmez (sayfa zaten o form) */
 body:has([data-quote-page]) .closing-cta { display: none; }
 
-/* Mobil vitrin şeridi: kaydırma çubuğu gizli, kenar boşluğu kart ortalamasına dahil */
-.hero-rail { scrollbar-width: none; scroll-padding-inline: 1.5rem; -webkit-overflow-scrolling: touch; }
-.hero-rail::-webkit-scrollbar { display: none; }
+/* Mobil vitrin: çizgisel (içi boş) büyük sıra numarası */
+.hero-num { color: transparent; -webkit-text-stroke: 1px var(--gold-400); }

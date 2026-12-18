@@ -467,7 +467,6 @@ export function StreamField({
                 heading={v.heading}
                 tone="night"
                 // Ana sayfada mobil vitrin zaten proje şeridi: ikinci bir proje şeridi mobilde tekrar olur
-                className={showcase ? "hidden md:block" : ""}
                 aside={
                   <Link href="/projeler/" className="link-line shrink-0 text-fg">
                     Tüm projeler
