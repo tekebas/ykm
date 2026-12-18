@@ -16,33 +16,20 @@ export type HeroSlide = {
   status?: ProjectStatus;
   facts?: string[];
   url: string;
-  /** Mobil için kare kırpım (yoksa geniş görsel kullanılır) */
-  squareUrl?: string;
 };
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const INTERVAL = 7000;
 /**
- * Sanat yönetimi: geniş ekranda 16:9 kapak, mobilde kare kırpım. Tek <img> + <source>: tarayıcı yalnız birini indirir.
- * (16:9 görsel dar ve uzun bir kutuya `cover` ile sığdırılınca ~2 kat büyütülüyordu: mobilde bulanık görünüm.)
+ * Tek geniş kapak: mobilde de fotoğrafın tamamına yakını görünsün diye yatay (3:2) kutuda gösterilir
+ * (kare/dikey kırpım fotoğrafın kenarlarını kesiyordu).
  */
 function SlideImage({ s, first, active }: { s: HeroSlide; first: boolean; active: boolean }) {
   // Alt metin: proje adı ve ilçe (Google Görseller + ekran okuyucu); kare başlığıyla aynı bilgi
   const alt = [s.title, s.district].filter(Boolean).join(", ");
-  const common = { alt, fill: true, priority: first, quality: 80 } as const;
-  const wide = getImageProps({ ...common, src: withBase(s.url), sizes: "100vw" }).props;
-  const { props: mobile } = getImageProps({
-    ...common,
-    src: withBase(s.squareUrl ?? s.url),
-    sizes: s.squareUrl ? "100vw" : "180vw",
-  });
-  return (
-    <picture>
-      <source media="(min-width: 768px)" srcSet={wide.srcSet} sizes={wide.sizes} />
-      {/* eslint-disable-next-line jsx-a11y/alt-text -- alt props içinde */}
-      <img {...mobile} className={`object-cover ${active ? "hero-kenburns" : ""}`} />
-    </picture>
-  );
+  const { props } = getImageProps({ alt, fill: true, priority: first, quality: 80, src: withBase(s.url), sizes: "100vw" });
+  // eslint-disable-next-line jsx-a11y/alt-text, @next/next/no-img-element -- alt props içinde; srcSet getImageProps ile üretilir
+  return <img {...props} className={`object-cover ${active ? "hero-kenburns" : ""}`} />;
 }
 
 const STATUS: Record<string, string> = { completed: "Tamamlandı", ongoing: "İnşaat sürüyor", planned: "Planlanan proje" };
@@ -121,8 +108,8 @@ export function HeroSlider({ slides, eyebrow }: { slides: HeroSlide[]; eyebrow?:
       onFocusCapture={(e) => setPaused(e.target.matches(":focus-visible"))}
       onBlurCapture={() => setPaused(false)}
     >
-      {/* Görsel: mobilde akış içinde kare kutu (yazı altında, görselin ortasında değil), md'den itibaren tam zemin */}
-      <div className="relative aspect-[4/5] overflow-hidden md:absolute md:inset-0 md:-z-20 md:aspect-auto">
+      {/* Görsel: mobilde üst menünün ALTINDA yatay kutu (fotoğraf kesilmeden görünür), md'den itibaren tam zemin */}
+      <div className="relative mt-20 aspect-[3/2] overflow-hidden md:absolute md:inset-0 md:-z-20 md:mt-0 md:aspect-auto">
         {slides.map((s, i) => (
           <div
             key={s.id}
@@ -132,10 +119,8 @@ export function HeroSlider({ slides, eyebrow }: { slides: HeroSlide[]; eyebrow?:
             {i === 0 || i === idx || rest ? <SlideImage s={s} first={i === 0} active={i === idx} /> : null}
           </div>
         ))}
-        {/* Mobil: görselin altı koyu zemine yumuşakça karışır */}
-        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-night to-transparent md:hidden" aria-hidden="true" />
-        {/* Saydam üst menünün arkası: logo ve menü her fotoğrafta okunsun */}
-        <div className="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-night/85 via-night/40 to-transparent" aria-hidden="true" />
+        {/* Saydam üst menünün arkası (yalnız geniş ekran): logo ve menü her fotoğrafta okunsun */}
+        <div className="absolute inset-x-0 top-0 hidden h-44 bg-gradient-to-b from-night/85 via-night/40 to-transparent md:block" aria-hidden="true" />
         {/* Görsele dokununca projeye gider (yalnız mobil; geniş ekranda yazı katmanı üstte). Kaydırma tıklama sayılmaz. */}
         <Link
           href={cur.path}
@@ -151,7 +136,7 @@ export function HeroSlider({ slides, eyebrow }: { slides: HeroSlide[]; eyebrow?:
       <div className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-night/65 via-night/10 to-transparent md:block" aria-hidden="true" />
       <div className="absolute inset-x-0 bottom-0 -z-10 hidden h-1/2 bg-gradient-to-t from-night/95 via-night/45 to-transparent md:block" aria-hidden="true" />
 
-      <div className="container-x relative -mt-10 flex flex-col pb-8 md:mt-0 md:min-h-[100svh] md:justify-end md:pb-10 md:pt-32">
+      <div className="container-x relative flex flex-col pb-8 pt-7 md:mt-0 md:min-h-[100svh] md:justify-end md:pb-10 md:pt-32">
         
 
         {/* Proje künyesi: kare değişince yeniden canlanır (key) */}

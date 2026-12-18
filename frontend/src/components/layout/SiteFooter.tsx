@@ -2,7 +2,7 @@ import Link from "next/link";
 
 import { CookieSettingsButton } from "@/components/analytics/Analytics";
 
-import { BRAND_STATEMENT, SUB_BRANDS } from "@/lib/brands";
+import { SUB_BRANDS } from "@/lib/brands";
 import { BRAND_LOGO, CONTACT_EMAIL, displayPhone, withBase } from "@/lib/site";
 
 import { CopyEmail } from "./CopyEmail";
@@ -47,52 +47,63 @@ export function SiteFooter({ site }: { site: SiteInfo }) {
     <footer className="bg-night text-stone-600">
       {/* Kapanış çağrısı: her sayfanın sonunda aynı tek eylem */}
       <div className="tone-gold">
-        <div className="container-x flex flex-col items-center gap-6 py-12 text-center md:flex-row md:items-center md:justify-between md:gap-8 md:py-14 md:text-left">
+        <div className="container-x flex flex-col gap-6 py-10 md:flex-row md:items-center md:justify-between md:gap-8 md:py-14">
           <div>
-            <p className="display text-[2.4rem] font-semibold leading-[1.02] md:text-6xl">
+            <p className="eyebrow flex items-center gap-3 text-fg md:hidden">
+              <span className="h-px w-8 bg-current" aria-hidden="true" />
+              Ücretsiz ön analiz
+            </p>
+            <p className="display mt-4 text-[2.1rem] font-semibold leading-[1.05] md:mt-0 md:text-6xl">
               Binanız için ilk adımı <em>bugün atın.</em>
             </p>
-            <p className="mt-4 hidden max-w-lg text-lg leading-relaxed text-stone-700 md:block">
-              Birkaç dakikalık formu doldurun, uzmanımız 2 iş günü içinde size dönsün.
+            <p className="mt-3 max-w-lg text-[17px] leading-relaxed text-stone-700 md:mt-4 md:text-lg">
+              Kısa formu doldurun, ekibimiz sizi arasın.
             </p>
           </div>
-          <Link href="/teklif-al/" className="btn btn-gilt shrink-0">
-            Ücretsiz ön analiz <span aria-hidden="true">→</span>
-          </Link>
+          <div className="flex flex-col gap-4 md:shrink-0 md:items-end">
+            <Link href="/teklif-al/" className="btn btn-gilt w-full justify-center md:w-auto">
+              Ücretsiz ön analiz <span aria-hidden="true">→</span>
+            </Link>
+            {o.phone ? (
+              <a href={`tel:${o.phone}`} className="py-2 text-center text-[17px] font-medium text-fg underline-offset-4 hover:underline md:hidden">
+                veya arayın: <span className="phone">{displayPhone(o.phone)}</span>
+              </a>
+            ) : null}
+          </div>
         </div>
       </div>
 
-      {/* Mobilde ortalı ve kısa: logo + iletişim, bağlantılar tek akışta; md'den itibaren sütunlar */}
-      <div className="container-x grid gap-8 py-10 text-center text-[17px] md:grid-cols-12 md:gap-10 md:py-14 md:text-left">
-        <div className="flex flex-col items-center md:col-span-6 md:items-start">
+      {/* Mobilde sola hizalı net bloklar: marka + iletişim, ardından iki bağlantı sütunu yan yana; md'den itibaren 12'li ızgara */}
+      <div className="container-x grid grid-cols-2 gap-x-6 gap-y-9 py-10 text-[17px] md:grid-cols-12 md:gap-10 md:py-14">
+        <div className="col-span-2 flex flex-col items-start md:col-span-6">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={withBase(BRAND_LOGO.onDark)} alt={o.brand_name} width={176} height={50} loading="lazy" className="h-[50px] w-auto" />
           <p className="mt-5 text-base text-stone-700">
             <span className="eyebrow mr-3 text-gilt">Markalarımız</span>
             {SUB_BRANDS.map((b) => b.name).join(" · ")}
           </p>
-          <p className="mt-1 text-[15px] text-stone-500">{BRAND_STATEMENT}</p>
-          {o.address.street_address ? (
-            <address className="mt-5 max-w-xs not-italic leading-relaxed md:mt-6">
-              {o.address.street_address}, {o.address.district}/{o.address.city}
-            </address>
-          ) : null}
-          <p className="mt-4 flex flex-wrap items-baseline justify-center gap-x-6 gap-y-1 md:justify-start">
+          <div className="mt-6 w-full border-t border-white/10 pt-6 md:mt-6 md:border-0 md:pt-0">
+            <p className="eyebrow text-gilt md:hidden">İletişim</p>
+            {o.address.street_address ? (
+              <address className="mt-3 max-w-xs not-italic leading-relaxed md:mt-0">
+                {o.address.street_address}, {o.address.district}/{o.address.city}
+              </address>
+            ) : null}
             {o.phone ? (
-              <a href={`tel:${o.phone}`} className="phone text-xl text-fg hover:text-gilt">
+              <a href={`tel:${o.phone}`} className="phone mt-3 inline-block py-1.5 text-xl text-fg hover:text-gilt">
                 {displayPhone(o.phone)}
               </a>
             ) : null}
-          </p>
+          </div>
         </div>
 
         {COLUMNS.map((col) => (
-          <nav key={col.title} aria-label={col.title} className="md:col-span-3">
-            <p className="eyebrow hidden text-gilt md:block">{col.title}</p>
-            <ul className="flex flex-wrap justify-center gap-x-6 gap-y-1 md:mt-5 md:block md:space-y-1">
+          <nav key={col.title} aria-label={col.title} className="border-t border-white/10 pt-6 md:col-span-3 md:border-0 md:pt-0">
+            <p className="eyebrow text-gilt">{col.title}</p>
+            <ul className="mt-3 md:mt-5 md:space-y-1">
               {col.links.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} prefetch={l.prefetch} className="inline-block py-2 hover:text-gilt md:py-1.5">
+                  <Link href={l.href} prefetch={l.prefetch} className="inline-block py-2.5 leading-snug hover:text-gilt md:py-1.5">
                     {l.label}
                   </Link>
                 </li>
@@ -103,11 +114,11 @@ export function SiteFooter({ site }: { site: SiteInfo }) {
       </div>
 
       <div className="container-x">
-        <div className="flex flex-col items-center justify-between gap-2 border-t border-white/10 py-6 text-[15px] text-stone-500 md:flex-row">
+        <div className="flex flex-col items-start justify-between gap-2 border-t border-white/10 py-6 text-[15px] text-stone-500 md:flex-row md:items-center">
           <span>
             © {new Date().getFullYear()} {o.legal_name}
           </span>
-          <ul className="flex flex-wrap justify-center gap-x-6">
+          <ul className="flex flex-wrap gap-x-6">
             {LEGAL.map((l) => (
               <li key={l.href}>
                 <Link href={l.href} prefetch={false} className="inline-block py-2.5 hover:text-gilt">
@@ -121,7 +132,7 @@ export function SiteFooter({ site }: { site: SiteInfo }) {
           </ul>
         </div>
         {/* En alt satır: kurumsal e-posta (mailto + kopyala). Kural: CLAUDE.md */}
-        <div className="flex justify-center border-t border-white/10 py-5">
+        <div className="flex justify-start border-t border-white/10 py-5 md:justify-center">
           <CopyEmail email={CONTACT_EMAIL} />
         </div>
       </div>
