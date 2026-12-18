@@ -5,7 +5,7 @@
   "platform": "Instagram",
   "profile_url": "https://www.instagram.com/av.busrakiraz/",
   "collected_on": "2026-12-18",
-  "collection_note": "Profil oturum açılmadan okundu: yalnız son 12 paylaşım ve başlıkları görülebildi (1 Aralık - 16 Aralık 2026). Kentsel dönüşümle ilgili 6 video başlığı taslak olarak kaydedildi; kişisel paylaşımlar ve konu dışı videolar (tarım arazisi mirası, ölünceye kadar bakma sözleşmesi) alınmadı. Anlatımın kendisi videoda olduğu için özetler boş; scripts/kb-ingest.mjs ile döküm/not eklenir.",
+  "collection_note": "Profil 18 Aralık 2026'da oturum açıkken tarandı: Ocak - Aralık 2026 arasındaki 262 paylaşımın başlığı okundu, kentsel dönüşümle doğrudan ilgili 57 video taslak olarak kaydedildi. Kişisel paylaşımlar ve konu dışı videolar (kira hukuku, miras, aile içi devir, genel tapu konuları) alınmadı. Başlıklar kendi cümlelerimizle yeniden yazıldı; anlatımın kendisi videoda olduğu için özetler boş. Döküm eklemek için: scripts/kb-ingest.mjs.",
   "items": [
     {
       "id": "Dg-YZmtC97H",
@@ -29,7 +29,7 @@
       "url": "https://www.instagram.com/reel/Dg2tfEmCOIW/",
       "date": "2026-12-12",
       "format": "reel",
-      "topic": "Bina tamamlama sigortası neden önerilen teminatlar arasında değil (4)",
+      "topic": "Bina tamamlama sigortası neden önerilen teminatlardan değil (4)",
       "category": "sozlesme",
       "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
       "key_points": [],
@@ -46,7 +46,7 @@
       "url": "https://www.instagram.com/reel/DgxhcC_CyCL/",
       "date": "2026-12-10",
       "format": "reel",
-      "topic": "Bina tamamlama sigortası neden önerilen teminatlar arasında değil (3)",
+      "topic": "Bina tamamlama sigortası neden önerilen teminatlardan değil (3)",
       "category": "sozlesme",
       "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
       "key_points": [],
@@ -63,7 +63,7 @@
       "url": "https://www.instagram.com/reel/Dgu8iC5ojbw/",
       "date": "2026-12-09",
       "format": "reel",
-      "topic": "Bina tamamlama sigortası neden önerilen teminatlar arasında değil (2)",
+      "topic": "Bina tamamlama sigortası neden önerilen teminatlardan değil (2)",
       "category": "sozlesme",
       "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
       "key_points": [],
@@ -80,7 +80,7 @@
       "url": "https://www.instagram.com/reel/DgnLZfWInXm/",
       "date": "2026-12-06",
       "format": "reel",
-      "topic": "Bina tamamlama sigortası neden önerilen teminatlar arasında değil (1)",
+      "topic": "Bina tamamlama sigortası neden önerilen teminatlardan değil (1)",
       "category": "sozlesme",
       "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
       "key_points": [],
@@ -103,6 +103,873 @@
       "key_points": [],
       "related_entries": [
         "muteahhit-sozlesmesinde-dikkat-edilecekler"
+      ],
+      "review": {
+        "status": "taslak",
+        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+      }
+    },
+    {
+      "id": "DgK2WsqCs_p",
+      "url": "https://www.instagram.com/reel/DgK2WsqCs_p/",
+      "date": "2026-11-25",
+      "format": "reel",
+      "topic": "Müteahhitten alınacak teminat mektubunun tutarı neye göre belirlenir",
+      "category": "sozlesme",
+      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
+      "key_points": [],
+      "related_entries": [
+        "muteahhit-sozlesmesinde-dikkat-edilecekler"
+      ],
+      "review": {
+        "status": "taslak",
+        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+      }
+    },
+    {
+      "id": "Dfr7UzRMlcs",
+      "url": "https://www.instagram.com/reel/Dfr7UzRMlcs/",
+      "date": "2026-11-13",
+      "format": "reel",
+      "topic": "Bina yönetiminin müteahhide bırakılmasının sakıncaları",
+      "category": "sozlesme",
+      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
+      "key_points": [],
+      "related_entries": [
+        "muteahhit-sozlesmesinde-dikkat-edilecekler"
+      ],
+      "review": {
+        "status": "taslak",
+        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+      }
+    },
+    {
+      "id": "DfZ7kJwM-VC",
+      "url": "https://www.instagram.com/reel/DfZ7kJwM-VC/",
+      "date": "2026-11-06",
+      "format": "reel",
+      "topic": "Müteahhit inşaatı yarım bıraktığında sözleşme feshedilmeden izlenebilecek yol",
+      "category": "sozlesme",
+      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
+      "key_points": [],
+      "related_entries": [
+        "muteahhit-sozlesmesinde-dikkat-edilecekler"
+      ],
+      "review": {
+        "status": "taslak",
+        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+      }
+    },
+    {
+      "id": "DfCxJB8sFsH",
+      "url": "https://www.instagram.com/reel/DfCxJB8sFsH/",
+      "date": "2026-10-28",
+      "format": "reel",
+      "topic": "Arsa tapulu binalarda kentsel dönüşüme girerken hak kaybı riski",
+      "category": "hak-sahipleri",
+      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
+      "key_points": [],
+      "related_entries": [
+        "hak-sahipleri-rehberi"
+      ],
+      "review": {
+        "status": "taslak",
+        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+      }
+    },
+    {
+      "id": "De9nX9DMiiA",
+      "url": "https://www.instagram.com/reel/De9nX9DMiiA/",
+      "date": "2026-10-26",
+      "format": "reel",
+      "topic": "Karot aldırmak isteyen malikin engellenmesi",
+      "category": "riskli-yapi",
+      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
+      "key_points": [],
+      "related_entries": [
+        "riskli-yapi-tespiti-nasil-yapilir"
+      ],
+      "review": {
+        "status": "taslak",
+        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+      }
+    },
+    {
+      "id": "De3mfqSsupW",
+      "url": "https://www.instagram.com/reel/De3mfqSsupW/",
+      "date": "2026-10-24",
+      "format": "reel",
+      "topic": "Dönüşüme giren binada kiracı tahliye etmezse",
+      "category": "tahliye",
+      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
+      "key_points": [],
+      "related_entries": [
+        "tahliye-ve-yikim-sureci"
+      ],
+      "review": {
+        "status": "taslak",
+        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+      }
+    },
+    {
+      "id": "DewuTTZsGTd",
+      "url": "https://www.instagram.com/reel/DewuTTZsGTd/",
+      "date": "2026-10-21",
+      "format": "reel",
+      "topic": "Yarısı Bizden hibesine başvurmadan önce bilinmesi gerekenler",
+      "category": "kredi-destek",
+      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
+      "key_points": [],
+      "related_entries": [
+        "yarisi-bizden-hibe-ve-kredi"
+      ],
+      "review": {
+        "status": "taslak",
+        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+      }
+    },
+    {
+      "id": "DemiVFdsYXa",
+      "url": "https://www.instagram.com/reel/DemiVFdsYXa/",
+      "date": "2026-10-17",
+      "format": "reel",
+      "topic": "Kira yardımına ne zaman başvurulmalı",
+      "category": "kira-yardimi",
+      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
+      "key_points": [],
+      "related_entries": [
+        "kira-yardimi"
+      ],
+      "review": {
+        "status": "taslak",
+        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+      }
+    },
+    {
+      "id": "DeHg5hmsFaM",
+      "url": "https://www.instagram.com/reel/DeHg5hmsFaM/",
+      "date": "2026-10-05",
+      "format": "reel",
+      "topic": "Kat karşılığı inşaat sözleşmelerine ilişkin güncel Yargıtay yaklaşımı",
+      "category": "sozlesme",
+      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
+      "key_points": [],
+      "related_entries": [
+        "muteahhit-sozlesmesinde-dikkat-edilecekler"
+      ],
+      "review": {
+        "status": "taslak",
+        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+      }
+    },
+    {
+      "id": "Dd4FsLIszv3",
+      "url": "https://www.instagram.com/reel/Dd4FsLIszv3/",
+      "date": "2026-09-29",
+      "format": "reel",
+      "topic": "Müteahhit iskân almadığında açılacak doğru dava",
+      "category": "sozlesme",
+      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
+      "key_points": [],
+      "related_entries": [
+        "muteahhit-sozlesmesinde-dikkat-edilecekler"
+      ],
+      "review": {
+        "status": "taslak",
+        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+      }
+    },
+    {
+      "id": "Ddy7vnNs7Y4",
+      "url": "https://www.instagram.com/reel/Ddy7vnNs7Y4/",
+      "date": "2026-09-27",
+      "format": "reel",
+      "topic": "Dönüşüme giren binalarda ikinci kira desteği",
+      "category": "kira-yardimi",
+      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
+      "key_points": [],
+      "related_entries": [
+        "kira-yardimi"
+      ],
+      "review": {
+        "status": "taslak",
+        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+      }
+    },
+    {
+      "id": "Ddoo-P7s8uq",
+      "url": "https://www.instagram.com/reel/Ddoo-P7s8uq/",
+      "date": "2026-09-23",
+      "format": "reel",
+      "topic": "Kentsel dönüşüm süreci adım adım",
+      "category": "surec",
+      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
+      "key_points": [],
+      "related_entries": [
+        "kentsel-donusum-sureci-adim-adim"
+      ],
+      "review": {
+        "status": "taslak",
+        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+      }
+    },
+    {
+      "id": "DdmG627sJtH",
+      "url": "https://www.instagram.com/reel/DdmG627sJtH/",
+      "date": "2026-09-22",
+      "format": "reel",
+      "topic": "Noter sözleşmesinin üzerinden bir yıl geçtiğinde",
+      "category": "sozlesme",
+      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
+      "key_points": [],
+      "related_entries": [
+        "muteahhit-sozlesmesinde-dikkat-edilecekler"
+      ],
+      "review": {
+        "status": "taslak",
+        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+      }
+    },
+    {
+      "id": "DdEqD6XsU0F",
+      "url": "https://www.instagram.com/reel/DdEqD6XsU0F/",
+      "date": "2026-09-09",
+      "format": "reel",
+      "topic": "Belediyeye gitmeden kira yardımı başvurusu",
+      "category": "kira-yardimi",
+      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
+      "key_points": [],
+      "related_entries": [
+        "kira-yardimi"
+      ],
+      "review": {
+        "status": "taslak",
+        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+      }
+    },
+    {
+      "id": "DdCBLpTMjey",
+      "url": "https://www.instagram.com/reel/DdCBLpTMjey/",
+      "date": "2026-09-08",
+      "format": "reel",
+      "topic": "Yarısı Bizden kampanyası uzatıldı mı, son gün ne zaman",
+      "category": "kredi-destek",
+      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
+      "key_points": [],
+      "related_entries": [
+        "yarisi-bizden-hibe-ve-kredi"
+      ],
+      "review": {
+        "status": "taslak",
+        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+      }
+    },
+    {
+      "id": "Dc1SS5tMM_b",
+      "url": "https://www.instagram.com/reel/Dc1SS5tMM_b/",
+      "date": "2026-09-03",
+      "format": "reel",
+      "topic": "Müteahhit sözleşmesine mutlaka eklenmesi gereken konular",
+      "category": "sozlesme",
+      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
+      "key_points": [],
+      "related_entries": [
+        "muteahhit-sozlesmesinde-dikkat-edilecekler"
+      ],
+      "review": {
+        "status": "taslak",
+        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+      }
+    },
+    {
+      "id": "DcWQtPosZ2j",
+      "url": "https://www.instagram.com/reel/DcWQtPosZ2j/",
+      "date": "2026-08-22",
+      "format": "reel",
+      "topic": "Kentsel dönüşüm sürecinde avukat seçimi usulü",
+      "category": "surec",
+      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
+      "key_points": [],
+      "related_entries": [
+        "kentsel-donusum-sureci-adim-adim"
+      ],
+      "review": {
+        "status": "taslak",
+        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+      }
+    },
+    {
+      "id": "Db_DePsRRK1",
+      "url": "https://www.instagram.com/reel/Db_DePsRRK1/",
+      "date": "2026-08-13",
+      "format": "reel",
+      "topic": "Kat irtifakı yoksa ve arsa payları orantısızsa",
+      "category": "hak-sahipleri",
+      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
+      "key_points": [],
+      "related_entries": [
+        "hak-sahipleri-rehberi"
+      ],
+      "review": {
+        "status": "taslak",
+        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+      }
+    },
+    {
+      "id": "DbtCmyoshjU",
+      "url": "https://www.instagram.com/reel/DbtCmyoshjU/",
+      "date": "2026-08-06",
+      "format": "reel",
+      "topic": "Riskli yapı tespit edilen binalarda zorunlu tahliye",
+      "category": "tahliye",
+      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
+      "key_points": [],
+      "related_entries": [
+        "tahliye-ve-yikim-sureci"
+      ],
+      "review": {
+        "status": "taslak",
+        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+      }
+    },
+    {
+      "id": "Dbn36_csw4w",
+      "url": "https://www.instagram.com/reel/Dbn36_csw4w/",
+      "date": "2026-08-04",
+      "format": "reel",
+      "topic": "Yarısı Bizden kampanyasının sona yaklaşması",
+      "category": "kredi-destek",
+      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
+      "key_points": [],
+      "related_entries": [
+        "yarisi-bizden-hibe-ve-kredi"
+      ],
+      "review": {
+        "status": "taslak",
+        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+      }
+    },
+    {
+      "id": "DbbG846sZG8",
+      "url": "https://www.instagram.com/reel/DbbG846sZG8/",
+      "date": "2026-07-30",
+      "format": "reel",
+      "topic": "Müteahhidin aynı daireyi birden fazla kişiye satması",
+      "category": "sozlesme",
+      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
+      "key_points": [],
+      "related_entries": [
+        "muteahhit-sozlesmesinde-dikkat-edilecekler"
+      ],
+      "review": {
+        "status": "taslak",
+        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+      }
+    },
+    {
+      "id": "DbJDf7es3x5",
+      "url": "https://www.instagram.com/reel/DbJDf7es3x5/",
+      "date": "2026-07-23",
+      "format": "reel",
+      "topic": "Arsa payı davası sürerken binanın yıkılması",
+      "category": "hak-sahipleri",
+      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
+      "key_points": [],
+      "related_entries": [
+        "hak-sahipleri-rehberi"
+      ],
+      "review": {
+        "status": "taslak",
+        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+      }
+    },
+    {
+      "id": "DbD4XAfsgaV",
+      "url": "https://www.instagram.com/reel/DbD4XAfsgaV/",
+      "date": "2026-07-21",
+      "format": "reel",
+      "topic": "Dönüşüm projelerinde esas olan arsa payı mı metrekare mi",
+      "category": "hak-sahipleri",
+      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
+      "key_points": [],
+      "related_entries": [
+        "hak-sahipleri-rehberi"
+      ],
+      "review": {
+        "status": "taslak",
+        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+      }
+    },
+    {
+      "id": "DaN0mjRMl0u",
+      "url": "https://www.instagram.com/reel/DaN0mjRMl0u/",
+      "date": "2026-06-30",
+      "format": "reel",
+      "topic": "Müteahhitle yapılan satış vaadi sözleşmesinin arsa sahibine etkisi",
+      "category": "sozlesme",
+      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
+      "key_points": [],
+      "related_entries": [
+        "muteahhit-sozlesmesinde-dikkat-edilecekler"
+      ],
+      "review": {
+        "status": "taslak",
+        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+      }
+    },
+    {
+      "id": "DaLPraPMZn5",
+      "url": "https://www.instagram.com/reel/DaLPraPMZn5/",
+      "date": "2026-06-29",
+      "format": "reel",
+      "topic": "Kat karşılığı sözleşmede imzalar tamamlanmadan önceki durum",
+      "category": "hak-sahipleri",
+      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
+      "key_points": [],
+      "related_entries": [
+        "malik-karari-salt-cogunluk"
+      ],
+      "review": {
+        "status": "taslak",
+        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+      }
+    },
+    {
+      "id": "DaA4DV7MVC0",
+      "url": "https://www.instagram.com/reel/DaA4DV7MVC0/",
+      "date": "2026-06-25",
+      "format": "reel",
+      "topic": "Riskli yapı kararının kesinleşmesi",
+      "category": "riskli-yapi",
+      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
+      "key_points": [],
+      "related_entries": [
+        "riskli-yapi-tespitine-itiraz"
+      ],
+      "review": {
+        "status": "taslak",
+        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+      }
+    },
+    {
+      "id": "DZxbzMmsKIb",
+      "url": "https://www.instagram.com/reel/DZxbzMmsKIb/",
+      "date": "2026-06-19",
+      "format": "reel",
+      "topic": "Müteahhitle yapılan sözleşme nasıl feshedilir",
+      "category": "sozlesme",
+      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
+      "key_points": [],
+      "related_entries": [
+        "muteahhit-sozlesmesinde-dikkat-edilecekler"
+      ],
+      "review": {
+        "status": "taslak",
+        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+      }
+    },
+    {
+      "id": "DZaSiEjMalA",
+      "url": "https://www.instagram.com/reel/DZaSiEjMalA/",
+      "date": "2026-06-10",
+      "format": "reel",
+      "topic": "Müteahhidin iskân alınmasını imkânsız kılan eksiklikleri",
+      "category": "sozlesme",
+      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
+      "key_points": [],
+      "related_entries": [
+        "muteahhit-sozlesmesinde-dikkat-edilecekler"
+      ],
+      "review": {
+        "status": "taslak",
+        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+      }
+    },
+    {
+      "id": "DZIQ20yMxHa",
+      "url": "https://www.instagram.com/reel/DZIQ20yMxHa/",
+      "date": "2026-06-03",
+      "format": "reel",
+      "topic": "Müteahhit sözleşmesinde sürelerin başlangıç tarihleri",
+      "category": "sozlesme",
+      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
+      "key_points": [],
+      "related_entries": [
+        "muteahhit-sozlesmesinde-dikkat-edilecekler"
+      ],
+      "review": {
+        "status": "taslak",
+        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+      }
+    },
+    {
+      "id": "DYZ8lBosMM7",
+      "url": "https://www.instagram.com/reel/DYZ8lBosMM7/",
+      "date": "2026-05-16",
+      "format": "reel",
+      "topic": "Riskli yapı kararına itiraz süreci ve yıkım",
+      "category": "riskli-yapi",
+      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
+      "key_points": [],
+      "related_entries": [
+        "riskli-yapi-tespitine-itiraz"
+      ],
+      "review": {
+        "status": "taslak",
+        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+      }
+    },
+    {
+      "id": "DYATl1uMvRG",
+      "url": "https://www.instagram.com/reel/DYATl1uMvRG/",
+      "date": "2026-05-06",
+      "format": "reel",
+      "topic": "Dönüşüme giren binalar için 3 milyon TL'lik kredi",
+      "category": "kredi-destek",
+      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
+      "key_points": [],
+      "related_entries": [
+        "dunya-bankasi-destekli-3-milyon-tl-kredi"
+      ],
+      "review": {
+        "status": "taslak",
+        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+      }
+    },
+    {
+      "id": "DX11eU6sY-D",
+      "url": "https://www.instagram.com/reel/DX11eU6sY-D/",
+      "date": "2026-05-02",
+      "format": "reel",
+      "topic": "Müteahhit vaat ettiği daireyi teslim etmezse",
+      "category": "sozlesme",
+      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
+      "key_points": [],
+      "related_entries": [
+        "muteahhit-sozlesmesinde-dikkat-edilecekler"
+      ],
+      "review": {
+        "status": "taslak",
+        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+      }
+    },
+    {
+      "id": "DXpFYIjDFOe",
+      "url": "https://www.instagram.com/reel/DXpFYIjDFOe/",
+      "date": "2026-04-27",
+      "format": "reel",
+      "topic": "Müteahhide verilen vekâletnamelerde dikkat edilecekler",
+      "category": "sozlesme",
+      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
+      "key_points": [],
+      "related_entries": [
+        "muteahhit-sozlesmesinde-dikkat-edilecekler"
+      ],
+      "review": {
+        "status": "taslak",
+        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+      }
+    },
+    {
+      "id": "DXZhHrZDMIl",
+      "url": "https://www.instagram.com/reel/DXZhHrZDMIl/",
+      "date": "2026-04-21",
+      "format": "reel",
+      "topic": "3 milyon TL'ye varan kredinin başvurusu",
+      "category": "kredi-destek",
+      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
+      "key_points": [],
+      "related_entries": [
+        "dunya-bankasi-destekli-3-milyon-tl-kredi"
+      ],
+      "review": {
+        "status": "taslak",
+        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+      }
+    },
+    {
+      "id": "DXMq-CUDBip",
+      "url": "https://www.instagram.com/reel/DXMq-CUDBip/",
+      "date": "2026-04-16",
+      "format": "reel",
+      "topic": "Yarısı Bizden'den yararlananlar 3 milyon TL'lik krediyi kullanabilir mi",
+      "category": "kredi-destek",
+      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
+      "key_points": [],
+      "related_entries": [
+        "dunya-bankasi-destekli-3-milyon-tl-kredi"
+      ],
+      "review": {
+        "status": "taslak",
+        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+      }
+    },
+    {
+      "id": "DW4G7TeDNeK",
+      "url": "https://www.instagram.com/reel/DW4G7TeDNeK/",
+      "date": "2026-04-08",
+      "format": "reel",
+      "topic": "Bina tamamlama sigortası önerilen bir teminat türü mü",
+      "category": "sozlesme",
+      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
+      "key_points": [],
+      "related_entries": [
+        "muteahhit-sozlesmesinde-dikkat-edilecekler"
+      ],
+      "review": {
+        "status": "taslak",
+        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+      }
+    },
+    {
+      "id": "DWy-zzDDNri",
+      "url": "https://www.instagram.com/reel/DWy-zzDDNri/",
+      "date": "2026-04-06",
+      "format": "reel",
+      "topic": "Bakanlığın açıkladığı 3 milyon TL'lik kredi",
+      "category": "kredi-destek",
+      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
+      "key_points": [],
+      "related_entries": [
+        "dunya-bankasi-destekli-3-milyon-tl-kredi"
+      ],
+      "review": {
+        "status": "taslak",
+        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+      }
+    },
+    {
+      "id": "DWoqFtgjFvC",
+      "url": "https://www.instagram.com/reel/DWoqFtgjFvC/",
+      "date": "2026-04-02",
+      "format": "reel",
+      "topic": "Kira yardımı ve taşınma desteği",
+      "category": "kira-yardimi",
+      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
+      "key_points": [],
+      "related_entries": [
+        "kira-yardimi"
+      ],
+      "review": {
+        "status": "taslak",
+        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+      }
+    },
+    {
+      "id": "DWjdtEvDA4G",
+      "url": "https://www.instagram.com/reel/DWjdtEvDA4G/",
+      "date": "2026-03-31",
+      "format": "reel",
+      "topic": "Sözleşme imzalanmadan önce vekâletnamelerin incelenmesi",
+      "category": "sozlesme",
+      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
+      "key_points": [],
+      "related_entries": [
+        "muteahhit-sozlesmesinde-dikkat-edilecekler"
+      ],
+      "review": {
+        "status": "taslak",
+        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+      }
+    },
+    {
+      "id": "DWT_ZP0jH2A",
+      "url": "https://www.instagram.com/reel/DWT_ZP0jH2A/",
+      "date": "2026-03-25",
+      "format": "reel",
+      "topic": "Müteahhitle imzalanan ön sözleşmenin hukuki geçerliliği",
+      "category": "sozlesme",
+      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
+      "key_points": [],
+      "related_entries": [
+        "muteahhit-sozlesmesinde-dikkat-edilecekler"
+      ],
+      "review": {
+        "status": "taslak",
+        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+      }
+    },
+    {
+      "id": "DV82tP2jC4N",
+      "url": "https://www.instagram.com/reel/DV82tP2jC4N/",
+      "date": "2026-03-16",
+      "format": "reel",
+      "topic": "Aynı parselde birden fazla bina varsa kentsel dönüşüm",
+      "category": "hak-sahipleri",
+      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
+      "key_points": [],
+      "related_entries": [
+        "hak-sahipleri-rehberi"
+      ],
+      "review": {
+        "status": "taslak",
+        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+      }
+    },
+    {
+      "id": "DV1FO-rMKSn",
+      "url": "https://www.instagram.com/reel/DV1FO-rMKSn/",
+      "date": "2026-03-13",
+      "format": "reel",
+      "topic": "Temsilciler heyetine verilen vekâlet",
+      "category": "hak-sahipleri",
+      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
+      "key_points": [],
+      "related_entries": [
+        "malik-karari-salt-cogunluk"
+      ],
+      "review": {
+        "status": "taslak",
+        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+      }
+    },
+    {
+      "id": "DU_A9VdDAbp",
+      "url": "https://www.instagram.com/reel/DU_A9VdDAbp/",
+      "date": "2026-02-20",
+      "format": "reel",
+      "topic": "Yarısı Bizden kampanyası bitti mi, uzatıldı mı",
+      "category": "kredi-destek",
+      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
+      "key_points": [],
+      "related_entries": [
+        "yarisi-bizden-hibe-ve-kredi"
+      ],
+      "review": {
+        "status": "taslak",
+        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+      }
+    },
+    {
+      "id": "DU3TPuKDJpl",
+      "url": "https://www.instagram.com/reel/DU3TPuKDJpl/",
+      "date": "2026-02-17",
+      "format": "reel",
+      "topic": "Teminat mektubu tutarı nasıl hesaplanır",
+      "category": "sozlesme",
+      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
+      "key_points": [],
+      "related_entries": [
+        "muteahhit-sozlesmesinde-dikkat-edilecekler"
+      ],
+      "review": {
+        "status": "taslak",
+        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+      }
+    },
+    {
+      "id": "DUdisJSDE4L",
+      "url": "https://www.instagram.com/reel/DUdisJSDE4L/",
+      "date": "2026-02-07",
+      "format": "reel",
+      "topic": "Yeni yönetmelikle pay satış sürecindeki değişiklik",
+      "category": "hak-sahipleri",
+      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
+      "key_points": [],
+      "related_entries": [
+        "malik-karari-salt-cogunluk"
+      ],
+      "review": {
+        "status": "taslak",
+        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+      }
+    },
+    {
+      "id": "DUDyWqmjGyo",
+      "url": "https://www.instagram.com/reel/DUDyWqmjGyo/",
+      "date": "2026-01-28",
+      "format": "reel",
+      "topic": "Kentsel dönüşümde müktesep hak nedir",
+      "category": "hak-sahipleri",
+      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
+      "key_points": [],
+      "related_entries": [
+        "hak-sahipleri-rehberi"
+      ],
+      "review": {
+        "status": "taslak",
+        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+      }
+    },
+    {
+      "id": "DUBRgOrDMf_",
+      "url": "https://www.instagram.com/reel/DUBRgOrDMf_/",
+      "date": "2026-01-27",
+      "format": "reel",
+      "topic": "Çoğunluğu sağlayan müteahhidin kalan maliklere karşı konumu",
+      "category": "hak-sahipleri",
+      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
+      "key_points": [],
+      "related_entries": [
+        "malik-karari-salt-cogunluk"
+      ],
+      "review": {
+        "status": "taslak",
+        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+      }
+    },
+    {
+      "id": "DT0YC-HDPgv",
+      "url": "https://www.instagram.com/reel/DT0YC-HDPgv/",
+      "date": "2026-01-22",
+      "format": "reel",
+      "topic": "Noter sözleşmesinden önce müteahhide tam yetkili vekâlet verilmesi",
+      "category": "sozlesme",
+      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
+      "key_points": [],
+      "related_entries": [
+        "muteahhit-sozlesmesinde-dikkat-edilecekler"
+      ],
+      "review": {
+        "status": "taslak",
+        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+      }
+    },
+    {
+      "id": "DTxxLUADIGN",
+      "url": "https://www.instagram.com/reel/DTxxLUADIGN/",
+      "date": "2026-01-21",
+      "format": "reel",
+      "topic": "Dönüşüme giren binadaki kiracının hakları",
+      "category": "tahliye",
+      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
+      "key_points": [],
+      "related_entries": [
+        "tahliye-ve-yikim-sureci"
+      ],
+      "review": {
+        "status": "taslak",
+        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+      }
+    },
+    {
+      "id": "DTfu1kcDLRt",
+      "url": "https://www.instagram.com/reel/DTfu1kcDLRt/",
+      "date": "2026-01-14",
+      "format": "reel",
+      "topic": "Müteahhit sözleşmesini imzalamayan malikin durumu",
+      "category": "hak-sahipleri",
+      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
+      "key_points": [],
+      "related_entries": [
+        "malik-karari-salt-cogunluk"
+      ],
+      "review": {
+        "status": "taslak",
+        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+      }
+    },
+    {
+      "id": "DTVh6ZuDDJ_",
+      "url": "https://www.instagram.com/reel/DTVh6ZuDDJ_/",
+      "date": "2026-01-10",
+      "format": "reel",
+      "topic": "Sözleşme çoğunlukla imzalandığında imzalamayan malikler",
+      "category": "hak-sahipleri",
+      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
+      "key_points": [],
+      "related_entries": [
+        "malik-karari-salt-cogunluk"
       ],
       "review": {
         "status": "taslak",
