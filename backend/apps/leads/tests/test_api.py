@@ -177,7 +177,15 @@ class QuoteRequestApiTests(TestCase):
     def test_short_form_without_building_and_owner_fields(self):
         """Kısa form (12/2026): yapı ve malik alanları gönderilmez; talep yine oluşur, alanlar boş kalır."""
         data = payload()
-        for f in ("building_type", "construction_year", "floor_count", "unit_count", "risk_report_status", "applicant_role", "agreement_level"):
+        for f in (
+            "building_type",
+            "construction_year",
+            "floor_count",
+            "unit_count",
+            "risk_report_status",
+            "applicant_role",
+            "agreement_level",
+        ):
             data.pop(f, None)
         r = self.post(data)
         self.assertEqual(r.status_code, 201, r.content)

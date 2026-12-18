@@ -29,10 +29,22 @@ COLLECTION = "Dekoratif görseller (yapay zekâ)"
 
 # tur= anahtarı → (dosya, görsel başlığı / alt metin)
 DECOR = {
-    "kat_karsiligi": ("kanca-hizmet-donusum.jpg", "Temsili görsel: eski apartmanın yanında yenilenmiş modern konut binası"),
-    "anahtar_teslim": ("kanca-hizmet-anahtar-teslim.jpg", "Temsili görsel: teslime hazırlanan yeni konut binası ve şantiye mühendisi"),
-    "riskli_yapi_tespiti": ("kanca-hizmet-riskli-yapi.jpg", "Temsili görsel: mühendisin eski binada kolon ölçümü yapması"),
-    "kira_destek_danismanlik": ("kanca-hizmet-danismanlik.jpg", "Temsili görsel: malik çiftle planlar üzerinde danışmanlık görüşmesi"),
+    "kat_karsiligi": (
+        "kanca-hizmet-donusum.jpg",
+        "Temsili görsel: eski apartmanın yanında yenilenmiş modern konut binası",
+    ),
+    "anahtar_teslim": (
+        "kanca-hizmet-anahtar-teslim.jpg",
+        "Temsili görsel: teslime hazırlanan yeni konut binası ve şantiye mühendisi",
+    ),
+    "riskli_yapi_tespiti": (
+        "kanca-hizmet-riskli-yapi.jpg",
+        "Temsili görsel: mühendisin eski binada kolon ölçümü yapması",
+    ),
+    "kira_destek_danismanlik": (
+        "kanca-hizmet-danismanlik.jpg",
+        "Temsili görsel: malik çiftle planlar üzerinde danışmanlık görüşmesi",
+    ),
 }
 
 # Kartlardan kaldırılan eski görseller (başlıkla): kartta duruyorsa DECOR'daki yenisi konur

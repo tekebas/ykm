@@ -17,12 +17,11 @@ Editörün panelden değiştirdiği metne dokunulmaz: her adım yalnız eski see
 
 from django.core.management.base import BaseCommand
 from django.db import transaction
+from wagtail.images import get_image_model
 
 from apps.core.models import OrganizationSettings
 from apps.pages.content import core_pages, support
 from apps.pages.management.commands.add_calculators_block import BLOCK as CALC_BLOCK
-from wagtail.images import get_image_model
-
 from apps.pages.models import FlexPage, HomePage, ProjectPage
 
 FOUNDING_YEAR = 1992
@@ -51,7 +50,11 @@ class Command(BaseCommand):
 
     @transaction.atomic
     def handle(self, *args, **opts):
-        done = [m for m in (self._organization(), self._about(), self._calculators(), self._support(), self._showcase()) if m]
+        done = [
+            m
+            for m in (self._organization(), self._about(), self._calculators(), self._support(), self._showcase())
+            if m
+        ]
         for m in done:
             self.stdout.write(f"- {m}")
         self.stdout.write(self.style.SUCCESS(f"Revizyon içeriği hazır ({len(done)} değişiklik)."))
