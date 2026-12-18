@@ -79,7 +79,7 @@ export function HeroRotator({ slides, children }: { slides: Slide[]; children: R
           ) : null}
         </div>
       ))}
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-night/90 via-night/55 to-night/10" aria-hidden="true" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-night/85 via-night/40 to-transparent" aria-hidden="true" />
       <div className="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-gradient-to-t from-night/85 to-transparent" aria-hidden="true" />
 
       <div className="container-x flex min-h-[calc(100svh-5rem)] flex-col justify-end pb-24 pt-24 md:min-h-[46rem] md:pb-28">

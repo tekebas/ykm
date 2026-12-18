@@ -177,8 +177,8 @@ export async function CmsPage({ path, page: given }: { path: string; page?: AnyP
           <Breadcrumbs page={p} path={path} />
           <PageHeader title={p.title} updated={p.last_reviewed} />
           {/* GEO: doğrudan cevap ilk paragrafta */}
-          <p className="container-x">
-            <span className="display block max-w-4xl text-3xl leading-snug text-fg md:text-4xl lg:ml-[25%]">{p.answer_summary}</span>
+          <p className="container-x pb-14 md:pb-20">
+            <span className="display block max-w-4xl text-3xl leading-snug text-fg md:text-4xl">{p.answer_summary}</span>
           </p>
           <StreamField blocks={p.body} hasH1 />
           <StreamField blocks={p.faq} hasH1 />
@@ -245,8 +245,8 @@ export async function CmsPage({ path, page: given }: { path: string; page?: AnyP
         <>
           <Breadcrumbs page={p} path={path} />
           <PageHeader title={p.title} updated={p.last_reviewed} />
-          <p className="container-x">
-            <span className="display block max-w-4xl text-3xl leading-snug text-fg md:text-4xl lg:ml-[25%]">{p.answer_summary}</span>
+          <p className="container-x pb-14 md:pb-20">
+            <span className="display block max-w-4xl text-3xl leading-snug text-fg md:text-4xl">{p.answer_summary}</span>
           </p>
           <StreamField blocks={p.body} hasH1 />
           <JsonLd data={[articleLd({ headline: p.title, path, dateModified: p.last_reviewed, datePublished: p.meta.first_published_at }), faqLd(p.body)]} />

@@ -77,9 +77,9 @@ export async function ProjectDetail({ page: p, path }: { page: ProjectPage; path
             className="-z-10 object-cover"
           />
         ) : null}
-        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-night/70 via-night/20 via-45% to-night/95" aria-hidden="true" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-night/60 via-transparent via-40% to-night/90" aria-hidden="true" />
         {/* Mobilde kapak kısa, başlık fotoğrafın ortasına düşer: ek karartma */}
-        <div className="absolute inset-0 -z-10 bg-night/40 md:hidden" aria-hidden="true" />
+        <div className="absolute inset-0 -z-10 bg-night/25 md:hidden" aria-hidden="true" />
         <div className="container-x pt-8 md:pt-10">
           <Breadcrumbs page={p} path={path} tone="dark" />
         </div>
@@ -90,7 +90,7 @@ export async function ProjectDetail({ page: p, path }: { page: ProjectPage; path
             {p.is_demo ? <DemoBadge /> : null}
           </div>
           <div className="flex flex-col justify-between gap-10 lg:flex-row lg:items-end">
-            <h1 className="display rise max-w-5xl text-[3rem] leading-[0.98] md:text-[5.6rem]">{p.title}</h1>
+            <h1 className="display rise max-w-5xl text-[3rem] font-semibold leading-[0.96] md:text-[6.5rem]">{p.title}</h1>
             {p.video_url ? (
               <a href="#tanitim-filmi" className="btn btn-outline-light shrink-0 self-start lg:self-auto">
                 <span aria-hidden="true">▶</span> Tanıtım filmini izle
@@ -115,6 +115,7 @@ export async function ProjectDetail({ page: p, path }: { page: ProjectPage; path
         </div>
       </header>
 
+      <div className="tone-ivory bg-ground text-fg">
       {/* Sayfa içi bölüm menüsü: uzun proje sayfasında hızlı geçiş (yalnız var olan bölümler) */}
       <nav aria-label="Proje bölümleri" className="sticky top-20 z-30 border-b hairline bg-ground/95 backdrop-blur">
         <div className="container-x flex items-center justify-between gap-6">
@@ -251,17 +252,18 @@ export async function ProjectDetail({ page: p, path }: { page: ProjectPage; path
       ) : null}
 
       <StreamField blocks={p.body} hasH1 />
+      </div>
 
       {next ? (
         <nav aria-label="Diğer proje" className="relative isolate overflow-hidden bg-night text-fg">
           {next.cover ?? next.thumb ? (
-            <Image src={withBase((next.cover ?? next.thumb)!.url)} alt="" fill sizes="100vw" className="-z-10 object-cover opacity-45" />
+            <Image src={withBase((next.cover ?? next.thumb)!.url)} alt="" fill sizes="100vw" className="-z-10 object-cover opacity-70" />
           ) : null}
-          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-night via-night/70 to-night/20" aria-hidden="true" />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-night/90 via-night/50 to-transparent" aria-hidden="true" />
           <Link href={next.path} className="group container-x flex flex-col justify-between gap-10 py-24 md:flex-row md:items-end md:py-32">
             <span>
               <span className="eyebrow text-gilt">Sonraki proje</span>
-              <span className="display mt-5 block text-5xl leading-none md:text-7xl">{next.title}</span>
+              <span className="display mt-5 block text-5xl font-semibold leading-none md:text-8xl">{next.title}</span>
               {next.district ? <span className="eyebrow mt-5 block text-stone-500">{next.district}</span> : null}
             </span>
             <span

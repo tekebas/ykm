@@ -3,17 +3,19 @@
 Canlı site: https://kancainsaat.com.tr. Monorepo: `backend/` (Django + Wagtail headless + DRF) ve `frontend/` (Next.js App Router, Tailwind 4).
 Bu dosyadaki kurallar her oturumda geçerlidir. Bir kural değişecekse önce bu dosya güncellenir.
 
-## 1. Tema: koyu lacivert, tek kaynaktan
+## 1. Tema: lacivert + fildişi, tek kaynaktan
 - Renkler yalnız `frontend/src/app/globals.css` içindeki tokenlardan gelir. Bileşenlerde hex renk yazılmaz.
-- Palet (`:root`): `--navy-950 #0a0f2e`, `--navy-900 #0f1640` (sayfa zemini), `--navy-800 #151d52` (yükseltilmiş bölüm), `--navy-700 #1c2664` (kart), `--navy-600 #243078`, `--navy-500 #33429a`; altın `--gold-400 #d6b57c`, `--gold-300 #e7cfa3`, `--gold-600 #a8854c`.
-- Anlamsal sınıflar: `bg-ground` (sayfa), `bg-raised` (bölüm), `bg-surface` (kart), `bg-night` (en koyu bant), `text-fg` (metin), `text-stone-*` (ikincil metin; sayı büyüdükçe AÇILIR), `text-accent` / `text-gilt` (vurgu), `hairline` çizgiler.
+- Palet (`:root`): `--navy-950 #0a0f2e`, `--navy-900 #0f1640`, `--navy-800 #151d52` (lacivert zemin), `--navy-700 #1c2664`, `--navy-600 #243078`, `--navy-500 #33429a`; altın `--gold-400 #d6b57c`, `--gold-300 #e7cfa3`, `--gold-600 #a8854c`, `--gold-700 #7a5c28` (açık zeminde altın metin); fildişi `--ivory-50 #fffdf8`, `--ivory-100 #f7f2e8` (açık bölüm zemini), `--ivory-200 #eee7d8`.
+- Sayfa lacivert ve fildişi bölümlerin dönüşümüyle akar (12/2026 "canlı" revizyon). Ton kapsayıcıya verilir: `tone-ivory` (açık), `tone-navy` / `bg-night` (koyu), `tone-gold` (altın bant). İçerideki anlamsal sınıflar tona göre kendiliğinden döner; bileşende tona özel renk yazılmaz.
+- Anlamsal sınıflar: `bg-ground` (bölüm zemini), `bg-raised` (bir ton koyu), `bg-surface` (kart), `bg-night` (en koyu bant), `text-fg` (metin), `text-stone-*` (ikincil metin; sayı büyüdükçe zeminden uzaklaşır), `text-accent` / `text-gilt` (vurgu), `hairline` çizgiler.
 - Kullanılmayacak eski sınıflar: `bg-paper`, `bg-sand`, `text-ink`, `text-brand`, `bg-white`, `btn-ink`, `btn-outline`. Düğmeler: `btn btn-gilt`, `btn btn-outline-light`.
-- Köşeler düz (radius 0). Yazı tipleri: Cormorant Garamond (başlık), Jost (metin).
+- Fotoğrafın üstüne koyu katman yalnız yazının okunacağı kadar konur (alt/sol degrade); görsel `opacity` ile karartılmaz.
+- Köşeler düz (radius 0). Yazı tipleri: Cormorant Garamond (başlık, büyük ve yarı kalın), Jost (metin).
 
 ## 2. Tipografi ve dokunma hedefleri (önce mobil, 390x844)
 - Gövde metni en az 17px, satır aralığı 1.65. Menü ve düğme yazısı en az 14px büyük harf. 14px altı yalnız etiket/dipnot olabilir, 12px altı hiçbir yerde olmaz.
 - Tıklanabilir her öğe en az 44x44px.
-- Metin kontrastı lacivert zeminde en az 4.5:1 (ikincil metin için `text-stone-600` ve üstü).
+- Metin kontrastı her iki zeminde en az 4.5:1 (ikincil metin için `text-stone-600` ve üstü).
 
 ## 3. Logo: `K KANCA`
 - Logo yalnız sade geometrik tek **K** monogramı + **KANCA** yazısıdır. K'nin altında kanca/vinç sembolü YOKTUR ve geri eklenmez.

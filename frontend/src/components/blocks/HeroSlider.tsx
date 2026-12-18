@@ -112,7 +112,8 @@ export function HeroSlider({ slides, eyebrow }: { slides: HeroSlide[]; eyebrow?:
     <section
       aria-roledescription="vitrin"
       aria-label="Konut projelerimiz"
-      className="relative isolate overflow-hidden bg-night text-fg"
+      data-hero-overlay=""
+      className="relative isolate -mt-20 overflow-hidden bg-night text-fg"
       onTouchStart={onTouchStart}
       onTouchEnd={onTouchEnd}
       // Fare üstündeyken DURMAZ: vitrin tam ekran olduğundan imleç hep üstünde, hiç ilerlemiyordu.
@@ -121,7 +122,7 @@ export function HeroSlider({ slides, eyebrow }: { slides: HeroSlide[]; eyebrow?:
       onBlurCapture={() => setPaused(false)}
     >
       {/* Görsel: mobilde akış içinde kare kutu (yazı altında, görselin ortasında değil), md'den itibaren tam zemin */}
-      <div className="relative aspect-square md:absolute md:inset-0 md:-z-20 md:aspect-auto">
+      <div className="relative aspect-[4/5] overflow-hidden md:absolute md:inset-0 md:-z-20 md:aspect-auto">
         {slides.map((s, i) => (
           <div
             key={s.id}
@@ -133,6 +134,8 @@ export function HeroSlider({ slides, eyebrow }: { slides: HeroSlide[]; eyebrow?:
         ))}
         {/* Mobil: görselin altı koyu zemine yumuşakça karışır */}
         <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-night to-transparent md:hidden" aria-hidden="true" />
+        {/* Saydam üst menünün arkası: logo ve menü her fotoğrafta okunsun */}
+        <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-night/70 to-transparent" aria-hidden="true" />
         {/* Görsele dokununca projeye gider (yalnız mobil; geniş ekranda yazı katmanı üstte). Kaydırma tıklama sayılmaz. */}
         <Link
           href={cur.path}
@@ -145,21 +148,26 @@ export function HeroSlider({ slides, eyebrow }: { slides: HeroSlide[]; eyebrow?:
         />
       </div>
       {/* Geniş ekran okunabilirlik: altta ve solda koyu degrade; görselin üstü ve sağı açık kalır */}
-      <div className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-night/80 via-night/30 to-transparent md:block" aria-hidden="true" />
-      <div className="absolute inset-x-0 bottom-0 -z-10 hidden h-3/5 bg-gradient-to-t from-night via-night/60 to-transparent md:block" aria-hidden="true" />
+      <div className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-night/65 via-night/10 to-transparent md:block" aria-hidden="true" />
+      <div className="absolute inset-x-0 bottom-0 -z-10 hidden h-1/2 bg-gradient-to-t from-night/95 via-night/45 to-transparent md:block" aria-hidden="true" />
 
-      <div className="container-x relative -mt-10 flex flex-col pb-8 md:mt-0 md:min-h-[46rem] md:justify-end md:pb-12 md:pt-24">
-        {eyebrow ? <p className="eyebrow mb-auto hidden pt-4 text-stone-700 md:block">{eyebrow}</p> : null}
+      <div className="container-x relative -mt-10 flex flex-col pb-8 md:mt-0 md:min-h-[100svh] md:justify-end md:pb-10 md:pt-32">
+        
 
         {/* Proje künyesi: kare değişince yeniden canlanır (key) */}
-        <div key={cur.id} className="max-w-4xl" aria-live="polite">
+        <div key={cur.id} className="max-w-5xl" aria-live="polite">
+          {eyebrow ? (
+            <p className="eyebrow mb-5 hidden items-center gap-4 text-gilt md:flex">
+              <span className="h-px w-10 bg-current" aria-hidden="true" />
+              {eyebrow}
+            </p>
+          ) : null}
           {/* Konum ve durum: tek sade satır (çerçeveli etiket yerine), ör. "Esenyurt — Tamamlandı" */}
-          <p className="rise flex flex-wrap items-center gap-x-3 text-[15px] tracking-wide text-stone-700 md:text-[15px]">
+          <p className="rise flex flex-wrap items-center gap-x-3 text-[17px] tracking-wide text-stone-800">
             {place ? <span>{place}</span> : null}
-            {place && status ? <span className="h-px w-5 bg-gilt/70" aria-hidden="true" /> : null}
-            {status ? <span className="text-gilt">{status}</span> : null}
+                        {status ? <span className="tone-gold px-3 py-1 text-sm font-semibold uppercase tracking-[0.12em]">{status}</span> : null}
           </p>
-          <p className="display rise rise-2 mt-3 text-[2.5rem] leading-[1] md:mt-6 md:text-7xl xl:text-[6.25rem]">{cur.title}</p>
+          <p className="display rise rise-2 mt-4 text-[2.9rem] font-semibold leading-[0.96] md:mt-6 md:text-8xl xl:text-[7.5rem]">{cur.title}</p>
           {cur.facts?.length ? (
             <ul className="rise rise-3 mt-4 flex flex-wrap gap-x-8 gap-y-2 text-[17px] text-stone-700 md:mt-6">
               {cur.facts.map((f) => (
@@ -181,7 +189,7 @@ export function HeroSlider({ slides, eyebrow }: { slides: HeroSlide[]; eyebrow?:
         </div>
 
         {count > 1 ? (
-          <div className="mt-8 flex items-center justify-between gap-5 border-t border-white/15 pt-5 md:mt-16">
+          <div className="mt-8 flex items-center justify-between gap-5 border-t border-white/20 pt-5 md:mt-12">
             <ol className="flex gap-x-3 py-3 md:gap-x-5 md:py-0" aria-label="Vitrin projeleri">
               {slides.map((s, i) => (
                 <li key={s.id}>
