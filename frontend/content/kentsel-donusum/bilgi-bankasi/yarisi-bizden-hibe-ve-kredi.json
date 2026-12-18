@@ -1,0 +1,96 @@
+{
+  "slug": "yarisi-bizden-hibe-ve-kredi",
+  "title": "Yarısı Bizden: hibe ve kredi desteği",
+  "category": "kredi-destek",
+  "order": 70,
+  "summary": "Yarısı Bizden kampanyasında İstanbul'daki riskli konutlar için 875.000 TL hibe, 875.000 TL kredi ve 125.000 TL taşınma desteği verilir; toplam 1.875.000 TL. Kampanya 31 Aralık 2027'ye kadar uzatıldı.",
+  "updated": "2026-12-18",
+  "tags": [
+    "Yarısı Bizden",
+    "hibe",
+    "kredi"
+  ],
+  "legal_basis": [],
+  "body": [
+    {
+      "type": "table",
+      "head": [
+        "",
+        "Hibe",
+        "Kredi",
+        "Taşınma",
+        "Toplam"
+      ],
+      "rows": [
+        [
+          "Konut",
+          "875.000 TL",
+          "875.000 TL",
+          "125.000 TL",
+          "1.875.000 TL"
+        ],
+        [
+          "İş yeri",
+          "437.500 TL",
+          "437.500 TL",
+          "125.000 TL",
+          "1.000.000 TL"
+        ],
+        [
+          "Diğer konutlar",
+          "Yok",
+          "1.750.000 TL",
+          "Yok",
+          "1.750.000 TL"
+        ],
+        [
+          "Diğer iş yerleri",
+          "Yok",
+          "875.000 TL",
+          "Yok",
+          "875.000 TL"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Kredinin geri ödemesi yapı ruhsatından 2 yıl sonra başlar; vade 10 yıla kadardır. İlk yıl faiz alınmaz, sonraki yıllarda borç TÜFE oranının yarısı kadar güncellenir. Hibe geri ödenmez."
+    },
+    {
+      "type": "p",
+      "text": "Bu kampanyada gelir ve kredi puanına bakılmaz. Aynı kişi Yarısı Bizden ile Dünya Bankası destekli 3 milyon TL'lik krediden birlikte yararlanamaz; hangisinin uygun olduğunu [3 milyon TL kredi](/kentsel-donusum/bilgi-bankasi/dunya-bankasi-destekli-3-milyon-tl-kredi/) maddesiyle karşılaştırın."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Hibeyi geri ödemem gerekir mi?",
+      "a": "Hayır. Yalnız kredi kısmı geri ödenir."
+    },
+    {
+      "q": "Kampanya ne zamana kadar geçerli?",
+      "a": "31 Aralık 2027."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Bakanlık: Yarısı Bizden destek tutarları artırıldı",
+      "url": "https://csb.gov.tr/haberler/yarisi-bizden-kampanyasinda-destek-tutarlari-artirildi-301946",
+      "publisher": "ÇŞB",
+      "date": "2025-04-30",
+      "kind": "resmi"
+    },
+    {
+      "title": "Anadolu Ajansı: Yarısı Bizden 31 Aralık 2027'ye uzatıldı",
+      "url": "https://www.aa.com.tr/tr/ekonomi/bakan-kurumdan-yarisi-bizden-kampanyasi-paylasimi/4050682",
+      "publisher": "Anadolu Ajansı",
+      "date": "2026-09-08",
+      "kind": "haber"
+    }
+  ],
+  "review": {
+    "status": "yayinda",
+    "checked_on": "2026-12-18",
+    "checked_by": "Kanca İnşaat editörü",
+    "note": "Resmî kaynaklarla karşılaştırıldı. Hukuki görüş değildir."
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "_durum": "BEKLENİYOR: güncel m² birim fiyat tablosu ufuk tarafından iletilecek (backlog, CLAUDE.md > Bekleyen entegrasyonlar).",
+  "status": "placeholder",
+  "updated": "2026-12-18",
+  "currency": "TRY",
+  "unit": "TL/m² brüt",
+  "min_unit_cost": 34000,
+  "items": [
+    {
+      "key": "konut",
+      "label": "Konut (daire)",
+      "unit_price": null
+    },
+    {
+      "key": "isyeri",
+      "label": "İş yeri (dükkân)",
+      "unit_price": null
+    },
+    {
+      "key": "otopark",
+      "label": "Otopark / bodrum",
+      "unit_price": null
+    }
+  ],
+  "source": null
+}

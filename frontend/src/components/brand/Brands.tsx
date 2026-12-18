@@ -1,0 +1,73 @@
+import Link from "next/link";
+
+import { BRAND_STATEMENT, FOUNDING, SUB_BRANDS } from "@/lib/brands";
+
+/** "Markalarımız": YKM ve Bir İstanbul Yapı, Kanca İnşaat'ın kuruluşları olarak sunulur. */
+export function Brands({ headingLevel = "h2" }: { headingLevel?: "h2" | "h3" }) {
+  const H = headingLevel;
+  return (
+    <section id="markalarimiz" aria-labelledby="markalarimiz-baslik" className="scroll-mt-20 bg-night text-fg">
+      <div className="container-x py-14 md:py-24">
+        <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-5">
+            <p className="eyebrow text-gilt">Markalarımız</p>
+            <H id="markalarimiz-baslik" className="display mt-4 text-[2.2rem] leading-[1.06] md:text-5xl">
+              Tek çatı, <em className="text-gilt">Kanca İnşaat.</em>
+            </H>
+            <p className="mt-6 border-l-2 border-gilt pl-5 text-xl font-medium leading-snug text-fg md:text-2xl">{BRAND_STATEMENT}</p>
+            <p className="mt-5 max-w-md text-lg leading-relaxed text-stone-600">
+              YKM ve Bir İstanbul Yapı, {FOUNDING.year}&apos;den bugüne süren Kanca İnşaat tecrübesinin iki markasıdır. Hangi
+              markamızla tanışmış olursanız olun, karşınızdaki ekip ve sorumluluk aynıdır.
+            </p>
+          </div>
+          <ul className="grid gap-4 sm:grid-cols-2 lg:col-span-7 lg:gap-6">
+            {SUB_BRANDS.map((b) => (
+              <li key={b.key} className="flex flex-col border border-white/15 bg-ground p-6 md:p-8">
+                <p className="eyebrow text-stone-500">{b.role}</p>
+                <p className="display mt-4 text-4xl leading-none md:text-5xl">{b.name}</p>
+                <p className="mt-4 text-[17px] leading-relaxed text-stone-600">{b.description}</p>
+                <p className="mt-auto flex items-center gap-3 pt-6 text-base text-stone-500">
+                  <span className="h-px w-8 bg-gilt" aria-hidden="true" />
+                  Kanca İnşaat
+                </p>
+                {b.url ? (
+                  <a href={b.url} rel="noopener" className="link-line mt-3 self-start text-gilt">
+                    {b.url.replace(/^https?:\/\//, "")} <span aria-hidden="true">↗</span>
+                  </a>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Ana sayfa için kısa tarihçe: tam metin Hakkımızda'da (panelden düzenlenir). */
+export function HistoryTeaser() {
+  return (
+    <section aria-labelledby="tarihce-ozet" className="bg-raised text-fg">
+      <div className="container-x grid gap-8 py-14 md:py-24 lg:grid-cols-12 lg:items-center lg:gap-12">
+        <p className="display text-[5.5rem] leading-none text-gilt md:text-[9rem] lg:col-span-4" aria-hidden="true">
+          {FOUNDING.year}
+        </p>
+        <div className="lg:col-span-8">
+          <p className="eyebrow text-gilt">Tarihçemiz</p>
+          <h2 id="tarihce-ozet" className="display mt-4 text-[2.2rem] leading-[1.06] md:text-5xl">
+            İki nesildir <em className="text-gilt">İstanbul&apos;da yuva kuruyoruz.</em>
+          </h2>
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-stone-700">
+            {FOUNDING.year} yılında kurucumuz {FOUNDING.founder} tarafından bir aile şirketi olarak temelleri atılan Kanca
+            İnşaat, bugün 2. nesil temsilcimiz {FOUNDING.leader} liderliğinde faaliyetlerini sürdürmektedir. Bağcılar,
+            Bahçelievler, Esenyurt ve Beylikdüzü başta olmak üzere İstanbul&apos;un çeşitli bölgelerinde binlerce aileyi ev sahibi
+            yaptık.
+          </p>
+          <Link href="/hakkimizda/#tarihce" className="link-line mt-6 text-fg">
+            Hikâyemizin tamamı <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}

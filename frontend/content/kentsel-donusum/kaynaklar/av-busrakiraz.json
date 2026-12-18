@@ -1,0 +1,113 @@
+{
+  "key": "av-busrakiraz",
+  "name": "Av. Büşra Kiraz",
+  "title": "Avukat, Kiraz Hukuk Bürosu kurucusu (gayrimenkul hukuku, kentsel dönüşüm)",
+  "platform": "Instagram",
+  "profile_url": "https://www.instagram.com/av.busrakiraz/",
+  "collected_on": "2026-12-18",
+  "collection_note": "Profil oturum açılmadan okundu: yalnız son 12 paylaşım ve başlıkları görülebildi (1 Aralık - 16 Aralık 2026). Kentsel dönüşümle ilgili 6 video başlığı taslak olarak kaydedildi; kişisel paylaşımlar ve konu dışı videolar (tarım arazisi mirası, ölünceye kadar bakma sözleşmesi) alınmadı. Anlatımın kendisi videoda olduğu için özetler boş; scripts/kb-ingest.mjs ile döküm/not eklenir.",
+  "items": [
+    {
+      "id": "Dg-YZmtC97H",
+      "url": "https://www.instagram.com/reel/Dg-YZmtC97H/",
+      "date": "2026-12-15",
+      "format": "reel",
+      "topic": "Yapı ruhsatlarının bir günde verilmesi gündemi",
+      "category": "surec",
+      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
+      "key_points": [],
+      "related_entries": [
+        "kentsel-donusum-sureci-adim-adim"
+      ],
+      "review": {
+        "status": "taslak",
+        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+      }
+    },
+    {
+      "id": "Dg2tfEmCOIW",
+      "url": "https://www.instagram.com/reel/Dg2tfEmCOIW/",
+      "date": "2026-12-12",
+      "format": "reel",
+      "topic": "Bina tamamlama sigortası neden önerilen teminatlar arasında değil (4)",
+      "category": "sozlesme",
+      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
+      "key_points": [],
+      "related_entries": [
+        "muteahhit-sozlesmesinde-dikkat-edilecekler"
+      ],
+      "review": {
+        "status": "taslak",
+        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+      }
+    },
+    {
+      "id": "DgxhcC_CyCL",
+      "url": "https://www.instagram.com/reel/DgxhcC_CyCL/",
+      "date": "2026-12-10",
+      "format": "reel",
+      "topic": "Bina tamamlama sigortası neden önerilen teminatlar arasında değil (3)",
+      "category": "sozlesme",
+      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
+      "key_points": [],
+      "related_entries": [
+        "muteahhit-sozlesmesinde-dikkat-edilecekler"
+      ],
+      "review": {
+        "status": "taslak",
+        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+      }
+    },
+    {
+      "id": "Dgu8iC5ojbw",
+      "url": "https://www.instagram.com/reel/Dgu8iC5ojbw/",
+      "date": "2026-12-09",
+      "format": "reel",
+      "topic": "Bina tamamlama sigortası neden önerilen teminatlar arasında değil (2)",
+      "category": "sozlesme",
+      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
+      "key_points": [],
+      "related_entries": [
+        "muteahhit-sozlesmesinde-dikkat-edilecekler"
+      ],
+      "review": {
+        "status": "taslak",
+        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+      }
+    },
+    {
+      "id": "DgnLZfWInXm",
+      "url": "https://www.instagram.com/reel/DgnLZfWInXm/",
+      "date": "2026-12-06",
+      "format": "reel",
+      "topic": "Bina tamamlama sigortası neden önerilen teminatlar arasında değil (1)",
+      "category": "sozlesme",
+      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
+      "key_points": [],
+      "related_entries": [
+        "muteahhit-sozlesmesinde-dikkat-edilecekler"
+      ],
+      "review": {
+        "status": "taslak",
+        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+      }
+    },
+    {
+      "id": "DgaTFrcifPN",
+      "url": "https://www.instagram.com/reel/DgaTFrcifPN/",
+      "date": "2026-12-01",
+      "format": "reel",
+      "topic": "Bina tamamlama sigortası güvenilir bir teminat mı",
+      "category": "sozlesme",
+      "summary": "Yalnız paylaşımın başlığı alındı. Video anlatımı henüz izlenip özetlenmedi; editör izledikten sonra bu alanı kendi cümleleriyle dolduracak.",
+      "key_points": [],
+      "related_entries": [
+        "muteahhit-sozlesmesinde-dikkat-edilecekler"
+      ],
+      "review": {
+        "status": "taslak",
+        "note": "Video içeriği dökülmedi. Özet yazılmadan yayına alınmaz."
+      }
+    }
+  ]
+}

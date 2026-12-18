@@ -1,0 +1,90 @@
+{
+  "slug": "riskli-yapi-tespiti-nasil-yapilir",
+  "title": "Riskli yapı tespiti nasıl yapılır?",
+  "category": "riskli-yapi",
+  "order": 20,
+  "summary": "Riskli yapı tespitini Bakanlıkça lisanslandırılmış kuruluşlar yapar. Tek bir malik başvurabilir; kuruluş binadan karot alır, donatıyı inceler ve raporu idareye sunar. Onaylanan tespit tapuya şerh edilir.",
+  "updated": "2026-12-18",
+  "tags": [
+    "riskli yapı",
+    "karot",
+    "tapu şerhi"
+  ],
+  "legal_basis": [
+    "6306 sayılı Kanun md. 3"
+  ],
+  "body": [
+    {
+      "type": "h",
+      "text": "Kim başvurabilir?"
+    },
+    {
+      "type": "p",
+      "text": "Malik veya kanuni temsilcisi, tapu ve kimlik bilgileriyle doğrudan lisanslı kuruluşa başvurur. Diğer maliklerin ya da kiracıların izni gerekmez. Tespit, idare veya Kentsel Dönüşüm Başkanlığı tarafından resen de yaptırılabilir."
+    },
+    {
+      "type": "h",
+      "text": "İnceleme nasıl yapılır?"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Binanın taşıyıcı sisteminden beton numunesi (karot) alınır.",
+        "Donatı düzeni ve korozyon durumu incelenir.",
+        "Rapor, Riskli Yapıların Tespit Edilmesine İlişkin Esaslar'a göre hazırlanır ve onay için idareye sunulur."
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Tespit onaylanınca ne olur?"
+    },
+    {
+      "type": "p",
+      "text": "Tespit tapu müdürlüğüne bildirilir ve tapuya riskli yapı şerhi düşülür. Maliklere duyuru binaya asılan tutanak, e-Devlet ve muhtarlıkta 15 gün süreyle yapılan ilanla yapılır; ilanın son günü tebliğ tarihi sayılır."
+    },
+    {
+      "type": "note",
+      "text": "Belediyelerin hızlı tarama sonuçları riskli yapı tespiti yerine geçmez. Hukuki sonuç doğuran tespit, 6306 sayılı Kanun'a göre yapılan ve idarece onaylanan tespittir."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Binamın riskli olup olmadığını nasıl öğrenirim?",
+      "a": "Tapuya şerh düşülmüşse e-Devlet'teki Bakanlık hizmetlerinden sorgulayabilirsiniz. Hiç tespit yapılmamışsa durum ancak lisanslı kuruluşun incelemesiyle resmî olarak belirlenir."
+    },
+    {
+      "q": "Riskli yapı tespiti ücretli mi?",
+      "a": "Malik başvurusuyla yapılan tespitlerde ücret lisanslı kuruluşa ödenir ve kuruluşa göre değişir. Bazı belediye programları ücret desteği sağlayabilir."
+    },
+    {
+      "q": "Kiracının izni gerekir mi?",
+      "a": "Hayır. Ancak incelemede dairelere erişim gerekebildiği için kiracıları önceden bilgilendirmek süreci kolaylaştırır."
+    }
+  ],
+  "sources": [
+    {
+      "title": "6306 sayılı Afet Riski Altındaki Alanların Dönüştürülmesi Hakkında Kanun",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6306&MevzuatTur=1&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "kind": "resmi"
+    },
+    {
+      "title": "e-Devlet: Bakanlık hizmetleri (riskli yapı sorgulama)",
+      "url": "https://www.turkiye.gov.tr/cevre-sehircilik-ve-iklim-degisikligi-bakanligi",
+      "publisher": "e-Devlet",
+      "kind": "resmi"
+    },
+    {
+      "title": "Çevre, Şehircilik ve İklim Değişikliği İstanbul İl Müdürlüğü",
+      "url": "https://istanbul.csb.gov.tr/",
+      "publisher": "ÇŞB",
+      "kind": "resmi"
+    }
+  ],
+  "review": {
+    "status": "yayinda",
+    "checked_on": "2026-12-18",
+    "checked_by": "Kanca İnşaat editörü",
+    "note": "Sitenin hukukçu kontrolünden geçmiş süreç ve SSS metinlerine dayanır (10.12.2026)."
+  }
+}

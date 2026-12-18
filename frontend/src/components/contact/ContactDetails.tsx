@@ -17,11 +17,11 @@ export function ContactDetails({ site }: { site: SiteInfo }) {
   return (
     <section aria-labelledby="iletisim-bilgileri" className="container-x pb-8">
       <h2 id="iletisim-bilgileri" className="sr-only">İletişim bilgileri</h2>
-      <div className="grid gap-px bg-ink/15 md:grid-cols-12">
-        <div className="bg-night p-8 text-[#ede7dc] md:col-span-5 md:row-span-2 md:p-12">
+      <div className="grid gap-px bg-fg/15 md:grid-cols-12">
+        <div className="bg-night p-8 text-fg md:col-span-5 md:row-span-2 md:p-12">
           <p className="eyebrow text-gilt">En hızlı yol</p>
           <p className="display mt-6 text-4xl leading-tight md:text-5xl">Ücretsiz ön analiz formu</p>
-          <p className="mt-5 font-light leading-relaxed text-[#bdb3a2]">
+          <p className="mt-5 leading-relaxed text-stone-600">
             5 kısa adımda binanızı tanıyalım. Talebiniz bir talep numarasıyla kaydedilir ve tercih ettiğiniz kanaldan size dönüş yapılır.
           </p>
           <Link href="/teklif-al/" className="btn btn-gilt mt-10">
@@ -30,48 +30,48 @@ export function ContactDetails({ site }: { site: SiteInfo }) {
         </div>
 
         {o.phone ? (
-          <div className="bg-paper p-8 md:col-span-7 md:p-12">
+          <div className="bg-ground p-8 md:col-span-7 md:p-12">
             <p className="eyebrow text-stone-500">Telefon</p>
-            <a href={`tel:${o.phone}`} className="phone mt-4 block text-3xl text-ink hover:text-brand md:text-4xl">
+            <a href={`tel:${o.phone}`} className="phone mt-4 block text-3xl text-fg hover:text-accent md:text-4xl">
               {displayPhone(o.phone)}
             </a>
             {o.whatsapp ? (
-              <a href={waLink(o.whatsapp)} rel="noopener" className="link-line mt-5 text-brand">
+              <a href={waLink(o.whatsapp)} rel="noopener" className="link-line mt-5 text-accent">
                 WhatsApp ile yazın
               </a>
             ) : null}
-            {o.opening_hours ? <p className="mt-4 text-sm text-stone-600">Çalışma saatleri: {o.opening_hours}</p> : null}
+            {o.opening_hours ? <p className="mt-4 text-[15px] text-stone-600">Çalışma saatleri: {o.opening_hours}</p> : null}
           </div>
         ) : null}
 
         {o.address.street_address ? (
-          <div className="bg-paper p-8 md:col-span-4 md:p-12">
+          <div className="bg-ground p-8 md:col-span-4 md:p-12">
             <p className="eyebrow text-stone-500">Merkez adres</p>
-            <address className="mt-4 not-italic leading-relaxed text-ink">
+            <address className="mt-4 not-italic leading-relaxed text-fg">
               {o.address.street_address}
               {locality ? <>, {locality}</> : null}
               {o.address.postal_code ? <> {o.address.postal_code}</> : null}
             </address>
             {map ? (
-              <a href={map} target="_blank" rel="noopener noreferrer" className="link-line mt-5 text-brand">
+              <a href={map} target="_blank" rel="noopener noreferrer" className="link-line mt-5 text-accent">
                 Haritada aç
               </a>
             ) : null}
           </div>
         ) : null}
 
-        <div className="bg-paper p-8 md:col-span-3 md:p-12">
+        <div className="bg-ground p-8 md:col-span-3 md:p-12">
           <p className="eyebrow text-stone-500">Hizmet bölgesi</p>
-          <p className="display mt-4 text-3xl text-ink">İstanbul geneli</p>
+          <p className="display mt-4 text-3xl text-fg">İstanbul geneli</p>
           {site.served_districts.some((d) => d.guide_path) ? (
-            <Link href="/kentsel-donusum/istanbul/" className="link-line mt-5 text-brand">İlçe rehberleri</Link>
+            <Link href="/kentsel-donusum/istanbul/" className="link-line mt-5 text-accent">İlçe rehberleri</Link>
           ) : null}
         </div>
 
         {o.email ? (
-          <div className="bg-paper p-8 md:col-span-12 md:p-12">
+          <div className="bg-ground p-8 md:col-span-12 md:p-12">
             <p className="eyebrow text-stone-500">E-posta</p>
-            <a href={`mailto:${o.email}`} className="display mt-4 block text-3xl text-ink hover:text-brand">{o.email}</a>
+            <a href={`mailto:${o.email}`} className="display mt-4 block text-3xl text-fg hover:text-accent">{o.email}</a>
           </div>
         ) : null}
       </div>

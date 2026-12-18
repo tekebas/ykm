@@ -17,8 +17,8 @@ BLOCK = (
         "anchor": "hesaplama",
         "heading": "Binanız için *ön hesaplama*",
         "intro": (
-            "Kaç daire çıkabileceğini, kat karşılığında size kalacak payı, yaklaşık yapım maliyetini ve "
-            "alabileceğiniz devlet desteğini birkaç değerle hesaplayın. Değerler hiçbir yere gönderilmez."
+            "Kaç daire çıkabileceğini, yaklaşık yapım maliyetini, alabileceğiniz devlet desteğini ve 3 milyon "
+            "TL'ye kadar kredinin taksitini birkaç değerle hesaplayın. Değerler hiçbir yere gönderilmez."
         ),
     },
 )

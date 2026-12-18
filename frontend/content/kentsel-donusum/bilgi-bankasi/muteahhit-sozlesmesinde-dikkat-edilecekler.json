@@ -1,0 +1,74 @@
+{
+  "slug": "muteahhit-sozlesmesinde-dikkat-edilecekler",
+  "title": "Müteahhit sözleşmesinde dikkat edilecekler",
+  "category": "sozlesme",
+  "order": 40,
+  "summary": "Sözleşmede teslim süresi ve gecikme cezası, daire paylaşım listesi ve kat planları, teknik şartname, kira katkısı, teminatlar ve fesih koşulları açıkça yazılmalıdır. Sözleşme genellikle noterde düzenlenir.",
+  "updated": "2026-12-18",
+  "tags": [
+    "sözleşme",
+    "teminat",
+    "şartname"
+  ],
+  "legal_basis": [
+    "6306 sayılı Kanun md. 7"
+  ],
+  "body": [
+    {
+      "type": "h",
+      "text": "Sözleşmede mutlaka yer alması gerekenler"
+    },
+    {
+      "type": "list",
+      "items": [
+        "**Teslim süresi ve gecikme cezası:** sürenin hangi tarihten başladığı (genellikle yapı ruhsatı) ve gecikmede ödenecek bedel.",
+        "**Daire paylaşım listesi ve kat planları:** hangi malike hangi dairenin kalacağı, brüt ve net alanlar.",
+        "**Teknik şartname:** beton sınıfı, yalıtım, doğrama, tesisat ve kullanılacak markalar sözleşmenin eki olmalıdır.",
+        "**Kira yardımı ve kira katkısı:** devletin kira yardımı dışında yüklenicinin katkı verip vermeyeceği.",
+        "**Teminatlar:** işin yarım kalması riskine karşı verilen güvenceler.",
+        "**Yapı denetim ve iskân sorumluluğu:** harç ve ücretleri kimin ödeyeceği.",
+        "**İş programı ve fesih koşulları.**"
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Yüklenicinin yetkisi"
+    },
+    {
+      "type": "p",
+      "text": "Yüklenicinin Bakanlık sistemlerinde kayıtlı yapı müteahhidi yetki belgesi olmalıdır. Belge numarasını sözleşmeye yazdırın ve tamamlanmış işlerini yerinde görün. Devlet kredisi kullanılacaksa yetki belgesi grubunun krediye uygun olması gerekir."
+    },
+    {
+      "type": "p",
+      "text": "Bizim projelerimizde sözleşmenin eki olan teknik şartnamenin özetini [Daire yapılarımız](/kentsel-donusum/daire-yapilari/) sayfasında açıkça yayımlıyoruz."
+    },
+    {
+      "type": "note",
+      "text": "Sözleşmeyi imzalamadan önce bir avukata inceletin."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Sözleşme noterde mi yapılmalı?",
+      "a": "Arsa payı devri içeren sözleşmeler resmî şekle tabidir ve uygulamada noterde düzenlenir."
+    },
+    {
+      "q": "6306 kapsamındaki sözleşmede harç ödenir mi?",
+      "a": "Kanun'un 7. maddesindeki istisnalar uygulanabilir; sözleşmenin 6306 kapsamında yapıldığı belgelenmelidir."
+    }
+  ],
+  "sources": [
+    {
+      "title": "6306 sayılı Afet Riski Altındaki Alanların Dönüştürülmesi Hakkında Kanun",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6306&MevzuatTur=1&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "kind": "resmi"
+    }
+  ],
+  "review": {
+    "status": "yayinda",
+    "checked_on": "2026-12-18",
+    "checked_by": "Kanca İnşaat editörü",
+    "note": "Sitenin hukukçu kontrolünden geçmiş süreç ve SSS metinlerine dayanır (10.12.2026)."
+  }
+}

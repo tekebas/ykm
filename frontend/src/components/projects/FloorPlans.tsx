@@ -86,17 +86,17 @@ export function FloorPlans({ plans, title }: { plans: FloorPlan[]; title: string
                 setZoomed(false);
               }}
               className={`group min-w-[15.5rem] shrink-0 border p-5 text-left transition-colors duration-300 lg:min-w-0 ${
-                on ? "border-night bg-night text-[#ede7dc]" : "border-ink/15 bg-paper hover:border-brand"
+                on ? "border-night bg-night text-fg" : "border-fg/15 bg-ground hover:border-accent"
               }`}
             >
-              <span className={`eyebrow flex items-center justify-between gap-3 !text-[10px] ${on ? "text-gilt" : "text-brand"}`}>
+              <span className={`eyebrow flex items-center justify-between gap-3 !text-xs ${on ? "text-gilt" : "text-accent"}`}>
                 {KIND[p.kind]}
-                <span className={on ? "text-[#a69d8e]" : "text-stone-400"}>{pad(i + 1)}</span>
+                <span className={on ? "text-stone-500" : "text-stone-400"}>{pad(i + 1)}</span>
               </span>
               <span className="display mt-3 block text-[1.45rem] leading-tight">{p.title}</span>
               {p.unit_type || p.net_area ? (
-                <span className={`mt-3 flex items-baseline gap-3 text-[13px] ${on ? "text-[#cfc6b6]" : "text-stone-500"}`}>
-                  {p.unit_type ? <span className={`phone text-lg ${on ? "text-[#ede7dc]" : "text-ink"}`}>{p.unit_type}</span> : null}
+                <span className={`mt-3 flex items-baseline gap-3 text-[15px] ${on ? "text-stone-700" : "text-stone-500"}`}>
+                  {p.unit_type ? <span className={`phone text-lg ${on ? "text-fg" : "text-fg"}`}>{p.unit_type}</span> : null}
                   {p.net_area ? <span>net {m2(p.net_area)}</span> : null}
                 </span>
               ) : null}
@@ -109,11 +109,11 @@ export function FloorPlans({ plans, title }: { plans: FloorPlan[]; title: string
       <div className="lg:col-span-8">
         {items.map((p, i) => (
           <div key={`${p.title}-${i}`} role="tabpanel" id={`plan-panel-${i}`} aria-labelledby={`plan-tab-${i}`} hidden={i !== active}>
-            <figure className="relative bg-white">
+            <figure className="relative bg-surface">
               <button
                 type="button"
                 onClick={show}
-                className="group relative block w-full cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                className="group relative block w-full cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 aria-label={`${p.title} planını büyüt`}
               >
                 <span className="relative block" style={{ aspectRatio: `${p.image!.width} / ${p.image!.height}` }}>
@@ -125,7 +125,7 @@ export function FloorPlans({ plans, title }: { plans: FloorPlan[]; title: string
                     className="object-contain"
                   />
                 </span>
-                <span className="eyebrow absolute bottom-4 right-4 flex items-center gap-2 bg-night/85 px-4 py-3 !text-[10px] text-[#ede7dc] transition-colors group-hover:bg-brand">
+                <span className="eyebrow absolute bottom-4 right-4 flex items-center gap-2 bg-night/85 px-4 py-3 !text-xs text-fg transition-colors group-hover:bg-accent">
                   <svg width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true">
                     <path d="M1 5V1h4M13 9v4H9M9 1h4v4M5 13H1V9" />
                   </svg>
@@ -138,42 +138,42 @@ export function FloorPlans({ plans, title }: { plans: FloorPlan[]; title: string
               <dl className="mt-6 grid grid-cols-2 border-t hairline sm:grid-cols-4">
                 {facts(p).map(([k, v]) => (
                   <div key={k} className="border-b hairline py-4 pr-4 sm:border-b-0">
-                    <dt className="eyebrow !text-[10px] text-stone-500">{k}</dt>
-                    <dd className="phone mt-1.5 text-xl text-ink md:text-2xl">{v}</dd>
+                    <dt className="eyebrow !text-xs text-stone-500">{k}</dt>
+                    <dd className="phone mt-1.5 text-xl text-fg md:text-2xl">{v}</dd>
                   </div>
                 ))}
               </dl>
             ) : null}
 
             {p.rooms?.length ? (
-              <table className="mt-6 w-full text-[15px]">
-                <caption className="eyebrow pb-3 text-left !text-[10px] text-stone-500">Mekânlar ve alanları</caption>
+              <table className="mt-6 w-full text-[17px]">
+                <caption className="eyebrow pb-3 text-left !text-xs text-stone-500">Mekânlar ve alanları</caption>
                 <tbody className="grid gap-x-10 sm:grid-cols-2">
                   {p.rooms.map((r, k) => (
-                    <tr key={`${r.name}-${k}`} className="flex items-baseline gap-3 border-b hairline py-2 text-[14px] md:py-2.5 md:text-[15px]">
-                      <th scope="row" className="font-light text-stone-600">
+                    <tr key={`${r.name}-${k}`} className="flex items-baseline gap-3 border-b hairline py-2 text-base md:py-2.5 md:text-[17px]">
+                      <th scope="row" className="text-stone-600">
                         {r.name}
                       </th>
                       <td aria-hidden="true" className="flex-1 border-b border-dotted border-stone-300" />
-                      <td className="phone text-right text-ink">{m2(r.area)}</td>
+                      <td className="phone text-right text-fg">{m2(r.area)}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             ) : null}
 
-            {p.note ? <p className="mt-5 text-[15px] font-light leading-relaxed text-stone-600">{p.note}</p> : null}
+            {p.note ? <p className="mt-5 text-[17px] leading-relaxed text-stone-600">{p.note}</p> : null}
           </div>
         ))}
         {items.length > 1 ? (
           <div className="mt-6 flex items-center justify-between gap-4 lg:hidden">
-            <button type="button" onClick={() => go(-1)} className="eyebrow border border-ink/20 px-4 py-3 !text-[10px]">
+            <button type="button" onClick={() => go(-1)} className="eyebrow border border-fg/20 px-4 py-3 !text-xs">
               ← Önceki
             </button>
-            <span className="eyebrow !text-[10px] text-stone-500">
+            <span className="eyebrow !text-xs text-stone-500">
               {pad(active + 1)} / {pad(items.length)}
             </span>
-            <button type="button" onClick={() => go(1)} className="eyebrow border border-ink/20 px-4 py-3 !text-[10px]">
+            <button type="button" onClick={() => go(1)} className="eyebrow border border-fg/20 px-4 py-3 !text-xs">
               Sonraki →
             </button>
           </div>
@@ -185,12 +185,12 @@ export function FloorPlans({ plans, title }: { plans: FloorPlan[]; title: string
         ref={dialog}
         onClose={() => setOpen(false)}
         aria-label={`${cur.title} planı`}
-        className="m-0 h-[100dvh] max-h-none w-screen max-w-none bg-night p-0 text-[#ede7dc] backdrop:bg-night/90"
+        className="m-0 h-[100dvh] max-h-none w-screen max-w-none bg-night p-0 text-fg backdrop:bg-night/90"
       >
         <div className="flex h-full flex-col">
           <div className="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-4 md:px-8">
             <p className="min-w-0">
-              <span className="eyebrow block !text-[10px] text-gilt">{KIND[cur.kind]}</span>
+              <span className="eyebrow block !text-xs text-gilt">{KIND[cur.kind]}</span>
               <span className="display mt-1 block truncate text-xl md:text-2xl">{cur.title}</span>
             </p>
             <div className="flex shrink-0 items-center gap-2">
@@ -207,17 +207,17 @@ export function FloorPlans({ plans, title }: { plans: FloorPlan[]; title: string
               <button
                 type="button"
                 onClick={() => (zoomed ? setZoomed(false) : zoomTo())}
-                className="eyebrow h-11 border border-white/20 px-4 !text-[10px] hover:border-gilt"
+                className="eyebrow h-11 border border-white/20 px-4 !text-xs hover:border-gilt"
                 aria-pressed={zoomed}
               >
                 {zoomed ? "Sığdır" : "Yakınlaştır"}
               </button>
-              <button type="button" onClick={() => dialog.current?.close()} aria-label="Kapat" className="h-11 w-11 bg-[#ede7dc] text-night hover:bg-gilt">
+              <button type="button" onClick={() => dialog.current?.close()} aria-label="Kapat" className="h-11 w-11 bg-fg text-night hover:bg-gilt">
                 ✕
               </button>
             </div>
           </div>
-          <div ref={stage} className={`relative flex-1 bg-white ${zoomed ? "overflow-auto" : "overflow-hidden"}`}>
+          <div ref={stage} className={`relative flex-1 bg-surface ${zoomed ? "overflow-auto" : "overflow-hidden"}`}>
             {open && cur.image ? (
               // eslint-disable-next-line @next/next/no-img-element -- büyütmede yüksek çözünürlüklü özgün kopya, optimize edilmeden
               <img

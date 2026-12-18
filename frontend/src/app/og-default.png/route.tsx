@@ -27,24 +27,24 @@ export async function GET() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 80,
-          background: "#12110f",
+          background: "#050e20",
           color: "white",
           fontFamily: "sans-serif",
         }}
       >
         {logo ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={logo} width={416} height={110} alt="" />
+          <img src={logo} width={416} height={118} alt="" />
         ) : (
           <div style={{ display: "flex", fontSize: 44, fontWeight: 700, letterSpacing: 4 }}>{o.brand_name}</div>
         )}
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", fontSize: 76, fontWeight: 300, lineHeight: 1.05, fontFamily: "serif" }}>Kentsel Dönüşüm ve İnşaat</div>
-          <div style={{ display: "flex", marginTop: 32, color: "#c9a878", letterSpacing: 6, textTransform: "uppercase", fontSize: 24 }}>
+          <div style={{ display: "flex", marginTop: 32, color: "#d6b57c", letterSpacing: 6, textTransform: "uppercase", fontSize: 24 }}>
             İstanbul · Ücretsiz ön analiz
           </div>
         </div>
-        <div style={{ display: "flex", height: 1, width: 240, background: "#c9a878" }} />
+        <div style={{ display: "flex", height: 1, width: 240, background: "#d6b57c" }} />
       </div>
     ),
     { width: 1200, height: 630, headers: { "Cache-Control": "public, max-age=86400" } },

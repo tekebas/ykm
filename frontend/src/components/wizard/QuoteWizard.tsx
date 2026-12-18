@@ -112,24 +112,24 @@ function Choice({ name, options, value, onChange, error }: {
   return (
     <div role="radiogroup" aria-invalid={Boolean(error)} className="grid gap-2 sm:grid-cols-2">
       {options.map(([v, label]) => (
-        <label key={v} className={`flex cursor-pointer items-center gap-3 border px-4 py-4 text-[15px] transition-colors ${value === v ? "border-brand bg-brand/5 text-ink" : "border-stone-200 hover:border-stone-400"}`}>
-          <input type="radio" name={name} value={v} checked={value === v} onChange={() => onChange(v)} className="accent-brand" />
+        <label key={v} className={`flex cursor-pointer items-center gap-3 border px-4 py-4 text-[17px] transition-colors ${value === v ? "border-accent bg-accent/5 text-fg" : "border-stone-200 hover:border-stone-400"}`}>
+          <input type="radio" name={name} value={v} checked={value === v} onChange={() => onChange(v)} className="accent-accent" />
           {label}
         </label>
       ))}
-      {error ? <p className="text-sm text-red-700 sm:col-span-2">{error}</p> : null}
+      {error ? <p className="text-[15px] text-red-700 sm:col-span-2">{error}</p> : null}
     </div>
   );
 }
 
 const Field = ({ label, error, children }: { label: string; error?: string; children: React.ReactNode }) => (
   <label className="block">
-    <span className="eyebrow block !text-[10px] text-stone-600">{label}</span>
+    <span className="eyebrow block !text-xs text-stone-600">{label}</span>
     {children}
-    {error ? <span className="mt-1 block text-sm text-red-700">{error}</span> : null}
+    {error ? <span className="mt-1 block text-[15px] text-red-700">{error}</span> : null}
   </label>
 );
-const inputCls = "w-full border-0 border-b border-stone-300 bg-transparent px-0 py-3 text-[16px] focus:border-brand focus:outline-none focus:ring-0 disabled:text-stone-500";
+const inputCls = "w-full border-0 border-b border-stone-300 bg-transparent px-0 py-3 text-lg focus:border-accent focus:outline-none focus:ring-0 disabled:text-stone-500";
 
 export function QuoteWizard({ districts, legal: initialLegal }: { districts: District[]; legal: LegalVersions }) {
   const [s, dispatch] = useReducer(reducer, { step: 0, form: EMPTY, idempotencyKey: "" });
@@ -276,10 +276,10 @@ export function QuoteWizard({ districts, legal: initialLegal }: { districts: Dis
 
   if (done) {
     return (
-      <div role="status" className="bg-white p-8 md:p-12">
+      <div role="status" className="bg-surface p-8 md:p-12">
         <h2 className="display text-4xl">Talebiniz alındı</h2>
         <p className="mt-2">Talep numaranız: <strong>{done.public_ref}</strong>. Ekibimiz en kısa sürede sizinle iletişime geçecek.</p>
-        <p className="mt-2 text-[15px] font-light text-stone-600">
+        <p className="mt-2 text-[17px] text-stone-600">
           Bilgilerinizi inceleyip ön teklifinizi hazırlayacağız; hazır olduğunda size kişisel bir bağlantı göndereceğiz.
           Bağlantıdan teklifi görüntüleyebilir, PDF indirebilir ve yanıtınızı iletebilirsiniz.
         </p>
@@ -287,7 +287,7 @@ export function QuoteWizard({ districts, legal: initialLegal }: { districts: Dis
         <button
           type="button"
           onClick={() => { sessionStorage.removeItem(DONE_KEY); window.location.reload(); }}
-          className="mt-6 text-sm text-stone-600 underline"
+          className="mt-6 text-[15px] text-stone-600 underline"
         >
           Başka bir bina için yeni talep oluştur
         </button>
@@ -296,11 +296,11 @@ export function QuoteWizard({ districts, legal: initialLegal }: { districts: Dis
   }
 
   return (
-    <form noValidate onSubmit={(e) => { e.preventDefault(); if (s.step === 4) submit(); else next(); }} className="bg-white p-6 md:p-12">
+    <form noValidate onSubmit={(e) => { e.preventDefault(); if (s.step === 4) submit(); else next(); }} className="bg-surface p-6 md:p-12">
       <ol className="mb-10 flex gap-2" aria-label="Adımlar">
         {STEPS.map((label, i) => (
-          <li key={label} className={`eyebrow flex-1 border-t pt-3 !text-[10px] ${i <= s.step ? "border-brand text-ink" : "border-stone-200 text-stone-400"}`} aria-current={i === s.step ? "step" : undefined}>
-            <span className="block text-brand">{String(i + 1).padStart(2, "0")}</span><span className="hidden md:block">{label}</span>
+          <li key={label} className={`eyebrow flex-1 border-t pt-3 !text-xs ${i <= s.step ? "border-accent text-fg" : "border-stone-200 text-stone-400"}`} aria-current={i === s.step ? "step" : undefined}>
+            <span className="block text-accent">{String(i + 1).padStart(2, "0")}</span><span className="hidden md:block">{label}</span>
           </li>
         ))}
       </ol>
@@ -332,7 +332,7 @@ export function QuoteWizard({ districts, legal: initialLegal }: { districts: Dis
             <Field label="Ada *" error={errors.ada}><input className={inputCls} inputMode="numeric" maxLength={10} value={f.ada} onChange={(e) => set("ada", e.target.value)} /></Field>
             <Field label="Parsel *" error={errors.parsel}><input className={inputCls} maxLength={10} value={f.parsel} onChange={(e) => set("parsel", e.target.value)} /></Field>
           </div>
-          <p className="text-[13px] leading-relaxed text-stone-600">
+          <p className="text-[15px] leading-relaxed text-stone-600">
             Ada ve parsel numarası tapunuzda yazar. Elinizde yoksa{" "}
             <a href="https://parselsorgu.tkgm.gov.tr/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">TKGM Parsel Sorgu</a>{" "}
             veya e-Devlet&apos;ten öğrenebilirsiniz.
@@ -366,11 +366,11 @@ export function QuoteWizard({ districts, legal: initialLegal }: { districts: Dis
 
       {s.step === 3 && (
         <div className="space-y-5">
-          <p className="text-sm font-medium">Başvuran olarak rolünüz *</p>
+          <p className="text-[15px] font-medium">Başvuran olarak rolünüz *</p>
           <Choice name="applicant_role" options={O.APPLICANT_ROLES} value={f.applicant_role} onChange={(v) => set("applicant_role", v)} error={errors.applicant_role} />
-          <p className="text-sm font-medium">Maliklerin ne kadarı dönüşüm konusunda anlaştı? *</p>
+          <p className="text-[15px] font-medium">Maliklerin ne kadarı dönüşüm konusunda anlaştı? *</p>
           <Choice name="agreement_level" options={O.AGREEMENT} value={f.agreement_level} onChange={(v) => set("agreement_level", v)} error={errors.agreement_level} />
-          <p className="text-xs text-stone-500">Bilgilendirme amaçlıdır; hukuki görüş değildir.</p>
+          <p className="text-sm text-stone-500">Bilgilendirme amaçlıdır; hukuki görüş değildir.</p>
         </div>
       )}
 
@@ -388,8 +388,8 @@ export function QuoteWizard({ districts, legal: initialLegal }: { districts: Dis
           <div className="sm:col-span-2">
             <Field label="Mesajınız (opsiyonel)"><textarea className={inputCls} rows={3} maxLength={1000} value={f.message} onChange={(e) => set("message", e.target.value)} /></Field>
           </div>
-          <label className="flex items-start gap-2 text-sm sm:col-span-2">
-            <input type="checkbox" checked={f.kvkk_notice_ack} onChange={(e) => set("kvkk_notice_ack", e.target.checked)} className="mt-1 accent-brand" />
+          <label className="flex items-start gap-2 text-[15px] sm:col-span-2">
+            <input type="checkbox" checked={f.kvkk_notice_ack} onChange={(e) => set("kvkk_notice_ack", e.target.checked)} className="mt-1 accent-accent" />
             <span>
               <Link href={legal.aydinlatma?.path ?? "/kvkk/"} target="_blank" className="underline">KVKK Aydınlatma Metni</Link>’ni
               {legal.aydinlatma ? ` (sürüm ${legal.aydinlatma.version})` : ""} okudum. *
@@ -397,8 +397,8 @@ export function QuoteWizard({ districts, legal: initialLegal }: { districts: Dis
             </span>
           </label>
           {legal.acik_riza_pazarlama ? (
-            <label className="flex items-start gap-2 text-sm sm:col-span-2">
-              <input type="checkbox" checked={f.marketing_consent} onChange={(e) => set("marketing_consent", e.target.checked)} className="mt-1 accent-brand" />
+            <label className="flex items-start gap-2 text-[15px] sm:col-span-2">
+              <input type="checkbox" checked={f.marketing_consent} onChange={(e) => set("marketing_consent", e.target.checked)} className="mt-1 accent-accent" />
               <span>
                 Kampanya ve bilgilendirme iletileri almak için{" "}
                 <Link href={legal.acik_riza_pazarlama.path ?? "/ticari-ileti-onayi/"} target="_blank" className="underline">açık rıza metnini</Link>{" "}
@@ -410,13 +410,13 @@ export function QuoteWizard({ districts, legal: initialLegal }: { districts: Dis
         </div>
       )}
 
-      {serverError ? <p role="alert" className="mt-4 text-sm text-red-700">{serverError}</p> : null}
+      {serverError ? <p role="alert" className="mt-4 text-[15px] text-red-700">{serverError}</p> : null}
 
       <div className="mt-8 flex justify-between">
         <button type="button" onClick={() => goTo(s.step - 1)} disabled={s.step === 0} className="link-line text-stone-700 disabled:invisible">
           ← Geri
         </button>
-        <button type="submit" disabled={submitting} className="btn btn-ink disabled:opacity-60">
+        <button type="submit" disabled={submitting} className="btn btn-gilt disabled:opacity-60">
           {s.step === 4 ? (submitting ? "Gönderiliyor…" : "Ücretsiz ön analiz iste") : "Devam →"}
         </button>
       </div>

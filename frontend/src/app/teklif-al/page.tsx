@@ -52,13 +52,13 @@ const faqBlocks = [{ type: "faq", id: "teklif-faq", value: { items: FAQ.map((f) 
 export default async function QuotePage() {
   const [{ served_districts }, legal] = await Promise.all([getSiteInfo(), getLegalVersions()]);
   return (
-    <div className="bg-sand">
+    <div className="bg-raised">
       {/* Mobilde sıra: başlık → form → SSS (reklamdan gelen form ekranın altında kalmasın); lg'de SSS solda */}
       <div className="container-x grid gap-10 py-10 md:py-20 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-16 lg:gap-y-12">
         <div className="lg:col-span-4 lg:row-start-1">
-          <p className="eyebrow text-brand">Ücretsiz · 5 adım · yaklaşık 3 dakika</p>
+          <p className="eyebrow text-accent">Ücretsiz · 5 adım · yaklaşık 3 dakika</p>
           <h1 className="display mt-5 text-[2.4rem] leading-[1.02] md:mt-6 md:text-6xl">Ücretsiz kentsel dönüşüm ön analizi</h1>
-          <p className="mt-5 text-base font-light leading-relaxed text-stone-600 md:mt-6 md:text-lg">
+          <p className="mt-5 text-base leading-relaxed text-stone-600 md:mt-6 md:text-lg">
             5 kısa adımda binanızı tanıyalım. Kişisel bilgilerinizi yalnız son adımda, onayınızla alıyoruz.
           </p>
         </div>
@@ -71,7 +71,7 @@ export default async function QuotePage() {
           {FAQ.map((f) => (
             <div key={f.question} className="border-b hairline py-6">
               <h3 className="display text-2xl">{f.question}</h3>
-              <p className="mt-2 text-[15px] font-light leading-relaxed text-stone-600">{f.answer}</p>
+              <p className="mt-2 text-[17px] leading-relaxed text-stone-600">{f.answer}</p>
             </div>
           ))}
         </section>

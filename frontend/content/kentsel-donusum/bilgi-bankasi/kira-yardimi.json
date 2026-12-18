@@ -1,0 +1,97 @@
+{
+  "slug": "kira-yardimi",
+  "title": "Kentsel dönüşümde kira yardımı (İstanbul)",
+  "category": "kira-yardimi",
+  "order": 60,
+  "summary": "İstanbul'da kentsel dönüşüm kira yardımı aylık 8.000 TL'dir. 2026'da geçerli son resmî tutar budur; 2027 tablosu henüz açıklanmadı. Yardım, riskli yapının boşaltılıp yıkılmasının ardından binada oturan malike veya kiracıya ödenir.",
+  "updated": "2026-12-18",
+  "tags": [
+    "kira yardımı",
+    "8.000 TL",
+    "İBB"
+  ],
+  "legal_basis": [
+    "6306 sayılı Kanun md. 5"
+  ],
+  "body": [
+    {
+      "type": "table",
+      "head": [
+        "Bölge",
+        "Aylık kira yardımı"
+      ],
+      "rows": [
+        [
+          "İstanbul",
+          "8.000 TL"
+        ],
+        [
+          "Ankara, Antalya, Bursa, İzmir",
+          "6.500 TL"
+        ],
+        [
+          "Diğer büyükşehirler",
+          "5.500 TL"
+        ],
+        [
+          "Diğer iller",
+          "4.500 TL"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Bakanlık İstanbul'daki tutarı 22 Aralık 2024'te 5.500 TL'den 8.000 TL'ye çıkardı. Yardımın kaç ay ödeneceği ve kiracıya yapılacak ödeme, başvuru sırasında İstanbul Altyapı ve Kentsel Dönüşüm Müdürlüğü tarafından belirlenir."
+    },
+    {
+      "type": "h",
+      "text": "İBB ek kira desteği (duyuru)"
+    },
+    {
+      "type": "p",
+      "text": "İBB 29 Kasım 2026'da, Yarısı Bizden kampanyasına uygun maliklere Bakanlığın ödediği tutar kadar ek kira desteği vereceğini açıkladı. Karar İBB Meclisi'nden geçerse İstanbul'da toplam aylık destek 16.000 TL'ye çıkar. Başvuru koşulları karar yayımlandığında netleşecek."
+    },
+    {
+      "type": "p",
+      "text": "Kendi durumunuz için toplamı [destek hesaplama aracında](/kentsel-donusum/#destek) görebilirsiniz."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Kira yardımını kiracı da alabilir mi?",
+      "a": "Şartları taşıyan kiracılar başvurabilir; tutar ve süre başvuruda belirlenir."
+    },
+    {
+      "q": "Kira yardımı kaç ay ödenir?",
+      "a": "Süre başvuru sırasında Müdürlük tarafından belirlenir; resmî duyuruda sabit bir ay sayısı yer almıyor."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Bakanlık: İstanbul'da kira desteği 8.000 TL",
+      "url": "https://csb.gov.tr/haberler/bakan-kurum-acikladi-istanbul-da-kira-destegini-5-bin-500-liradan-8-bin-liraya-cikariyoruz-301746",
+      "publisher": "ÇŞB",
+      "date": "2024-12-22",
+      "kind": "resmi"
+    },
+    {
+      "title": "İstanbul Altyapı ve Kentsel Dönüşüm Müdürlüğü: kira yardımı",
+      "url": "http://istanbulakdm.csb.gov.tr/kira-yardimi-i-3822",
+      "publisher": "ÇŞB",
+      "kind": "resmi"
+    },
+    {
+      "title": "Karar: İBB'den eşdeğer kira ve 1,3 milyon TL inşaat desteği duyurusu",
+      "url": "https://www.karar.com/sehir-haberleri/ibb-kentsel-donusum-mujdesi-1-milyon-300-bin-tl-yapim-ve-es-deger-kira-2086941",
+      "publisher": "Karar",
+      "date": "2026-11-29",
+      "kind": "haber"
+    }
+  ],
+  "review": {
+    "status": "yayinda",
+    "checked_on": "2026-12-18",
+    "checked_by": "Kanca İnşaat editörü",
+    "note": "Resmî kaynaklarla karşılaştırıldı. Hukuki görüş değildir."
+  }
+}

@@ -112,7 +112,8 @@ class CorePagesTests(TestCase):
             self.assertEqual(page.schema_type, schema)
             self.assertTrue(len(page.body))
             self.assertTrue(page.live)
-            text = str(page.body.raw_data) + page.intro
+            # Kuruluş yılı (1992) firmanın verdiği bilgidir; uydurma rakam taramasının dışında tutulur
+            text = (str(page.body.raw_data) + page.intro).replace("1992 yılında", "").replace("1992'den", "")
             for pat in FAKE_NUMBER_PATTERNS:
                 self.assertIsNone(re.search(pat, text, re.I), f"{slug}: uydurma rakam şüphesi ({pat})")
         about = find(self.client, "/hakkimizda/")

@@ -1,0 +1,104 @@
+{
+  "slug": "hak-sahipleri-rehberi",
+  "title": "Hak sahipleri rehberi: malik, kiracı ve sınırlı ayni hak sahibi",
+  "category": "hak-sahipleri",
+  "order": 30,
+  "summary": "Kentsel dönüşümde hak sahipleri üç gruptur: malikler, kiracılar ve sınırlı ayni hak sahipleri. Karar yetkisi maliklerdedir; kiracılar ve diğer hak sahipleri şartları taşıyorlarsa kira yardımı gibi desteklerden yararlanır.",
+  "updated": "2026-12-18",
+  "tags": [
+    "malik",
+    "kiracı",
+    "hak sahibi"
+  ],
+  "legal_basis": [
+    "6306 sayılı Kanun md. 5, 6"
+  ],
+  "body": [
+    {
+      "type": "table",
+      "head": [
+        "Hak sahibi",
+        "Karar hakkı",
+        "Yararlanabileceği destekler"
+      ],
+      "rows": [
+        [
+          "Malik",
+          "Var (arsa payı oranında)",
+          "Kira yardımı, Yarısı Bizden veya Bakanlık kredisi, harç ve vergi muafiyetleri"
+        ],
+        [
+          "Kiracı",
+          "Yok",
+          "Şartları taşıyorsa kira yardımı"
+        ],
+        [
+          "Sınırlı ayni hak sahibi (intifa vb.)",
+          "Yok",
+          "Şartları taşıyorsa kira yardımı"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Malikler"
+    },
+    {
+      "type": "p",
+      "text": "Yeniden yapım, uygulama modeli ve paylaşım kararlarını malikler alır. Oy, kişi sayısına göre değil arsa payına göre hesaplanır. Hisseli (iştirak hâlinde) mülkiyette bazı destek başvuruları için mülkiyetin önce paylı mülkiyete çevrilmesi gerekir."
+    },
+    {
+      "type": "h",
+      "text": "Kiracılar"
+    },
+    {
+      "type": "p",
+      "text": "Riskli yapı kararı kira sözleşmesinin sona ermesine yol açabilir. Kiracılar şartları taşıyorsa kira yardımına başvurabilir. Depozito ve peşin kira gibi alacaklar için ev sahibiyle yazılı mutabakat yapılması önerilir."
+    },
+    {
+      "type": "h",
+      "text": "Mirasçılar ve yurt dışındaki malikler"
+    },
+    {
+      "type": "p",
+      "text": "Yurt dışındaki malikler işlemleri özel yetkili vekâletnameyle yürütebilir. Veraset işlemleri tamamlanmamış paylarda, kararların ve başvuruların gecikmemesi için intikalin erken yapılması gerekir."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Kiracı kentsel dönüşüme itiraz edebilir mi?",
+      "a": "Riskli yapı tespitine itiraz hakkı maliklere ve kanuni temsilcilerine tanınmıştır."
+    },
+    {
+      "q": "Arsa payım küçükse sözüm geçer mi?",
+      "a": "Karar arsa payı çoğunluğuyla alınır; payınız oranında oy kullanırsınız. Karara katılmasanız da size teklif bildirilmesi zorunludur."
+    }
+  ],
+  "sources": [
+    {
+      "title": "6306 sayılı Afet Riski Altındaki Alanların Dönüştürülmesi Hakkında Kanun",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6306&MevzuatTur=1&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "kind": "resmi"
+    },
+    {
+      "title": "7471 sayılı Kanun ile yapılan değişiklikler",
+      "url": "https://www.resmigazete.gov.tr/eskiler/2023/11/20231109.htm",
+      "publisher": "Resmî Gazete",
+      "date": "2023-11-09",
+      "kind": "resmi"
+    },
+    {
+      "title": "İstanbul Altyapı ve Kentsel Dönüşüm Müdürlüğü: kira yardımı",
+      "url": "http://istanbulakdm.csb.gov.tr/kira-yardimi-i-3822",
+      "publisher": "ÇŞB",
+      "kind": "resmi"
+    }
+  ],
+  "review": {
+    "status": "yayinda",
+    "checked_on": "2026-12-18",
+    "checked_by": "Kanca İnşaat editörü",
+    "note": "Sitenin hukukçu kontrolünden geçmiş süreç ve SSS metinlerine dayanır (10.12.2026)."
+  }
+}

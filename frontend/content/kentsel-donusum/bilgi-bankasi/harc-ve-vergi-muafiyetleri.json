@@ -1,0 +1,54 @@
+{
+  "slug": "harc-ve-vergi-muafiyetleri",
+  "title": "Kentsel dönüşümde harç ve vergi muafiyetleri",
+  "category": "kredi-destek",
+  "order": 72,
+  "summary": "6306 sayılı Kanun'un 7. maddesine göre riskli yapılarla ilgili işlemlerde noter harcı, tapu ve kadastro harcı, belediye harçları, damga vergisi ile veraset ve intikal vergisi alınmaz.",
+  "updated": "2026-12-18",
+  "tags": [
+    "harç",
+    "vergi",
+    "muafiyet"
+  ],
+  "legal_basis": [
+    "6306 sayılı Kanun md. 7"
+  ],
+  "body": [
+    {
+      "type": "list",
+      "items": [
+        "Noter harcı",
+        "Tapu ve kadastro harcı",
+        "Belediye harçları (mevcut inşaat alanının 1,5 katına kadar olan yeni inşaat alanı için)",
+        "Damga vergisi",
+        "Veraset ve intikal vergisi",
+        "Banka ve sigorta muameleleri vergisi",
+        "Döner sermaye ücretleri"
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Muafiyetin uygulanması için sözleşmelerin 6306 sayılı Kanun kapsamında yapıldığının belgelenmesi gerekir. Yeni konut teslimlerinde indirimli KDV oranı uygulanabilir; güncel oran ve koşullar için mali müşavirinize danışın."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Kentsel dönüşümde tapu harcı ödenir mi?",
+      "a": "6306 kapsamındaki işlemlerde tapu ve kadastro harcı alınmaz."
+    }
+  ],
+  "sources": [
+    {
+      "title": "6306 sayılı Afet Riski Altındaki Alanların Dönüştürülmesi Hakkında Kanun",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6306&MevzuatTur=1&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "kind": "resmi"
+    }
+  ],
+  "review": {
+    "status": "yayinda",
+    "checked_on": "2026-12-18",
+    "checked_by": "Kanca İnşaat editörü",
+    "note": "Sitenin hukukçu kontrolünden geçmiş süreç ve SSS metinlerine dayanır (10.12.2026)."
+  }
+}

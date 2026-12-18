@@ -1,0 +1,112 @@
+{
+  "slug": "kentsel-donusum-sureci-adim-adim",
+  "title": "Kentsel dönüşüm süreci adım adım",
+  "category": "surec",
+  "order": 10,
+  "summary": "Kentsel dönüşüm, riskli yapı tespitiyle başlar; malikler arsa payı çoğunluğuyla karar alır, ardından sözleşme, tahliye ve yıkım, ruhsat, inşaat ve iskân gelir. Her adımda kimin ne yaptığı ve yasal süreler aşağıda.",
+  "updated": "2026-12-18",
+  "tags": [
+    "süreç",
+    "6306",
+    "adımlar"
+  ],
+  "legal_basis": [
+    "6306 sayılı Kanun",
+    "7471 sayılı Kanun"
+  ],
+  "body": [
+    {
+      "type": "p",
+      "text": "Süreç 6306 sayılı Kanun'a dayanır. Toplam süre malik sayısına, uzlaşma hızına, imar durumuna ve belediye işlemlerine göre binadan binaya değişir; bu yüzden binanıza özgü takvimi ancak ön analizden sonra verebiliyoruz."
+    },
+    {
+      "type": "h",
+      "text": "Dokuz adımda süreç"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "**Ön inceleme ve belge hazırlığı.** Tapu kayıtları, yapı ruhsatı, onaylı projeler ve iskân belgesi toplanır; bina yaşı, kat sayısı, imar durumu ve malik yapısı incelenir.",
+        "**Riskli yapı tespiti başvurusu.** Malik, Bakanlıkça lisanslandırılmış bir kuruluşa başvurur. Kuruluş karot alır, donatıyı inceler ve raporunu onay için idareye sunar.",
+        "**Tespitin kesinleşmesi ve tapu şerhi.** Onaylanan tespit tapuya şerh edilir. Maliklere duyuru binaya asılan tutanak, e-Devlet ve muhtarlıkta 15 günlük ilanla yapılır.",
+        "**İtiraz hakkı.** Malikler tebliğden itibaren 15 gün içinde itiraz edebilir; idari yargıda dava süresi 30 gündür.",
+        "**Malik toplantısı ve karar.** Yeniden yapım kararı, hisseleri oranında paydaşların salt çoğunluğuyla alınır.",
+        "**Yüklenici seçimi ve sözleşme.** Paylaşım, iş kapsamı, teknik şartname ve teslim takvimi sözleşmeye yazılır; sözleşme genellikle noterde düzenlenir.",
+        "**Tahliye ve yıkım.** Yıkım için maliklere 90 günü geçmemek üzere süre verilir. Şartları taşıyanlar kira yardımına başvurur.",
+        "**Proje, ruhsat ve inşaat.** Zemin etüdü ve projeler hazırlanır, belediyeden ruhsat alınır; inşaat yapı denetim kuruluşunun denetiminde yürür.",
+        "**İskân ve tapu.** Yapı kullanma izin belgesi alınır, daireler teslim edilir ve tapular maliklerin adına düzenlenir."
+      ]
+    },
+    {
+      "type": "table",
+      "head": [
+        "Aşama",
+        "Yasal süre"
+      ],
+      "rows": [
+        [
+          "Tespit ilanı",
+          "15 gün"
+        ],
+        [
+          "Tespite itiraz",
+          "Tebliğden itibaren 15 gün"
+        ],
+        [
+          "İdari dava",
+          "30 gün"
+        ],
+        [
+          "Karara katılmayan malike teklif",
+          "15 gün"
+        ],
+        [
+          "Yıkım için verilen süre",
+          "En fazla 90 gün"
+        ]
+      ]
+    },
+    {
+      "type": "note",
+      "text": "Süreler kısadır. İtiraz ve dava aşamalarında bir avukattan destek almanızı öneririz."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Kentsel dönüşüm ne kadar sürer?",
+      "a": "Binaya göre değişir. Malik uzlaşması ve belediye işlemleri süreyi en çok etkileyen iki etkendir; tahliye, yıkım ve inşaat aşaması tipik olarak 14 ila 20 ay sürer."
+    },
+    {
+      "q": "İlk adım nedir?",
+      "a": "Riskli yapı tespitidir. Tek bir malik de lisanslı kuruluşa başvurabilir; tüm maliklerin onayı gerekmez."
+    }
+  ],
+  "sources": [
+    {
+      "title": "6306 sayılı Afet Riski Altındaki Alanların Dönüştürülmesi Hakkında Kanun",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6306&MevzuatTur=1&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "kind": "resmi"
+    },
+    {
+      "title": "7471 sayılı Kanun ile yapılan değişiklikler",
+      "url": "https://www.resmigazete.gov.tr/eskiler/2023/11/20231109.htm",
+      "publisher": "Resmî Gazete",
+      "date": "2023-11-09",
+      "kind": "resmi"
+    },
+    {
+      "title": "Çevre, Şehircilik ve İklim Değişikliği İstanbul İl Müdürlüğü",
+      "url": "https://istanbul.csb.gov.tr/",
+      "publisher": "ÇŞB",
+      "kind": "resmi"
+    }
+  ],
+  "review": {
+    "status": "yayinda",
+    "checked_on": "2026-12-18",
+    "checked_by": "Kanca İnşaat editörü",
+    "note": "Sitenin hukukçu kontrolünden geçmiş süreç ve SSS metinlerine dayanır (10.12.2026)."
+  }
+}

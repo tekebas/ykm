@@ -7,7 +7,10 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "kb": "node scripts/kb-build.mjs",
+    "prebuild": "node scripts/kb-build.mjs",
+    "check:site": "bash ../scripts/check-site.sh"
   },
   "dependencies": {
     "@fontsource/cormorant-garamond": "5.3.1",

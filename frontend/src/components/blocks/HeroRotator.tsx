@@ -54,7 +54,7 @@ export function HeroRotator({ slides, children }: { slides: Slide[]; children: R
     <section
       aria-roledescription="vitrin"
       aria-label="Projelerimiz"
-      className="relative isolate overflow-hidden bg-night text-[#ede7dc]"
+      className="relative isolate overflow-hidden bg-night text-fg"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}
@@ -91,7 +91,7 @@ export function HeroRotator({ slides, children }: { slides: Slide[]; children: R
             <span className="display mt-2 block text-3xl leading-tight transition-colors group-hover:text-gilt md:text-4xl">
               {cur.title} <span aria-hidden="true" className="text-2xl">→</span>
             </span>
-            {cur.district ? <span className="eyebrow mt-2 block !text-[10px] text-[#a69d8e]">{cur.district}, İstanbul</span> : null}
+            {cur.district ? <span className="eyebrow mt-2 block !text-xs text-stone-500">{cur.district}, İstanbul</span> : null}
           </Link>
           {count > 1 ? (
             <div className="flex items-center gap-6">
@@ -115,8 +115,8 @@ export function HeroRotator({ slides, children }: { slides: Slide[]; children: R
                   </li>
                 ))}
               </ol>
-              <p className="eyebrow !text-[10px] text-[#a69d8e]" aria-hidden="true">
-                <span className="text-[#ede7dc]">{pad(idx + 1)}</span> / {pad(count)}
+              <p className="eyebrow !text-xs text-stone-500" aria-hidden="true">
+                <span className="text-fg">{pad(idx + 1)}</span> / {pad(count)}
               </p>
               <div className="flex gap-2">
                 <button

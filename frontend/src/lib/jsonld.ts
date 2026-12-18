@@ -1,4 +1,5 @@
 import { absoluteMediaUrl, absoluteUrl, BRAND_LOGO, SITE_URL } from "./site";
+import { FOUNDING, SUB_BRANDS } from "./brands";
 import type { SiteInfo, StreamBlock } from "./types";
 
 type Json = Record<string, unknown>;
@@ -34,7 +35,10 @@ export function organizationLd({ organization: o, served_districts, serves_all_i
     image: absoluteMediaUrl(o.share_image?.url ?? o.logo?.url ?? BRAND_LOGO.png),
     telephone: o.phone || undefined,
     email: o.email || undefined,
-    foundingDate: o.founding_year ? String(o.founding_year) : undefined,
+    foundingDate: String(o.founding_year ?? FOUNDING.year),
+    founder: { "@type": "Person", name: FOUNDING.founder },
+    // Marka mimarisi: YKM ve Bir İstanbul Yapı, Kanca İnşaat'ın kuruluşlarıdır
+    subOrganization: SUB_BRANDS.map((b) => ({ "@type": "Organization", name: b.name, url: b.url, parentOrganization: { "@id": ORG_ID } })),
     openingHours: o.opening_hours || undefined,
     address: o.address.street_address
       ? {
@@ -218,5 +222,15 @@ export function webPageLd(opts: { type: "AboutPage" | "ContactPage" | "WebPage";
     isPartOf: { "@id": WEBSITE_ID },
     mainEntity: opts.type === "WebPage" ? undefined : { "@id": ORG_ID },
     about: opts.type === "WebPage" ? undefined : { "@id": ORG_ID },
+  };
+}
+
+/** Koddaki (CMS dışı) sayfalar için FAQPage: yalnız sayfada görünen soru-cevaplardan. */
+export function faqPairsLd(items: { q: string; a: string }[]): Json | null {
+  if (!items.length) return null;
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
   };
 }

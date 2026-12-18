@@ -19,7 +19,7 @@ export const DELIVERY_LABEL: Record<string, string> = {
 export function StatusBadge({ status, tone = "light" }: { status: ProjectStatus; tone?: "light" | "dark" }) {
   if (!status) return null; // durum doğrulanmamış: etiket yok
   return (
-    <span className={`eyebrow inline-flex items-center gap-2 ${tone === "dark" ? "text-gilt" : "text-brand"}`}>
+    <span className={`eyebrow inline-flex items-center gap-2 ${tone === "dark" ? "text-gilt" : "text-accent"}`}>
       <span className="h-1.5 w-1.5 bg-current" aria-hidden="true" />
       {STATUS_LABEL[status] ?? status}
     </span>
@@ -30,7 +30,7 @@ export function StatusBadge({ status, tone = "light" }: { status: ProjectStatus;
 export function DemoBadge() {
   return (
     <span
-      className="eyebrow inline-flex bg-night px-2.5 py-1.5 !text-[10px] text-[#ede7dc]"
+      className="eyebrow inline-flex bg-night px-2.5 py-1.5 !text-xs text-fg"
       title="Bu proje gerçek değildir; tasarım ve içerik yerleşimi için örnek olarak eklenmiştir."
     >
       Temsili
@@ -79,7 +79,7 @@ export function ProjectTile({
   const img = p.cover ?? p.thumb;
   const meta = projectMeta(p);
   return (
-    <article className={`group relative overflow-hidden bg-night text-[#ede7dc] ${aspect}`}>
+    <article className={`group relative overflow-hidden bg-night text-fg ${aspect}`}>
       {img ? (
         <Image
           src={withBase(img.url)}
@@ -98,12 +98,12 @@ export function ProjectTile({
       </div>
       <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-6 p-6 md:p-8">
         <div>
-          <H className={`display leading-[1.05] ${large ? "text-4xl md:text-6xl" : "text-3xl md:text-[2.6rem]"}`}>
+          <H className={`display leading-[1.05] ${large ? "text-4xl md:text-6xl" : "text-[1.7rem] md:text-[2.6rem]"}`}>
             <Link href={p.path} className="after:absolute after:inset-0 focus-visible:outline-none">
               {p.title}
             </Link>
           </H>
-          {meta ? <p className="eyebrow mt-4 !text-[10px] text-[#cfc6b6]">{meta}</p> : null}
+          {meta ? <p className="eyebrow mt-4 !text-xs text-stone-700">{meta}</p> : null}
         </div>
         <span
           className="hidden h-14 w-14 shrink-0 items-center justify-center border border-white/30 text-lg transition-colors duration-500 group-hover:border-gilt group-hover:bg-gilt group-hover:text-night sm:flex"
@@ -152,7 +152,7 @@ export function ProjectGrid({
               p={p}
               headingLevel={headingLevel}
               large={wide}
-              aspect={wide ? "aspect-[4/3] md:aspect-[21/9]" : "aspect-[4/3]"}
+              aspect={wide ? "aspect-[4/5] sm:aspect-[4/3] md:aspect-[21/9]" : "aspect-[4/5] sm:aspect-[4/3]"}
               sizes={wide ? "(min-width: 768px) 100vw, 82vw" : "(min-width: 1024px) 50vw, (min-width: 768px) 100vw, 82vw"}
             />
           </li>
