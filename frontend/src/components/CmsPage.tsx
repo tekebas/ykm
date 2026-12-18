@@ -7,7 +7,7 @@ import { Brands, HistoryTeaser } from "@/components/brand/Brands";
 import { DistrictQuestions, KbIndex, KbQuestions, KdHub, KdSubnav } from "@/components/kb/KbChrome";
 import { ContactDetails } from "@/components/contact/ContactDetails";
 import { JsonLd } from "@/components/JsonLd";
-import { Breadcrumbs, PageHeader, PhotoHeader } from "@/components/PageChrome";
+import { Breadcrumbs, PageHeader, PhotoHeader, ProcessHeader } from "@/components/PageChrome";
 import { ProjectDetail } from "@/components/projects/ProjectDetail";
 import { ProjectIndex } from "@/components/projects/ProjectIndex";
 import { getPageByPath, getSiteInfo, listPages, pageType, toPath } from "@/lib/cms";
@@ -66,10 +66,17 @@ export async function CmsPage({ path, page: given }: { path: string; page?: AnyP
       // Kentsel Dönüşüm ana sayfası bilgi deposunun girişidir: bölüm şeridi + alt sayfa kartları
       const isKdHub = path === "/kentsel-donusum/";
       const isSupport = path === "/devlet-destekleri/";
+      // Kentsel Dönüşüm girişi adımlarla açılır: başlıklar süreç bloğundan gelir ("1. Ön inceleme…" → "Ön inceleme…")
+      const stepsBlock = isKdHub ? p.body.find((b) => b.type === "process_steps") : undefined;
+      const stepsValue = stepsBlock?.value as { anchor?: string; steps?: { title: string }[] } | undefined;
+      const kdSteps = (stepsValue?.steps ?? []).map((st) => st.title.replace(/^\d+\.\s*/, ""));
+      const kdStepsAnchor = stepsValue?.anchor || "adimlar";
       return (
         <>
           {isKdHub || isSupport ? <KdSubnav current={path} /> : null}
-          {p.hero_image && !heroFirst ? (
+          {p.hero_image && !heroFirst && isKdHub && kdSteps.length ? (
+            <ProcessHeader page={p} path={path} title={p.title} intro={p.intro} image={p.hero_image} steps={kdSteps} stepsAnchor={kdStepsAnchor} />
+          ) : p.hero_image && !heroFirst ? (
             <PhotoHeader page={p} path={path} title={p.title} intro={p.intro} image={p.hero_image} eyebrow={p.schema_type === "Service" ? "Hizmet" : undefined} updated={p.last_reviewed} />
           ) : (
             <>

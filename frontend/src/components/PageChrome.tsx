@@ -93,6 +93,74 @@ export async function PhotoHeader({
   );
 }
 
+/**
+ * Kentsel Dönüşüm sayfasının girişi. Konunun en tanıdık şeyiyle açılır: tespitten tapuya giden adımlar,
+ * bir mimar cetveli gibi fotoğrafın altına dizilir (numaralar gerçek sırayı gösterir, her biri ilgili adıma iner).
+ * Fotoğraf karartılmaz; başlık ve çağrılar lacivert zeminde durur.
+ */
+export async function ProcessHeader({
+  page,
+  path,
+  title,
+  intro,
+  image,
+  steps,
+  stepsAnchor,
+}: {
+  page: AnyPage;
+  path: string;
+  title: string;
+  intro?: string;
+  image: { url: string; width: number; height: number };
+  steps: string[];
+  stepsAnchor: string;
+}) {
+  return (
+    <header className="bg-night text-fg">
+      <div className="container-x pt-8 md:pt-12">
+        <Breadcrumbs page={page} path={path} tone="dark" />
+      </div>
+      <div className="container-x grid gap-6 pb-8 pt-7 md:grid-cols-12 md:items-end md:gap-12 md:pb-14 md:pt-12">
+        <div className="md:col-span-7">
+          <h1 className="display text-[3.1rem] font-semibold leading-[0.95] md:text-7xl xl:text-[6.25rem]">{title}</h1>
+        </div>
+        <div className="md:col-span-5">
+          {/* Geniş ekranda giriş metni başlığın yanında; mobilde fotoğraf ve cetvelden sonra gelir (ilk ekran metne boğulmasın) */}
+          {intro ? <p className="hidden max-w-xl text-lg leading-relaxed text-stone-700 md:block">{intro}</p> : null}
+          <div className="flex gap-3 md:mt-6">
+            <Link href="/teklif-al/" className="btn btn-gilt flex-1 justify-center whitespace-nowrap !px-4 sm:flex-none sm:!px-5">
+              Ön analiz iste
+            </Link>
+            <a href={`#${stepsAnchor}`} className="btn btn-outline-light flex-1 justify-center whitespace-nowrap !px-4 sm:flex-none sm:!px-5">
+              {steps.length} adımı gör
+            </a>
+          </div>
+        </div>
+      </div>
+      {/* Fotoğraf tam genişlikte ve net; cetvel alt kenarına biner */}
+      <div className="relative">
+        <div className="relative aspect-[3/2] w-full overflow-hidden bg-raised md:aspect-[21/8]">
+          <Image src={withBase(image.url)} alt="" fill priority sizes="100vw" className="object-cover" />
+        </div>
+        <nav aria-label="Dönüşümün adımları" className="container-x relative -mt-10 md:-mt-14">
+          <ol className="kd-ruler -mx-6 flex snap-x overflow-x-auto bg-ground px-6 [scrollbar-width:none] md:mx-0 md:grid md:overflow-visible md:px-0" style={{ gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` }}>
+            {steps.map((s, i) => (
+              <li key={s} className="w-[9.5rem] shrink-0 snap-start md:w-auto">
+                <a href={`#${stepsAnchor}`} className="group flex h-full min-h-28 flex-col border-l border-gilt px-3 pb-4 pt-6 transition-colors hover:bg-raised md:px-4 md:pb-6 md:pt-8">
+                  <span className="display text-3xl font-semibold leading-none text-gilt md:text-4xl">{i + 1}</span>
+                  <span className="mt-2 text-[15px] leading-snug text-stone-800 group-hover:text-fg md:text-base">{s}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      </div>
+      {intro ? <p className="container-x pb-10 pt-7 text-lg leading-relaxed text-stone-700 md:hidden">{intro}</p> : <div className="h-8 md:hidden" aria-hidden="true" />}
+      <div className="hidden h-12 md:block" aria-hidden="true" />
+    </header>
+  );
+}
+
 export function PageHeader({
   title,
   intro,

@@ -276,3 +276,6 @@ body:has([data-quote-page]) .closing-cta { display: none; }
 
 /* Başlık vurgusu (*kelime*): renk tona göre döner. Koyu zeminde altın, fildişinde canlı lacivert. */
 .display em.text-accent, .display em.text-gilt { color: var(--color-emph); }
+
+/* Kentsel Dönüşüm girişi: adım cetveli. Üst kenarda mimar cetveli gibi ince bölüntüler. */
+.kd-ruler { background-image: repeating-linear-gradient(to right, var(--hair-strong) 0 1px, transparent 1px 12px); background-size: 100% 10px; background-repeat: no-repeat; background-attachment: local; border-top: 1px solid var(--color-gilt); }
