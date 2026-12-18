@@ -206,11 +206,9 @@ body { font-feature-settings: "kern", "liga"; font-size: 1.0625rem; line-height:
 /* Ana sayfa vitrini: yavaş yakınlaşma (yalnız geniş ekran) + ilerleme çubuğu */
 @media (prefers-reduced-motion: no-preference) {
   /* Mobilde yakınlaşma çok hafif: fotoğrafın kenarları kesilmesin */
-  /* Mobil: dikey sahnede yatay fotoğraf soldan sağa gezinir, binanın tamamı görünür */
-  .hero-kenburns { animation: heropan 9s ease-in-out both; }
+  /* Mobilde fotoğraf sabit durur (gezinme efekti site sahibince istenmedi); yakınlaşma yalnız geniş ekranda */
   @media (min-width: 768px) { .hero-kenburns { animation: kenburns 9s ease-out both; --kb-from: 1.1; } }
   @keyframes kenburns { from { transform: scale(var(--kb-from)); } to { transform: scale(1); } }
-  @keyframes heropan { from { object-position: 12% 50%; transform: scale(1.06); } to { object-position: 88% 50%; transform: scale(1); } }
   /* Mobil vitrin: kare değişince künye aşağıdan kısa bir süzülüşle gelir (geniş ekranda .rise var) */
   @media (max-width: 1023px) {
     .hero-in { animation: heroin .7s var(--ease-out-soft) both; }
