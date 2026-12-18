@@ -1,0 +1,130 @@
+{
+  "slug": "istanbulda-kentsel-donusum-icin-nereye-basvurulur",
+  "title": "İstanbul'da kentsel dönüşüm için nereye başvurulur?",
+  "category": "surec",
+  "order": 13,
+  "summary": "İstanbul'un 39 ilçesinde yol aynıdır: riskli yapı tespiti için Bakanlıkça lisanslı bir kuruluşa, yıkım ve yapı ruhsatı ile kira yardımı için binanın bulunduğu ilçe belediyesine, tespite itiraz için Bakanlığın İstanbul'daki Kentsel Dönüşüm Müdürlüğü'ne, kredi için e-Devlet'e başvurulur.",
+  "updated": "2026-12-18",
+  "tags": [
+    "İstanbul",
+    "ilçe belediyesi",
+    "başvuru",
+    "nereye",
+    "e-Devlet"
+  ],
+  "legal_basis": [
+    "6306 sayılı Kanun md. 3, 5",
+    "Uygulama Yönetmeliği md. 7, 8, 16"
+  ],
+  "body": [
+    {
+      "type": "table",
+      "head": [
+        "İşlem",
+        "Nereye başvurulur?",
+        "Kim başvurur?"
+      ],
+      "rows": [
+        [
+          "Riskli yapı tespiti",
+          "Bakanlıkça lisanslandırılmış kuruluş (talep elektronik sistem üzerinden açılır)",
+          "Maliklerden biri veya kanuni temsilcisi"
+        ],
+        [
+          "Tespite itiraz",
+          "Kentsel Dönüşüm Müdürlüğü'ne dilekçeyle, ilanın son gününden itibaren 15 gün içinde",
+          "Malik veya kanuni temsilcisi"
+        ],
+        [
+          "Yıkım ruhsatı",
+          "İlçe belediyesi; 6 iş günü içinde düzenlenir",
+          "Maliklerden biri veya vekili"
+        ],
+        [
+          "Kira yardımı",
+          "Riskli yapının bulunduğu ilçe belediyesi",
+          "Malik, kiracı veya sınırlı ayni hak sahibi"
+        ],
+        [
+          "Yapı ruhsatı",
+          "İlçe belediyesi",
+          "Malikler veya müteahhit"
+        ],
+        [
+          "3 milyon TL'ye kadar kredi",
+          "e-Devlet (ARAAD), ardından protokollü banka",
+          "Önce müteahhit projeyi kaydeder, sonra malik"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Büyükçekmece'den Kadıköy'e fark var mı?"
+    },
+    {
+      "type": "p",
+      "text": "Mevzuat aynıdır; 6306 sayılı Kanun tüm ilçelerde aynı şekilde uygulanır. İlçeden ilçeye değişen üç şey vardır: **imar durumu** (emsal ve kat yüksekliği parsele göre farklıdır), **belediyenin işlem süresi** ve **arsa değerleri**, dolayısıyla müteahhitle paylaşım. Bu yüzden iki farklı ilçedeki aynı büyüklükte iki bina çok farklı sonuçlar alabilir. İlçenizdeki durum için [ilçe rehberlerine](/kentsel-donusum/istanbul/) bakın."
+    },
+    {
+      "type": "h",
+      "text": "İletişim"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Bakanlık çağrı hattı: **ALO 181**",
+        "Bakanlığın İstanbul'daki müdürlüğü: Altunizade Mah. Ord. Prof. Fahrettin Kerim Gökay Cad. No: 34 Üsküdar, (0216) 547 21 00",
+        "Tespitin tapuya işlenip işlenmediğini e-Devlet'ten sorgulayabilirsiniz."
+      ]
+    },
+    {
+      "type": "note",
+      "text": "Yıkım ruhsatı için binanın tahliye edildiğini ve elektrik, su, doğalgaz aboneliklerinin kapatıldığını gösteren belgeler istenir."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Kentsel dönüşüm başvurusu belediyeye mi yapılır?",
+      "a": "İlk adım olan riskli yapı tespiti için lisanslı kuruluşa başvurulur. Ruhsatlar ve İstanbul'da kira yardımı için ilçe belediyesine gidilir."
+    },
+    {
+      "q": "Tek başıma başvurabilir miyim?",
+      "a": "Evet. Riskli yapı tespitini maliklerden biri tek başına isteyebilir."
+    },
+    {
+      "q": "İstanbul'da kira yardımı başvurusu nereye yapılır?",
+      "a": "Riskli yapının bulunduğu ilçe belediyesine; işlemler Bakanlıkça ilçe belediyelerine devredilmiştir."
+    },
+    {
+      "q": "İlçeme göre kurallar değişir mi?",
+      "a": "Kanun aynıdır. İmar durumu, belediye işlem süreleri ve arsa değerleri ilçeye ve parsele göre değişir."
+    }
+  ],
+  "sources": [
+    {
+      "title": "6306 sayılı Afet Riski Altındaki Alanların Dönüştürülmesi Hakkında Kanun",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6306&MevzuatTur=1&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "kind": "resmi"
+    },
+    {
+      "title": "6306 sayılı Kanunun Uygulama Yönetmeliği (son değişiklik: 4 Şubat 2026)",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16849&MevzuatTur=7&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "date": "2026-02-04",
+      "kind": "resmi"
+    },
+    {
+      "title": "Bakanlık İstanbul sayfası: kira yardımı",
+      "url": "https://istanbulakdm.csb.gov.tr/kira-yardimi-i-104466",
+      "publisher": "ÇŞB",
+      "kind": "resmi"
+    }
+  ],
+  "review": {
+    "status": "yayinda",
+    "checked_on": "2026-12-18",
+    "checked_by": "Kanca İnşaat editörü",
+    "note": "Mevzuat metniyle (mevzuat.gov.tr) karşılaştırıldı. Hukuki görüş değildir."
+  }
+}

@@ -12,12 +12,26 @@
   ],
   "legal_basis": [
     "6306 sayılı Kanun md. 6",
-    "7471 sayılı Kanun"
+    "Uygulama Yönetmeliği md. 15"
   ],
   "body": [
     {
       "type": "p",
       "text": "7471 sayılı Kanun'la (Resmî Gazete, 9 Kasım 2023) karar yeter sayısı üçte ikiden salt çoğunluğa indirildi. Örneğin arsa paylarının toplamı 100 ise 50'den fazla paya sahip malikler kararı alabilir."
+    },
+    {
+      "type": "h",
+      "text": "Toplantı ve karar nasıl yapılır?"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Maliklerden birinin istemiyle tüm malikler toplantıya çağrılır.",
+        "Toplantının yeri ve zamanı muhtarlıkta veya bina kapısında 15 gün ilan edilir ya da noterle bildirilir.",
+        "Toplantı, hisseleri oranında paydaşların en az salt çoğunluğuyla yapılır.",
+        "Karar imzalanarak tutanağa bağlanır. İdareye imzalı karar tutanağı ya da anlaşan maliklerin vekâletname veya sözleşme örnekleri sunulabilir."
+      ]
     },
     {
       "type": "h",
@@ -35,6 +49,10 @@
     {
       "type": "note",
       "text": "Toplantı çağrısının, tutanağın ve teklif bildiriminin usulüne uygun yapılması kararın geçerliliği için önemlidir."
+    },
+    {
+      "type": "p",
+      "text": "Satış sürecinin tamamı: [kentsel dönüşümü istemeyen malik olursa ne olur?](/kentsel-donusum/bilgi-bankasi/kentsel-donusumu-istemeyen-malik-olursa/)"
     }
   ],
   "faq": [
@@ -52,6 +70,13 @@
       "title": "6306 sayılı Afet Riski Altındaki Alanların Dönüştürülmesi Hakkında Kanun",
       "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6306&MevzuatTur=1&MevzuatTertip=5",
       "publisher": "Mevzuat Bilgi Sistemi",
+      "kind": "resmi"
+    },
+    {
+      "title": "6306 sayılı Kanunun Uygulama Yönetmeliği (son değişiklik: 4 Şubat 2026)",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16849&MevzuatTur=7&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "date": "2026-02-04",
       "kind": "resmi"
     },
     {

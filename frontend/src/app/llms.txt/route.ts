@@ -39,9 +39,9 @@ export async function GET() {
     ]),
     ...section("Devlet destekleri", support.map(line)),
     ...section("Kentsel dönüşüm bilgi bankası", [
-      `- [Bilgi bankası](${absoluteUrl(`${KB_BASE}/`)}): süreç, riskli yapı tespiti, hak sahipleri, sözleşme, tahliye, kira yardımı ve kredi destekleri; resmî kaynaklı maddeler.`,
+      `- [Bilgi bankası](${absoluteUrl(`${KB_BASE}/`)}): İstanbul'da kentsel dönüşümle ilgili soru-cevaplar: süreç ve süreler, maliyet, daire paylaşımı, kiracılar, anlaşmayan malik, sözleşme, tahliye, kira yardımı ve krediler. 6306 sayılı Kanun ve Bakanlık kaynaklarına dayanır.`,
       ...kbEntries().map((e) => `- [${e.title}](${absoluteUrl(kbPath(e.slug))}) (${categoryLabel(e.category)}): ${clean(e.summary)}`),
-      `- [Daire yapılarımız: teknik şartname](${absoluteUrl("/kentsel-donusum/daire-yapilari/")}): C35 beton, 4 cm taşyünü yalıtım, 13,5 cm dış duvar, PVC doğrama ve tesisat standartları.`,
+      `- [Daire yapılarımız](${absoluteUrl("/kentsel-donusum/daire-yapilari/")}): dairelerimizi yaparken kullandığımız beton, yalıtım, doğrama ve tesisat; ölçü ve detaylar proje mimarisine göre değişir.`,
     ]),
     ...section("Projeler", [...of("ProjectIndexPage").map(line), ...of("ProjectPage").map(projectLine)]),
     ...section("İstanbul ilçe rehberleri", of("DistrictIndexPage", "DistrictGuidePage", "NeighbourhoodGuidePage").map(line)),

@@ -1,0 +1,125 @@
+{
+  "slug": "kentsel-donusumde-kiracinin-haklari",
+  "title": "Kentsel dönüşümde kiracının hakları nelerdir?",
+  "category": "hak-sahipleri",
+  "order": 32,
+  "summary": "Kiracı riskli yapı tespitine itiraz edemez ve karara katılmaz; bina boşaltılırken o da tahliye eder. Buna karşılık kiracıya, aylık kira yardımı tutarının iki katı kadar tek seferlik kira yardımı yapılabilir (İstanbul'da 8.000 TL üzerinden 16.000 TL).",
+  "updated": "2026-12-18",
+  "tags": [
+    "kiracı",
+    "kira yardımı",
+    "tahliye",
+    "iş yeri"
+  ],
+  "legal_basis": [
+    "6306 sayılı Kanun md. 3, 5, 6, 7",
+    "Uygulama Yönetmeliği md. 16"
+  ],
+  "body": [
+    {
+      "type": "table",
+      "head": [
+        "Konu",
+        "Kiracının durumu"
+      ],
+      "rows": [
+        [
+          "Riskli yapı tespitine itiraz",
+          "İtiraz hakkı maliklere ve kanuni temsilcilerine aittir"
+        ],
+        [
+          "Yeniden yapım kararı",
+          "Kararı malikler arsa payı çoğunluğuyla alır; kiracının oyu yoktur"
+        ],
+        [
+          "Tahliye",
+          "Yıkım için verilen süre binadaki herkes için geçerlidir"
+        ],
+        [
+          "Kira yardımı",
+          "Aylık kira yardımı tutarının 2 katı, tek seferde (defaten)"
+        ],
+        [
+          "İş yeri işleten kiracı",
+          "Aynı şekilde 2 katı, tek seferde"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Kiracı kira yardımını nasıl alır?"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Başvuru, tahliye veya yıkım tarihinden itibaren **bir yıl içinde** yapılır.",
+        "İstanbul'da başvurular riskli yapının bulunduğu **ilçe belediyesine** yapılır.",
+        "Bakanlığın Kira Yardımı Kılavuzu'ndaki şartlar ve belgeler aranır; binada fiilen oturduğunuzu gösteren belgeleri (kira sözleşmesi, abonelik, ikametgâh) hazır tutun."
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Ev sahibiyle ilişki"
+    },
+    {
+      "type": "p",
+      "text": "Tahliyeden önce depozito, peşin ödenmiş kira ve abonelik hesaplarını ev sahibiyle yazılı olarak kapatın. Kanun, binayı en az bir yıldır kiracı olarak kullananlara konut veya iş yeri ya da kredi verilebileceğini ve bu kişilerin 6306 kapsamındaki işlemlerinde harç ve vergi istisnalarından yararlanabileceğini de düzenler."
+    },
+    {
+      "type": "note",
+      "text": "Kira sözleşmesinden doğan diğer talepler (tazminat, yeniden kiralama gibi) genel kira hukukuna tabidir; bu konuda bir avukata danışın."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Kiracı kentsel dönüşümü durdurabilir mi?",
+      "a": "Hayır. Tespite itiraz ve karar hakkı maliklerdedir; tahliyenin engellenmesi hâlinde idare kolluk desteğiyle tahliyeyi yapabilir."
+    },
+    {
+      "q": "Kiracıya ne kadar kira yardımı verilir?",
+      "a": "Bakanlıkça belirlenen aylık kira yardımının iki katı, tek seferde. İstanbul'da aylık tutar 8.000 TL olduğundan kiracıya yapılacak yardım 16.000 TL'dir."
+    },
+    {
+      "q": "Kiracı kira yardımına nereye başvurur?",
+      "a": "İstanbul'da riskli yapının bulunduğu ilçe belediyesine, tahliye veya yıkımdan itibaren bir yıl içinde."
+    },
+    {
+      "q": "Dükkân kiracısı da yardım alır mı?",
+      "a": "Evet. Binada iş yeri işleten kiracılara da aylık tutarın iki katı kadar tek seferlik yardım yapılabilir."
+    }
+  ],
+  "sources": [
+    {
+      "title": "6306 sayılı Afet Riski Altındaki Alanların Dönüştürülmesi Hakkında Kanun",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6306&MevzuatTur=1&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "kind": "resmi"
+    },
+    {
+      "title": "6306 sayılı Kanunun Uygulama Yönetmeliği (son değişiklik: 4 Şubat 2026)",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16849&MevzuatTur=7&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "date": "2026-02-04",
+      "kind": "resmi"
+    },
+    {
+      "title": "Bakanlık İstanbul sayfası: kira yardımı",
+      "url": "https://istanbulakdm.csb.gov.tr/kira-yardimi-i-104466",
+      "publisher": "ÇŞB",
+      "kind": "resmi"
+    },
+    {
+      "title": "Bakanlık: İstanbul'da kira desteği 8.000 TL",
+      "url": "https://csb.gov.tr/haberler/bakan-kurum-acikladi-istanbul-da-kira-destegini-5-bin-500-liradan-8-bin-liraya-cikariyoruz-301746",
+      "publisher": "ÇŞB",
+      "date": "2024-12-22",
+      "kind": "resmi"
+    }
+  ],
+  "review": {
+    "status": "yayinda",
+    "checked_on": "2026-12-18",
+    "checked_by": "Kanca İnşaat editörü",
+    "note": "Mevzuat metniyle (mevzuat.gov.tr) karşılaştırıldı. Hukuki görüş değildir."
+  }
+}

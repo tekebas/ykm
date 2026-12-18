@@ -3,7 +3,7 @@
   "title": "Tahliye ve yıkım süreci",
   "category": "tahliye",
   "order": 50,
-  "summary": "Riskli yapının yıktırılması için maliklere 90 günü geçmemek üzere süre verilir. Sürede yıkım yapılmazsa idare yıkar veya yıktırır. Tahliyeden önce elektrik, su ve doğalgaz kesilir; şartları taşıyanlar kira yardımına başvurur.",
+  "summary": "Riskli yapının yıktırılması için maliklere 90 günü geçmemek üzere süre verilir. Sürede yıkım yapılmazsa bina idarece tahliye edilir ve yıktırılır; masraf maliklerden alınır. Yıkım ruhsatı, bina boşaltılıp abonelikler kapatıldıktan sonra 6 iş günü içinde verilir.",
   "updated": "2026-12-18",
   "tags": [
     "tahliye",
@@ -11,17 +11,20 @@
     "90 gün"
   ],
   "legal_basis": [
-    "6306 sayılı Kanun md. 5"
+    "6306 sayılı Kanun md. 4, 5",
+    "Uygulama Yönetmeliği md. 8"
   ],
   "body": [
     {
       "type": "list",
       "ordered": true,
       "items": [
-        "İdare, maliklere yıkım için 90 günü geçmeyen bir süre verir.",
-        "Tahliye ve yıkım öncesinde elektrik, su ve doğalgaz hizmetleri durdurulur.",
-        "Süre içinde yıkım yapılmazsa idare yıkımı yapar veya yaptırır; masraflar maliklerden alınabilir.",
-        "Yıkım sonrası arsa üzerinde zemin etüdü ve ruhsat işlemleri başlar."
+        "Tespit kesinleşince idare, maliklerden binayı tahliye edip yıktırmalarını ister ve **90 günü geçmeyen** bir süre verir. Bildirim binaya asılan tutanak, e-Devlet ve muhtarlıkta 15 günlük ilanla yapılır.",
+        "Malikler binayı boşaltır; elektrik, su ve doğalgaz abonelikleri kapatılır.",
+        "**Yıkım ruhsatı**, maliklerden birinin başvurusuyla ve diğer maliklerin muvafakati aranmadan 6 iş günü içinde düzenlenir.",
+        "Süre içinde yıkılmayan yapı mülki amire bildirilir; tahliye ve yıkım kolluk desteğiyle idarece yapılır veya yaptırılır.",
+        "İdarenin yaptığı tahliye ve yıkımın masrafı maliklerden hisseleri oranında tahsil edilir.",
+        "Yıkımdan sonra tapudaki riskli yapı şerhi silinir, parselin Kanun kapsamında olduğu belirtilir; zemin etüdü ve ruhsat işlemleri başlar."
       ]
     },
     {
@@ -31,16 +34,28 @@
     {
       "type": "list",
       "items": [
-        "Abonelikleri kapatın, sayaç son endekslerini fotoğraflayın.",
+        "Abonelikleri kapatın, sayaç son endekslerini fotoğraflayın; kapatma belgeleri yıkım ruhsatı için gerekir.",
         "Kiracınız varsa yazılı bildirim yapın; depozito ve peşin kira hesabını kapatın.",
-        "Kira yardımı başvurusu için gereken belgeleri hazırlayın."
+        "Kira yardımı başvurusu için belgeleri hazırlayın; başvuru süresi tahliye veya yıkımdan itibaren bir yıldır."
       ]
+    },
+    {
+      "type": "note",
+      "text": "Yönetmeliğin, süresinde yıkılmayan binalarda idarenin talebiyle elektrik, su ve doğalgazın kesilmesini zorunlu tutan hükmünün yürütmesi Danıştay tarafından 12 Şubat 2026'da durdurulmuştur. Kanun'daki genel hüküm ve yıkım ruhsatı için aboneliklerin kapatılması şartı yürürlüktedir."
     }
   ],
   "faq": [
     {
       "q": "Tahliye etmezsem ne olur?",
-      "a": "Verilen süre dolduğunda idare tahliye ve yıkımı kolluk desteğiyle gerçekleştirebilir."
+      "a": "Verilen süre dolduğunda idare, mülki amirin izniyle ve kolluk desteğiyle tahliye ve yıkımı gerçekleştirebilir; masraf maliklerden alınır."
+    },
+    {
+      "q": "Yıkım için tüm maliklerin imzası gerekir mi?",
+      "a": "Hayır. Yıkım ruhsatı maliklerden birinin başvurusuyla, diğerlerinin muvafakati aranmadan düzenlenir."
+    },
+    {
+      "q": "Yıkım masrafını kim öder?",
+      "a": "Malikler. Kat karşılığı sözleşmelerde yıkımı genellikle müteahhit üstlenir; sözleşmede yazmalıdır."
     }
   ],
   "sources": [
@@ -48,6 +63,13 @@
       "title": "6306 sayılı Afet Riski Altındaki Alanların Dönüştürülmesi Hakkında Kanun",
       "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6306&MevzuatTur=1&MevzuatTertip=5",
       "publisher": "Mevzuat Bilgi Sistemi",
+      "kind": "resmi"
+    },
+    {
+      "title": "6306 sayılı Kanunun Uygulama Yönetmeliği (son değişiklik: 4 Şubat 2026)",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16849&MevzuatTur=7&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "date": "2026-02-04",
       "kind": "resmi"
     },
     {

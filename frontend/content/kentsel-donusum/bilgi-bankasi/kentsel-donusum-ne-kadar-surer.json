@@ -1,0 +1,131 @@
+{
+  "slug": "kentsel-donusum-ne-kadar-surer",
+  "title": "Kentsel dönüşüm ne kadar sürer?",
+  "category": "surec",
+  "order": 11,
+  "summary": "Kentsel dönüşümün yasada yazılı tek bir süresi yoktur; toplam süre maliklerin ne kadar hızlı anlaştığına ve ruhsat işlemlerine bağlıdır. Yasal süreler bellidir: tespite itiraz 15 gün, yıkım için en çok 90 gün, kira yardımı 18 ay. Kanca İnşaat projelerinde teslim, yapı ruhsatından itibaren 12 aydır.",
+  "updated": "2026-12-18",
+  "tags": [
+    "süre",
+    "kaç ay",
+    "takvim",
+    "90 gün",
+    "18 ay"
+  ],
+  "legal_basis": [
+    "6306 sayılı Kanun md. 3, 5, 6",
+    "Uygulama Yönetmeliği md. 7, 8, 15, 16"
+  ],
+  "body": [
+    {
+      "type": "p",
+      "text": "Süreci üç döneme ayırmak takvimi anlamayı kolaylaştırır: **karar dönemi** (tespit, malik toplantısı, sözleşme), **boşaltma ve ruhsat dönemi** (tahliye, yıkım, proje, yapı ruhsatı) ve **inşaat dönemi**. İlk dönemin süresi tamamen maliklerin uzlaşmasına bağlıdır; mevzuat yalnız aşağıdaki süreleri sabitler."
+    },
+    {
+      "type": "table",
+      "head": [
+        "Aşama",
+        "Mevzuattaki süre"
+      ],
+      "rows": [
+        [
+          "Riskli yapı tespitinin tapuya bildirilmesi",
+          "Tespitten itibaren en geç 10 iş günü"
+        ],
+        [
+          "Tespitin muhtarlıkta ilanı",
+          "15 gün (son gün tebliğ sayılır)"
+        ],
+        [
+          "Tespite itiraz",
+          "Tebliğden itibaren 15 gün"
+        ],
+        [
+          "Yıkım için maliklere verilen süre",
+          "En çok 90 gün"
+        ],
+        [
+          "Yıkım ruhsatı",
+          "Başvurudan itibaren 6 iş günü"
+        ],
+        [
+          "Malik toplantısı çağrısının ilanı",
+          "15 gün"
+        ],
+        [
+          "Karara katılmayan malike teklif",
+          "İlan 15 gün, ardından kabul için 15 gün"
+        ],
+        [
+          "Kira yardımı (riskli yapı)",
+          "18 ay"
+        ],
+        [
+          "Kira yardımı başvurusu",
+          "Tahliye veya yıkımdan itibaren 1 yıl içinde"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Süreyi en çok ne uzatır?"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Maliklerin salt çoğunluğu sağlayamaması veya paylaşımda anlaşamaması.",
+        "Tapuda intikali yapılmamış miras payları, eksik vekâletnameler.",
+        "Karara katılmayan maliklerin paylarının satış süreci.",
+        "İmar durumu, proje onayı ve yapı ruhsatı işlemleri.",
+        "Tespite itiraz ve dava süreçleri."
+      ]
+    },
+    {
+      "type": "h",
+      "text": "İnşaat ne kadar sürer?"
+    },
+    {
+      "type": "p",
+      "text": "İnşaat süresi mevzuatta değil, müteahhitle yapılan sözleşmede yazar. Sürenin hangi tarihten başladığına dikkat edin; bizim projelerimizde teslim süresi yapı ruhsatından itibaren 12 aydır. Müteahhit işe başlamaz ya da işi durdurursa maliklerin başvurabileceği yol için [müteahhit inşaata başlamazsa](/kentsel-donusum/bilgi-bankasi/muteahhit-insaata-baslamazsa-sozlesme-feshi/) maddesine bakın."
+    },
+    {
+      "type": "note",
+      "text": "Binanıza özgü takvimi, tapu ve imar durumunu gördükten sonra ön analizde veriyoruz."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Kentsel dönüşüm en az kaç ayda biter?",
+      "a": "Yasada alt veya üst toplam süre yoktur. Malikler hızlı anlaşırsa karar dönemi kısalır; inşaat süresi sözleşmede yazan süredir."
+    },
+    {
+      "q": "Yıkım için ne kadar süre verilir?",
+      "a": "İdare maliklere 90 günü geçmeyen bir süre verir; bu sürede yıkılmayan yapı idarece yıktırılır."
+    },
+    {
+      "q": "Kira yardımı inşaat bitene kadar sürer mi?",
+      "a": "Hayır. Riskli alan dışındaki riskli yapılarda kira yardımı süresi 18 aydır; inşaat daha uzun sürerse yardım uzamaz."
+    }
+  ],
+  "sources": [
+    {
+      "title": "6306 sayılı Afet Riski Altındaki Alanların Dönüştürülmesi Hakkında Kanun",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6306&MevzuatTur=1&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "kind": "resmi"
+    },
+    {
+      "title": "6306 sayılı Kanunun Uygulama Yönetmeliği (son değişiklik: 4 Şubat 2026)",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16849&MevzuatTur=7&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "date": "2026-02-04",
+      "kind": "resmi"
+    }
+  ],
+  "review": {
+    "status": "yayinda",
+    "checked_on": "2026-12-18",
+    "checked_by": "Kanca İnşaat editörü",
+    "note": "Mevzuat metniyle (mevzuat.gov.tr) karşılaştırıldı. Hukuki görüş değildir."
+  }
+}

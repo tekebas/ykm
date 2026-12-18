@@ -1,0 +1,90 @@
+{
+  "slug": "kentsel-donusumde-tapu-islemleri",
+  "title": "Kentsel dönüşümde tapuya ne olur?",
+  "category": "hak-sahipleri",
+  "order": 35,
+  "summary": "Riskli yapı tespiti tapunun beyanlar hanesine işlenir. Bina yıkılınca kat mülkiyeti kendiliğinden sona erer ve taşınmaz, malikler adına arsa payları oranında tescil edilir. Yeni bina için kat irtifakı kurulur; inşaat bitince kat mülkiyetine çevrilir.",
+  "updated": "2026-12-18",
+  "tags": [
+    "tapu",
+    "kat irtifakı",
+    "kat mülkiyeti",
+    "arsa payı",
+    "hisseli tapu",
+    "şerh"
+  ],
+  "legal_basis": [
+    "6306 sayılı Kanun md. 3, 6",
+    "Uygulama Yönetmeliği md. 7, 8"
+  ],
+  "body": [
+    {
+      "type": "list",
+      "items": [
+        "**Tespit şerhi.** Riskli yapı, tespitten itibaren en geç 10 iş günü içinde tapu müdürlüğüne bildirilir ve beyanlar hanesine işlenir.",
+        "**Yıkım sonrası.** Kat irtifakı veya kat mülkiyeti, maliklerin muvafakati aranmadan resen silinir; taşınmaz arsa olarak malikler adına payları oranında tescil edilir.",
+        "**Şerhin kaldırılması.** Yıkımdan sonra riskli yapı şerhi silinir; yerine parselin 6306 sayılı Kanun kapsamında olduğuna dair belirtme yapılır. İşlemler ve muafiyetler bu belirtmeyle sürer.",
+        "**Yeni bina.** Projeye göre kat irtifakı kurulur; iskândan sonra kat mülkiyetine geçilir."
+      ],
+      "ordered": true
+    },
+    {
+      "type": "h",
+      "text": "Arsa paylı (hisseli) tapu varsa"
+    },
+    {
+      "type": "p",
+      "text": "Kat irtifakı veya kat mülkiyeti kurulmamış, arsa paylı tapulu binalarda riskli yapı tespitini yapının sahibi olan arsa payı sahibi yaptırır. Kararlar yine arsa payı çoğunluğuyla alınır; Kanun, paydaşın binada dairesi olup olmadığına bakmaz. Bu yüzden tapudaki payınızın fiilen kullandığınız daireyle orantılı olup olmadığını süreç başlamadan kontrol edin."
+    },
+    {
+      "type": "h",
+      "text": "Aynı parselde birden fazla bina varsa"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Binaların tamamı riskliyse karar bütün paydaşların salt çoğunluğuyla alınır.",
+        "Yalnız bazıları riskliyse şerh sadece o binalara işlenir ve karar riskli binaların paydaşlarının salt çoğunluğuyla alınır."
+      ]
+    },
+    {
+      "type": "note",
+      "text": "Harç muafiyeti sayesinde bu tapu işlemlerinde tapu ve kadastro harcı alınmaz."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Bina yıkılınca tapum yanar mı?",
+      "a": "Hayır. Kat mülkiyeti sona erer ama mülkiyetiniz arsa payı olarak adınıza tescilli kalır."
+    },
+    {
+      "q": "Riskli yapı şerhi dairemi satmama engel mi?",
+      "a": "Kanun katılmayan malikin payını üçüncü kişiye satabileceğini öngörür; bu durumda alıcının elektronik tebligat adresini tapuya bildirmesi zorunludur."
+    },
+    {
+      "q": "Tapuda miras intikali yapılmamışsa ne olur?",
+      "a": "Karar ve başvuruların gecikmemesi için intikalin erken yapılması gerekir; 6306 kapsamındaki işlemlerde veraset ve intikal vergisi istisnası vardır."
+    }
+  ],
+  "sources": [
+    {
+      "title": "6306 sayılı Afet Riski Altındaki Alanların Dönüştürülmesi Hakkında Kanun",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6306&MevzuatTur=1&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "kind": "resmi"
+    },
+    {
+      "title": "6306 sayılı Kanunun Uygulama Yönetmeliği (son değişiklik: 4 Şubat 2026)",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16849&MevzuatTur=7&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "date": "2026-02-04",
+      "kind": "resmi"
+    }
+  ],
+  "review": {
+    "status": "yayinda",
+    "checked_on": "2026-12-18",
+    "checked_by": "Kanca İnşaat editörü",
+    "note": "Mevzuat metniyle (mevzuat.gov.tr) karşılaştırıldı. Hukuki görüş değildir."
+  }
+}

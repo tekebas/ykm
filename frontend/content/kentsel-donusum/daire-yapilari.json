@@ -1,20 +1,20 @@
 {
   "title": "Daire yapılarımız",
   "updated": "2026-12-18",
-  "source": "Kanca İnşaat teknik şartnamesi (12/2026 taslağı). Her projede sözleşmenin eki olan şartname geçerlidir.",
-  "intro": "Binanızda hangi betonun, hangi yalıtımın, hangi doğramanın kullanılacağını sözleşmeden önce bilmelisiniz. Teknik şartnamemizdeki standartları burada açıkça yayımlıyoruz.",
+  "source": "Kanca İnşaat uygulama esasları (12/2026). Ölçü, marka ve detaylar projeye göre değişir; her projede o projenin sözleşmesi geçerlidir.",
+  "intro": "Dairelerimizi yaparken hangi betonu, hangi yalıtımı, hangi doğramayı kullandığımızı açıkça anlatıyoruz. Buradaki malzeme ve uygulamalar genel yaklaşımımızdır; ölçüler ve detaylar her binanın mimarisine ve projesine göre değişkenlik gösterir.",
   "highlights": [
     {
       "value": "C35",
       "label": "Beton sınıfı"
     },
     {
-      "value": "4 cm",
-      "label": "Taşyünü dış cephe yalıtımı"
+      "value": "TS 500",
+      "label": "Deprem yönetmeliğine uygun tasarım"
     },
     {
-      "value": "13,5 cm",
-      "label": "Dış duvar tuğlası"
+      "value": "TSE",
+      "label": "ve CE belgeli, birinci kalite malzeme"
     },
     {
       "value": "12 ay",
@@ -51,7 +51,8 @@
           "Teslim",
           "Yapı ruhsatından itibaren 12 ay"
         ]
-      ]
+      ],
+      "note": "Proje ve ruhsat süreci parselin imar durumuna ve belediye işlemlerine göre değişkenlik gösterir."
     },
     {
       "key": "beton",
@@ -64,7 +65,7 @@
         ],
         [
           "Tedarik",
-          "Betonsa, Limak, Boğaziçi Beton gibi hazır beton firmaları"
+          "TSE belgeli hazır beton santrallerinden"
         ],
         [
           "Numune",
@@ -80,9 +81,10 @@
         ],
         [
           "Perde duvarlar",
-          "Otopark ve bahçe duvarları C35 perde beton; likit membran su yalıtımı"
+          "Otopark ve bahçe duvarlarında perde beton ve su yalıtımı"
         ]
-      ]
+      ],
+      "note": "Beton sınıfı ve döküm detayları binanın statik projesine göre değişkenlik gösterebilir; statik projenin öngördüğü sınıfın altına inilmez."
     },
     {
       "key": "donati",
@@ -106,47 +108,44 @@
           "Projede kuyu temel çıkarsa imalatı yüklenici yapar, maliklere yansıtılmaz"
         ]
       ],
-      "note": "Donatı çeliğinin sınıfı ve çapları her binanın statik projesinde belirlenir."
+      "note": "Donatı çeliğinin sınıfı ve çapları her binanın statik projesinde belirlenir; zemin ve proje mimarisine göre değişkenlik gösterir."
     },
     {
       "key": "duvar",
       "title": "Duvarlar",
-      "summary": "Kilsan tuğla; dışta 13,5 cm, içte 8,5 cm.",
+      "summary": "Dış ve iç duvarlarda tuğla, alçı sıva ve saten boya.",
       "rows": [
         [
-          "Tuğla",
-          "Kilsan"
-        ],
-        [
           "Dış cephe duvarı",
-          "13,5 cm"
+          "Tuğla; kalınlığı mimari projeye ve ısı yalıtım hesabına göre belirlenir"
         ],
         [
           "Daire içi duvar",
-          "8,5 cm"
+          "Tuğla; kalınlığı mimari projeye göre belirlenir"
         ],
         [
           "Sıva",
-          "Kaba sıva üzerine 3 kat alçı sıva; tavanlarda 3 kat karışık alçı"
+          "Kaba sıva üzerine alçı sıva; tavanlarda alçı"
         ],
         [
           "Boya",
-          "Saten alçı üzerine Filli Boya veya Marshall su bazlı saten boya"
+          "Saten alçı üzerine su bazlı saten boya"
         ]
-      ]
+      ],
+      "note": "Duvar malzemesi ve kalınlıkları proje mimarisine göre değişkenlik gösterir."
     },
     {
       "key": "yalitim",
       "title": "Isı ve su yalıtımı",
-      "summary": "Dış cephede 4 cm taşyünü, perdelerde likit membran.",
+      "summary": "Dış cephede taşyünü ısı yalıtımı, perdelerde su yalıtımı.",
       "rows": [
         [
           "Dış cephe",
-          "4 cm taşyünü ısı yalıtımı"
+          "Taşyünü ısı yalıtımı; kalınlığı ısı yalıtım projesine göre belirlenir"
         ],
         [
           "Çıkma altları",
-          "Fileli strafor"
+          "Fileli ısı yalıtım levhası"
         ],
         [
           "Perde duvarlar",
@@ -160,7 +159,8 @@
           "Cephe onayı",
           "3 boyutlu görsel hazırlanır; uygulama malik onayından sonra başlar"
         ]
-      ]
+      ],
+      "note": "Yalıtım kalınlıkları ve cephe malzemeleri proje mimarisine göre değişkenlik gösterir."
     },
     {
       "key": "cati",
@@ -169,13 +169,14 @@
       "rows": [
         [
           "Kaplama",
-          "Kiremit"
+          "Kiremit veya mimari projenin öngördüğü kaplama"
         ],
         [
           "Yağmur inişleri ve oluklar",
-          "Vesbo sessiz boru"
+          "Sessiz boru"
         ]
-      ]
+      ],
+      "note": "Çatı tipi ve kaplaması proje mimarisine göre değişkenlik gösterir."
     },
     {
       "key": "dograma",
@@ -184,11 +185,11 @@
       "rows": [
         [
           "Pencere",
-          "Isı camlı, çift açılımlı Fıratpen veya Egepen PVC; kahverengi veya antrasit"
+          "Isı camlı, çift açılımlı PVC doğrama; renk cepheye göre seçilir"
         ],
         [
           "Salon",
-          "Fransız balkon"
+          "Mimari proje uygunsa Fransız balkon"
         ],
         [
           "Daire giriş kapısı",
@@ -200,30 +201,31 @@
         ],
         [
           "Bina giriş kapısı",
-          "Çift kanatlı, ahşap kaplama"
+          "Bina mimarisine uygun, çift kanatlı"
         ],
         [
           "Korkuluklar",
           "Alüminyum küpeşte; balkonlarda ferforje veya alüminyum"
         ]
-      ]
+      ],
+      "note": "Doğrama ölçüleri, renkler ve modeller proje mimarisine göre değişkenlik gösterir."
     },
     {
       "key": "tesisat",
       "title": "Mekanik ve elektrik tesisatı",
-      "summary": "Vesbo boru, ECA kombi ve vana, Viko anahtar-priz, görüntülü diyafon.",
+      "summary": "Sessiz pis su borusu, bireysel kombi, LED aydınlatma, görüntülü diyafon ve güvenlik kamerası.",
       "rows": [
         [
           "Temiz su ve kalorifer",
-          "Vesbo boru, ECA vana"
+          "TSE belgeli boru ve vana"
         ],
         [
           "Kombi",
-          "ECA"
+          "Her dairede bireysel kombi"
         ],
         [
           "Pis su",
-          "Vesbo sessiz boru"
+          "Sessiz boru"
         ],
         [
           "Doğalgaz",
@@ -231,54 +233,55 @@
         ],
         [
           "Anahtar ve priz",
-          "Viko Karre serisi (beyaz)"
+          "Birinci sınıf anahtar ve priz serisi"
         ],
         [
           "Aydınlatma",
-          "Spot bantlarında 6 W LED; banyo ve balkonlarda 22 W LED"
+          "LED aydınlatma"
         ],
         [
           "Görüntülü diyafon",
-          "Audio veya Netelsan"
+          "Her dairede"
         ],
         [
           "Güvenlik",
-          "Gece görüşlü, 24 saat kayıt yapan 5 güvenlik kamerası"
+          "Gece görüşlü, kayıt yapan güvenlik kameraları"
         ],
         [
           "Yangın",
           "Yangın ihbar sistemi altyapısı; TSE belgeli kablo"
         ]
-      ]
+      ],
+      "note": "Cihaz kapasiteleri, adetler ve markalar mekanik ve elektrik projelerine göre değişkenlik gösterir."
     },
     {
       "key": "ic-mekan",
       "title": "Zemin, mutfak ve banyo",
-      "summary": "Kütahya Seramik, 8 mm laminat parke, granit veya Çimstone tezgâh, Arçelik ankastre.",
+      "summary": "Seramik, laminat parke, granit veya kuvars tezgâh, ankastre set.",
       "rows": [
         [
           "Islak hacimler ve mutfak zemini",
-          "Kütahya Seramik"
+          "1. sınıf seramik"
         ],
         [
           "Salon ve odalar",
-          "1. sınıf 8 mm laminat parke"
+          "1. sınıf laminat parke"
         ],
         [
           "Merdivenler",
-          "1. sınıf mermer; basamak alın kalınlığı 3 cm"
+          "1. sınıf mermer"
         ],
         [
           "Mutfak tezgâhı",
-          "Granit veya Çimstone (Oasis, Arcadia, Sines)"
+          "Granit veya kuvars kompozit"
         ],
         [
           "Mutfak dolabı",
-          "18 mm beyaz MDF lam gövde, akrilik kapak, frenli çekmece"
+          "MDF lam gövde, akrilik kapak, frenli çekmece"
         ],
         [
           "Ankastre",
-          "Arçelik 3'lü set (ocak, fırın, davlumbaz)"
+          "3'lü set (ocak, fırın, davlumbaz)"
         ],
         [
           "Duş kabini",
@@ -286,32 +289,34 @@
         ],
         [
           "Tavan",
-          "Salon, mutfak ve koridorda 35 cm alçıpan spot bandı; odalarda kartonpiyer"
+          "Salon, mutfak ve koridorda alçıpan spot bandı; odalarda kartonpiyer"
         ]
-      ]
+      ],
+      "note": "Malzeme seçenekleri, renkler ve ölçüler daire tipine ve proje mimarisine göre değişkenlik gösterir."
     },
     {
       "key": "ortak",
       "title": "Asansör ve ortak alanlar",
-      "summary": "A sınıfı 6 kişilik asansör, 5 tonluk su deposu, peyzaj ve bahçe duvarı.",
+      "summary": "TSE belgeli asansör, su deposu, peyzaj ve bahçe duvarı.",
       "rows": [
         [
           "Asansör",
-          "TSE belgeli A sınıfı; 6 kişilik, 480 kg; yeşil etiket"
+          "TSE belgeli, A sınıfı; kapasitesi binanın büyüklüğüne göre belirlenir"
         ],
         [
           "Asansör donanımı",
-          "Dijital kumanda, ithal motor ve ray, çift yönlü fren"
+          "Dijital kumanda, çift yönlü fren"
         ],
         [
           "Su deposu",
-          "Karmod 5 tonluk polietilen dikey depo"
+          "Binanın ihtiyacına göre boyutlandırılan su deposu"
         ],
         [
           "Bahçe",
           "Bina ile uyumlu bahçe duvarı, peyzaj ve LED aydınlatma"
         ]
-      ]
+      ],
+      "note": "Ortak alanların kapsamı parselin büyüklüğüne ve proje mimarisine göre değişkenlik gösterir."
     }
   ]
 }

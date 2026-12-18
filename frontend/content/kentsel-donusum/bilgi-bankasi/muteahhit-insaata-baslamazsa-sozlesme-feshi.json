@@ -1,0 +1,86 @@
+{
+  "slug": "muteahhit-insaata-baslamazsa-sozlesme-feshi",
+  "title": "Müteahhit inşaata başlamazsa veya yarım bırakırsa ne yapılır?",
+  "category": "sozlesme",
+  "order": 41,
+  "summary": "Müteahhitten kaynaklanan sebeplerle bir yıl içinde inşaata başlanmadıysa ya da iş durmuş ve en az altı aydır yeterli ekiple devam edilmiyorsa, malikler arsa payı salt çoğunluğuyla fesih kararı alıp Başkanlığa başvurabilir. Başkanlığın verdiği 30 günlük sürede de iş başlamazsa sözleşme dava açmaya gerek kalmadan feshedilmiş sayılır.",
+  "updated": "2026-12-18",
+  "tags": [
+    "fesih",
+    "yarım kalan inşaat",
+    "müteahhit",
+    "bir yıl"
+  ],
+  "legal_basis": [
+    "6306 sayılı Kanun md. 6"
+  ],
+  "body": [
+    {
+      "type": "h",
+      "text": "Hangi durumda başvurulur?"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Anlaşma sağlanmasından veya salt çoğunluk kararından sonra **bir yıl içinde** yeni yapının yapımına başlanmamışsa,",
+        "ya da yapım işi belirli bir seviyede durmuş ve **en az altı aydır** projeyi bitirecek düzeyde ekip ve ekipmanla çalışılmıyorsa,",
+        "ve bu durum **müteahhitten kaynaklanıyorsa**."
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Adımlar"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Malikler, hisseleri oranında salt çoğunlukla sözleşmelerin feshi için karar alır.",
+        "Bu kararla Başkanlığa başvurulur ve durumun tespiti istenir.",
+        "Başkanlık durumu tespit ederse müteahhide 30 gün süre vererek işe başlamasını veya devam etmesini ihtar eder.",
+        "Süre sonunda iş başlamaz veya devam etmezse sözleşmeler, ayrıca ihtara gerek kalmadan o tarih itibarıyla **resen feshedilmiş sayılır**.",
+        "Tapudaki sözleşme şerhi maliklerin veya Başkanlığın talebiyle silinir."
+      ],
+      "ordered": true
+    },
+    {
+      "type": "h",
+      "text": "Fesihten sonra"
+    },
+    {
+      "type": "p",
+      "text": "O güne kadar yapılan işler, devredilen hisseler ve yapılan ödemeler hakkında genel hukuk hükümleri uygulanır. Müteahhidin fesih tarihine kadar maliklere ödediği kira yardımları geri istenemez."
+    },
+    {
+      "type": "note",
+      "text": "Bu yol yalnız 6306 sayılı Kanun kapsamındaki parsellerde geçerlidir. Sözleşmenizdeki teminat ve cezai şart hükümleri için bir avukata danışın."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Müteahhit bir yıldır inşaata başlamadı, dava açmak zorunda mıyım?",
+      "a": "6306 kapsamındaki binalarda malikler salt çoğunlukla karar alıp Başkanlığa başvurabilir; verilen 30 günlük sürede iş başlamazsa sözleşme feshedilmiş sayılır."
+    },
+    {
+      "q": "Fesih kararı için tüm maliklerin imzası gerekir mi?",
+      "a": "Hayır, hisseleri oranında salt çoğunluk yeterlidir."
+    },
+    {
+      "q": "Müteahhidin ödediği kiraları geri vermem gerekir mi?",
+      "a": "Hayır. Fesih tarihine kadar ödenen kira yardımları maliklerden geri istenemez."
+    }
+  ],
+  "sources": [
+    {
+      "title": "6306 sayılı Afet Riski Altındaki Alanların Dönüştürülmesi Hakkında Kanun",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6306&MevzuatTur=1&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "kind": "resmi"
+    }
+  ],
+  "review": {
+    "status": "yayinda",
+    "checked_on": "2026-12-18",
+    "checked_by": "Kanca İnşaat editörü",
+    "note": "Mevzuat metniyle (mevzuat.gov.tr) karşılaştırıldı. Hukuki görüş değildir."
+  }
+}

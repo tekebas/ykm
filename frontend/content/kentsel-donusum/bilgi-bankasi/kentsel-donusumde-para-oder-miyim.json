@@ -1,0 +1,118 @@
+{
+  "slug": "kentsel-donusumde-para-oder-miyim",
+  "title": "Kentsel dönüşümde para öder miyim?",
+  "category": "paylasim",
+  "order": 35,
+  "summary": "Para ödeyip ödemeyeceğiniz seçilen modele bağlıdır. Kat karşılığı modelde inşaat maliyetini müteahhit üstlenir, karşılığında yeni binadan pay alır; malikler binayı kendi yaptırırsa inşaat bedelini arsa payları oranında öder. Her iki durumda da 6306 kapsamındaki işlemlerde noter, tapu ve belediye harçları ile damga vergisi alınmaz.",
+  "updated": "2026-12-18",
+  "tags": [
+    "maliyet",
+    "para",
+    "kat karşılığı",
+    "anahtar teslim",
+    "masraf"
+  ],
+  "legal_basis": [
+    "6306 sayılı Kanun md. 3, 5, 6, 7",
+    "Uygulama Yönetmeliği md. 16"
+  ],
+  "body": [
+    {
+      "type": "p",
+      "text": "Kanun, yeni binanın nasıl yapılacağını maliklere bırakır: malikler arsa payı çoğunluğuyla yeniden bina yaptırmaya, payların satışına, kat karşılığı veya hasılat paylaşımı gibi usullere karar verebilir."
+    },
+    {
+      "type": "table",
+      "head": [
+        "Model",
+        "İnşaat maliyetini kim öder?",
+        "Maliklere ne kalır?"
+      ],
+      "rows": [
+        [
+          "Kat karşılığı",
+          "Müteahhit",
+          "Sözleşmede yazan daireler; kalan bağımsız bölümler müteahhide geçer"
+        ],
+        [
+          "Malikler kendi yaptırır (anahtar teslim)",
+          "Malikler, arsa payları oranında",
+          "Bağımsız bölümlerin tamamı"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Kat karşılığında da cebinizden çıkabilecek kalemler"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Mevcut dairenizden daha büyük bir daire isterseniz aradaki fark (sözleşmeye göre).",
+        "Riskli yapı tespitinin ücreti: tespiti malikler kendi masraflarıyla yaptırır.",
+        "İdare tespit, tahliye veya yıkımı sizin yerinize yaparsa masraf maliklerden hisseleri oranında tahsil edilir.",
+        "Taşınma ve inşaat boyunca kira (kira yardımı ve müteahhidin kira katkısı bunu azaltır).",
+        "Sözleşmede müteahhide bırakılmamış harç, aidat ve abonelik giderleri."
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Ödemeyeceğiniz kalemler"
+    },
+    {
+      "type": "p",
+      "text": "6306 sayılı Kanun kapsamındaki işlemlerde noter harcı, tapu ve kadastro harcı, belediye harçları, damga vergisi, veraset ve intikal vergisi ile kredilerde banka ve sigorta muameleleri vergisi alınmaz. Ayrıntı: [harç ve vergi muafiyetleri](/kentsel-donusum/bilgi-bankasi/harc-ve-vergi-muafiyetleri/)."
+    },
+    {
+      "type": "h",
+      "text": "Maliyeti düşüren destekler"
+    },
+    {
+      "type": "list",
+      "items": [
+        "[Kira yardımı](/kentsel-donusum/bilgi-bankasi/kira-yardimi/): İstanbul'da aylık 8.000 TL, 18 ay.",
+        "[Yarısı Bizden](/kentsel-donusum/bilgi-bankasi/yarisi-bizden-hibe-ve-kredi/): hibe ve kredi.",
+        "[3 milyon TL'ye kadar Bakanlık kredisi](/kentsel-donusum/bilgi-bankasi/dunya-bankasi-destekli-3-milyon-tl-kredi/)."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Kendi binanız için yaklaşık inşaat maliyetini ve destek toplamını [hesaplama araçlarında](/kentsel-donusum/#hesaplama) görebilirsiniz. Sonuçlar kesin değildir; net rakam için bizimle iletişime geçin."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Kat karşılığında malik para öder mi?",
+      "a": "İnşaat maliyetini müteahhit üstlenir. Daha büyük daire farkı, tespit ücreti ve sözleşmede müteahhide bırakılmamış giderler malikte kalabilir."
+    },
+    {
+      "q": "Riskli yapı tespitinin parasını kim öder?",
+      "a": "Tespiti malikler masrafı kendilerine ait olmak üzere yaptırır. İdare yaptırırsa masraf maliklerden hisseleri oranında tahsil edilir."
+    },
+    {
+      "q": "Kentsel dönüşümde tapu harcı ve noter masrafı var mı?",
+      "a": "6306 kapsamındaki işlemlerde noter harcı ile tapu ve kadastro harcı alınmaz."
+    }
+  ],
+  "sources": [
+    {
+      "title": "6306 sayılı Afet Riski Altındaki Alanların Dönüştürülmesi Hakkında Kanun",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6306&MevzuatTur=1&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "kind": "resmi"
+    },
+    {
+      "title": "6306 sayılı Kanunun Uygulama Yönetmeliği (son değişiklik: 4 Şubat 2026)",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16849&MevzuatTur=7&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "date": "2026-02-04",
+      "kind": "resmi"
+    }
+  ],
+  "review": {
+    "status": "yayinda",
+    "checked_on": "2026-12-18",
+    "checked_by": "Kanca İnşaat editörü",
+    "note": "Mevzuat metniyle (mevzuat.gov.tr) karşılaştırıldı. Hukuki görüş değildir."
+  }
+}

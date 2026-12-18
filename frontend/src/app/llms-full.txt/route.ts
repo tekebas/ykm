@@ -32,7 +32,7 @@ export async function GET() {
     // Backend blok başlıklarını ## ve altından yazar; sayfa başlığı # olarak kalır
     p.markdown ? absolutizeLinks(p.markdown) : p.description,
   ]);
-  // Bilgi deposu (koddaki içerik): bilgi bankası maddeleri ve teknik şartname
+  // Bilgi deposu (koddaki içerik): bilgi bankası maddeleri ve daire yapıları
   const kb = kbEntries().flatMap((e) => [
     "",
     "---",
@@ -48,13 +48,13 @@ export async function GET() {
     "",
     "---",
     "",
-    `# ${spec.title}: teknik şartname`,
+    `# ${spec.title}`,
     "",
     `Kaynak: ${absoluteUrl("/kentsel-donusum/daire-yapilari/")}`,
     `Son güncelleme: ${spec.updated}`,
     "",
     spec.intro,
-    ...spec.groups.flatMap((g) => ["", `## ${g.title}`, "", ...g.rows.map(([k, v]) => `- **${k}:** ${v}`)]),
+    ...(spec.groups as { title: string; rows: string[][]; note?: string }[]).flatMap((g) => ["", `## ${g.title}`, "", ...g.rows.map(([k, v]) => `- **${k}:** ${v}`), ...(g.note ? ["", g.note] : [])]),
   ];
   return new Response(joinLines([...llmsHeader(site, index), ...sections, ...kb, ...specMd]), { headers: LLMS_HEADERS });
 }

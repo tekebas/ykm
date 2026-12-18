@@ -5,6 +5,8 @@ import { CookieSettingsButton } from "@/components/analytics/Analytics";
 import { SUB_BRANDS } from "@/lib/brands";
 import { BRAND_LOGO, CONTACT_EMAIL, displayPhone, withBase } from "@/lib/site";
 
+import { KbFooterLinks } from "@/components/kb/KbChrome";
+
 import { CopyEmail } from "./CopyEmail";
 import type { SiteInfo } from "@/lib/types";
 
@@ -72,6 +74,9 @@ export function SiteFooter({ site }: { site: SiteInfo }) {
           </div>
         </div>
       </div>
+
+      {/* Bilgi bankası: her sayfanın sonunda en çok sorulan sorulara kısa yol */}
+      <KbFooterLinks />
 
       {/* Mobilde sola hizalı net bloklar: marka + iletişim, ardından iki bağlantı sütunu yan yana; md'den itibaren 12'li ızgara */}
       <div className="container-x grid grid-cols-2 gap-x-6 gap-y-9 py-10 text-[17px] md:grid-cols-12 md:gap-10 md:py-14">

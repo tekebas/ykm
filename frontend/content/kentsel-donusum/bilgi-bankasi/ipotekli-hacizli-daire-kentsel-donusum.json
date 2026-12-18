@@ -1,0 +1,71 @@
+{
+  "slug": "ipotekli-hacizli-daire-kentsel-donusum",
+  "title": "İpotekli veya hacizli daire kentsel dönüşüme girer mi?",
+  "category": "hak-sahipleri",
+  "order": 34,
+  "summary": "Evet. Tapudaki ipotek, haciz ve benzeri şerhler kentsel dönüşümü durdurmaz. Bina yıkıldığında bu haklar malikin arsa payı üzerinde devam eder; yeni binada ise yalnız o malike düşen bağımsız bölüme taşınır, diğer malikleri etkilemez.",
+  "updated": "2026-12-18",
+  "tags": [
+    "ipotek",
+    "haciz",
+    "şerh",
+    "tapu"
+  ],
+  "legal_basis": [
+    "6306 sayılı Kanun md. 6/1"
+  ],
+  "body": [
+    {
+      "type": "list",
+      "items": [
+        "Bina yıkılıp taşınmaz arsa hâline geldiğinde sicildeki ayni ve şahsi haklar ile devri kısıtlayan şerhler **hisseler üzerinde devam eder**.",
+        "Bu haklar ve şerhler; birleştirme, ayırma, terk, tescil, kat irtifakı ve kat mülkiyeti kurulması işlemlerine **engel olmaz** ve bu işlemlerde hak sahibinin muvafakati aranmaz.",
+        "Yeni binada kat irtifakı kurulurken ipotek ve haciz, **yalnız borçlu malike düşecek bağımsız bölümler** üzerinde sürdürülür."
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Payınız satılırsa"
+    },
+    {
+      "type": "p",
+      "text": "Karara katılmadığınız için arsa payınız açık artırmayla satılırsa ipotek, ihtiyati haciz, haciz ve intifa gibi haklar satış bedeli üzerinde devam eder."
+    },
+    {
+      "type": "h",
+      "text": "Devlet desteği açısından"
+    },
+    {
+      "type": "p",
+      "text": "Bakanlığın 3 milyon TL'ye kadar olan kredisinde icra, takip veya haciz kaydı bulunmaması şartı aranır; ayrıntı için [kredi maddesine](/kentsel-donusum/bilgi-bankasi/dunya-bankasi-destekli-3-milyon-tl-kredi/) bakın."
+    },
+    {
+      "type": "note",
+      "text": "Konut kredisi borcunuz sürüyorsa bankanızı süreçten haberdar edin; kredi sözleşmenizdeki yükümlülükler devam eder."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Komşumun dairesindeki haciz benim daireme geçer mi?",
+      "a": "Hayır. Şerhler yeni binada yalnız yükümlü olan malike düşen bağımsız bölümde devam eder."
+    },
+    {
+      "q": "İpotekli dairem için bankanın onayı gerekir mi?",
+      "a": "Kanun, kat irtifakı ve tescil gibi işlemlerde ilgililerin muvafakatinin aranmayacağını düzenler; ipotek yeni dairenizde devam eder."
+    }
+  ],
+  "sources": [
+    {
+      "title": "6306 sayılı Afet Riski Altındaki Alanların Dönüştürülmesi Hakkında Kanun",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6306&MevzuatTur=1&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "kind": "resmi"
+    }
+  ],
+  "review": {
+    "status": "yayinda",
+    "checked_on": "2026-12-18",
+    "checked_by": "Kanca İnşaat editörü",
+    "note": "Mevzuat metniyle (mevzuat.gov.tr) karşılaştırıldı. Hukuki görüş değildir."
+  }
+}

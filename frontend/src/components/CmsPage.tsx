@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { StreamField } from "@/components/blocks/StreamField";
 import { RichText } from "@/components/blocks/RichText";
 import { Brands, HistoryTeaser } from "@/components/brand/Brands";
-import { KdHub, KdSubnav } from "@/components/kb/KbChrome";
+import { KbQuestions, KdHub, KdSubnav } from "@/components/kb/KbChrome";
 import { ContactDetails } from "@/components/contact/ContactDetails";
 import { JsonLd } from "@/components/JsonLd";
 import { Breadcrumbs, PageHeader, PhotoHeader } from "@/components/PageChrome";
@@ -45,6 +45,7 @@ export async function CmsPage({ path, page: given }: { path: string; page?: AnyP
             return (
               <>
                 <StreamField blocks={p.body.slice(0, at)} showcase />
+                <KbQuestions limit={4} />
                 <HistoryTeaser />
                 <Brands />
                 <StreamField blocks={p.body.slice(at)} hasH1 />
@@ -80,11 +81,13 @@ export async function CmsPage({ path, page: given }: { path: string; page?: AnyP
             <>
               <StreamField blocks={p.body.slice(0, heroFirst ? 1 : 0)} hasH1={!heroFirst} />
               <KdHub />
+              <KbQuestions />
               <StreamField blocks={p.body.slice(heroFirst ? 1 : 0)} hasH1 />
             </>
           ) : (
             <StreamField blocks={p.body} hasH1={!heroFirst} />
           )}
+          {path === "/sss/" ? <KbQuestions /> : null}
           {isAbout ? <Brands /> : null}
           <JsonLd
             data={[
@@ -156,6 +159,7 @@ export async function CmsPage({ path, page: given }: { path: string; page?: AnyP
             ))}
           </ul>
           <StreamField blocks={p.body} hasH1 />
+          <KbQuestions limit={4} />
           <JsonLd
             data={[
               itemListLd(
@@ -182,6 +186,7 @@ export async function CmsPage({ path, page: given }: { path: string; page?: AnyP
           </p>
           <StreamField blocks={p.body} hasH1 />
           <StreamField blocks={p.faq} hasH1 />
+          <KbQuestions district={p.district?.name} />
           {p.nearby_guides?.length ? (
             <nav aria-labelledby="komsu-ilceler" className="container-x border-t hairline py-16">
               <h2 id="komsu-ilceler" className="eyebrow mb-6 text-stone-600">

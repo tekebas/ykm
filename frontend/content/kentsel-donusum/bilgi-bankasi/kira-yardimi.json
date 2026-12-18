@@ -3,15 +3,18 @@
   "title": "Kentsel dönüşümde kira yardımı (İstanbul)",
   "category": "kira-yardimi",
   "order": 60,
-  "summary": "İstanbul'da kentsel dönüşüm kira yardımı aylık 8.000 TL'dir. 2026'da geçerli son resmî tutar budur; 2027 tablosu henüz açıklanmadı. Yardım, riskli yapının boşaltılıp yıkılmasının ardından binada oturan malike veya kiracıya ödenir.",
+  "summary": "İstanbul'da kentsel dönüşüm kira yardımı aylık 8.000 TL'dir ve riskli yapılarda 18 ay ödenir. Kiracıya aylık tutarın iki katı tek seferde verilir. Başvuru, tahliye veya yıkımdan itibaren bir yıl içinde binanın bulunduğu ilçe belediyesine yapılır. 2027 tutarları henüz açıklanmadı.",
   "updated": "2026-12-18",
   "tags": [
     "kira yardımı",
     "8.000 TL",
+    "18 ay",
+    "kiracı",
     "İBB"
   ],
   "legal_basis": [
-    "6306 sayılı Kanun md. 5"
+    "6306 sayılı Kanun md. 5",
+    "Uygulama Yönetmeliği md. 16"
   ],
   "body": [
     {
@@ -41,7 +44,53 @@
     },
     {
       "type": "p",
-      "text": "Bakanlık İstanbul'daki tutarı 22 Aralık 2024'te 5.500 TL'den 8.000 TL'ye çıkardı. Yardımın kaç ay ödeneceği ve kiracıya yapılacak ödeme, başvuru sırasında İstanbul Altyapı ve Kentsel Dönüşüm Müdürlüğü tarafından belirlenir."
+      "text": "Bakanlık İstanbul'daki tutarı 22 Aralık 2024'te 5.500 TL'den 8.000 TL'ye çıkardı; açıklanan son resmî tutar budur."
+    },
+    {
+      "type": "h",
+      "text": "Kime, ne kadar, kaç ay?"
+    },
+    {
+      "type": "table",
+      "head": [
+        "Hak sahibi",
+        "Yardım"
+      ],
+      "rows": [
+        [
+          "Malik",
+          "Aylık tutar, 18 ay (riskli alan dışındaki riskli yapılarda)"
+        ],
+        [
+          "Kiracı (konut veya iş yeri)",
+          "Aylık tutarın 2 katı, tek seferde"
+        ],
+        [
+          "Sınırlı ayni hak sahibi olarak oturan veya iş yeri işleten, kapıcı dairesinde oturan kapıcı",
+          "Aylık tutarın 5 katı, tek seferde"
+        ],
+        [
+          "Riskli alan ve rezerv yapı alanındaki malik",
+          "48 ayı geçmemek üzere ilgili kurum belirler"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Başvuru"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Süre: tahliye tarihinden veya binanın yıktırıldığı tarihten itibaren **bir yıl**.",
+        "Yer: İstanbul'da işlemler ilçe belediyelerine devredilmiştir; başvuru **riskli yapının bulunduğu ilçe belediyesine** yapılır.",
+        "Belgeler: Bakanlığın Kira Yardımı Kılavuzu'nda sayılanlar.",
+        "Bakanlık uygun görürse yardımın bir yıla kadar olan kısmı peşin ödenebilir."
+      ]
+    },
+    {
+      "type": "note",
+      "text": "Aynı kişi hem kira yardımından hem de Bakanlığın konut kredisi faiz desteğinden yararlanamaz; biri seçilir."
     },
     {
       "type": "h",
@@ -58,12 +107,24 @@
   ],
   "faq": [
     {
-      "q": "Kira yardımını kiracı da alabilir mi?",
-      "a": "Şartları taşıyan kiracılar başvurabilir; tutar ve süre başvuruda belirlenir."
+      "q": "Kira yardımı kaç ay ödenir?",
+      "a": "Riskli alan dışındaki riskli yapılarda 18 ay. Riskli alan ve rezerv yapı alanlarında 48 ayı geçmemek üzere ilgili kurum belirler."
     },
     {
-      "q": "Kira yardımı kaç ay ödenir?",
-      "a": "Süre başvuru sırasında Müdürlük tarafından belirlenir; resmî duyuruda sabit bir ay sayısı yer almıyor."
+      "q": "Kira yardımını kiracı da alabilir mi?",
+      "a": "Evet. Kiracıya aylık kira yardımı tutarının iki katı tek seferde ödenebilir; İstanbul'da bu 16.000 TL eder."
+    },
+    {
+      "q": "Kira yardımına ne zaman başvurulur?",
+      "a": "Tahliye veya yıkım tarihinden itibaren bir yıl içinde."
+    },
+    {
+      "q": "İstanbul'da kira yardımı başvurusu nereye yapılır?",
+      "a": "Riskli yapının bulunduğu ilçe belediyesine."
+    },
+    {
+      "q": "İnşaat 18 aydan uzun sürerse kira yardımı devam eder mi?",
+      "a": "Hayır, süre 18 aydır. Bu yüzden sözleşmede müteahhidin kira katkısı ve teslim süresi ayrıca yazılmalıdır."
     }
   ],
   "sources": [
@@ -75,8 +136,15 @@
       "kind": "resmi"
     },
     {
-      "title": "İstanbul Altyapı ve Kentsel Dönüşüm Müdürlüğü: kira yardımı",
-      "url": "http://istanbulakdm.csb.gov.tr/kira-yardimi-i-3822",
+      "title": "6306 sayılı Kanunun Uygulama Yönetmeliği (son değişiklik: 4 Şubat 2026)",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16849&MevzuatTur=7&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "date": "2026-02-04",
+      "kind": "resmi"
+    },
+    {
+      "title": "Bakanlık İstanbul sayfası: kira yardımı",
+      "url": "https://istanbulakdm.csb.gov.tr/kira-yardimi-i-104466",
       "publisher": "ÇŞB",
       "kind": "resmi"
     },
