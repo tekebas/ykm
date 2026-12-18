@@ -6,12 +6,12 @@ import { BRAND_STATEMENT, FOUNDING, SUB_BRANDS } from "@/lib/brands";
 export function Brands({ headingLevel = "h2" }: { headingLevel?: "h2" | "h3" }) {
   const H = headingLevel;
   return (
-    <section id="markalarimiz" aria-labelledby="markalarimiz-baslik" className="scroll-mt-20 bg-night text-fg">
+    <section id="markalarimiz" aria-labelledby="markalarimiz-baslik" data-tone="sand" className="sec tone-ivory scroll-mt-20 bg-raised text-fg">
       <div className="container-x py-14 md:py-24">
         <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5">
             <p className="eyebrow text-gilt">Markalarımız</p>
-            <H id="markalarimiz-baslik" className="display mt-4 text-[2.2rem] leading-[1.06] md:text-5xl">
+            <H id="markalarimiz-baslik" className="display mt-4 text-[2.4rem] font-semibold leading-[1.02] md:text-6xl">
               Tek çatı, <em className="text-gilt">Kanca İnşaat.</em>
             </H>
             <p className="mt-6 border-l-2 border-gilt pl-5 text-xl font-medium leading-snug text-fg md:text-2xl">{BRAND_STATEMENT}</p>
@@ -22,9 +22,9 @@ export function Brands({ headingLevel = "h2" }: { headingLevel?: "h2" | "h3" }) 
           </div>
           <ul className="grid gap-4 sm:grid-cols-2 lg:col-span-7 lg:gap-6">
             {SUB_BRANDS.map((b) => (
-              <li key={b.key} className="flex flex-col border border-white/15 bg-ground p-6 md:p-8">
+              <li key={b.key} className="flex flex-col border-t-4 border-gilt bg-surface p-6 shadow-[0_30px_60px_-40px_rgb(15_22_64/0.5)] transition-transform duration-500 hover:-translate-y-1.5 md:p-8">
                 <p className="eyebrow text-stone-500">{b.role}</p>
-                <p className="display mt-4 text-4xl leading-none md:text-5xl">{b.name}</p>
+                <p className="display mt-4 text-4xl font-semibold leading-none md:text-5xl">{b.name}</p>
                 <p className="mt-4 text-[17px] leading-relaxed text-stone-600">{b.description}</p>
                 <p className="mt-auto flex items-center gap-3 pt-6 text-base text-stone-500">
                   <span className="h-px w-8 bg-gilt" aria-hidden="true" />
@@ -47,14 +47,14 @@ export function Brands({ headingLevel = "h2" }: { headingLevel?: "h2" | "h3" }) 
 /** Ana sayfa için kısa tarihçe: tam metin Hakkımızda'da (panelden düzenlenir). */
 export function HistoryTeaser() {
   return (
-    <section aria-labelledby="tarihce-ozet" className="bg-raised text-fg">
+    <section aria-labelledby="tarihce-ozet" className="tone-navy relative overflow-hidden bg-raised text-fg">
       <div className="container-x grid gap-8 py-14 md:py-24 lg:grid-cols-12 lg:items-center lg:gap-12">
-        <p className="display text-[5.5rem] leading-none text-gilt md:text-[9rem] lg:col-span-4" aria-hidden="true">
+        <p className="display text-[6.5rem] font-semibold leading-none text-gilt [font-variant-numeric:lining-nums] md:text-[11rem] lg:col-span-5 xl:text-[13rem]" aria-hidden="true">
           {FOUNDING.year}
         </p>
-        <div className="lg:col-span-8">
+        <div className="lg:col-span-7">
           <p className="eyebrow text-gilt">Tarihçemiz</p>
-          <h2 id="tarihce-ozet" className="display mt-4 text-[2.2rem] leading-[1.06] md:text-5xl">
+          <h2 id="tarihce-ozet" className="display mt-4 text-[2.4rem] font-semibold leading-[1.02] md:text-6xl">
             İki nesildir <em className="text-gilt">İstanbul&apos;da yuva kuruyoruz.</em>
           </h2>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-stone-700">

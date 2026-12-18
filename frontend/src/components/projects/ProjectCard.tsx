@@ -19,8 +19,8 @@ export const DELIVERY_LABEL: Record<string, string> = {
 export function StatusBadge({ status, tone = "light" }: { status: ProjectStatus; tone?: "light" | "dark" }) {
   if (!status) return null; // durum doğrulanmamış: etiket yok
   return (
-    <span className={`eyebrow inline-flex items-center gap-2 ${tone === "dark" ? "text-gilt" : "text-accent"}`}>
-      <span className="h-1.5 w-1.5 bg-current" aria-hidden="true" />
+    <span className={`eyebrow inline-flex items-center gap-2 ${tone === "dark" ? "tone-gold shrink-0 px-3 py-1.5 !text-xs font-semibold" : "text-accent"}`}>
+      <span className="h-1.5 w-1.5 rotate-45 bg-current" aria-hidden="true" />
       {STATUS_LABEL[status] ?? status}
     </span>
   );
@@ -79,31 +79,31 @@ export function ProjectTile({
   const img = p.cover ?? p.thumb;
   const meta = projectMeta(p);
   return (
-    <article className={`group relative overflow-hidden bg-night text-fg ${aspect}`}>
+    <article className={`reveal group relative overflow-hidden bg-night text-fg shadow-[0_30px_60px_-35px_rgb(0_0_0/0.7)] ${aspect}`}>
       {img ? (
         <Image
           src={withBase(img.url)}
           alt={[p.title, p.district].filter(Boolean).join(", ")}
           fill
           sizes={sizes}
-          className="object-cover opacity-90 transition-[transform,opacity] duration-[1.6s] ease-out group-hover:scale-[1.05] group-hover:opacity-100 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+          className="object-cover transition-transform duration-[1.6s] ease-out group-hover:scale-[1.07] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
         />
       ) : null}
-      <div className="absolute inset-0 bg-gradient-to-t from-night/90 via-night/25 to-transparent" aria-hidden="true" />
+      <div className="absolute inset-0 bg-gradient-to-t from-night/90 via-night/10 via-45% to-transparent" aria-hidden="true" />
       {/* Üst şerit: açık gökyüzü fotoğraflarında da ilçe ve durum okunsun */}
-      <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-night/60 to-transparent" aria-hidden="true" />
+      <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-night/50 to-transparent" aria-hidden="true" />
       <div className="absolute inset-x-0 top-0 flex items-start justify-between gap-4 p-6 md:p-8">
-        <span className="eyebrow text-white [text-shadow:0_1px_8px_rgb(0_0_0/0.55)]">{p.district}</span>
+        <span className="eyebrow min-w-0 truncate text-white [text-shadow:0_1px_8px_rgb(0_0_0/0.55)]">{p.district}</span>
         {p.isDemo ? <DemoBadge /> : <StatusBadge status={p.status} tone="dark" />}
       </div>
       <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-6 p-6 md:p-8">
         <div>
-          <H className={`display leading-[1.05] ${large ? "text-4xl md:text-6xl" : "text-[1.7rem] md:text-[2.6rem]"}`}>
+          <H className={`display font-semibold leading-[1.02] ${large ? "text-4xl md:text-7xl" : "text-[1.9rem] md:text-5xl"}`}>
             <Link href={p.path} className="after:absolute after:inset-0 focus-visible:outline-none">
               {p.title}
             </Link>
           </H>
-          {meta ? <p className="eyebrow mt-4 !text-xs text-stone-700">{meta}</p> : null}
+          {meta ? <p className="eyebrow mt-4 !text-[13px] text-stone-800">{meta}</p> : null}
         </div>
         <span
           className="hidden h-14 w-14 shrink-0 items-center justify-center border border-white/30 text-lg transition-colors duration-500 group-hover:border-gilt group-hover:bg-gilt group-hover:text-night sm:flex"

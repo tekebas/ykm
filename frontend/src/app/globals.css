@@ -28,6 +28,11 @@
   --gold-400: #d6b57c;
   --gold-300: #e7cfa3;
   --gold-600: #a8854c;
+  --gold-700: #7a5c28; /* fildişi zeminde altın metin: 5:1 üstü */
+  --ivory-50: #fffdf8;
+  --ivory-100: #f7f2e8; /* açık bölüm zemini */
+  --ivory-200: #eee7d8;
+  --ivory-300: #ddd4c0;
 }
 @theme {
   --color-night: var(--navy-950);
@@ -65,6 +70,81 @@
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/*
+ * BÖLÜM TONLARI (12/2026 "Lacivert & Fildişi"): sayfa lacivert ve fildişi bölümlerin dönüşümüyle akar.
+ * Bir kapsayıcıya `tone-ivory` verilince içindeki bütün anlamsal sınıflar (text-fg, text-stone-*, text-accent,
+ * bg-surface, hairline, btn…) açık zemine göre kendiliğinden döner; bileşende ayrı renk yazılmaz.
+ * `bg-night` (ve `tone-navy`) içeride yeniden koyu takımı kurar: fildişi bölümdeki fotoğraf kutuları doğru görünür.
+ */
+:root, .tone-navy, .bg-night {
+  --color-ground: var(--navy-800);
+  --color-raised: var(--navy-700);
+  --color-surface: var(--navy-600);
+  --color-fg: #f2f5fa;
+  --color-gilt: var(--gold-400);
+  --color-accent: var(--gold-400);
+  --color-accent-strong: var(--gold-300);
+  --color-stone-900: #f2f5fa;
+  --color-stone-800: #e1e7f0;
+  --color-stone-700: #ccd5e4;
+  --color-stone-600: #b7c2d6;
+  --color-stone-500: #9dabc3;
+  --color-stone-400: #7c8cab;
+  --color-stone-300: #46528a;
+  --color-stone-200: #2f3a72;
+  --color-stone-100: #1e285c;
+  --color-stone-50: #182050;
+  --hair: rgb(200 215 240 / 0.16);
+  --hair-strong: rgb(214 226 245 / 0.4);
+  --btn-bg: var(--gold-400);
+  --btn-fg: var(--navy-950);
+  --btn-bg-hover: var(--gold-300);
+  --btn-fg-hover: var(--navy-950);
+}
+.tone-ivory {
+  --color-ground: var(--ivory-100);
+  --color-raised: var(--ivory-200);
+  --color-surface: var(--ivory-50);
+  --color-fg: var(--navy-900);
+  --color-gilt: var(--gold-700);
+  --color-accent: var(--gold-700);
+  --color-accent-strong: var(--gold-600);
+  --color-stone-900: #0f1640;
+  --color-stone-800: #1c2452;
+  --color-stone-700: #2c3560;
+  --color-stone-600: #414a72;
+  --color-stone-500: #586085;
+  --color-stone-400: #8087a3;
+  --color-stone-300: #c4bfb2;
+  --color-stone-200: #dbd4c4;
+  --color-stone-100: #e9e2d3;
+  --color-stone-50: #f1ebde;
+  --hair: rgb(15 22 64 / 0.14);
+  --hair-strong: rgb(15 22 64 / 0.45);
+  --btn-bg: var(--navy-800);
+  --btn-fg: var(--ivory-50);
+  --btn-bg-hover: var(--gold-400);
+  --btn-fg-hover: var(--navy-950);
+  color: var(--color-fg);
+}
+.bg-night, .tone-navy { color: var(--color-fg); }
+/* Altın bant: kapanış çağrısı ve kayan şerit */
+.tone-gold {
+  --color-fg: var(--navy-950);
+  --color-stone-700: #2a2f55;
+  --color-stone-600: #33385c;
+  --color-gilt: var(--navy-950);
+  --color-accent: var(--navy-950);
+  --hair: rgb(10 15 46 / 0.25);
+  --hair-strong: rgb(10 15 46 / 0.6);
+  --btn-bg: var(--navy-950);
+  --btn-fg: var(--ivory-50);
+  --btn-bg-hover: var(--navy-700);
+  --btn-fg-hover: var(--ivory-50);
+  background: linear-gradient(100deg, var(--gold-300), var(--gold-400) 45%, var(--gold-600));
+  color: var(--color-fg);
+}
+
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body { font-feature-settings: "kern", "liga"; font-size: 1.0625rem; line-height: 1.65; }
@@ -83,10 +163,12 @@ body { font-feature-settings: "kern", "liga"; font-size: 1.0625rem; line-height:
   .phone { font-family: var(--font-sans); font-weight: 400; letter-spacing: 0.02em; font-variant-numeric: lining-nums tabular-nums; }
 
   .btn { display: inline-flex; align-items: center; gap: 0.75rem; min-height: 3.25rem; padding: 1.05rem 1.75rem; font-size: 0.875rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; transition: background-color .4s var(--ease-out-soft), color .4s var(--ease-out-soft), border-color .4s var(--ease-out-soft); }
-  .btn-gilt { background: var(--color-gilt); color: var(--color-night); }
-  .btn-gilt:hover { background: var(--color-accent-strong); }
-  .btn-outline-light { border: 1px solid rgb(214 226 245 / 0.4); color: var(--color-fg); }
+  .btn-gilt { background: var(--btn-bg); color: var(--btn-fg); }
+  .btn-gilt:hover { background: var(--btn-bg-hover); color: var(--btn-fg-hover); }
+  .btn-outline-light { border: 1px solid var(--hair-strong); color: var(--color-fg); }
   .btn-outline-light:hover { border-color: var(--color-gilt); color: var(--color-gilt); }
+  .btn > span[aria-hidden] { transition: transform .5s var(--ease-out-soft); }
+  .btn:hover > span[aria-hidden] { transform: translateX(.3rem); }
 
   /* Alt çizgili metin bağlantısı: çizgi hover'da soldan dolar */
   .link-line { position: relative; display: inline-flex; align-items: center; gap: .6rem; min-height: 2.75rem; padding-block: .6rem .45rem; font-size: .875rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; }
@@ -94,8 +176,8 @@ body { font-feature-settings: "kern", "liga"; font-size: 1.0625rem; line-height:
   .link-line::before { content: ""; position: absolute; left: 0; bottom: 0; height: 1px; width: 0; background: currentColor; transition: width .6s var(--ease-out-soft); }
   .link-line:hover::before { width: 100%; }
 
-  .hairline { border-color: rgb(200 215 240 / 0.16); }
-  .hairline-light { border-color: rgb(200 215 240 / 0.16); }
+  .hairline { border-color: var(--hair); }
+  .hairline-light { border-color: var(--hair); }
 }
 
 /* Wagtail zengin metni */
@@ -122,9 +204,13 @@ body { font-feature-settings: "kern", "liga"; font-size: 1.0625rem; line-height:
 }
 
 /* Ana sayfa vitrini: yavaş yakınlaşma (yalnız geniş ekran) + ilerleme çubuğu */
-@media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
+@media (prefers-reduced-motion: no-preference) {
   .hero-kenburns { animation: kenburns 9s ease-out both; }
-  @keyframes kenburns { from { transform: scale(1.08); } to { transform: scale(1); } }
+  @keyframes kenburns { from { transform: scale(1.1); } to { transform: scale(1); } }
+  /* Kayan şerit: içerik iki kez basılır, yarısı kadar kayar (kesintisiz döngü) */
+  .marquee-track { animation: marquee 38s linear infinite; }
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
 }
 @media (prefers-reduced-motion: no-preference) {
   .hero-progress { animation: progress linear both; }
@@ -143,7 +229,9 @@ body { font-feature-settings: "kern", "liga"; font-size: 1.0625rem; line-height:
 /* Aynı zemindeki ardışık içerik bölümleri: ikinci bölümün üst boşluğu kalkar (çift boşluk olmasın).
    Katman dışında: Tailwind'in py-* yardımcılarını geçsin. */
 .sec[data-tone="ground"] + .sec[data-tone="ground"] > .container-x,
-.sec[data-tone="raised"] + .sec[data-tone="raised"] > .container-x { padding-top: 0; }
+.sec[data-tone="raised"] + .sec[data-tone="raised"] > .container-x,
+.sec[data-tone="ivory"] + .sec[data-tone="ivory"] > .container-x,
+.sec[data-tone="sand"] + .sec[data-tone="sand"] > .container-x { padding-top: 0; }
 
 /* Yazdır / PDF: yalnız içerik (üst menü, footer, sabit düğmeler gizli) */
 @media print {
@@ -155,3 +243,17 @@ body { font-feature-settings: "kern", "liga"; font-size: 1.0625rem; line-height:
   body.print-calc [data-calc], body.print-calc [data-calc] * { visibility: visible; }
   body.print-calc [data-calc] { position: absolute; inset: 0 0 auto 0; }
 }
+
+/* Üst menü: fotoğraflı açılışın (data-hero-overlay) üstünde saydam başlar, kaydırınca lacivert zemine oturur */
+.site-header { background: var(--navy-950); transition: background-color .5s var(--ease-out-soft), border-color .5s var(--ease-out-soft), box-shadow .5s; }
+body:has([data-hero-overlay]) .site-header:not([data-scrolled]) { background: transparent; border-color: transparent; }
+.site-header[data-scrolled] { box-shadow: 0 10px 40px -18px rgb(0 0 0 / .6); }
+@supports (backdrop-filter: blur(1px)) {
+  .site-header[data-scrolled] { background: rgb(10 15 46 / .86); backdrop-filter: blur(14px) saturate(1.3); }
+}
+/* Büyük dış hat rakam/yazı (1992, bölüm numarası) */
+.outline-text { color: transparent; -webkit-text-stroke: 1px var(--color-gilt); }
+/* Menü bağlantısı: altın çizgi ortadan açılır */
+.link-nav { position: relative; }
+.link-nav::after { content: ""; position: absolute; left: 0; right: 0; bottom: .35rem; height: 1px; background: var(--color-gilt); transform: scaleX(0); transition: transform .5s var(--ease-out-soft); }
+.link-nav:hover::after { transform: scaleX(1); }

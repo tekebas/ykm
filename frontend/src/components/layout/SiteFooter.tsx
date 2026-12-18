@@ -46,13 +46,13 @@ export function SiteFooter({ site }: { site: SiteInfo }) {
   return (
     <footer className="bg-night text-stone-600">
       {/* Kapanış çağrısı: her sayfanın sonunda aynı tek eylem */}
-      <div className="container-x">
-        <div className="flex flex-col items-center gap-6 border-b border-white/10 py-12 text-center md:flex-row md:items-center md:justify-between md:gap-8 md:py-20 md:text-left">
+      <div className="tone-gold">
+        <div className="container-x flex flex-col items-center gap-6 py-12 text-center md:flex-row md:items-center md:justify-between md:gap-8 md:py-20 md:text-left">
           <div>
-            <p className="display text-[2rem] leading-[1.08] text-fg md:text-5xl">
-              Binanız için ilk adımı <em className="text-gilt">bugün atın.</em>
+            <p className="display text-[2.4rem] font-semibold leading-[1.02] md:text-7xl">
+              Binanız için ilk adımı <em>bugün atın.</em>
             </p>
-            <p className="mt-4 hidden max-w-lg text-[17px] leading-relaxed md:block">
+            <p className="mt-4 hidden max-w-lg text-lg leading-relaxed text-stone-700 md:block">
               Birkaç dakikalık formu doldurun, uzmanımız 2 iş günü içinde size dönsün.
             </p>
           </div>

@@ -48,7 +48,7 @@ function ProjectRow({ p, index, total, flip, priority }: { p: ProjectSummary; in
           />
         ) : null}
         {p.isDemo || p.status ? (
-          <span className="absolute left-5 top-5 hidden bg-night/75 px-3 py-2 backdrop-blur-sm md:block">
+          <span className="absolute left-5 top-5 hidden md:block">
             {p.isDemo ? <DemoBadge /> : <StatusBadge status={p.status} tone="dark" />}
           </span>
         ) : null}
@@ -61,7 +61,7 @@ function ProjectRow({ p, index, total, flip, priority }: { p: ProjectSummary; in
           <span className="h-px flex-1 bg-fg/15" aria-hidden="true" />
         </div>
         <p className="eyebrow !text-xs text-stone-500 md:mt-8 md:!text-xs">{[p.district, "İstanbul"].filter(Boolean).join(", ")}</p>
-        <h3 className="display mt-1.5 text-[1.55rem] leading-[1.08] md:mt-4 md:text-6xl md:leading-[1.02]">
+        <h3 className="display mt-1.5 text-[1.55rem] font-semibold leading-[1.08] md:mt-4 md:text-6xl md:leading-[1.02]">
           <Link href={p.path} className="transition-colors hover:text-accent">
             {p.title}
           </Link>
@@ -118,7 +118,7 @@ export async function ProjectIndex({ page, path }: { page: ProjectIndexPage; pat
           <div className="mt-8 grid gap-8 md:mt-14 md:gap-12 lg:grid-cols-12 lg:gap-14">
             <div className="flex flex-col lg:col-span-5">
               <p className="eyebrow text-gilt">Portföy · İstanbul</p>
-              <h1 className="display mt-4 text-[2.8rem] leading-[0.98] md:mt-6 md:text-[5.5rem]">{page.title}</h1>
+              <h1 className="display mt-4 text-[3rem] font-semibold leading-[0.96] md:mt-6 md:text-[6.5rem]">{page.title}</h1>
               {page.intro ? <RichText html={page.intro} className="mt-6 !text-lg !text-stone-600 [&_p]:mt-0" /> : null}
               {projects.length ? (
                 <dl className="mt-auto grid grid-cols-4 border-t hairline-light pt-2 max-lg:mt-8 lg:grid-cols-2">
@@ -169,6 +169,8 @@ export async function ProjectIndex({ page, path }: { page: ProjectIndexPage; pat
         </div>
       </header>
 
+      {/* Liste gövdesi fildişi zeminde: fotoğraflar daha canlı durur */}
+      <div className="tone-ivory bg-ground text-fg">
       {projects.length ? (
         <div className="sticky top-20 z-30 border-b hairline bg-ground/95 backdrop-blur">
           <div className="container-x flex flex-col justify-between gap-4 py-3 md:flex-row md:items-center md:py-4">
@@ -232,7 +234,7 @@ export async function ProjectIndex({ page, path }: { page: ProjectIndexPage; pat
         <div className="container-x grid gap-10 py-20 md:py-28 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
             <p className="eyebrow text-accent">Sıradaki proje sizin binanız olabilir</p>
-            <h2 id="proje-cta" className="display mt-6 text-4xl leading-tight md:text-6xl">
+            <h2 id="proje-cta" className="display mt-6 text-4xl font-semibold leading-[1.04] md:text-6xl">
               Binanız için dönüşüm modelini <em className="text-accent">birlikte</em> çıkaralım.
             </h2>
           </div>
@@ -246,6 +248,7 @@ export async function ProjectIndex({ page, path }: { page: ProjectIndexPage; pat
           </div>
         </div>
       </section>
+      </div>
 
       <JsonLd data={itemListLd(page.title, indexable.map((p) => ({ name: p.title, path: p.path })))} />
     </>

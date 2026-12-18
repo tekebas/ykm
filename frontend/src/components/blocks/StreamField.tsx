@@ -11,6 +11,8 @@ import type { Image as Img, StreamBlock } from "@/lib/types";
 import { RichText } from "./RichText";
 import { Calculators } from "@/components/calculators/Calculators";
 import { FOUNDING } from "@/lib/brands";
+import { CountUp } from "@/components/motion/CountUp";
+import { Marquee } from "@/components/motion/Marquee";
 
 type Cta = { label: string; href: string; variant: "primary" | "secondary" };
 
@@ -97,6 +99,7 @@ function Hero({ v, isFirst, showcase = false }: { v: Record<string, unknown>; is
     return (
       <>
         <HeroSlider slides={slides} eyebrow="Kanca İnşaat · Konut projeleri" />
+        <Marquee items={[`${FOUNDING.year}'den bugüne`, "Kentsel dönüşüm", "Konut projeleri", "İstanbul", "Riskli yapı tespiti", "Ücretsiz ön analiz"]} />
         <UrbanIntro v={v} H={H} highlights={highlights} />
       </>
     );
@@ -162,19 +165,22 @@ function Hero({ v, isFirst, showcase = false }: { v: Record<string, unknown>; is
 function UrbanIntro({ v, H, highlights }: { v: Record<string, unknown>; H: "h1" | "h2"; highlights: string[] }) {
   const ctas = ((v.ctas as Cta[] | undefined) ?? []).filter((c) => !c.href.startsWith("/projeler"));
   return (
-    <section id="kentsel-donusum" className="scroll-mt-20 bg-ground text-fg">
-      <div className="container-x py-14 md:py-28">
-        <div className="grid gap-6 md:gap-10 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
-            {v.eyebrow ? <p className="eyebrow text-accent">{String(v.eyebrow)}</p> : null}
-            <H className="display mt-4 text-[2.3rem] leading-[1.04] md:mt-6 md:text-6xl xl:text-7xl">
+    <section id="kentsel-donusum" data-tone="ivory" className="sec tone-ivory scroll-mt-20 bg-ground text-fg">
+      <div className="container-x py-16 md:py-32">
+        <div className="grid gap-8 md:gap-12 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-8">
+            {v.eyebrow ? (
+              <p className="eyebrow flex items-center gap-4 text-accent">
+                <span className="h-px w-10 bg-current" aria-hidden="true" />
+                {String(v.eyebrow)}
+              </p>
+            ) : null}
+            <H className="display mt-5 text-[2.75rem] font-semibold leading-[1] md:mt-7 md:text-7xl xl:text-[6.25rem]">
               <Emph text={String(v.heading)} />
             </H>
           </div>
-          <div className="lg:col-span-5">
-            {v.subheading ? (
-              <p className="text-lg leading-relaxed text-stone-600 md:text-lg">{String(v.subheading)}</p>
-            ) : null}
+          <div className="lg:col-span-4 lg:pb-3">
+            {v.subheading ? <p className="text-xl leading-relaxed text-stone-600">{String(v.subheading)}</p> : null}
             {ctas.length ? (
               <div className="mt-7 flex flex-wrap items-center gap-x-8 gap-y-5 md:mt-9">
                 {ctas.map((c, i) => (
@@ -188,11 +194,11 @@ function UrbanIntro({ v, H, highlights }: { v: Record<string, unknown>; H: "h1" 
           </div>
         </div>
         {highlights.length ? (
-          <ul className={`mt-10 hidden gap-x-8 border-t hairline pt-5 sm:grid sm:grid-cols-2 md:mt-16 ${highlights.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
+          <ul className={`mt-12 grid gap-4 md:mt-20 ${highlights.length === 4 ? "sm:grid-cols-2 lg:grid-cols-4" : "sm:grid-cols-3"}`}>
             {highlights.map((h, i) => (
-              <li key={h} className="eyebrow flex gap-3 py-2 text-stone-600">
-                <span className="text-accent">{String(i + 1).padStart(2, "0")}</span>
-                {h}
+              <li key={h} className="group flex items-center gap-5 border hairline bg-surface px-6 py-5 transition-[transform,box-shadow] duration-500 hover:-translate-y-1 hover:shadow-[0_24px_50px_-28px_rgb(15_22_64/0.45)]">
+                <span className="display text-5xl leading-none text-accent">{String(i + 1).padStart(2, "0")}</span>
+                <span className="text-[17px] font-medium leading-snug">{h}</span>
               </li>
             ))}
           </ul>
@@ -202,18 +208,23 @@ function UrbanIntro({ v, H, highlights }: { v: Record<string, unknown>; H: "h1" 
   );
 }
 
-type Tone = "ground" | "raised" | "night";
+type Tone = "ivory" | "sand" | "ground" | "raised" | "night";
 const TONE: Record<Tone, string> = {
-  ground: "bg-ground text-fg",
-  raised: "bg-raised text-fg",
+  ivory: "tone-ivory bg-ground text-fg",
+  sand: "tone-ivory bg-raised text-fg",
+  ground: "tone-navy bg-ground text-fg",
+  raised: "tone-navy bg-raised text-fg",
   night: "bg-night text-fg",
 };
 
-/** Editoryal ızgara: solda bölüm numarası, sağda içerik. */
+/**
+ * Bölüm: üstte altın çizgili numara/etiket, büyük başlık, sağda isteğe bağlı bağlantı; içerik tam genişlik.
+ * Zemin tonu (fildişi / lacivert) bölümden bölüme değişir; içerideki renkler tona göre kendiliğinden döner.
+ */
 function Section({
   anchor,
   index,
-  tone = "ground",
+  tone = "ivory",
   heading,
   intro,
   aside,
@@ -227,37 +238,30 @@ function Section({
   aside?: React.ReactNode;
   children?: React.ReactNode;
 }) {
-  const dark = tone === "night";
   // İç sayfalar (numarasız bölümler) daha sıkı: art arda gelen metin bölümleri arasında büyük boşluk kalmasın.
   // Aynı zemin rengindeki ardışık bölümlerde üst boşluk ayrıca kaldırılır (globals.css: .sec + .sec).
   const compact = index === undefined;
   return (
     <section id={anchor || undefined} data-tone={tone} className={`sec ${TONE[tone]} scroll-mt-20`}>
-      <div className={`container-x ${compact ? "py-12 md:py-20" : "py-16 md:py-36"}`}>
+      <div className={`container-x ${compact ? "py-14 md:py-24" : "py-16 md:py-32"}`}>
         {heading ? (
-          <div className="grid gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-3">
-              {index ? (
-                <p className={`eyebrow flex items-center gap-4 ${dark ? "text-gilt" : "text-accent"}`}>
-                  {String(index).padStart(2, "0")}
-                  <span className={`h-px w-12 ${dark ? "bg-gilt/40" : "bg-accent/40"}`} aria-hidden="true" />
-                </p>
-              ) : null}
+          <div className="reveal">
+            {index ? (
+              <p className="eyebrow mb-5 flex items-center gap-4 text-accent md:mb-7">
+                <span className="h-px w-10 bg-current" aria-hidden="true" />
+                {String(index).padStart(2, "0")}
+              </p>
+            ) : null}
+            <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+              <h2 className={`display max-w-5xl font-semibold leading-[1.02] ${compact ? "text-[2.3rem] md:text-6xl" : "text-[2.6rem] md:text-7xl"}`}>
+                <Emph text={heading} />
+              </h2>
+              {aside}
             </div>
-            <div className="lg:col-span-9">
-              <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
-                <h2 className="display max-w-4xl text-[2.2rem] leading-[1.06] md:text-6xl">
-                  <Emph text={heading} tone={dark ? "gilt" : "brand"} />
-                </h2>
-                {aside}
-              </div>
-              {intro ? (
-                <p className={`mt-5 max-w-2xl text-lg md:mt-7 md:text-lg leading-relaxed ${dark ? "text-stone-600" : "text-stone-600"}`}>{intro}</p>
-              ) : null}
-            </div>
+            {intro ? <p className="mt-5 max-w-2xl text-lg leading-relaxed text-stone-600 md:mt-7 md:text-xl">{intro}</p> : null}
           </div>
         ) : null}
-        <div className={heading ? (compact ? "mt-8 md:mt-10" : "mt-10 md:mt-24") : ""}>{children}</div>
+        <div className={heading ? (compact ? "mt-8 md:mt-12" : "mt-10 md:mt-16") : ""}>{children}</div>
       </div>
     </section>
   );
@@ -272,10 +276,13 @@ function ServiceCards({ items }: { items: ServiceItem[] }) {
   return (
     // Mobilde yatay kaydırmalı şerit (sayfa boyunu ~1700 px kısaltır); md'den itibaren ızgara
     <ul
-      className={`-mx-6 flex snap-x snap-mandatory scroll-px-6 gap-5 overflow-x-auto px-6 pb-2 [scrollbar-width:none] md:mx-0 md:grid md:gap-x-8 md:gap-y-14 md:overflow-visible md:px-0 md:pb-0 md:grid-cols-2 ${items.length === 4 ? "xl:grid-cols-4" : "lg:grid-cols-3"}`}
+      className={`-mx-6 flex snap-x snap-mandatory scroll-px-6 gap-5 overflow-x-auto px-6 pb-2 [scrollbar-width:none] md:mx-0 md:grid md:gap-6 md:overflow-visible md:px-0 md:pb-0 md:grid-cols-2 ${items.length === 4 ? "xl:grid-cols-4" : "lg:grid-cols-3"}`}
     >
       {items.map((it, i) => (
-        <li key={it.title} className="reveal group relative flex w-[80%] shrink-0 snap-start flex-col md:w-auto">
+        <li
+          key={it.title}
+          className="reveal group relative flex w-[80%] shrink-0 snap-start flex-col border hairline bg-surface transition-[transform,box-shadow] duration-500 hover:-translate-y-1.5 hover:shadow-[0_30px_60px_-30px_rgb(15_22_64/0.5)] md:w-auto"
+        >
           <div className="relative aspect-[4/3] overflow-hidden bg-night">
             {it.image ? (
               <Image
@@ -283,28 +290,30 @@ function ServiceCards({ items }: { items: ServiceItem[] }) {
                 alt={it.image.alt || ""}
                 fill
                 sizes="(min-width: 1280px) 25vw, (min-width: 768px) 50vw, 80vw"
-                className="object-cover transition-transform duration-[1.6s] ease-out group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                className="object-cover transition-transform duration-[1.6s] ease-out group-hover:scale-[1.06] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
               />
             ) : (
               <ElevationArt className="absolute inset-0 h-full w-full text-gilt/40" />
             )}
-            <span className="eyebrow absolute left-4 top-4 text-fg drop-shadow">{ROMAN[i] ?? i + 1}</span>
+            <span className="tone-gold absolute left-0 top-0 flex h-12 w-12 items-center justify-center text-[15px] font-semibold">{String(i + 1).padStart(2, "0")}</span>
           </div>
-          <h3 className="display mt-6 text-[1.75rem] leading-tight">
+          <div className="flex flex-1 flex-col p-6 md:p-7">
+            <h3 className="display text-[1.85rem] font-semibold leading-tight">
+              {it.href ? (
+                <Link href={it.href} className="after:absolute after:inset-0 focus-visible:outline-none">
+                  {it.title}
+                </Link>
+              ) : (
+                it.title
+              )}
+            </h3>
+            <p className="mt-3 text-[17px] leading-relaxed text-stone-600">{it.description}</p>
             {it.href ? (
-              <Link href={it.href} className="after:absolute after:inset-0 focus-visible:outline-none">
-                {it.title}
-              </Link>
-            ) : (
-              it.title
-            )}
-          </h3>
-          <p className="mt-3 text-[17px] leading-relaxed text-stone-600">{it.description}</p>
-          {it.href ? (
-            <span className="eyebrow mt-auto pt-5 text-accent" aria-hidden="true">
-              {it.link_label || "Detaylı bilgi"} <span className="inline-block transition-transform duration-500 group-hover:translate-x-1">→</span>
-            </span>
-          ) : null}
+              <span className="eyebrow mt-auto pt-6 text-accent" aria-hidden="true">
+                {it.link_label || "Detaylı bilgi"} <span className="inline-block transition-transform duration-500 group-hover:translate-x-1.5">→</span>
+              </span>
+            ) : null}
+          </div>
         </li>
       ))}
     </ul>
@@ -337,7 +346,7 @@ export function StreamField({
             // Hakkımızda > Tarihçemiz: kuruluş yılı büyük rakamla, metin panelden
             if (v.anchor === "tarihce")
               return (
-                <section key={b.id} id="tarihce" data-tone="raised" className="sec scroll-mt-20 bg-raised text-fg">
+                <section key={b.id} id="tarihce" data-tone="raised" className="sec tone-navy scroll-mt-20 bg-raised text-fg">
                   <div className="container-x grid gap-8 py-12 md:py-20 lg:grid-cols-12 lg:gap-12">
                     <div className="lg:col-span-4">
                       <p className="display text-[5.5rem] leading-none text-gilt md:text-[8.5rem]" aria-hidden="true">
@@ -356,14 +365,14 @@ export function StreamField({
               );
             return (
               <Section key={b.id} anchor={v.anchor} index={idx} heading={v.heading}>
-                <div className="lg:ml-[25%]">
+                <div className="max-w-4xl">
                   <RichText html={v.body} />
                 </div>
               </Section>
             );
           case "stats":
             return (
-              <Section key={b.id} anchor={v.anchor} index={idx} heading={v.heading} tone="raised">
+              <Section key={b.id} anchor={v.anchor} index={idx} heading={v.heading} tone="night">
                 <dl className="grid border-t hairline sm:grid-cols-2 lg:grid-cols-4">
                   {v.items.map((s: { value: string; label: string; source_note?: string }) => (
                     <div key={s.label} className="border-b hairline py-8 pr-6 sm:border-r">
@@ -377,18 +386,22 @@ export function StreamField({
             );
           case "process_steps":
             return (
-              <Section key={b.id} anchor={v.anchor} index={idx} heading={v.heading} intro={v.intro} tone="night">
-                <ol className="-mx-6 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 [scrollbar-width:none] md:mx-0 md:grid md:gap-0 md:overflow-visible md:border-t md:px-0 hairline-light md:grid-cols-2 lg:grid-cols-3">
+              <Section key={b.id} anchor={v.anchor} index={idx} heading={v.heading} intro={v.intro} tone="ground">
+                <ol className="-mx-6 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:px-0 lg:grid-cols-3">
                   {v.steps.map((s: { title: string; description: string; duration?: string }, i: number) => (
-                    <li key={s.title} className="w-[78%] shrink-0 snap-start border hairline-light p-6 md:w-auto md:border-0 md:border-b md:px-0 md:py-10 md:pr-10 lg:[&:nth-child(3n+2)]:px-10 lg:[&:nth-child(3n)]:pl-10">
-                      <div className="flex items-baseline justify-between gap-4">
-                        <span className="display text-4xl text-gilt md:text-6xl" aria-hidden="true">
-                          {String(i + 1).padStart(2, "0")}
-                        </span>
-                        {s.duration ? <span className="eyebrow text-stone-500">{s.duration}</span> : null}
-                      </div>
-                      <h3 className="mt-3 text-lg font-normal tracking-wide text-fg md:mt-6">{s.title}</h3>
-                      <p className="mt-2 text-[17px] leading-relaxed text-stone-500 md:mt-3">{s.description}</p>
+                    <li
+                      key={s.title}
+                      className="reveal group relative w-[78%] shrink-0 snap-start overflow-hidden border hairline bg-raised p-6 transition-colors duration-500 hover:border-gilt md:w-auto md:p-9"
+                    >
+                      <span className="outline-text display pointer-events-none absolute -right-2 -top-6 text-[8.5rem] font-semibold leading-none opacity-40 transition-opacity duration-500 group-hover:opacity-90" aria-hidden="true">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <p className="eyebrow flex items-center gap-3 text-gilt">
+                        <span className="h-2 w-2 rotate-45 bg-current" aria-hidden="true" />
+                        {s.duration || `Adım ${i + 1}`}
+                      </p>
+                      <h3 className="display relative mt-10 text-[1.9rem] font-semibold leading-tight text-fg md:mt-16">{s.title}</h3>
+                      <p className="relative mt-3 text-[17px] leading-relaxed text-stone-600">{s.description}</p>
                     </li>
                   ))}
                 </ol>
@@ -397,7 +410,7 @@ export function StreamField({
           case "faq":
             return (
               <Section key={b.id} anchor={v.anchor} index={idx} heading={v.heading}>
-                <div className="border-t hairline lg:ml-[25%]">
+                <div className="border-t hairline">
                   {v.items.map((q: { question: string; answer: string }, qi: number) => (
                     // <details> içerik HTML'de bulunur: tarayıcı ve AI tarayıcıları cevabı okuyabilir.
                     // Mobilde ilk 4 soru görünür (sayfa boyu); diğerleri HTML'de kalır, "Tüm sorular" ile SSS sayfası.
@@ -452,7 +465,7 @@ export function StreamField({
                 anchor={v.anchor}
                 index={idx}
                 heading={v.heading}
-                tone="raised"
+                tone="night"
                 aside={
                   <Link href="/projeler/" className="link-line shrink-0 text-fg">
                     Tüm projeler
@@ -476,7 +489,7 @@ export function StreamField({
                   <ServiceCards items={v.items} />
                 ) : linked ? (
                   // Bağlantılı hizmetler: satır listesi, tüm satır tıklanabilir
-                  <ul className="border-t hairline lg:ml-[25%]">
+                  <ul className="border-t hairline max-w-4xl">
                     {v.items.map((it: { title: string; description: string; href?: string; link_label?: string }, i: number) => (
                       <li key={it.title} className="group relative grid gap-3 border-b hairline py-9 md:grid-cols-[4rem_1fr_1.25fr_2rem] md:items-baseline md:gap-8">
                         <span className="eyebrow text-accent">{ROMAN[i] ?? i + 1}</span>
@@ -502,9 +515,9 @@ export function StreamField({
                   // İlke/değer listesi: yan yana sütunlar
                   <ul className={`grid gap-12 border-t hairline pt-10 md:grid-cols-2 ${v.items.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
                     {v.items.map((it: { title: string; description: string }, i: number) => (
-                      <li key={it.title}>
-                        <span className="eyebrow text-accent">{ROMAN[i] ?? i + 1}</span>
-                        <h3 className="display mt-5 text-3xl">{it.title}</h3>
+                      <li key={it.title} className="reveal">
+                        <span className="display text-6xl leading-none text-accent">{ROMAN[i] ?? i + 1}</span>
+                        <h3 className="display mt-5 text-[2rem] font-semibold leading-tight">{it.title}</h3>
                         <p className="mt-4 max-w-sm text-[17px] leading-relaxed text-stone-600">{it.description}</p>
                       </li>
                     ))}
@@ -515,7 +528,7 @@ export function StreamField({
           }
           case "testimonial":
             return v.testimonial ? (
-              <Section key={b.id} anchor={v.anchor} tone="raised">
+              <Section key={b.id} anchor={v.anchor} tone="sand">
                 <figure className="mx-auto max-w-4xl text-center">
                   <blockquote className="display text-3xl leading-snug md:text-5xl">“{v.testimonial.quote}”</blockquote>
                   <figcaption className="eyebrow mt-10 text-stone-600">
@@ -528,7 +541,7 @@ export function StreamField({
           case "documents":
             return (
               <Section key={b.id} anchor={v.anchor} index={idx} heading={v.heading}>
-                <ul className="border-t hairline lg:ml-[25%]">
+                <ul className="border-t hairline max-w-4xl">
                   {v.documents.filter(Boolean).map((d: { title: string; url: string; file_extension: string }) => (
                     <li key={d.url} className="border-b hairline">
                       <a href={withBase(d.url)} className="flex items-baseline justify-between gap-6 py-5 hover:text-accent">
@@ -578,20 +591,18 @@ export function StreamField({
             );
           case "cta_banner":
             return (
-              <section key={b.id} id={v.anchor || undefined} className="bg-ground">
-                <div className="container-x py-20 md:py-28">
-                  <div className="grid gap-8 border-y hairline py-14 md:grid-cols-[1.5fr_1fr] md:items-center">
-                    <div>
-                      <h2 className="display text-4xl leading-tight md:text-5xl">
-                        <Emph text={v.heading} />
-                      </h2>
-                      {v.text ? <p className="mt-4 max-w-xl text-lg text-stone-600">{v.text}</p> : null}
-                    </div>
-                    <div className="md:text-right">
-                      <Link href={v.cta.href} className="btn btn-gilt">
-                        {v.cta.label} <span aria-hidden="true">→</span>
-                      </Link>
-                    </div>
+              <section key={b.id} id={v.anchor || undefined} data-tone="sand" className="sec tone-ivory bg-raised text-fg">
+                <div className="container-x grid gap-8 py-16 md:grid-cols-[1.5fr_1fr] md:items-center md:py-24">
+                  <div>
+                    <h2 className="display text-4xl font-semibold leading-[1.04] md:text-6xl">
+                      <Emph text={v.heading} />
+                    </h2>
+                    {v.text ? <p className="mt-4 max-w-xl text-lg text-stone-600">{v.text}</p> : null}
+                  </div>
+                  <div className="md:text-right">
+                    <Link href={v.cta.href} className="btn btn-gilt">
+                      {v.cta.label} <span aria-hidden="true">→</span>
+                    </Link>
                   </div>
                 </div>
               </section>
@@ -615,11 +626,13 @@ function PortfolioStats({ stats }: { stats: Stats }) {
     [stats.districts, "İstanbul ilçesi"],
   ].filter(([n]) => Number(n) > 0) as [number, string][];
   return (
-    <dl className="mb-12 grid grid-cols-3 gap-4 border-y hairline py-8 md:mb-16 md:gap-10">
+    <dl className="mb-10 grid grid-cols-3 gap-3 md:mb-14 md:gap-10">
       {rows.map(([n, label]) => (
-        <div key={label} className="flex flex-col">
-          <dt className="eyebrow order-2 mt-2 block !text-xs text-stone-500">{label}</dt>
-          <dd className="phone order-1 text-4xl md:text-6xl">{String(n).padStart(2, "0")}</dd>
+        <div key={label} className="flex flex-col border-l-2 border-gilt pl-3 md:pl-6">
+          <dt className="eyebrow order-2 mt-2 block !text-xs !tracking-[0.08em] text-stone-600 md:!text-[13px] md:!tracking-[0.18em]">{label}</dt>
+          <dd className="display order-1 text-6xl font-semibold leading-none text-fg [font-variant-numeric:lining-nums] md:text-[6.5rem]">
+            <CountUp value={n} />
+          </dd>
         </div>
       ))}
     </dl>
