@@ -18,6 +18,23 @@ export function kbEntries(): KbEntry[] {
   );
 }
 
+/** Öne çıkarılan sorular (alt bilgi, ana sayfa, ilçe rehberleri): insanların en çok aradığı sırayla. */
+const FEATURED = [
+  "kentsel-donusum-ne-kadar-surer",
+  "kentsel-donusumde-para-oder-miyim",
+  "kentsel-donusumde-kac-metrekare-daire-alirim",
+  "kentsel-donusumde-kiracinin-haklari",
+  "kentsel-donusumu-istemeyen-malik-olursa",
+  "istanbulda-kentsel-donusum-icin-nereye-basvurulur",
+  "kira-yardimi",
+  "muteahhit-sozlesmesinde-dikkat-edilecekler",
+];
+
+export function kbFeatured(limit = FEATURED.length): KbEntry[] {
+  const all = kbEntries();
+  return FEATURED.map((s) => all.find((e) => e.slug === s)).filter((e): e is KbEntry => Boolean(e)).slice(0, limit);
+}
+
 export const kbEntry = (slug: string) => kbEntries().find((e) => e.slug === slug) ?? null;
 
 export const categoryLabel = (c: KbCategory) => KB_CATEGORIES.find((k) => k.key === c)?.label ?? c;

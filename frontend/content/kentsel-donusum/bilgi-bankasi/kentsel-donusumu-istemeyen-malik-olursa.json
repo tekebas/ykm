@@ -1,0 +1,90 @@
+{
+  "slug": "kentsel-donusumu-istemeyen-malik-olursa",
+  "title": "Kentsel dönüşümü istemeyen malik olursa ne olur?",
+  "category": "hak-sahipleri",
+  "order": 33,
+  "summary": "Arsa payı çoğunluğuyla alınan karara katılmayan malike teklif bildirilir ve 15 gün süre verilir. Kabul etmezse arsa payı, Başkanlıkça belirlenen rayiç değerden az olmamak üzere açık artırmayla önce anlaşan maliklere satılır. Azınlıktaki malik süreci tek başına durduramaz.",
+  "updated": "2026-12-18",
+  "tags": [
+    "anlaşmayan malik",
+    "hisse satışı",
+    "açık artırma",
+    "azınlık"
+  ],
+  "legal_basis": [
+    "6306 sayılı Kanun md. 6",
+    "Uygulama Yönetmeliği md. 15, 15/A"
+  ],
+  "body": [
+    {
+      "type": "list",
+      "items": [
+        "**Toplantı çağrısı.** Maliklerden birinin istemiyle tüm malikler toplantıya çağrılır. Yer ve zaman muhtarlıkta veya bina kapısında 15 gün ilan edilir ya da noterle bildirilir.",
+        "**Karar.** Toplantı, hisseleri oranında paydaşların en az salt çoğunluğuyla yapılır; alınan karar imzalanarak tutanağa bağlanır.",
+        "**Teklifin bildirilmesi.** Karar ve anlaşma şartları, katılmayan maliklere elektronik tebligatla, noterle veya muhtarlıkta 15 günlük ilanla bildirilir.",
+        "**15 günlük süre.** Bildirimden itibaren 15 gün içinde teklif kabul edilmezse payın Kanun kapsamında satılacağı aynı bildirimde yazar.",
+        "**Satış.** Pay, Başkanlıkça tespit ettirilen rayiç değerden az olmamak üzere açık artırmayla anlaşan paydaşlara satılır. Riskli yapılarda alıcı çıkmazsa, yapılan anlaşmaya uymayı kabul eden üçüncü kişilere satış yapılıncaya kadar işlem tekrarlanır."
+      ],
+      "ordered": true
+    },
+    {
+      "type": "h",
+      "text": "Katılmayan malikin hakları"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Teklifi 15 gün içinde kabul ederek sürece dâhil olabilir.",
+        "Satış bedelinin eksik hesaplandığını düşünüyorsa dava açabilir. Mahkeme bedeli eksik bulursa satış iptal edilmez; aradaki farkı payı satın alan malik öder.",
+        "Payın üzerindeki ipotek, haciz ve intifa gibi haklar satış bedeli üzerinde devam eder."
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Yapı ruhsatı için şart"
+    },
+    {
+      "type": "p",
+      "text": "Şubat 2026'daki yönetmelik değişikliğiyle, salt çoğunluk kararına dayanan yapı ruhsatı başvurusundan önce teklifin katılmayan maliklere tebliğ edilmiş ve paylarının satışı için Müdürlüğe başvurulmuş olması gerekir."
+    },
+    {
+      "type": "note",
+      "text": "Çağrı, tutanak ve bildirimlerin usulüne uygun yapılması kararın ve satışın geçerliliği için önemlidir. Bu aşamada bir avukattan destek alın."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Tek bir malik kentsel dönüşümü engelleyebilir mi?",
+      "a": "Hayır. Karar arsa payı çoğunluğuyla alınır; katılmayan malikin payı satılabilir."
+    },
+    {
+      "q": "Anlaşmayan malikin hissesini kim satın alır?",
+      "a": "Öncelik anlaşan maliklerdedir. Riskli yapılarda alıcı çıkmazsa anlaşmaya uymayı kabul eden üçüncü kişilere satılabilir."
+    },
+    {
+      "q": "Hissem düşük bedelle satılırsa ne yapabilirim?",
+      "a": "Bedelin eksik hesaplandığı gerekçesiyle dava açabilirsiniz; mahkemenin belirlediği fark size ödenir, satış kendiliğinden geri dönmez."
+    }
+  ],
+  "sources": [
+    {
+      "title": "6306 sayılı Afet Riski Altındaki Alanların Dönüştürülmesi Hakkında Kanun",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6306&MevzuatTur=1&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "kind": "resmi"
+    },
+    {
+      "title": "6306 sayılı Kanunun Uygulama Yönetmeliği (son değişiklik: 4 Şubat 2026)",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16849&MevzuatTur=7&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "date": "2026-02-04",
+      "kind": "resmi"
+    }
+  ],
+  "review": {
+    "status": "yayinda",
+    "checked_on": "2026-12-18",
+    "checked_by": "Kanca İnşaat editörü",
+    "note": "Mevzuat metniyle (mevzuat.gov.tr) karşılaştırıldı. Hukuki görüş değildir."
+  }
+}

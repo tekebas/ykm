@@ -7,6 +7,7 @@ export const KB_CATEGORIES = [
   { key: "surec", label: "Süreç adımları" },
   { key: "riskli-yapi", label: "Riskli yapı tespiti" },
   { key: "hak-sahipleri", label: "Hak sahipleri" },
+  { key: "paylasim", label: "Paylaşım ve maliyet" },
   { key: "sozlesme", label: "Sözleşme" },
   { key: "tahliye", label: "Tahliye ve yıkım" },
   { key: "kira-yardimi", label: "Kira yardımı" },

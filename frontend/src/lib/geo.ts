@@ -54,6 +54,36 @@ export const KEY_FACTS: { q: string; a: string; path: string }[] = [
     path: "/sss/",
   },
   {
+    q: "Kentsel dönüşüm ne kadar sürer?",
+    a: "Yasada toplam süre yoktur; malik uzlaşması ve ruhsat işlemleri belirler. Yasal süreler: tespite itiraz 15 gün, yıkım için en çok 90 gün, kira yardımı 18 ay. Kanca İnşaat projelerinde teslim yapı ruhsatından itibaren 12 aydır.",
+    path: "/kentsel-donusum/bilgi-bankasi/kentsel-donusum-ne-kadar-surer/",
+  },
+  {
+    q: "Kentsel dönüşümde malik para öder mi?",
+    a: "Modele bağlıdır. Kat karşılığında inşaat maliyetini müteahhit üstlenir ve karşılığında yeni binadan pay alır; malikler kendi yaptırırsa bedeli arsa payları oranında öder. 6306 kapsamındaki işlemlerde noter, tapu ve belediye harçları ile damga vergisi alınmaz.",
+    path: "/kentsel-donusum/bilgi-bankasi/kentsel-donusumde-para-oder-miyim/",
+  },
+  {
+    q: "Kentsel dönüşümde kaç metrekare daire alınır?",
+    a: "Sabit bir oran yoktur. Yeni dairenin büyüklüğünü arsa payı, parselin imar hakkı (emsal) ve kat karşılığı yapılıyorsa müteahhitle anlaşılan paylaşım belirler; rakam sözleşmedeki paylaşım listesinde yazar.",
+    path: "/kentsel-donusum/bilgi-bankasi/kentsel-donusumde-kac-metrekare-daire-alirim/",
+  },
+  {
+    q: "Kentsel dönüşümde kiracının hakları nelerdir?",
+    a: "Kiracı tespite itiraz edemez ve karara katılmaz. Kiracıya aylık kira yardımı tutarının iki katı tek seferde ödenebilir (İstanbul'da 16.000 TL); başvuru tahliye veya yıkımdan itibaren bir yıl içinde ilçe belediyesine yapılır.",
+    path: "/kentsel-donusum/bilgi-bankasi/kentsel-donusumde-kiracinin-haklari/",
+  },
+  {
+    q: "Kentsel dönüşümü istemeyen malik olursa ne olur?",
+    a: "Arsa payı salt çoğunluğuyla alınan karara katılmayan malike teklif bildirilir ve 15 gün süre verilir. Kabul etmezse payı, Başkanlıkça belirlenen rayiç değerden az olmamak üzere açık artırmayla önce anlaşan maliklere satılır.",
+    path: "/kentsel-donusum/bilgi-bankasi/kentsel-donusumu-istemeyen-malik-olursa/",
+  },
+  {
+    q: "İstanbul'da kentsel dönüşüm için nereye başvurulur?",
+    a: "39 ilçede yol aynıdır: riskli yapı tespiti için Bakanlıkça lisanslı kuruluşa, yıkım ve yapı ruhsatı ile kira yardımı için ilçe belediyesine, tespite itiraz için Kentsel Dönüşüm Müdürlüğü'ne, kredi için e-Devlet'e başvurulur.",
+    path: "/kentsel-donusum/bilgi-bankasi/istanbulda-kentsel-donusum-icin-nereye-basvurulur/",
+  },
+  {
     q: "Riskli yapı ne kadar sürede boşaltılır?",
     a: "Yıktırma için maliklere 90 günü geçmemek üzere süre verilir; kira yardımı bina boşaltılıp yıkıldıktan sonra başlar.",
     path: "/kentsel-donusum/",
@@ -75,7 +105,7 @@ export const KEY_FACTS: { q: string; a: string; path: string }[] = [
   },
   {
     q: "Kanca İnşaat dairelerinde hangi yapı standartları kullanılır?",
-    a: "Teknik şartnameye göre C35 hazır beton, 4 cm taşyünü dış cephe yalıtımı, 13,5 cm dış ve 8,5 cm iç duvar tuğlası, ısı camlı PVC doğrama; teslim yapı ruhsatından itibaren 12 ay.",
+    a: "Dairelerde C35 hazır beton, taşyünü dış cephe yalıtımı, ısı camlı PVC doğrama ve TSE/CE belgeli malzeme kullanılır; teslim yapı ruhsatından itibaren 12 ay. Ölçü ve detaylar proje mimarisine göre değişir.",
     path: "/kentsel-donusum/daire-yapilari/",
   },
   {

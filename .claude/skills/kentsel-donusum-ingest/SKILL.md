@@ -14,7 +14,7 @@ Amaç: dağınık bir anlatımı, sitede yayımlanabilecek, kaynağı belli ve e
 | Bir uzmanın tek paylaşımı (reel, gönderi) | `kaynaklar/<kaynak>.json` içinde bir `items[]` kaydı (ExpertNote) |
 | Kredi/destek rakamı değişikliği | ilgili madde + `src/lib/support-loan.ts` + `backend/apps/pages/content/support.py` + `src/lib/geo.ts` |
 
-Kategori anahtarları: `surec`, `riskli-yapi`, `hak-sahipleri`, `sozlesme`, `tahliye`, `kira-yardimi`, `kredi-destek`.
+Kategori anahtarları: `surec`, `riskli-yapi`, `hak-sahipleri`, `paylasim`, `sozlesme`, `tahliye`, `kira-yardimi`, `kredi-destek`.
 
 ## 2. Bilgi bankası maddesi (KbEntry)
 ```json

@@ -1,0 +1,97 @@
+{
+  "slug": "guclendirme-mi-yeniden-yapim-mi",
+  "title": "Riskli bina yıkılmak yerine güçlendirilebilir mi?",
+  "category": "riskli-yapi",
+  "order": 22,
+  "summary": "Evet, ama sıkı koşullarla. Güçlendirme için yıkıma verilen süre içinde güçlendirmenin teknik olarak mümkün olduğu tespit ettirilmeli, kat maliklerinin beşte dördünün yazılı rızasıyla karar alınmalı, proje hazırlatılmalı ve ruhsat alınmalıdır.",
+  "updated": "2026-12-18",
+  "tags": [
+    "güçlendirme",
+    "4/5",
+    "yıkım"
+  ],
+  "legal_basis": [
+    "Uygulama Yönetmeliği md. 8/7",
+    "634 sayılı Kat Mülkiyeti Kanunu md. 19"
+  ],
+  "body": [
+    {
+      "type": "list",
+      "items": [
+        "Güçlendirmenin **teknik olarak mümkün** olduğu tespit ettirilir.",
+        "Kat Mülkiyeti Kanunu'nun 19. maddesine göre **bütün kat maliklerinin beşte dördünün yazılı rızasıyla** güçlendirme kararı alınır.",
+        "Güçlendirme projesi hazırlatılır ve imar mevzuatına göre **ruhsat** alınır.",
+        "Bunların tamamı, riskli yapının yıktırılması için maliklere verilen süre (en çok 90 gün) içinde yapılmalıdır."
+      ],
+      "ordered": true
+    },
+    {
+      "type": "p",
+      "text": "Güçlendirme, ruhsatı veren idarenin belirlediği sürede tamamlandıktan sonra tapudaki riskli yapı belirtmesinin kaldırılması için Müdürlüğe başvurulur."
+    },
+    {
+      "type": "h",
+      "text": "Yeniden yapımla farkı"
+    },
+    {
+      "type": "table",
+      "head": [
+        "",
+        "Güçlendirme",
+        "Yeniden yapım"
+      ],
+      "rows": [
+        [
+          "Karar çoğunluğu",
+          "Kat maliklerinin 4/5'i",
+          "Arsa payı salt çoğunluğu"
+        ],
+        [
+          "Süre",
+          "Tespit, karar, proje ve ruhsat yıkım için verilen süre içinde tamamlanmalı",
+          "Karar, bina yıkılmadan önce de sonra da alınabilir"
+        ],
+        [
+          "Sonuç",
+          "Mevcut bina kalır, şerh kaldırılır",
+          "Yeni bina, güncel deprem yönetmeliğine göre yapılır"
+        ]
+      ]
+    },
+    {
+      "type": "note",
+      "text": "Güçlendirmenin mümkün olup olmadığı binaya göre değişen teknik bir konudur; karar vermeden önce bir inşaat mühendisine inceletin."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Güçlendirme için kaç malikin onayı gerekir?",
+      "a": "Bütün kat maliklerinin beşte dördünün yazılı rızası gerekir."
+    },
+    {
+      "q": "Güçlendirme yapılırsa riskli yapı şerhi kalkar mı?",
+      "a": "Güçlendirme tamamlandıktan sonra şerhin kaldırılması için Müdürlüğe başvurulur."
+    }
+  ],
+  "sources": [
+    {
+      "title": "6306 sayılı Kanunun Uygulama Yönetmeliği (son değişiklik: 4 Şubat 2026)",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16849&MevzuatTur=7&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "date": "2026-02-04",
+      "kind": "resmi"
+    },
+    {
+      "title": "634 sayılı Kat Mülkiyeti Kanunu",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=634&MevzuatTur=1&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "kind": "resmi"
+    }
+  ],
+  "review": {
+    "status": "yayinda",
+    "checked_on": "2026-12-18",
+    "checked_by": "Kanca İnşaat editörü",
+    "note": "Mevzuat metniyle (mevzuat.gov.tr) karşılaştırıldı. Hukuki görüş değildir."
+  }
+}

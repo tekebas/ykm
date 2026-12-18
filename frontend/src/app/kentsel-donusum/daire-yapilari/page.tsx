@@ -3,7 +3,6 @@ import Link from "next/link";
 
 import { JsonLd } from "@/components/JsonLd";
 import { Crumbs, KbFooterCta, KdSubnav } from "@/components/kb/KbChrome";
-import { fmtDate } from "@/components/PageChrome";
 import { getSiteInfo } from "@/lib/cms";
 import { webPageLd } from "@/lib/jsonld";
 import { staticMetadata } from "@/lib/seo";
@@ -11,9 +10,9 @@ import { staticMetadata } from "@/lib/seo";
 import spec from "../../../../content/kentsel-donusum/daire-yapilari.json";
 
 const PATH = "/kentsel-donusum/daire-yapilari/";
-const TITLE = "Daire Yapılarımız: Teknik Şartname";
+const TITLE = "Daire Yapılarımız: Dairelerimizi Nasıl Yapıyoruz?";
 const DESCRIPTION =
-  "Kanca İnşaat dairelerinde kullanılan standartlar: C35 beton, 4 cm taşyünü yalıtım, 13,5 cm dış duvar, ısı camlı PVC doğrama, Vesbo ve ECA tesisat. Teknik şartnamemiz açık.";
+  "Kanca İnşaat dairelerini yaparken neler kullanıyor: C35 hazır beton, taşyünü dış cephe yalıtımı, ısı camlı PVC doğrama, sessiz boru tesisat. Detaylar proje mimarisine göre değişir.";
 
 type Group = { key: string; title: string; summary: string; rows: string[][]; note?: string };
 
@@ -28,7 +27,7 @@ export default function Page() {
       <KdSubnav current={PATH} />
       <Crumbs items={[{ name: "Kentsel Dönüşüm", path: "/kentsel-donusum/" }, { name: spec.title, path: PATH }]} />
       <header className="container-x pb-10 pt-6 md:pb-14 md:pt-10">
-        <p className="eyebrow text-gilt">Teknik şartname</p>
+        <p className="eyebrow text-gilt">Dairelerimizi yaparken</p>
         <h1 className="display mt-4 max-w-4xl text-[2.6rem] leading-[1.02] md:text-7xl">{spec.title}</h1>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-stone-700 md:text-xl">{spec.intro}</p>
         <dl className="mt-10 grid grid-cols-2 gap-px border border-white/15 bg-white/15 lg:grid-cols-4">
@@ -42,7 +41,7 @@ export default function Page() {
       </header>
 
       {/* Bölüm çapaları: uzun sayfada hızlı geçiş (parametre yok) */}
-      <nav aria-label="Şartname bölümleri" className="sticky top-20 z-30 border-y border-white/10 bg-ground/95 backdrop-blur">
+      <nav aria-label="Sayfa bölümleri" className="sticky top-20 z-30 border-y border-white/10 bg-ground/95 backdrop-blur">
         <ul className="container-x flex gap-1 overflow-x-auto py-1.5 [scrollbar-width:none]">
           {groups.map((g) => (
             <li key={g.key} className="shrink-0">
@@ -75,10 +74,10 @@ export default function Page() {
 
       <section className="container-x pb-14 md:pb-20">
         <div role="note" className="border-l-2 border-gilt bg-raised px-6 py-5 text-[17px] leading-relaxed text-stone-700">
-          <b className="font-medium text-fg">Şartname sözleşmenin ekidir.</b> Buradaki standartlar genel teknik şartnamemizin
-          özetidir ({fmtDate(spec.updated)}). Her binada geçerli olan, kat malikleriyle imzalanan sözleşmenin ekindeki
-          şartnamedir; maliklerin talebiyle eşdeğer veya daha üst nitelikte malzemeyle değiştirilebilir. Sözleşmede nelere
-          bakmanız gerektiğini{" "}
+          <b className="font-medium text-fg">Detaylar projeye göre değişir.</b> Bu sayfada dairelerimizi yaparken kullandığımız
+          malzeme ve uygulamaları anlattık. Ölçüler, markalar ve detaylar her binanın mimarisine, statik ve tesisat
+          projelerine göre değişkenlik gösterir; binanız için geçerli olan, kat malikleriyle imzalanan sözleşmede
+          yazanlardır. Sözleşmede nelere bakmanız gerektiğini{" "}
           <Link href="/kentsel-donusum/bilgi-bankasi/muteahhit-sozlesmesinde-dikkat-edilecekler/" className="text-accent underline underline-offset-4">
             bilgi bankasında
           </Link>{" "}

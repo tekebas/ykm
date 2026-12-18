@@ -1,0 +1,102 @@
+{
+  "slug": "riskli-yapi-riskli-alan-rezerv-yapi-alani-farki",
+  "title": "Riskli yapı, riskli alan ve rezerv yapı alanı arasındaki fark nedir?",
+  "category": "surec",
+  "order": 12,
+  "summary": "Riskli yapı tek bir binadır ve maliklerin başvurusuyla tespit edilir. Riskli alan, Cumhurbaşkanı kararıyla ilan edilen bir bölgedir. Rezerv yapı alanı ise Kanun kapsamındaki uygulamalarda kullanılmak üzere Bakanlıkça belirlenen alandır.",
+  "updated": "2026-12-18",
+  "tags": [
+    "riskli alan",
+    "rezerv yapı alanı",
+    "riskli yapı",
+    "tanım"
+  ],
+  "legal_basis": [
+    "6306 sayılı Kanun md. 2, 3, 4",
+    "Uygulama Yönetmeliği md. 16"
+  ],
+  "body": [
+    {
+      "type": "table",
+      "head": [
+        "",
+        "Riskli yapı",
+        "Riskli alan",
+        "Rezerv yapı alanı"
+      ],
+      "rows": [
+        [
+          "Ne?",
+          "Ekonomik ömrünü tamamlamış ya da yıkılma veya ağır hasar görme riski taşıyan yapı",
+          "Zemin yapısı veya üzerindeki yapılaşma nedeniyle can ve mal kaybı riski taşıyan alan",
+          "Kanun kapsamındaki uygulamalarda kullanılmak üzere belirlenen alan"
+        ],
+        [
+          "Kim belirler?",
+          "Lisanslı kuruluşun tespiti, idarenin onayı",
+          "Cumhurbaşkanı kararı",
+          "Bakanlık (TOKİ veya idarenin talebiyle ya da resen)"
+        ],
+        [
+          "Kim yürütür?",
+          "Öncelikle malikler",
+          "Öncelikle malikler; Başkanlık, TOKİ veya idare de yürütebilir",
+          "Öncelikle malikler; Başkanlık, TOKİ veya idare de yürütebilir"
+        ],
+        [
+          "Kira yardımı süresi",
+          "18 ay",
+          "48 ayı geçmemek üzere ilgili kurum belirler",
+          "48 ayı geçmemek üzere ilgili kurum belirler"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Bilmeniz gerekenler"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Riskli alanlarda ve rezerv yapı alanlarında imar ve yapılaşma işlemleri iki yıl süreyle geçici olarak durdurulabilir; bu süre bir yıl uzatılabilir.",
+        "Kişilerin kendi taşınmazı için rezerv yapı alanı talebinde bulunabilmesi, yapılaşmaya esas arsa metrekaresinin yüzde otuzunun devrine veya değerinin ödenmesine muvafakat edilmesine bağlıdır.",
+        "Her üç durumda da öncelik maliklerle anlaşmadır ve kararlar hisseleri oranında salt çoğunlukla alınır."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Binanızın riskli alan içinde olup olmadığını ilçe belediyesinden ve Bakanlığın İstanbul müdürlüğünden öğrenebilirsiniz."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Binam riskli alanda değil, yine de dönüşüme girebilir mi?",
+      "a": "Evet. Riskli yapı tespiti riskli alan içinde de dışında da yapılabilir."
+    },
+    {
+      "q": "Riskli alanda kira yardımı kaç ay ödenir?",
+      "a": "Riskli alanlarda ve rezerv yapı alanlarında süre 48 ayı geçmemek üzere ilgili kurumca belirlenir; riskli alan dışındaki riskli yapılarda 18 aydır."
+    }
+  ],
+  "sources": [
+    {
+      "title": "6306 sayılı Afet Riski Altındaki Alanların Dönüştürülmesi Hakkında Kanun",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6306&MevzuatTur=1&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "kind": "resmi"
+    },
+    {
+      "title": "6306 sayılı Kanunun Uygulama Yönetmeliği (son değişiklik: 4 Şubat 2026)",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16849&MevzuatTur=7&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "date": "2026-02-04",
+      "kind": "resmi"
+    }
+  ],
+  "review": {
+    "status": "yayinda",
+    "checked_on": "2026-12-18",
+    "checked_by": "Kanca İnşaat editörü",
+    "note": "Mevzuat metniyle (mevzuat.gov.tr) karşılaştırıldı. Hukuki görüş değildir."
+  }
+}

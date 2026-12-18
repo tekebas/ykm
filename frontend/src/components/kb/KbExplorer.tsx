@@ -40,7 +40,7 @@ export function KbExplorer({ cards, categories }: { cards: KbCard[]; categories:
               type="search"
               value={q}
               onChange={(e) => setQ(e.target.value)}
-              placeholder="Ara: kira yardımı, itiraz, salt çoğunluk, kredi…"
+              placeholder="Ara: kiracı, kaç metrekare, ne kadar sürer, kira yardımı…"
               className="w-full bg-transparent px-4 py-4 text-lg text-fg outline-none placeholder:text-stone-500"
               autoComplete="off"
               enterKeyHint="search"

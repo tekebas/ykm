@@ -75,7 +75,7 @@
   "faq": [
     {
       "q": "Kentsel dönüşüm ne kadar sürer?",
-      "a": "Binaya göre değişir. Malik uzlaşması ve belediye işlemleri süreyi en çok etkileyen iki etkendir; tahliye, yıkım ve inşaat aşaması tipik olarak 14 ila 20 ay sürer."
+      "a": "Yasada toplam bir süre yoktur; malik uzlaşması ve ruhsat işlemleri belirler. Yasal süreler ve inşaat takvimi için [kentsel dönüşüm ne kadar sürer?](/kentsel-donusum/bilgi-bankasi/kentsel-donusum-ne-kadar-surer/) maddesine bakın."
     },
     {
       "q": "İlk adım nedir?",
@@ -87,6 +87,13 @@
       "title": "6306 sayılı Afet Riski Altındaki Alanların Dönüştürülmesi Hakkında Kanun",
       "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6306&MevzuatTur=1&MevzuatTertip=5",
       "publisher": "Mevzuat Bilgi Sistemi",
+      "kind": "resmi"
+    },
+    {
+      "title": "6306 sayılı Kanunun Uygulama Yönetmeliği (son değişiklik: 4 Şubat 2026)",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16849&MevzuatTur=7&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "date": "2026-02-04",
       "kind": "resmi"
     },
     {

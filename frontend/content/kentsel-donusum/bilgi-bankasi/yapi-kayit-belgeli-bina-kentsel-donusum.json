@@ -1,0 +1,74 @@
+{
+  "slug": "yapi-kayit-belgeli-bina-kentsel-donusum",
+  "title": "Yapı kayıt belgeli (imar barışı) bina kentsel dönüşüme girerse ne olur?",
+  "category": "paylasim",
+  "order": 37,
+  "summary": "Yapı kayıt belgesi, yapı yeniden yapılana veya kentsel dönüşüme girene kadar geçerlidir. Bina yıkılıp yenilenirken belgedeki fazla kat ya da alan korunmaz; yeni bina yürürlükteki imar planına göre yapılır.",
+  "updated": "2026-12-18",
+  "tags": [
+    "imar barışı",
+    "yapı kayıt belgesi",
+    "kaçak kat",
+    "imar"
+  ],
+  "legal_basis": [
+    "3194 sayılı İmar Kanunu geçici md. 16"
+  ],
+  "body": [
+    {
+      "type": "p",
+      "text": "İmar Kanunu'nun geçici 16. maddesi açıktır: yapı kayıt belgesi, yapının yeniden yapılmasına veya kentsel dönüşüm uygulamasına kadar geçerlidir; belge düzenlenen yapıların yenilenmesi durumunda yürürlükte olan imar mevzuatı uygulanır."
+    },
+    {
+      "type": "h",
+      "text": "Bunun pratik sonucu"
+    },
+    {
+      "type": "list",
+      "items": [
+        "İmar barışıyla kayda alınan kaçak kat, çatı piyesi veya eklenti, yeni binada kendiliğinden hak doğurmaz.",
+        "Yeni binanın toplam alanını parselin güncel imar durumu (emsal, kat yüksekliği, çekme mesafeleri) belirler.",
+        "Paylaşım hesabı yapılırken eski binanın fiilî büyüklüğü değil, tapudaki arsa payları ve yeni imar hakkı esas alınır."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Bu yüzden karar vermeden önce ilçe belediyesinden güncel imar durumunu alın ve yeni binada kaç metrekare yapılabileceğini görün: [kaç metrekare daire alırım?](/kentsel-donusum/bilgi-bankasi/kentsel-donusumde-kac-metrekare-daire-alirim/)"
+    },
+    {
+      "type": "note",
+      "text": "Vergi, harç ve ücret muafiyetleri, mevcut yapının imar mevzuatına uygun olup olmadığına bakılmaksızın uygulanır."
+    }
+  ],
+  "faq": [
+    {
+      "q": "İmar barışından yararlanan binam yıkılırsa aynı büyüklükte yapabilir miyim?",
+      "a": "Yalnız güncel imar planı buna izin veriyorsa. Yapı kayıt belgesi yeni bina için hak doğurmaz."
+    },
+    {
+      "q": "Ruhsatsız bina kentsel dönüşüme girebilir mi?",
+      "a": "Riskli yapı tespiti yapının imara uygunluğuna değil, deprem güvenliğine bakar; muafiyetler de imara uygunluk aranmadan uygulanır. Yeni bina ise güncel imar mevzuatına göre yapılır."
+    }
+  ],
+  "sources": [
+    {
+      "title": "3194 sayılı İmar Kanunu (geçici madde 16)",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3194&MevzuatTur=1&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "kind": "resmi"
+    },
+    {
+      "title": "6306 sayılı Kanunun Uygulama Yönetmeliği (son değişiklik: 4 Şubat 2026)",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16849&MevzuatTur=7&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "date": "2026-02-04",
+      "kind": "resmi"
+    }
+  ],
+  "review": {
+    "status": "yayinda",
+    "checked_on": "2026-12-18",
+    "checked_by": "Kanca İnşaat editörü",
+    "note": "Mevzuat metniyle (mevzuat.gov.tr) karşılaştırıldı. Hukuki görüş değildir."
+  }
+}

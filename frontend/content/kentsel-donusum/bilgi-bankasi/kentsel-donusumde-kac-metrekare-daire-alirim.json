@@ -1,0 +1,106 @@
+{
+  "slug": "kentsel-donusumde-kac-metrekare-daire-alirim",
+  "title": "Kentsel dönüşümde kaç metrekare daire alırım?",
+  "category": "paylasim",
+  "order": 36,
+  "summary": "Yeni dairenizin büyüklüğünü üç şey belirler: arsa payınız, parselin imar hakkı (emsal) ve kat karşılığı yapılıyorsa müteahhitle anlaşılan paylaşım. Mevzuatta \"eski dairenin şu kadarı verilir\" diye sabit bir oran yoktur; rakam sözleşmedeki paylaşım listesinde yazar.",
+  "updated": "2026-12-18",
+  "tags": [
+    "metrekare",
+    "daire büyüklüğü",
+    "emsal",
+    "arsa payı",
+    "paylaşım"
+  ],
+  "legal_basis": [
+    "6306 sayılı Kanun md. 6",
+    "Planlı Alanlar İmar Yönetmeliği md. 4"
+  ],
+  "body": [
+    {
+      "type": "h",
+      "text": "1. Arsa payınız"
+    },
+    {
+      "type": "p",
+      "text": "Paylaşımın esası tapudaki arsa payıdır. Bina yıkıldığında kat mülkiyeti sona erer ve taşınmaz, malikler adına **arsa payları oranında** tescil edilir. Kararlar da kişi ya da daire sayısına göre değil, bu paylara göre alınır."
+    },
+    {
+      "type": "h",
+      "text": "2. Parselin imar hakkı (emsal)"
+    },
+    {
+      "type": "p",
+      "text": "Emsal (KAKS), yapının inşa edilen tüm kat alanlarının toplamının imar parseli alanına oranıdır. Örneğin 500 m² parselde emsal 2,00 ise emsale giren en çok 1.000 m² inşaat yapılabilir. Eski binanız bugünkü imar hakkından büyük yapılmışsa yeni binadaki toplam alan azalabilir; küçükse artabilir. Güncel imar durumu ilçe belediyesinden alınır."
+    },
+    {
+      "type": "h",
+      "text": "3. Müteahhitle paylaşım"
+    },
+    {
+      "type": "p",
+      "text": "Kat karşılığı modelde müteahhit inşaat maliyetine karşılık yeni binadan pay alır. Oran bölgenin değerine, inşaat maliyetine ve imar hakkına göre her binada pazarlıkla belirlenir. Malikler binayı kendi parasıyla yaptırırsa bağımsız bölümlerin tamamı maliklerde kalır."
+    },
+    {
+      "type": "h",
+      "text": "Sözleşmede nelere bakmalı?"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Size kalacak dairenin **katı, cephesi, brüt ve net alanı** açıkça yazmalı.",
+        "Kat planı sözleşmenin eki olmalı.",
+        "Daha büyük daire isterseniz ödenecek farkın nasıl hesaplanacağı belirtilmeli."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Parsel alanı ve emsal değerinizle yaklaşık toplam inşaat alanını ve daire sayısını [daire kapasitesi aracında](/kentsel-donusum/#hesaplama) hesaplayabilirsiniz. Sonuç kesin değildir."
+    },
+    {
+      "type": "note",
+      "text": "Belediye harç muafiyetinde geçen \"mevcut inşaat alanının 1,5 katı\" sınırı bir harç muafiyeti ölçüsüdür; 1,5 kat inşaat hakkı verildiği anlamına gelmez."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Kentsel dönüşümde dairem küçülür mü?",
+      "a": "Küçülebilir de büyüyebilir de. Belirleyici olan parselin bugünkü imar hakkı, arsa payınız ve müteahhitle yapılan paylaşımdır."
+    },
+    {
+      "q": "Paylaşım daire metrekaresine göre mi, arsa payına göre mi yapılır?",
+      "a": "Kanun arsa payını esas alır: yıkım sonrası taşınmaz malikler adına payları oranında tescil edilir ve kararlar hisse oranına göre alınır."
+    },
+    {
+      "q": "Emsal nedir?",
+      "a": "Yapının inşa edilen tüm kat alanlarının toplamının imar parseli alanına oranıdır (KAKS)."
+    }
+  ],
+  "sources": [
+    {
+      "title": "6306 sayılı Afet Riski Altındaki Alanların Dönüştürülmesi Hakkında Kanun",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6306&MevzuatTur=1&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "kind": "resmi"
+    },
+    {
+      "title": "Planlı Alanlar İmar Yönetmeliği",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23722&MevzuatTur=7&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "kind": "resmi"
+    },
+    {
+      "title": "6306 sayılı Kanunun Uygulama Yönetmeliği (son değişiklik: 4 Şubat 2026)",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16849&MevzuatTur=7&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "date": "2026-02-04",
+      "kind": "resmi"
+    }
+  ],
+  "review": {
+    "status": "yayinda",
+    "checked_on": "2026-12-18",
+    "checked_by": "Kanca İnşaat editörü",
+    "note": "Mevzuat metniyle (mevzuat.gov.tr) karşılaştırıldı. Hukuki görüş değildir."
+  }
+}

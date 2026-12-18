@@ -10,7 +10,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dir = path.join(root, "content/kentsel-donusum");
 const out = path.join(root, "src/lib/kb/registry.generated.ts");
 const check = process.argv.includes("--check");
-const CATEGORIES = ["surec", "riskli-yapi", "hak-sahipleri", "sozlesme", "tahliye", "kira-yardimi", "kredi-destek"];
+const CATEGORIES = ["surec", "riskli-yapi", "hak-sahipleri", "paylasim", "sozlesme", "tahliye", "kira-yardimi", "kredi-destek"];
 const errors = [];
 const err = (file, msg) => errors.push(`${file}: ${msg}`);
 const isDate = (s) => typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s);
