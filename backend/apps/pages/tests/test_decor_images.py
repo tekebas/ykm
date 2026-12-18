@@ -45,19 +45,15 @@ class ApplyDecorImagesTests(TestCase):
         for it in items:
             self.assertIsNotNone(it["image"], it["title"])
             self.assertEqual(it["image"].collection.name, cmd.COLLECTION)
-            if "anahtar_teslim" in it["href"]:  # Elmas İstanbul Konakları salonu: gerçek proje
-                self.assertFalse(it["image_is_illustrative"])
-                self.assertTrue(it["image"].title.startswith("Elmas İstanbul Konakları"))
-            else:
-                self.assertTrue(it["image_is_illustrative"])
-                self.assertTrue(it["image"].title.startswith("Temsili görsel"))
+            self.assertTrue(it["image_is_illustrative"])
+            self.assertTrue(it["image"].title.startswith("Temsili görsel"))
 
     def test_disliked_old_image_replaced(self):
         from wagtail.images import get_image_model
 
         Image = get_image_model()
         home = HomePage.objects.first()
-        old = Image.objects.create(title=cmd.REPLACED["anahtar_teslim"], file="x.jpg", width=16, height=12)
+        old = Image.objects.create(title=sorted(cmd.REPLACED["anahtar_teslim"])[0], file="x.jpg", width=16, height=12)
         body = [(b.block_type, b.value) for b in home.body]
         for t, v in body:
             if t == "services":
@@ -71,7 +67,7 @@ class ApplyDecorImagesTests(TestCase):
         home.refresh_from_db()
         card = next(it for it in self._items(home) if "anahtar_teslim" in it["href"])
         self.assertNotEqual(card["image"].pk, old.pk)
-        self.assertTrue(card["image"].title.startswith("Elmas İstanbul Konakları"))
+        self.assertEqual(card["image"].title, cmd.DECOR["anahtar_teslim"][1])
 
     def test_idempotent_and_keeps_editor_choice(self):
         before = HomePage.objects.first().latest_revision_id
