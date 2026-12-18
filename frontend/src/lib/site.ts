@@ -52,7 +52,7 @@ export const BRAND_LOGO = {
   width: 1200,
   height: 341,
   /** SVG en-boy oranı (genişlik / yükseklik) */
-  ratio: 3.518,
+  ratio: 4.362,
 };
 
 /** Kurumsal e-posta: footer'ın en alt satırında ve iletişim alanlarında tek kaynak. */
