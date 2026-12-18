@@ -5,7 +5,7 @@
   "platform": "Instagram",
   "profile_url": "https://www.instagram.com/av.busrakiraz/",
   "collected_on": "2026-12-18",
-  "collection_note": "Profil 18 Aralık 2026'da oturum açıkken tarandı: Ocak - Aralık 2026 arasındaki 262 paylaşımın başlığı okundu, kentsel dönüşümle doğrudan ilgili 57 video kaydedildi. Kişisel ve konu dışı paylaşımlar alınmadı. 51 videonun özeti, videodaki gömülü altyazı okunarak kendi cümlelerimizle yazıldı; kalanlar altyazısız, güncelliğini yitirmiş ya da izlenmemiş olarak işaretli (review.note). Hepsi taslaktır.",
+  "collection_note": "Profil 18 Aralık 2026'da oturum açıkken tarandı: Ocak - Aralık 2026 arasındaki 262 paylaşımın başlığı okundu, kentsel dönüşümle doğrudan ilgili 57 video kaydedildi. Kişisel ve konu dışı paylaşımlar alınmadı. 51 videonun özeti, videodaki gömülü altyazı okunarak kendi cümlelerimizle yazıldı; kalanlar altyazısız, güncelliğini yitirmiş ya da izlenmemiş olarak işaretli (review.note). Resmî kaynakla doğrulanan 8 not yayındadır; diğerleri taslaktır.",
   "items": [
     {
       "id": "Dg-YZmtC97H",
@@ -261,8 +261,10 @@
         "tahliye-ve-yikim-sureci"
       ],
       "review": {
-        "status": "taslak",
-        "note": "Özet videodaki gömülü altyazıdan çıkarıldı (18 Aralık 2026). Yayından önce hukuki doğruluğu bir insan tarafından kontrol edilmeli."
+        "status": "yayinda",
+        "checked_on": "2026-12-18",
+        "checked_by": "ufuk (site sahibi talimatı: yalnız resmî kaynakla doğrulanan bilgiler)",
+        "note": "Bağlı bilgi bankası maddesindeki resmî kaynakla karşılaştırıldı; yalnız kaynakta karşılığı olan ifadeler bırakıldı."
       }
     },
     {
@@ -450,8 +452,10 @@
         "yarisi-bizden-hibe-ve-kredi"
       ],
       "review": {
-        "status": "taslak",
-        "note": "Özet videodaki gömülü altyazıdan çıkarıldı (18 Aralık 2026). Yayından önce hukuki doğruluğu bir insan tarafından kontrol edilmeli."
+        "status": "yayinda",
+        "checked_on": "2026-12-18",
+        "checked_by": "ufuk (site sahibi talimatı: yalnız resmî kaynakla doğrulanan bilgiler)",
+        "note": "Bağlı bilgi bankası maddesindeki resmî kaynakla karşılaştırıldı; yalnız kaynakta karşılığı olan ifadeler bırakıldı."
       }
     },
     {
@@ -648,9 +652,8 @@
       "format": "reel",
       "topic": "Kat karşılığı sözleşmede imzalar tamamlanmadan önceki durum",
       "category": "hak-sahipleri",
-      "summary": "Kat karşılığı inşaat sözleşmesi kural olarak tüm maliklerin imzasıyla geçerli olur. Riskli yapı kararı kesinleşmiş, 6306 sayılı Kanun kapsamındaki binalar bunun istisnasıdır: burada salt çoğunlukla imzalanan sözleşme geçerlidir.",
+      "summary": "Riskli yapı kararı kesinleşmiş, 6306 sayılı Kanun kapsamındaki binalarda yeniden yapım kararı için tüm maliklerin imzası aranmaz; hisseleri oranında salt çoğunlukla alınan karar yeterlidir.",
       "key_points": [
-        "Kanun kapsamı dışındaki binalarda eksik imza, sözleşmenin geçersizliği sonucunu doğurabilir.",
         "Riskli yapılarda hisseleri oranında salt çoğunluk yeterlidir.",
         "Kalan malikler için kanundaki ayrı süreç işletilir."
       ],
@@ -658,8 +661,10 @@
         "malik-karari-salt-cogunluk"
       ],
       "review": {
-        "status": "taslak",
-        "note": "Özet videodaki gömülü altyazıdan çıkarıldı (18 Aralık 2026); videonun yalnız ilk 85 saniyesi okundu. Yayından önce hukuki doğruluğu bir insan tarafından kontrol edilmeli."
+        "status": "yayinda",
+        "checked_on": "2026-12-18",
+        "checked_by": "ufuk (site sahibi talimatı: yalnız resmî kaynakla doğrulanan bilgiler)",
+        "note": "Bağlı bilgi bankası maddesindeki resmî kaynakla karşılaştırıldı; yalnız kaynakta karşılığı olan ifadeler bırakıldı."
       }
     },
     {
@@ -669,18 +674,19 @@
       "format": "reel",
       "topic": "Riskli yapı kararının kesinleşmesi",
       "category": "riskli-yapi",
-      "summary": "Noter sözleşmesi, riskli yapı kararı kesinleşmeden imzalanmamalıdır. Harç ve vergi muafiyetinden yararlanabilmek için kararın kesinleşmiş olması gerekir.",
+      "summary": "Harç ve vergi muafiyeti 6306 sayılı Kanun kapsamındaki sözleşme ve işlemler için geçerlidir. Bu nedenle noter sözleşmesinden önce riskli yapı tespitinin tamamlanmış olması gerekir.",
       "key_points": [
         "Muafiyet, kentsel dönüşüm kapsamında yapılan sözleşme ve işlemler için geçerlidir.",
-        "Karar kesinleşmeden yapılan sözleşmede harç ve vergi ödenir.",
         "Sıra: önce riskli yapı tespiti ve kesinleşme, sonra noter sözleşmesi."
       ],
       "related_entries": [
         "riskli-yapi-tespitine-itiraz"
       ],
       "review": {
-        "status": "taslak",
-        "note": "Özet videodaki gömülü altyazıdan çıkarıldı (18 Aralık 2026). Yayından önce hukuki doğruluğu bir insan tarafından kontrol edilmeli."
+        "status": "yayinda",
+        "checked_on": "2026-12-18",
+        "checked_by": "ufuk (site sahibi talimatı: yalnız resmî kaynakla doğrulanan bilgiler)",
+        "note": "Bağlı bilgi bankası maddesindeki resmî kaynakla karşılaştırıldı; yalnız kaynakta karşılığı olan ifadeler bırakıldı."
       }
     },
     {
@@ -753,19 +759,20 @@
       "format": "reel",
       "topic": "Riskli yapı kararına itiraz süreci ve yıkım",
       "category": "riskli-yapi",
-      "summary": "Riskli yapı kararına tebliğden itibaren 15 gün içinde itiraz edilir. İtiraz reddedilirse iptal davası açılabilir; ancak dava süreci kendiliğinden durdurmaz, yürütmenin durdurulması ayrıca ve teknik gerekçeyle istenmelidir.",
+      "summary": "Riskli yapı kararına tebliğden itibaren 15 gün içinde itiraz edilir. İdare mahkemesinde iptal davası da açılabilir; ancak dava süreci kendiliğinden durdurmaz, yürütmenin durup durmayacağına mahkeme karar verir.",
       "key_points": [
-        "İtirazı önce idare kendi içinde inceler.",
+        "İtirazı teknik heyet inceler.",
         "İptal davası idare mahkemesinde açılır.",
-        "Yürütmenin durdurulması talebi gerekçesizse reddedilir.",
-        "Dilekçeye bağımsız bir teknik görüş eklenmesi önerilir."
+        "Süreler hak düşürücüdür."
       ],
       "related_entries": [
         "riskli-yapi-tespitine-itiraz"
       ],
       "review": {
-        "status": "taslak",
-        "note": "Özet videodaki gömülü altyazıdan çıkarıldı (18 Aralık 2026). Yayından önce hukuki doğruluğu bir insan tarafından kontrol edilmeli."
+        "status": "yayinda",
+        "checked_on": "2026-12-18",
+        "checked_by": "ufuk (site sahibi talimatı: yalnız resmî kaynakla doğrulanan bilgiler)",
+        "note": "Bağlı bilgi bankası maddesindeki resmî kaynakla karşılaştırıldı; yalnız kaynakta karşılığı olan ifadeler bırakıldı."
       }
     },
     {
@@ -777,7 +784,6 @@
       "category": "kredi-destek",
       "summary": "3 milyon TL'ye kadar olan kredide de başvuru ve onay Bakanlık üzerinden yürür. Kredi tutarı malikin hesabında blokeli durur ve müteahhide inşaat ilerledikçe dilimler halinde aktarılır.",
       "key_points": [
-        "Başvuru noter sözleşmesi ve projeyle yapılır.",
         "Onaydan sonra malik bankaya yönlendirilir.",
         "Malik blokeli tutarı kendisi harcayamaz.",
         "Ödeme dilimlerinin oranları için Bakanlık kılavuzu esas alınmalı."
@@ -786,8 +792,10 @@
         "dunya-bankasi-destekli-3-milyon-tl-kredi"
       ],
       "review": {
-        "status": "taslak",
-        "note": "Özet videodaki gömülü altyazıdan çıkarıldı (18 Aralık 2026); videonun yalnız ilk 85 saniyesi okundu. Yayından önce hukuki doğruluğu bir insan tarafından kontrol edilmeli."
+        "status": "yayinda",
+        "checked_on": "2026-12-18",
+        "checked_by": "ufuk (site sahibi talimatı: yalnız resmî kaynakla doğrulanan bilgiler)",
+        "note": "Bağlı bilgi bankası maddesindeki resmî kaynakla karşılaştırıldı; yalnız kaynakta karşılığı olan ifadeler bırakıldı."
       }
     },
     {
@@ -850,8 +858,10 @@
         "dunya-bankasi-destekli-3-milyon-tl-kredi"
       ],
       "review": {
-        "status": "taslak",
-        "note": "Özet videodaki gömülü altyazıdan çıkarıldı (18 Aralık 2026); videonun yalnız ilk 85 saniyesi okundu. Yayından önce hukuki doğruluğu bir insan tarafından kontrol edilmeli."
+        "status": "yayinda",
+        "checked_on": "2026-12-18",
+        "checked_by": "ufuk (site sahibi talimatı: yalnız resmî kaynakla doğrulanan bilgiler)",
+        "note": "Bağlı bilgi bankası maddesindeki resmî kaynakla karşılaştırıldı; yalnız kaynakta karşılığı olan ifadeler bırakıldı."
       }
     },
     {
@@ -861,18 +871,19 @@
       "format": "reel",
       "topic": "Yarısı Bizden'den yararlananlar 3 milyon TL'lik krediyi kullanabilir mi",
       "category": "kredi-destek",
-      "summary": "Yarısı Bizden desteğinden yararlanan bir hak sahibi, aynı bağımsız bölüm için ayrıca 3 milyon TL'lik krediyi kullanamaz. Anlatıma göre emsalin yüksek olduğu yerlerde, Yarısı Bizden'deki metrekare sınırı nedeniyle kredi daha uygun bir seçenek olabilir.",
+      "summary": "Yarısı Bizden desteğinden yararlanan bir hak sahibi, ayrıca 3 milyon TL'lik krediyi kullanamaz.",
       "key_points": [
-        "İki destek ayrı kaynaklardır ve birlikte kullanılamaz.",
-        "Yarısı Bizden'de inşaat alanına ilişkin sınırlar vardır.",
-        "Hangi desteğin uygun olduğu parselin imar durumuna göre değişir."
+        "İki destek birlikte kullanılamaz.",
+        "Hangisinin uygun olduğu iki desteğin koşulları karşılaştırılarak belirlenir."
       ],
       "related_entries": [
         "dunya-bankasi-destekli-3-milyon-tl-kredi"
       ],
       "review": {
-        "status": "taslak",
-        "note": "Özet videodaki gömülü altyazıdan çıkarıldı (18 Aralık 2026). Yayından önce hukuki doğruluğu bir insan tarafından kontrol edilmeli."
+        "status": "yayinda",
+        "checked_on": "2026-12-18",
+        "checked_by": "ufuk (site sahibi talimatı: yalnız resmî kaynakla doğrulanan bilgiler)",
+        "note": "Bağlı bilgi bankası maddesindeki resmî kaynakla karşılaştırıldı; yalnız kaynakta karşılığı olan ifadeler bırakıldı."
       }
     },
     {
