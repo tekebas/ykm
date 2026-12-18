@@ -257,3 +257,6 @@ body:has([data-hero-overlay]) .site-header:not([data-scrolled]) { background: tr
 body:has([data-hero-overlay]) .site-header:not([data-scrolled]) .link-nav { text-shadow: 0 1px 2px rgb(10 15 46 / .55); }
 .link-nav::after { content: ""; position: absolute; left: 0; right: 0; bottom: .35rem; height: 1px; background: var(--color-gilt); transform: scaleX(0); transition: transform .5s var(--ease-out-soft); }
 .link-nav:hover::after { transform: scaleX(1); }
+
+/* Ön analiz sayfasının kendisinde alt bilgideki "ön analiz" bandı gösterilmez (sayfa zaten o form) */
+body:has([data-quote-page]) .closing-cta { display: none; }

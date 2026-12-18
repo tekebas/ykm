@@ -233,7 +233,8 @@ export async function ProjectIndex({ page, path }: { page: ProjectIndexPage; pat
         <p className="container-x py-16 text-stone-600">Projelerimiz yakında burada olacak.</p>
       )}
 
-      <section aria-labelledby="proje-cta" className="bg-raised">
+      {/* Mobilde gizli: hemen altındaki alt bilgi bandı aynı çağrıyı yapar */}
+      <section aria-labelledby="proje-cta" className="hidden bg-raised md:block">
         <div className="container-x grid gap-10 py-14 md:py-20 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
             <p className="eyebrow text-accent">Sıradaki proje sizin binanız olabilir</p>

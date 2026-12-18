@@ -332,7 +332,7 @@ export function StreamField({
   let n = 0; // başlıklı bölümlerin sıra numarası
   return (
     <>
-      {blocks.map((b) => {
+      {blocks.map((b, bi) => {
         const v = b.value as Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
         // Bölüm numarası yalnız ana sayfa gibi hero'lu akışta; iç sayfada birden çok StreamField numarayı yeniden başlatırdı
         const idx = !hasH1 && v.heading && b.type !== "hero" && b.type !== "cta_banner" ? ++n : undefined;
@@ -588,7 +588,13 @@ export function StreamField({
             );
           case "cta_banner":
             return (
-              <section key={b.id} id={v.anchor || undefined} data-tone="sand" className="sec tone-ivory bg-raised text-fg">
+              // Sayfanın son bloğuysa mobilde gizlenir: hemen altındaki alt bilgi bandı aynı çağrıyı yapar
+              <section
+                key={b.id}
+                id={v.anchor || undefined}
+                data-tone="sand"
+                className={`sec tone-ivory bg-raised text-fg ${bi === blocks.length - 1 ? "hidden md:block" : ""}`}
+              >
                 <div className="container-x grid gap-8 py-14 md:grid-cols-[1.5fr_1fr] md:items-center md:py-16">
                   <div>
                     <h2 className="display text-4xl font-semibold leading-[1.04] md:text-6xl">

@@ -52,7 +52,7 @@ const faqBlocks = [{ type: "faq", id: "teklif-faq", value: { items: FAQ.map((f) 
 export default async function QuotePage() {
   const [{ served_districts }, legal] = await Promise.all([getSiteInfo(), getLegalVersions()]);
   return (
-    <div className="tone-ivory bg-ground text-fg">
+    <div data-quote-page="" className="tone-ivory bg-ground text-fg">
       {/* Mobilde sıra: başlık → form → SSS (reklamdan gelen form ekranın altında kalmasın); lg'de SSS solda */}
       <div className="container-x grid gap-8 py-10 md:py-16 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-16 lg:gap-y-10">
         <div className="lg:col-span-5 lg:row-start-1">

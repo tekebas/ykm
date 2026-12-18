@@ -167,19 +167,22 @@ export function KbFooterLinks() {
   );
 }
 
-/** Her bilgi sayfasının sonunda: bilgilendirme notu + ön analiz çağrısı. */
+/**
+ * Her bilgi sayfasının sonunda: bilgilendirme notu + ön analiz çağrısı.
+ * Mobilde yalnız not görünür: hemen altındaki alt bilgi bandı aynı çağrıyı zaten yapar (çift çağrı olmasın).
+ */
 export function KbFooterCta() {
   return (
     <section className="bg-night text-fg">
-      <div className="container-x flex flex-col gap-6 py-12 md:flex-row md:items-center md:justify-between md:py-16">
+      <div className="container-x flex flex-col gap-6 py-8 md:flex-row md:items-center md:justify-between md:py-16">
         <div>
-          <p className="display text-3xl leading-tight md:text-4xl">Binanız için durumu birlikte netleştirelim.</p>
-          <p className="mt-3 max-w-xl text-[17px] text-stone-600">
+          <p className="display hidden text-3xl leading-tight md:block md:text-4xl">Binanız için durumu birlikte netleştirelim.</p>
+          <p className="max-w-xl text-[17px] text-stone-600 md:mt-3">
             Bu sayfalar genel bilgilendirme amaçlıdır, hukuki danışmanlık yerine geçmez. Binanıza özgü değerlendirme için ücretsiz ön
             analiz isteyin.
           </p>
         </div>
-        <Link href="/teklif-al/" className="btn btn-gilt shrink-0 self-start md:self-auto">
+        <Link href="/teklif-al/" className="btn btn-gilt hidden shrink-0 md:inline-flex">
           Ücretsiz ön analiz <span aria-hidden="true">→</span>
         </Link>
       </div>

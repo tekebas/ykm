@@ -22,7 +22,7 @@ export function ContactDetails({ site }: { site: SiteInfo }) {
           <p className="eyebrow text-gilt">En hızlı yol</p>
           <p className="display mt-6 text-4xl leading-tight md:text-5xl">Ücretsiz ön analiz formu</p>
           <p className="mt-5 leading-relaxed text-stone-600">
-            5 kısa adımda binanızı tanıyalım. Talebiniz bir talep numarasıyla kaydedilir ve tercih ettiğiniz kanaldan size dönüş yapılır.
+            2 kısa adımda binanızı tanıyalım. Talebiniz bir talep numarasıyla kaydedilir ve ekibimiz sizi arar.
           </p>
           <Link href="/teklif-al/" className="btn btn-gilt mt-10">
             Ön analiz iste <span aria-hidden="true">→</span>
