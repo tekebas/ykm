@@ -14,7 +14,7 @@
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#ffffff;border:1px solid #e2dbcf;font-family:Helvetica,Arial,sans-serif;color:#2b2925;">
   <tr><td style="padding:32px 40px 22px;">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
-      <td valign="middle"><a href="{{ site_url }}/" style="text-decoration:none;"><img src="{{ logo_url }}" width="170" height="45" alt="{{ org.brand_name }}" style="display:block;border:0;width:170px;height:auto;"></a></td>
+      <td valign="middle"><a href="{{ site_url }}/" style="text-decoration:none;"><img src="{{ logo_url }}" width="170" height="48" alt="{{ org.brand_name }}" style="display:block;border:0;width:170px;height:auto;"></a></td>
       <td valign="middle" align="right" style="font-size:11px;line-height:1.6;color:#8b8274;letter-spacing:.08em;">
         TALEP NO<br><span style="font-size:15px;color:#2b2925;letter-spacing:.04em;font-weight:bold;">{{ qr.public_ref }}</span><br>{{ created|date:"j F Y, H:i" }}
       </td>
@@ -25,11 +25,11 @@
   <tr><td style="padding:30px 40px 6px;">
     {% if for_team %}
     <p style="margin:0 0 6px;font-size:11px;letter-spacing:.22em;color:#a8885a;">YENİ ÖN ANALİZ TALEBİ</p>
-    <h1 style="margin:0 0 14px;font-family:Georgia,'Times New Roman',serif;font-weight:normal;font-size:26px;line-height:1.25;color:#12110f;">{{ qr.full_name }} · {{ qr.district.name }}</h1>
+    <h1 style="margin:0 0 14px;font-family:Georgia,'Times New Roman',serif;font-weight:normal;font-size:26px;line-height:1.25;color:#0f1640;">{{ qr.full_name }} · {{ qr.district.name }}</h1>
     <p style="margin:0;font-size:14px;line-height:1.65;color:#4a463f;">Siteden yeni bir ücretsiz ön analiz talebi geldi. Formdaki bilgiler aşağıda. Yanıtla düğmesiyle doğrudan başvuru sahibine yazabilirsiniz{% if not qr.email %} (e-posta adresi vermedi, telefonla dönüş yapın){% endif %}.</p>
     {% else %}
     <p style="margin:0 0 6px;font-size:11px;letter-spacing:.22em;color:#a8885a;">ÜCRETSİZ ÖN ANALİZ</p>
-    <h1 style="margin:0 0 14px;font-family:Georgia,'Times New Roman',serif;font-weight:normal;font-size:26px;line-height:1.25;color:#12110f;">Sayın {{ qr.full_name }}, talebiniz bize ulaştı.</h1>
+    <h1 style="margin:0 0 14px;font-family:Georgia,'Times New Roman',serif;font-weight:normal;font-size:26px;line-height:1.25;color:#0f1640;">Sayın {{ qr.full_name }}, talebiniz bize ulaştı.</h1>
     <p style="margin:0;font-size:14px;line-height:1.65;color:#4a463f;">Binanız için ücretsiz ön analiz talebiniz kaydedildi. Uzmanımız bilgilerinizi inceleyip en kısa sürede, tercih ettiğiniz kanaldan sizinle iletişime geçecek. Bilgilerinizin özetini kayıtlarınız için aşağıda bulabilirsiniz.</p>
     {% endif %}
   </td></tr>
@@ -50,16 +50,16 @@
 
   <tr><td style="padding:30px 40px 8px;">
     {% if for_team %}
-    <a href="{{ panel_url }}" style="display:inline-block;background:#12110f;color:#f3efe8;text-decoration:none;font-size:12px;letter-spacing:.2em;padding:14px 24px;">PANELDE AÇ</a>
+    <a href="{{ panel_url }}" style="display:inline-block;background:#0f1640;color:#f3efe8;text-decoration:none;font-size:12px;letter-spacing:.2em;padding:14px 24px;">PANELDE AÇ</a>
     {% else %}
     <p style="margin:0 0 16px;font-size:14px;line-height:1.65;color:#4a463f;">Bilgilerde düzeltmek istediğiniz bir şey varsa bu e-postayı yanıtlamanız veya bizi aramanız yeterli.</p>
-    {% if org_phone %}<a href="tel:{{ org.phone }}" style="display:inline-block;background:#c9a878;color:#12110f;text-decoration:none;font-size:12px;letter-spacing:.2em;padding:14px 24px;">BİZİ ARAYIN · {{ org_phone }}</a>{% endif %}
+    {% if org_phone %}<a href="tel:{{ org.phone }}" style="display:inline-block;background:#c9a878;color:#0f1640;text-decoration:none;font-size:12px;letter-spacing:.2em;padding:14px 24px;">BİZİ ARAYIN · {{ org_phone }}</a>{% endif %}
     {% endif %}
   </td></tr>
 
   <tr><td style="padding:34px 40px 0;"><div style="height:1px;background:#e2dbcf;line-height:1px;font-size:0;">&nbsp;</div></td></tr>
   <tr><td style="padding:16px 40px 30px;font-size:11px;line-height:1.7;color:#8b8274;">
-    <b style="color:#4a463f;">{{ org.legal_name }}</b> · Bir YKM Grup şirketidir<br>
+    <b style="color:#4a463f;">{{ org.legal_name }}</b><br>
     {% if org.street_address %}{{ org.street_address }}, {{ org.district }}/{{ org.city }}<br>{% endif %}
     {% if org_phone %}{{ org_phone }} · {% endif %}{% if org.email %}{{ org.email }} · {% endif %}<a href="{{ site_url }}/" style="color:#a8885a;text-decoration:none;">{{ site_host }}</a>
     {% if not for_team %}<br><br>Bu e-posta, sitemizdeki ön analiz formunu doldurduğunuz için gönderildi. Kişisel verileriniz <a href="{{ site_url }}/kvkk/" style="color:#a8885a;">KVKK Aydınlatma Metni</a> kapsamında işlenir. Formu siz doldurmadıysanız bu e-postayı dikkate almayın.{% endif %}

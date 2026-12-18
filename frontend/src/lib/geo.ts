@@ -6,7 +6,7 @@
  * ve hesaplama araçlarıyla (components/calculators/Calculators.tsx) aynı kalmalı; biri değişince bu dosya da
  * güncellenir ve CHECKED tarihi yenilenir.
  */
-export const CHECKED = "13 Aralık 2026";
+export const CHECKED = "18 Aralık 2026";
 
 export const SERVICES: { name: string; text: string; path: string }[] = [
   {
@@ -26,7 +26,7 @@ export const SERVICES: { name: string; text: string; path: string }[] = [
   },
   {
     name: "Kira yardımı ve devlet desteği danışmanlığı",
-    text: "Kira yardımı, Yarısı Bizden hibe ve kredisi ile harç/vergi muafiyetlerine başvuru koşullarını malik bazında çıkarır.",
+    text: "Kira yardımı, Yarısı Bizden hibe ve kredisi, Dünya Bankası destekli 3 milyon TL'lik Bakanlık kredisi ile harç/vergi muafiyetlerine başvuru koşullarını malik bazında çıkarır.",
     path: "/devlet-destekleri/",
   },
   {
@@ -69,6 +69,21 @@ export const KEY_FACTS: { q: string; a: string; path: string }[] = [
     path: "/devlet-destekleri/",
   },
   {
+    q: "Dünya Bankası destekli 3 milyon TL kentsel dönüşüm kredisinin koşulları nedir?",
+    a: "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı, Dünya Bankası finansmanlı İklim ve Afetlere Dayanıklı Şehirler Projesi kapsamında riskli yapı maliklerine bağımsız bölüm başına 3.000.000 TL'ye kadar kredi verir: aylık %0,69 faiz, ilk 12 ay ödemesiz, en çok 180 ay vade (3 milyon TL için yaklaşık 29.157 TL taksit). Taksit hane gelirinin %70'ini aşamaz; aynı kişi Yarısı Bizden ile birlikte kullanamaz.",
+    path: "/kentsel-donusum/bilgi-bankasi/dunya-bankasi-destekli-3-milyon-tl-kredi/",
+  },
+  {
+    q: "Kanca İnşaat dairelerinde hangi yapı standartları kullanılır?",
+    a: "Teknik şartnameye göre C35 hazır beton, 4 cm taşyünü dış cephe yalıtımı, 13,5 cm dış ve 8,5 cm iç duvar tuğlası, ısı camlı PVC doğrama; teslim yapı ruhsatından itibaren 12 ay.",
+    path: "/kentsel-donusum/daire-yapilari/",
+  },
+  {
+    q: "Kanca İnşaat ne zaman kuruldu, markaları hangileri?",
+    a: "1992'de Kemal Kanca tarafından aile şirketi olarak kuruldu; bugün 2. nesil temsilci Yusuf Kanca yönetiyor. YKM, Kanca İnşaat'ın bir kuruluşudur; Bir İstanbul Yapı da Kanca İnşaat markasıdır.",
+    path: "/hakkimizda/",
+  },
+  {
     q: "Hangi harç ve vergiler alınmaz?",
     a: "6306 sayılı Kanun kapsamındaki işlemlerde tapu harcı, noter harcı, belediye harçları ve damga vergisi alınmaz.",
     path: "/devlet-destekleri/",
@@ -80,7 +95,7 @@ export const KEY_FACTS: { q: string; a: string; path: string }[] = [
   },
   {
     q: "Binamın dönüşümünü önceden hesaplayabilir miyim?",
-    a: "Sitedeki araçlar emsal ve daire kapasitesini, kat karşılığı paylaşımını, inşaat maliyetini (Aralık 2026 itibarıyla en az 34.000 TL/m² piyasa yapım maliyeti) ve devlet desteklerini tahmini olarak hesaplar.",
+    a: "Sitedeki araçlar emsal ve daire kapasitesini, inşaat maliyetini (Aralık 2026 itibarıyla en az 34.000 TL/m² piyasa yapım maliyeti), devlet desteklerini ve 3 milyon TL'lik kredinin taksitini tahmini olarak hesaplar.",
     path: "/kentsel-donusum/#hesaplama",
   },
 ];

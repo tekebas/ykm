@@ -40,17 +40,17 @@ export function MobileMenu({ nav }: { nav: NavItem[] }) {
 
   return (
     <details ref={ref} className="group relative xl:hidden">
-      <summary className="flex h-11 w-11 cursor-pointer list-none items-center justify-center [&::-webkit-details-marker]:hidden" aria-label="Menüyü aç / kapat">
-        <span className="relative block h-3 w-6" aria-hidden="true">
-          <span className="absolute inset-x-0 top-0 h-px bg-current transition group-open:top-1.5 group-open:rotate-45" />
-          <span className="absolute inset-x-0 bottom-0 h-px bg-current transition group-open:bottom-1.5 group-open:-rotate-45" />
+      <summary className="flex h-12 w-12 cursor-pointer list-none items-center justify-center [&::-webkit-details-marker]:hidden" aria-label="Menüyü aç / kapat">
+        <span className="relative block h-3.5 w-7" aria-hidden="true">
+          <span className="absolute inset-x-0 top-0 h-0.5 bg-current transition group-open:top-1.5 group-open:rotate-45" />
+          <span className="absolute inset-x-0 bottom-0 h-0.5 bg-current transition group-open:bottom-1.5 group-open:-rotate-45" />
         </span>
       </summary>
       <nav aria-label="Mobil menü" className="fixed inset-x-0 top-20 max-h-[calc(100svh-5rem)] overflow-y-auto border-t border-white/10 bg-night px-6 pb-10 pt-6">
         <ul>
           {nav.map((n) => (
             <li key={n.href} className="border-b border-white/10">
-              <Link href={n.href} onClick={close} className="display block py-4 text-3xl">
+              <Link href={n.href} onClick={close} className="display block py-5 text-[2rem] leading-tight">
                 {n.label}
               </Link>
             </li>

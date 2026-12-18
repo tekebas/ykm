@@ -53,3 +53,31 @@ export function pageMetadata(page: BasePage, path: string, site: SiteInfo | null
     twitter: { card: "summary_large_image", title: fullTitle, description, images: [image.url] },
   };
 }
+
+/** Koddaki (CMS dışı) sayfalar için metadata: tek canonical, OG ve Twitter kartı. */
+export function staticMetadata(
+  site: SiteInfo | null,
+  opts: { title: string; description: string; path: string; noindex?: boolean; article?: { modified?: string } },
+): Metadata {
+  const brand = site?.organization.brand_name;
+  const url = absoluteUrl(opts.path);
+  const image = shareImage(site);
+  const fullTitle = brand ? `${opts.title} | ${brand}` : opts.title;
+  return {
+    title: opts.title,
+    description: opts.description,
+    alternates: { canonical: url },
+    robots: opts.noindex ? { index: false, follow: true } : undefined,
+    openGraph: {
+      type: opts.article ? "article" : "website",
+      locale: "tr_TR",
+      siteName: brand,
+      url,
+      title: fullTitle,
+      description: opts.description,
+      images: [image],
+      ...(opts.article?.modified ? { modifiedTime: opts.article.modified } : {}),
+    },
+    twitter: { card: "summary_large_image", title: fullTitle, description: opts.description, images: [image.url] },
+  };
+}

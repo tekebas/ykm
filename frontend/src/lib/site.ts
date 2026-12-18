@@ -39,10 +39,10 @@ export function displayPhone(e164: string) {
 }
 
 /**
- * Kanca İnşaat logosu, "K-Vinç" monogramı: K gövdesi kule, üst kol bom, halat + kanca bacak.
- * Vektör; yazılar çizgiye çevrilmiş, font gerektirmez. Yatay kilit oranı 378.4:100.
- * `onDark` koyu zeminde (kireçtaşı yazı + bronz kanca), `onLight` açık zeminde. PNG'ler JSON-LD / OG içindir.
- * Kurum bilgilerinde Logo seçilirse JSON-LD onu kullanır, yoksa `png`.
+ * Kanca İnşaat logosu "K KANCA": tek, geometrik K monogramı (gövde + iki kol, alt kol altın) + KANCA yazısı,
+ * altında İNŞAAT. Monogramda kanca/vinç sembolü yoktur (ufuk, 12/2026). Vektör; yazılar çizgiye çevrilmiş.
+ * Üretici: frontend/scripts/build_logo.py (+ render_logo_png.mjs). Oran 394:112.
+ * `onDark` koyu zeminde, `onLight` açık zeminde (e-posta, belge). PNG'ler JSON-LD / OG / e-posta içindir.
  */
 export const BRAND_LOGO = {
   onDark: "/brand/logo-on-dark.svg",
@@ -50,7 +50,10 @@ export const BRAND_LOGO = {
   png: "/brand/logo-on-light.png",
   pngOnDark: "/brand/logo-on-dark.png",
   width: 1200,
-  height: 317,
+  height: 341,
   /** SVG en-boy oranı (genişlik / yükseklik) */
-  ratio: 3.784,
+  ratio: 3.518,
 };
+
+/** Kurumsal e-posta: footer'ın en alt satırında ve iletişim alanlarında tek kaynak. */
+export const CONTACT_EMAIL = "info@kancainsaat.com.tr";

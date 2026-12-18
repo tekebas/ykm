@@ -7,7 +7,7 @@ const H = 640;
 const BASE = H - 48;
 const FH = 46; // kat yüksekliği
 
-export function ElevationArt({ className = "", stroke = "#c9a878" }: { className?: string; stroke?: string }) {
+export function ElevationArt({ className = "", stroke = "#d6b57c" }: { className?: string; stroke?: string }) {
   const bx = 150;
   const bw = 420;
   const floors = 10;

@@ -40,12 +40,12 @@ export function PreQuoteResponse({ accessKey, initial }: Props) {
 
   if (data.status === "accepted" || data.status === "rejected") {
     return (
-      <div role="status" className="border-t-2 border-brand bg-white p-8">
-        <p className="eyebrow text-brand">Yanıtınız alındı</p>
+      <div role="status" className="border-t-2 border-accent bg-surface p-8">
+        <p className="eyebrow text-accent">Yanıtınız alındı</p>
         <p className="display mt-4 text-3xl">
           {data.status === "accepted" ? "Teşekkürler, ekibimiz sizi arayacak." : "Teşekkürler, geri bildiriminizi aldık."}
         </p>
-        <p className="mt-3 text-[15px] font-light text-stone-600">
+        <p className="mt-3 text-[17px] text-stone-600">
           {data.status === "accepted"
             ? "Saha incelemesi ve kesin teklif için randevu planlamak üzere en kısa sürede iletişime geçeceğiz."
             : "Fikriniz değişirse veya teklifin güncellenmesini isterseniz bize her zaman ulaşabilirsiniz."}
@@ -55,24 +55,24 @@ export function PreQuoteResponse({ accessKey, initial }: Props) {
   }
   if (!data.can_respond) {
     return (
-      <div className="border-t-2 border-stone-300 bg-white p-8">
+      <div className="border-t-2 border-stone-300 bg-surface p-8">
         <p className="eyebrow text-stone-600">{data.status_label}</p>
-        <p className="mt-3 text-[15px] font-light text-stone-600">
+        <p className="mt-3 text-[17px] text-stone-600">
           Bu ön teklifin geçerlilik süresi doldu. Güncel teklif için bizimle iletişime geçin.
         </p>
       </div>
     );
   }
   return (
-    <div className="border-t-2 border-brand bg-white p-8">
+    <div className="border-t-2 border-accent bg-surface p-8">
       <h2 className="display text-3xl">Ne düşünüyorsunuz?</h2>
-      <p className="mt-3 text-[15px] font-light text-stone-600">
+      <p className="mt-3 text-[17px] text-stone-600">
         Olumlu yanıt bağlayıcı değildir; saha incelemesi ve kesin teklif için görüşme planlamamızı sağlar.
       </p>
       <label className="mt-6 block">
-        <span className="eyebrow block !text-[10px] text-stone-600">Notunuz (opsiyonel)</span>
+        <span className="eyebrow block !text-xs text-stone-600">Notunuz (opsiyonel)</span>
         <textarea
-          className="mt-2 w-full border border-stone-300 bg-paper px-4 py-3 text-[15px] focus:border-brand focus:outline-none"
+          className="mt-2 w-full border border-stone-300 bg-ground px-4 py-3 text-[17px] focus:border-accent focus:outline-none"
           rows={3}
           maxLength={1000}
           value={note}
@@ -80,12 +80,12 @@ export function PreQuoteResponse({ accessKey, initial }: Props) {
           placeholder="Ör. uygun olduğunuz gün/saat, sorularınız"
         />
       </label>
-      {error ? <p className="mt-3 text-sm text-red-700" role="alert">{error}</p> : null}
+      {error ? <p className="mt-3 text-[15px] text-red-700" role="alert">{error}</p> : null}
       <div className="mt-6 flex flex-wrap gap-3">
-        <button type="button" className="btn btn-ink" disabled={busy !== null} onClick={() => send(true)}>
+        <button type="button" className="btn btn-gilt" disabled={busy !== null} onClick={() => send(true)}>
           {busy === "yes" ? "Gönderiliyor…" : "Uygun, görüşme planlayalım"}
         </button>
-        <button type="button" className="btn btn-outline" disabled={busy !== null} onClick={() => send(false)}>
+        <button type="button" className="btn btn-outline-light" disabled={busy !== null} onClick={() => send(false)}>
           {busy === "no" ? "Gönderiliyor…" : "Uygun değil"}
         </button>
       </div>

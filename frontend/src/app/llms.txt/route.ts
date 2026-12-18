@@ -1,5 +1,6 @@
 import { emptyOnError, getSiteInfo, listAllPages, type IndexedPage } from "@/lib/cms";
 import { indexable, joinLines, llmsHeader, LLMS_HEADERS } from "@/lib/llms";
+import { categoryLabel, KB_BASE, kbEntries, kbPath } from "@/lib/kb";
 import { absoluteUrl } from "@/lib/site";
 
 export const revalidate = 3600;
@@ -34,9 +35,14 @@ export async function GET() {
     ...llmsHeader(site, pages),
     ...section("Kentsel dönüşüm rehberi", [
       ...core.filter((p) => !support.includes(p)).map(line),
-      `- [Kentsel dönüşüm hesaplama araçları](${absoluteUrl("/kentsel-donusum/#hesaplama")}): emsal ve daire kapasitesi, kat karşılığı paylaşımı, inşaat maliyeti ve devlet desteği hesaplayıcıları.`,
+      `- [Kentsel dönüşüm hesaplama araçları](${absoluteUrl("/kentsel-donusum/#hesaplama")}): emsal ve daire kapasitesi, inşaat maliyeti, devlet desteği ve 3 milyon TL kredi taksiti hesaplayıcıları.`,
     ]),
     ...section("Devlet destekleri", support.map(line)),
+    ...section("Kentsel dönüşüm bilgi bankası", [
+      `- [Bilgi bankası](${absoluteUrl(`${KB_BASE}/`)}): süreç, riskli yapı tespiti, hak sahipleri, sözleşme, tahliye, kira yardımı ve kredi destekleri; resmî kaynaklı maddeler.`,
+      ...kbEntries().map((e) => `- [${e.title}](${absoluteUrl(kbPath(e.slug))}) (${categoryLabel(e.category)}): ${clean(e.summary)}`),
+      `- [Daire yapılarımız: teknik şartname](${absoluteUrl("/kentsel-donusum/daire-yapilari/")}): C35 beton, 4 cm taşyünü yalıtım, 13,5 cm dış duvar, PVC doğrama ve tesisat standartları.`,
+    ]),
     ...section("Projeler", [...of("ProjectIndexPage").map(line), ...of("ProjectPage").map(projectLine)]),
     ...section("İstanbul ilçe rehberleri", of("DistrictIndexPage", "DistrictGuidePage", "NeighbourhoodGuidePage").map(line)),
     "",

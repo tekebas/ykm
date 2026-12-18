@@ -137,3 +137,17 @@ sunucudaki certbot alır. Aynı sunucudaki diğer sitelere dokunulmaz (yalnız b
 
 **Her deploy'dan sonra:** revalidate, ardından `./warm-image-cache.sh https://kancainsaat.com.tr`
 (görsel dönüştürmeleri önceden yapılır; ilk mobil ziyaret beklemez).
+
+## Aralık 2026 revizyonu (lacivert tema, K KANCA logosu, bilgi deposu)
+
+Kod güncellemesinden sonra, sırasıyla:
+
+```
+exec backend python manage.py migrate --noinput
+exec backend python manage.py apply_site_revision     # Tarihçe, kuruluş yılı, 3 milyon TL kredi bölümü, hesaplama girişi
+exec backend python manage.py import_portfolio         # iyileştirilen görsellerin dosyalarını yeniler
+```
+
+Ardından sayfa önbelleğini yenileyin (`/api/revalidate/`) ve `sh deploy/warm-image-cache.sh https://kancainsaat.com.tr` çalıştırın.
+`apply_site_revision` tekrar çalıştırılabilir; editörün panelden değiştirdiği metne dokunmaz ve yaptığı her değişikliği satır satır yazar.
+Bilgi bankası, Daire Yapılarımız ve imar durumu sayfaları CMS'te değil repodadır (`frontend/content/kentsel-donusum/`); derlemeyle yayına girer.

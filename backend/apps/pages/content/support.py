@@ -6,7 +6,7 @@ tutar, kampanyanın son başvuru tarihi) metne yazılmadı: "İl Müdürlüğü'
 Tutarlar değişince bu dosya değil, paneldeki sayfa güncellenir (seed yalnız boş sayfayı doldurur).
 """
 
-CHECKED = "13 Aralık 2026"
+CHECKED = "18 Aralık 2026"
 
 SRC_KIRA = "https://csb.gov.tr/haberler/bakan-kurum-acikladi-istanbul-da-kira-destegini-5-bin-500-liradan-8-bin-liraya-cikariyoruz-301746"
 SRC_YARISI = "https://csb.gov.tr/haberler/yarisi-bizden-kampanyasinda-destek-tutarlari-artirildi-301946"
@@ -14,6 +14,47 @@ SRC_PAKET = "https://csb.gov.tr/haberler/bakan-kurum-istanbul-un-donusumu-icin-y
 SRC_AKDM = "http://istanbulakdm.csb.gov.tr/kira-yardimi-i-3822"
 SRC_UZATMA = "https://www.aa.com.tr/tr/ekonomi/bakan-kurumdan-yarisi-bizden-kampanyasi-paylasimi/4050682"
 SRC_IBB = "https://www.karar.com/sehir-haberleri/ibb-kentsel-donusum-mujdesi-1-milyon-300-bin-tl-yapim-ve-es-deger-kira-2086941"
+
+
+SRC_KILAVUZ = (
+    "https://webdosya.csb.gov.tr/v2/kentseldirenclilik/2026/06/riskli-yap-malikleri-k-lavuz-1-20260608115904.pdf"
+)
+SRC_AFDIS = "https://kentseldirenclilik.csb.gov.tr/"
+
+# Dünya Bankası iş birliğiyle ÇŞB'nin sağladığı 3 milyon TL'ye kadar kredi. Rakamlar Bakanlığın
+# "Riskli Yapı Malikleri İçin Uygulama Kılavuzu"ndan (06/2026); hesaplayıcıdaki karşılığı
+# frontend/src/lib/support-loan.ts. `apply_site_revision` canlıdaki eski bölümü bu metinle değiştirir.
+WB_LOAN_HEADING = "Dünya Bankası destekli 3 milyon TL'ye kadar kredi"
+WB_LOAN_HTML = (
+    "<p>Çevre, Şehircilik ve İklim Değişikliği Bakanlığı, Dünya Bankası finansmanıyla yürüttüğü <b>İklim ve "
+    "Afetlere Dayanıklı Şehirler Projesi</b> kapsamında riskli yapısını yenileyen maliklere uygun koşullu kredi "
+    "veriyor. İstanbul için paket 3 Nisan 2026'da açıklandı.</p>"
+    "<ul>"
+    "<li><b>Tutar:</b> bağımsız bölüm başına en çok <b>3.000.000 TL</b>; tapudaki hisse oranında kullandırılır.</li>"
+    "<li><b>Faiz ve vade:</b> aylık <b>%0,69</b>, ilk <b>12 ay ödemesiz</b>, en çok <b>180 ay</b> eşit taksit. "
+    "3 milyon TL için aylık taksit yaklaşık 29.157 TL'dir. Erken kapamada ceza yoktur.</li>"
+    "<li><b>Kimler başvurabilir:</b> 6306 sayılı Kanun'a göre riskli yapı tespiti yapılmış binaların gerçek kişi "
+    "malikleri. Her hak sahibi yalnız bir bağımsız bölüm için başvurabilir. Yeni binada temel imalatına "
+    "başlanmamış olmalıdır.</li>"
+    "<li><b>Gelir koşulu:</b> aylık taksit, belgelenmiş hane gelirinin %70'ini aşamaz; icra, takip veya haciz "
+    "kaydı bulunmamalıdır.</li>"
+    "<li><b>Faiz indirimi:</b> riskli yapı dışında konutu olmayanlara, hane geliri il eşiğinin altında olanlara "
+    "(İstanbul için 72.314 TL) ve emekli, 65 yaş üstü, şehit yakını, gazi, engelli gibi gruplara yıllık 0,25'er "
+    "puan; yeni bina A sınıfı Enerji Kimlik Belgesi alırsa 0,50, B sınıfı alırsa 0,25 puan. Toplam indirim "
+    "yıllık 1,25 puana kadar çıkar.</li>"
+    "<li><b>Teminat:</b> kredi tutarının en az iki katı tutarında birinci derece ipotek.</li>"
+    "<li><b>Ödeme şekli:</b> kredi malik adına açılan blokeli hesaba yatar; inşaat seviyeleri onaylandıkça "
+    "(kazı ve temel %15, taşıyıcı sistem %40, kaba bitiş %15, tesisat ve iç işler %15, teslim %15) müteahhide "
+    "aktarılır.</li>"
+    "</ul>"
+    "<p><b>Başvuru nasıl yapılır?</b> Yapı ruhsatını alan müteahhit projeyi e-Devlet üzerinden Bakanlığın "
+    "sistemine kaydeder. Onaydan sonra malik e-Devlet'ten ön başvurusunu yapar ve üç ay içinde protokollü "
+    "bankaya belgeleriyle başvurur. Müteahhidin en az G grubu yetki belgesi olmalıdır.</p>"
+    "<p><b>Yarısı Bizden ile birlikte kullanılır mı?</b> Aynı kişi iki destekten birden yararlanamaz; aynı "
+    "binadaki malikler farklı destekleri seçebilir. Yarısı Bizden'de gelir ve kredi puanına bakılmaz, bu "
+    "kredide bakılır. İkisini kendi durumunuz için "
+    '<a href="/kentsel-donusum/#destek">destek hesaplama aracında</a> karşılaştırabilirsiniz.</p>'
+)
 
 
 def _rt(heading, html, anchor=""):
@@ -24,8 +65,8 @@ SUPPORT = {
     "title": "Kentsel Dönüşümde Devlet Destekleri",
     "seo_title": "Kentsel Dönüşüm Devlet Destekleri: Kira Yardımı, Hibe ve Kredi (İstanbul)",
     "search_description": (
-        "İstanbul'da kentsel dönüşümde kira yardımı, Yarısı Bizden hibe ve kredi desteği, 3 milyon TL'ye kadar "
-        "yeni destek paketi ve 6306 sayılı Kanun'daki harç ve vergi muafiyetleri; Bakanlık kaynaklarıyla."
+        "İstanbul'da kentsel dönüşümde kira yardımı, Yarısı Bizden hibe ve kredi desteği, Dünya Bankası destekli "
+        "3 milyon TL'ye kadar kredi ve 6306 sayılı Kanun'daki harç ve vergi muafiyetleri; Bakanlık kaynaklarıyla."
     ),
     "intro": (
         "İstanbul'da riskli yapısını yenileyen maliklere devletin sunduğu kira yardımı, hibe, kredi ve vergi "
@@ -42,8 +83,9 @@ SUPPORT = {
             "yardımı kadar ek kira ödeyeceğini açıkladı; İstanbul'da toplam aylık 16.000 TL'ye çıkabilir.</li>"
             "<li><b>Yarısı Bizden:</b> konut başına <b>875.000 TL hibe + 875.000 TL kredi + 125.000 TL taşınma "
             "desteği</b>, toplam 1.875.000 TL. Kampanya <b>31 Aralık 2027</b>'ye kadar uzatıldı.</li>"
-            "<li><b>Yeni destek paketi (Nisan 2026):</b> <b>3 milyon TL'ye kadar</b>, 1 yıl ödemesiz, 180 ay "
-            "vadeli finansman.</li>"
+            "<li><b>Dünya Bankası destekli Bakanlık kredisi:</b> bağımsız bölüm başına <b>3 milyon TL'ye kadar</b>, "
+            "aylık %0,69 faiz, ilk 12 ay ödemesiz, 180 aya kadar vade. Yarısı Bizden ile aynı kişi tarafından "
+            "birlikte kullanılamaz.</li>"
             "<li><b>Harç ve vergi muafiyetleri:</b> 6306 sayılı Kanun kapsamındaki işlemlerde tapu harcı, noter "
             "harcı, belediye harçları ve damga vergisi alınmaz.</li>"
             "</ul>"
@@ -88,16 +130,7 @@ SUPPORT = {
             "başvuru sürecini sizin adınıza takip ediyoruz.</p>",
             anchor="yarisi-bizden",
         ),
-        _rt(
-            "3 milyon TL'ye kadar yeni destek paketi",
-            "<p>Bakanlık 3 Nisan 2026'da İstanbul için yeni bir destek paketi açıkladı: acil dönüşmesi gereken "
-            "konutlardan başlayarak hak sahiplerine <b>3 milyon TL'ye kadar</b> destek. Açıklamaya göre inşaat "
-            "süresince <b>1 yıl ödeme yapılmıyor</b>, vade <b>180 ay</b> ve faiz <b>aylık %0,69</b>. Paket, Dünya "
-            "Bankası destekli İklim ve Afetlere Dayanıklı Şehirler Projesi kapsamındadır.</p>"
-            "<p>Paketin Yarısı Bizden ile birlikte kullanılıp kullanılamayacağı ve uygunluk koşulları resmî "
-            "açıklamada ayrıntılı yer almıyor; başvuru öncesinde Bakanlık veya bankadan teyit edilmelidir.</p>",
-            anchor="yeni-paket",
-        ),
+        _rt(WB_LOAN_HEADING, WB_LOAN_HTML, anchor="yeni-paket"),
         _rt(
             "Harç ve vergi muafiyetleri",
             "<p>6306 sayılı Afet Riski Altındaki Alanların Dönüştürülmesi Hakkında Kanun'un 7. maddesine göre "
@@ -158,6 +191,8 @@ SUPPORT = {
                     (SRC_KIRA, "Bakanlık: İstanbul'da kira desteği 8.000 TL (22.12.2024)"),
                     (SRC_YARISI, "Bakanlık: Yarısı Bizden destek tutarları artırıldı (30.04.2025)"),
                     (SRC_PAKET, "Bakanlık: İstanbul için yeni destek paketi (03.04.2026)"),
+                    (SRC_KILAVUZ, "Bakanlık: Riskli Yapı Malikleri İçin Uygulama Kılavuzu (06.2026)"),
+                    (SRC_AFDIS, "Bakanlık: İklim ve Afetlere Dayanıklı Şehirler Projesi"),
                     (SRC_AKDM, "İstanbul Altyapı ve Kentsel Dönüşüm Müdürlüğü: kira yardımı"),
                     (SRC_UZATMA, "Anadolu Ajansı: Yarısı Bizden 31 Aralık 2027'ye uzatıldı (08.09.2026)"),
                     (SRC_IBB, "Karar: İBB'den eşdeğer kira ve 1,3 milyon TL inşaat desteği duyurusu (29.11.2026)"),

@@ -11,6 +11,6 @@
 {% if for_team %}Panel: {{ panel_url }}{% else %}Düzeltmek istediğiniz bir bilgi varsa bu e-postayı yanıtlayabilir{% if org_phone %} veya {{ org_phone }} numarasından bizi arayabilirsiniz{% endif %}.{% endif %}
 
 --
-{{ org.legal_name }} · Bir YKM Grup şirketidir
+{{ org.legal_name }}
 {{ site_url }}
 {% endautoescape %}

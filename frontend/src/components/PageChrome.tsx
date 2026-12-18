@@ -22,18 +22,18 @@ export async function Breadcrumbs({ page, path, tone = "light" }: { page: AnyPag
     <>
       <nav
         aria-label="Konum"
-        className={dark ? "eyebrow !text-[10px] text-[#cfc6b6]" : "container-x eyebrow pt-10 !text-[10px] text-stone-500 md:pt-14"}
+        className={dark ? "eyebrow text-stone-700" : "container-x eyebrow pt-10 text-stone-500 md:pt-14"}
       >
         <ol className="flex flex-wrap gap-1">
           {items.map((it, i) => (
             <li key={it.path}>
               {i < items.length - 1 ? (
                 <>
-                  <Link href={it.path} className={dark ? "hover:text-gilt" : "hover:text-brand"}>{it.name}</Link>
+                  <Link href={it.path} className={dark ? "hover:text-gilt" : "hover:text-accent"}>{it.name}</Link>
                   <span className={dark ? "mx-2 text-white/25" : "mx-2 text-stone-300"}>/</span>
                 </>
               ) : (
-                <span aria-current="page" className={dark ? "text-[#ede7dc]" : "text-stone-700"}>{it.name}</span>
+                <span aria-current="page" className={dark ? "text-fg" : "text-stone-700"}>{it.name}</span>
               )}
             </li>
           ))}
@@ -65,7 +65,7 @@ export async function PhotoHeader({
   updated?: string | null;
 }) {
   return (
-    <header className="relative isolate overflow-hidden bg-night text-[#ede7dc]">
+    <header className="relative isolate overflow-hidden bg-night text-fg">
       <Image src={withBase(image.url)} alt="" fill priority sizes="100vw" className="-z-10 object-cover opacity-55" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-night via-night/75 to-night/20" aria-hidden="true" />
       <div className="container-x pb-20 pt-10 md:pb-28 md:pt-14">
@@ -73,7 +73,7 @@ export async function PhotoHeader({
         <div className="mt-20 max-w-3xl md:mt-28">
           {eyebrow ? <p className="eyebrow rise text-gilt">{eyebrow}</p> : null}
           <h1 className="display rise mt-6 text-[3rem] leading-[0.98] md:text-[5.5rem]">{title}</h1>
-          {intro ? <p className="rise rise-2 mt-8 max-w-2xl text-lg font-light leading-relaxed text-[#cfc6b6] md:text-xl">{intro}</p> : null}
+          {intro ? <p className="rise rise-2 mt-8 max-w-2xl text-lg leading-relaxed text-stone-700 md:text-xl">{intro}</p> : null}
         </div>
       </div>
     </header>
@@ -94,8 +94,8 @@ export function PageHeader({
     <header className="container-x pb-14 pt-10 md:pb-20 md:pt-16">
       {children}
       <h1 className="display max-w-5xl text-[2.9rem] leading-[1.02] md:text-7xl">{title}</h1>
-      {intro ? <p className="mt-8 max-w-2xl text-lg font-light leading-relaxed text-stone-600 md:text-xl">{intro}</p> : null}
-      <div className="mt-14 h-px bg-ink/15" aria-hidden="true" />
+      {intro ? <p className="mt-8 max-w-2xl text-lg leading-relaxed text-stone-600 md:text-xl">{intro}</p> : null}
+      <div className="mt-14 h-px bg-fg/15" aria-hidden="true" />
     </header>
   );
 }

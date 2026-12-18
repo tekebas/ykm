@@ -1,0 +1,63 @@
+# Kanca İnşaat web sitesi: sabit kurallar
+
+Canlı site: https://kancainsaat.com.tr. Monorepo: `backend/` (Django + Wagtail headless + DRF) ve `frontend/` (Next.js App Router, Tailwind 4).
+Bu dosyadaki kurallar her oturumda geçerlidir. Bir kural değişecekse önce bu dosya güncellenir.
+
+## 1. Tema: koyu lacivert, tek kaynaktan
+- Renkler yalnız `frontend/src/app/globals.css` içindeki tokenlardan gelir. Bileşenlerde hex renk yazılmaz.
+- Palet (`:root`): `--navy-950 #0a0f2e`, `--navy-900 #0f1640` (sayfa zemini), `--navy-800 #151d52` (yükseltilmiş bölüm), `--navy-700 #1c2664` (kart), `--navy-600 #243078`, `--navy-500 #33429a`; altın `--gold-400 #d6b57c`, `--gold-300 #e7cfa3`, `--gold-600 #a8854c`.
+- Anlamsal sınıflar: `bg-ground` (sayfa), `bg-raised` (bölüm), `bg-surface` (kart), `bg-night` (en koyu bant), `text-fg` (metin), `text-stone-*` (ikincil metin; sayı büyüdükçe AÇILIR), `text-accent` / `text-gilt` (vurgu), `hairline` çizgiler.
+- Kullanılmayacak eski sınıflar: `bg-paper`, `bg-sand`, `text-ink`, `text-brand`, `bg-white`, `btn-ink`, `btn-outline`. Düğmeler: `btn btn-gilt`, `btn btn-outline-light`.
+- Köşeler düz (radius 0). Yazı tipleri: Cormorant Garamond (başlık), Jost (metin).
+
+## 2. Tipografi ve dokunma hedefleri (önce mobil, 390x844)
+- Gövde metni en az 17px, satır aralığı 1.65. Menü ve düğme yazısı en az 14px büyük harf. 14px altı yalnız etiket/dipnot olabilir, 12px altı hiçbir yerde olmaz.
+- Tıklanabilir her öğe en az 44x44px.
+- Metin kontrastı lacivert zeminde en az 4.5:1 (ikincil metin için `text-stone-600` ve üstü).
+
+## 3. Logo: `K KANCA`
+- Logo yalnız sade geometrik tek **K** monogramı + **KANCA** yazısıdır. K'nin altında kanca/vinç sembolü YOKTUR ve geri eklenmez.
+- Kaynak: `frontend/scripts/build_logo.py` (çıktılar `frontend/public/brand/`, `src/app/icon.svg`, `apple-icon.png`). Logo dosyaları elle düzenlenmez; betik değiştirilip yeniden üretilir.
+- Kodda logo yolu yalnız `BRAND_LOGO` (`frontend/src/lib/site.ts`) üzerinden kullanılır. `logo-header-on-dark` gibi eski dosya adlarına başvuru olmaz.
+
+## 4. Marka hiyerarşisi
+- Ana marka Kanca İnşaat (1992, kurucu Kemal Kanca; bugün 2. nesil Yusuf Kanca).
+- Alt markalar: **YKM** ve **Bir İstanbul Yapı**. Kalıp cümle aynen: `YKM, Kanca İnşaat'ın bir kuruluşudur.` (`frontend/src/lib/brands.ts` içindeki `BRAND_STATEMENT`).
+- "Bir YKM Grup şirketidir" ifadesi ve logoda "YKM GRUP" alt yazısı kullanılmaz (hiyerarşi tersine döndü).
+
+## 5. Alt bilgi
+- En alt satırda `info@kancainsaat.com.tr` yer alır: `mailto:` bağlantısı + kopyalama düğmesi (`CopyEmail`, adres `CONTACT_EMAIL`).
+
+## 6. Görseller
+- Yeni eklenen her proje/dekor görseli `python3 scripts/grade_images.py` ile işlenir (renk dengesi, kontrast, lacivert tonlama, netlik; rapor `scripts/image-report.json`). Betiğin "düşük çözünürlük" uyarısı verdiği görsel kapak/hero olarak kullanılmaz; daha büyük özgün dosya istenir.
+- Yapay zekâ ile üretilen görsel yalnız dekoratif kullanılır, gerçek proje gibi sunulmaz.
+- Sitede foto sayısı, "Görselleştirme/3D" etiketi, "Temsili görsel" yazısı ve "Son güncelleme" tarihi gösterilmez.
+
+## 7. Yasak / kaldırılmış modüller
+- **Kat karşılığı paylaşım hesaplayıcısı yoktur** ve geri eklenmez: sayfası, hesaplama aracı, `#kat-karsiligi` çapası, menü/CTA bağlantısı olmaz.
+  (Bir çalışma modeli ve talep türü olarak "kat karşılığı" sözcüğü rehber metinlerinde ve ön analiz formunda geçebilir; yasak olan hesaplama modülüdür.)
+- Three.js / 3D sahne yoktur.
+- Firma hakkında uydurma rakam, proje, müşteri yorumu yazılmaz. Bilinmeyen bilgi boş bırakılır.
+
+## 8. Kentsel dönüşüm bilgi deposu
+- İçerik repo içinde JSON: `frontend/content/kentsel-donusum/` (`bilgi-bankasi/*.json`, `kaynaklar/*.json`, `daire-yapilari.json`, `birim-fiyatlar.json`). Şema: `frontend/src/lib/kb/types.ts`.
+- Her değişiklikten sonra `cd frontend && npm run kb`. Yalnız `review.status: "yayinda"` olan içerik sitede görünür; dışarıdan derlenen her şey `taslak` girer ve bir insan onaylar.
+- Rakam içeren her madde resmi kaynağa (Bakanlık, Resmî Gazete) bağlanır ve `updated` tarihi taşır. Ham anlatımı bu şemaya çevirmek için `kentsel-donusum-ingest` skill'i kullanılır.
+- 3 milyon TL'lik Bakanlık kredisinin sabitleri tek yerde: `frontend/src/lib/support-loan.ts`. Rakam değişirse orası, ilgili bilgi bankası maddesi, `backend/apps/pages/content/support.py` ve `frontend/src/lib/geo.ts` birlikte güncellenir.
+
+## 9. Her değişiklikten sonra kontrol
+```
+bash scripts/check-site.sh          # eski logo, kat karşılığı hesaplayıcısı, sabit renk, bilgi deposu
+cd frontend && npm run lint && npm run typecheck
+cd backend && python manage.py test
+```
+`.claude/settings.json` içindeki hook, her dosya düzenlemesinden sonra `scripts/check-site.sh` çalıştırır; CI da aynı betiği koşar.
+Görsel denetim: `qa-mobile-ui` alt ajanı (Playwright varsa ekran görüntüsüyle, yoksa metin/HTML dökümüyle).
+
+## 10. Yayın
+- Canlı içerik Wagtail veritabanındadır; metin değişiklikleri tekrar çalıştırılabilir yönetim komutlarıyla taşınır (bu revizyon: `apply_site_revision`, görseller: `import_portfolio`). Adımlar `deploy/README.md` içinde.
+- Sunucu başka bir canlı mağazayla ortaktır: yalnız `/opt/ykm` ve `ykm` compose projesine dokunulur. Canlıya alma her seferinde site sahibinin onayıyla yapılır.
+
+## Bekleyen işler (arayüzü hazır, veri bekliyor)
+- `TODO(imar-verisi)`: Ada/Parsel imar durumu sorgusu (yalnız İstanbul). Sözleşme `frontend/src/lib/zoning/`, sayfa `/kentsel-donusum/imar-durumu/`.
+- `TODO(birim-fiyat)`: m² birim fiyat tablosu. `frontend/content/kentsel-donusum/birim-fiyatlar.json` + `frontend/src/lib/unit-prices.ts`.

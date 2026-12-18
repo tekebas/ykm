@@ -1,6 +1,9 @@
 import { emptyOnError, getSiteInfo, listAllPages, listLlmsFull, type IndexedPage, type LlmsFullPage } from "@/lib/cms";
 import { absolutizeLinks, joinLines, llmsHeader, LLMS_HEADERS } from "@/lib/llms";
+import { entryMarkdown, kbEntries, kbPath } from "@/lib/kb";
 import { absoluteUrl } from "@/lib/site";
+
+import spec from "../../../content/kentsel-donusum/daire-yapilari.json";
 
 export const revalidate = 3600;
 
@@ -29,5 +32,29 @@ export async function GET() {
     // Backend blok başlıklarını ## ve altından yazar; sayfa başlığı # olarak kalır
     p.markdown ? absolutizeLinks(p.markdown) : p.description,
   ]);
-  return new Response(joinLines([...llmsHeader(site, index), ...sections]), { headers: LLMS_HEADERS });
+  // Bilgi deposu (koddaki içerik): bilgi bankası maddeleri ve teknik şartname
+  const kb = kbEntries().flatMap((e) => [
+    "",
+    "---",
+    "",
+    `# ${e.title}`,
+    "",
+    `Kaynak: ${absoluteUrl(kbPath(e.slug))}`,
+    `Son güncelleme: ${e.updated}`,
+    "",
+    absolutizeLinks(entryMarkdown(e)),
+  ]);
+  const specMd = [
+    "",
+    "---",
+    "",
+    `# ${spec.title}: teknik şartname`,
+    "",
+    `Kaynak: ${absoluteUrl("/kentsel-donusum/daire-yapilari/")}`,
+    `Son güncelleme: ${spec.updated}`,
+    "",
+    spec.intro,
+    ...spec.groups.flatMap((g) => ["", `## ${g.title}`, "", ...g.rows.map(([k, v]) => `- **${k}:** ${v}`)]),
+  ];
+  return new Response(joinLines([...llmsHeader(site, index), ...sections, ...kb, ...specMd]), { headers: LLMS_HEADERS });
 }

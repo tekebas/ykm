@@ -112,7 +112,7 @@ export function HeroSlider({ slides, eyebrow }: { slides: HeroSlide[]; eyebrow?:
     <section
       aria-roledescription="vitrin"
       aria-label="Konut projelerimiz"
-      className="relative isolate overflow-hidden bg-night text-[#ede7dc]"
+      className="relative isolate overflow-hidden bg-night text-fg"
       onTouchStart={onTouchStart}
       onTouchEnd={onTouchEnd}
       // Fare üstündeyken DURMAZ: vitrin tam ekran olduğundan imleç hep üstünde, hiç ilerlemiyordu.
@@ -149,19 +149,19 @@ export function HeroSlider({ slides, eyebrow }: { slides: HeroSlide[]; eyebrow?:
       <div className="absolute inset-x-0 bottom-0 -z-10 hidden h-3/5 bg-gradient-to-t from-night via-night/60 to-transparent md:block" aria-hidden="true" />
 
       <div className="container-x relative -mt-10 flex flex-col pb-8 md:mt-0 md:min-h-[46rem] md:justify-end md:pb-12 md:pt-24">
-        {eyebrow ? <p className="eyebrow mb-auto hidden pt-4 text-[#cfc6b6] md:block">{eyebrow}</p> : null}
+        {eyebrow ? <p className="eyebrow mb-auto hidden pt-4 text-stone-700 md:block">{eyebrow}</p> : null}
 
         {/* Proje künyesi: kare değişince yeniden canlanır (key) */}
         <div key={cur.id} className="max-w-4xl" aria-live="polite">
           {/* Konum ve durum: tek sade satır (çerçeveli etiket yerine), ör. "Esenyurt — Tamamlandı" */}
-          <p className="rise flex flex-wrap items-center gap-x-3 text-[13px] font-light tracking-wide text-[#cfc6b6] md:text-sm">
+          <p className="rise flex flex-wrap items-center gap-x-3 text-[15px] tracking-wide text-stone-700 md:text-[15px]">
             {place ? <span>{place}</span> : null}
             {place && status ? <span className="h-px w-5 bg-gilt/70" aria-hidden="true" /> : null}
             {status ? <span className="text-gilt">{status}</span> : null}
           </p>
           <p className="display rise rise-2 mt-3 text-[2.5rem] leading-[1] md:mt-6 md:text-7xl xl:text-[6.25rem]">{cur.title}</p>
           {cur.facts?.length ? (
-            <ul className="rise rise-3 mt-4 flex flex-wrap gap-x-8 gap-y-2 text-[15px] font-light text-[#cfc6b6] md:mt-6">
+            <ul className="rise rise-3 mt-4 flex flex-wrap gap-x-8 gap-y-2 text-[17px] text-stone-700 md:mt-6">
               {cur.facts.map((f) => (
                 <li key={f} className="flex items-center gap-3">
                   <span className="h-px w-5 bg-gilt" aria-hidden="true" />
@@ -174,7 +174,7 @@ export function HeroSlider({ slides, eyebrow }: { slides: HeroSlide[]; eyebrow?:
             <Link href={cur.path} className="btn btn-gilt">
               Projeyi incele <span aria-hidden="true">→</span>
             </Link>
-            <Link href="/projeler/" className="link-line text-[#ede7dc]">
+            <Link href="/projeler/" className="link-line text-fg">
               Tüm projeler
             </Link>
           </div>
@@ -190,7 +190,7 @@ export function HeroSlider({ slides, eyebrow }: { slides: HeroSlide[]; eyebrow?:
                     onClick={() => setIdx(i)}
                     aria-label={`${s.title} göster`}
                     aria-current={i === idx}
-                    className={`group block text-left ${i === idx ? "text-[#ede7dc]" : "text-[#8f8778] hover:text-[#ede7dc]"}`}
+                    className={`group block text-left ${i === idx ? "text-fg" : "text-stone-500 hover:text-fg"}`}
                   >
                     <span className="relative block h-[2px] w-10 overflow-hidden bg-white/20 md:w-24">
                       <span
@@ -198,17 +198,17 @@ export function HeroSlider({ slides, eyebrow }: { slides: HeroSlide[]; eyebrow?:
                         style={{ animationDuration: `${INTERVAL}ms` }}
                       />
                     </span>
-                    <span className="eyebrow mt-3 hidden max-w-24 truncate !text-[9px] lg:block">{s.title}</span>
+                    <span className="eyebrow mt-3 hidden max-w-24 truncate !text-xs lg:block">{s.title}</span>
                   </button>
                 </li>
               ))}
             </ol>
             <div className="flex items-center gap-4 md:gap-6">
-              <p className="eyebrow hidden !text-[10px] text-[#a69d8e] sm:block" aria-hidden="true">
-                Sıradaki · <span className="text-[#ede7dc]">{next.title}</span>
+              <p className="eyebrow hidden !text-xs text-stone-500 sm:block" aria-hidden="true">
+                Sıradaki · <span className="text-fg">{next.title}</span>
               </p>
-              <p className="eyebrow hidden !text-[10px] text-[#a69d8e] sm:block" aria-hidden="true">
-                <span className="text-[#ede7dc]">{pad(idx + 1)}</span> / {pad(count)}
+              <p className="eyebrow hidden !text-xs text-stone-500 sm:block" aria-hidden="true">
+                <span className="text-fg">{pad(idx + 1)}</span> / {pad(count)}
               </p>
               <div className="flex gap-2">
                 <button

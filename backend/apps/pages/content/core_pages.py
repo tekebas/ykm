@@ -1,8 +1,8 @@
 """Hakkımızda ve İletişim sayfalarının başlangıç içeriği.
 
-Marka: Kanca İnşaat (kancainsaat.com.tr, 2026-12-11). ykmgrup.com firmaya ait değil; oradan alınan
-grup/şirket kuruluşu anlatımı kaldırıldı. Doğrulanmamış rakam, proje sayısı, faaliyet yılı veya müşteri
-yorumu YOK. Hizmet bölgesi İstanbul geneli.
+Marka: Kanca İnşaat (kancainsaat.com.tr). 1992'de Kemal Kanca tarafından kuruldu; bugün Yusuf Kanca
+yönetiyor. Doğrulanmamış rakam, proje sayısı veya müşteri yorumu YOK.
+Hizmet bölgesi İstanbul geneli.
 Adres ve telefon metne gömülmez: İletişim sayfası bunları Kurum bilgilerinden (tek kaynak) gösterir.
 """
 
@@ -11,27 +11,37 @@ def _rt(heading, html, anchor=""):
     return ("rich_text", {"is_active": True, "anchor": anchor, "heading": heading, "body": html})
 
 
+HISTORY_HEADING = "Tarihçemiz"
+HISTORY_HTML = (
+    "<p>1992 yılında kurucumuz <b>Kemal Kanca</b> tarafından bir aile şirketi olarak temelleri atılan "
+    "<b>Kanca İnşaat</b>, bugün 2. nesil temsilcimiz <b>Yusuf Kanca</b> liderliğinde faaliyetlerini "
+    "sürdürmektedir. Bağcılar, Bahçelievler, Esenyurt ve Beylikdüzü başta olmak üzere İstanbul'un çeşitli "
+    "bölgelerinde sayısız projeye imza attık. Bugüne kadar binlerce aileyi ev sahibi yaptık; yalnızca yapılar "
+    "değil, güvenli ve mutlu yuvalar inşa etmeye devam ediyoruz.</p>"
+)
+# Eski "Biz kimiz?" girişi: firma adını vinç kancasına bağlıyordu (yanlış; Kanca kurucu ailenin soyadı)
+ABOUT_WHO_OLD_MARK = "yükü taşıyan vinç"
+ABOUT_WHO_HTML = (
+    "<p>Kanca İnşaat, adını kurucu ailesinden alır. Konut ve ticari yapılarda inşaat, kentsel dönüşüm, "
+    "tadilat ve dekorasyon işlerini planlama, açık iş kapsamı ve uygulama koordinasyonuyla yürütüyoruz.</p>"
+    "<p>Odağımız İstanbul'daki bina sahipleri ve "
+    "yöneticileri için kentsel dönüşüm sürecini anlaşılır kılmak; riskli yapı tespitinden yeni binanın "
+    "teslimine kadar her adımda ne yapılacağını, kimin sorumlu olduğunu ve takvimi baştan netleştirmektir.</p>"
+)
+
 ABOUT = {
     "seo_title": "Hakkımızda: Kentsel Dönüşüm ve İnşaat Yaklaşımımız",
     "search_description": (
-        "Kanca İnşaat, İstanbul genelinde kentsel dönüşüm, inşaat ve taahhüt, tadilat ve dekorasyon "
-        "projelerini açık iş kapsamı ve teknik yaklaşımla yürütür."
+        "1992'den beri İstanbul'da konut üreten Kanca İnşaat; kentsel dönüşüm, inşaat ve taahhüt, tadilat ve "
+        "dekorasyon projelerini açık iş kapsamı ve teknik yaklaşımla yürütür."
     ),
     "intro": (
         "Kanca İnşaat; İstanbul genelinde kentsel dönüşüm, inşaat ve taahhüt, tadilat ve dekorasyon "
         "projelerini planlama, açık iş kapsamı ve uygulama koordinasyonuyla yürütür."
     ),
     "body": [
-        _rt(
-            "Biz kimiz?",
-            "<p>Kanca İnşaat, adını şantiyenin en çok güven isteyen parçasından alır: yükü taşıyan vinç "
-            "kancası. Konut ve ticari yapılarda inşaat, kentsel dönüşüm, tadilat ve dekorasyon işlerini "
-            "planlama, açık iş kapsamı ve uygulama koordinasyonuyla yürütüyoruz.</p>"
-            "<p>Odağımız İstanbul'daki bina sahipleri ve "
-            "yöneticileri için kentsel dönüşüm sürecini anlaşılır kılmak; riskli yapı tespitinden yeni binanın "
-            "teslimine kadar her adımda ne yapılacağını, kimin sorumlu olduğunu ve takvimi baştan netleştirmektir.</p>",
-            anchor="biz-kimiz",
-        ),
+        _rt(HISTORY_HEADING, HISTORY_HTML, anchor="tarihce"),
+        _rt("Biz kimiz?", ABOUT_WHO_HTML, anchor="biz-kimiz"),
         (
             "services",
             {

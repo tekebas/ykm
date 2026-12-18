@@ -76,7 +76,7 @@ export function AttachmentUploader({ publicRef, uploadToken }: { publicRef: stri
 
   if (!uploadToken) {
     return (
-      <p className="mt-4 text-sm text-stone-600">
+      <p className="mt-4 text-[15px] text-stone-600">
         Belge yükleme bağlantısının süresi doldu. Belgelerinizi ekibimiz sizinle iletişime geçtiğinde iletebilirsiniz.
       </p>
     );
@@ -144,16 +144,16 @@ export function AttachmentUploader({ publicRef, uploadToken }: { publicRef: stri
   return (
     <section className="mt-8 border-t border-stone-200 pt-8" aria-labelledby="belge-baslik">
       <h3 id="belge-baslik" className="display text-2xl">Belge veya fotoğraf ekleyin (isteğe bağlı)</h3>
-      <p className="mt-1 text-sm text-stone-600">
+      <p className="mt-1 text-[15px] text-stone-600">
         Tapu, riskli yapı raporu, ruhsat veya bina fotoğrafları ön analizi hızlandırır. PDF, JPG, PNG, WEBP, HEIC · en fazla 15 MB · 10
         dosya. Bu bağlantı 24 saat geçerlidir.
       </p>
 
       <fieldset className="mt-3">
-        <legend className="mb-2 text-sm font-medium">Ne yüklüyorsunuz?</legend>
+        <legend className="mb-2 text-[15px] font-medium">Ne yüklüyorsunuz?</legend>
         <div className="flex flex-wrap gap-2">
           {ATTACHMENT_KINDS.map(([v, label]) => (
-            <label key={v} className={`cursor-pointer rounded-full border px-3 py-1 text-sm ${kind === v ? "border-brand bg-brand/10" : "border-stone-300 bg-white"}`}>
+            <label key={v} className={`cursor-pointer rounded-full border px-3 py-1 text-[15px] ${kind === v ? "border-accent bg-accent/10" : "border-stone-300 bg-surface"}`}>
               <input type="radio" name="attachment_kind" value={v} checked={kind === v} onChange={() => setKind(v)} className="sr-only" />
               {label}
             </label>
@@ -161,18 +161,18 @@ export function AttachmentUploader({ publicRef, uploadToken }: { publicRef: stri
         </div>
       </fieldset>
 
-      <label className="mt-4 flex cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed border-stone-300 bg-white p-6 text-center hover:border-brand focus-within:border-brand">
-        <span className="font-medium text-brand">Dosya seçin</span>
-        <span className="text-sm text-stone-500">veya telefonunuzla fotoğraf çekin</span>
+      <label className="mt-4 flex cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed border-stone-300 bg-surface p-6 text-center hover:border-accent focus-within:border-accent">
+        <span className="font-medium text-accent">Dosya seçin</span>
+        <span className="text-[15px] text-stone-500">veya telefonunuzla fotoğraf çekin</span>
         <input ref={inputRef} type="file" multiple accept={ACCEPT} onChange={(e) => addFiles(e.target.files)} className="sr-only" />
       </label>
 
-      {notice ? <p role="alert" className="mt-2 text-sm text-red-700">{notice}</p> : null}
+      {notice ? <p role="alert" className="mt-2 text-[15px] text-red-700">{notice}</p> : null}
 
       {items.length > 0 && (
         <ul className="mt-4 space-y-2" aria-live="polite">
           {items.map((it) => (
-            <li key={it.id} className="rounded-md border border-stone-200 bg-white p-3 text-sm">
+            <li key={it.id} className="rounded-md border border-stone-200 bg-surface p-3 text-[15px]">
               <div className="flex items-center justify-between gap-3">
                 <span className="truncate">
                   <span className="font-medium">{it.file.name}</span>{" "}
@@ -183,13 +183,13 @@ export function AttachmentUploader({ publicRef, uploadToken }: { publicRef: stri
                   {it.state === "uploading" && <span className="text-stone-700">%{it.progress}</span>}
                   {it.state === "done" && <span className="text-green-700">Yüklendi ✓</span>}
                   {it.state === "error" && (
-                    <button type="button" onClick={() => retry(it)} className="text-brand underline">Tekrar dene</button>
+                    <button type="button" onClick={() => retry(it)} className="text-accent underline">Tekrar dene</button>
                   )}
                 </span>
               </div>
               {it.state === "uploading" && (
                 <div className="mt-2 h-1.5 overflow-hidden rounded bg-stone-200" role="progressbar" aria-valuenow={it.progress} aria-valuemin={0} aria-valuemax={100} aria-label={`${it.file.name} yükleniyor`}>
-                  <div className="h-full bg-brand transition-[width]" style={{ width: `${it.progress}%` }} />
+                  <div className="h-full bg-accent transition-[width]" style={{ width: `${it.progress}%` }} />
                 </div>
               )}
               {it.state === "error" && it.error ? <p className="mt-1 text-red-700">{it.error}</p> : null}
@@ -198,7 +198,7 @@ export function AttachmentUploader({ publicRef, uploadToken }: { publicRef: stri
         </ul>
       )}
       {items.some((i) => i.state === "done") && (
-        <p className="mt-3 text-sm text-stone-600">
+        <p className="mt-3 text-[15px] text-stone-600">
           Dosyalarınız güvenlik taramasından geçtikten sonra yalnız yetkili ekibimiz tarafından görüntülenir.
         </p>
       )}

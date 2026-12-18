@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 
 import { StreamField } from "@/components/blocks/StreamField";
 import { RichText } from "@/components/blocks/RichText";
+import { Brands, HistoryTeaser } from "@/components/brand/Brands";
+import { KdHub, KdSubnav } from "@/components/kb/KbChrome";
 import { ContactDetails } from "@/components/contact/ContactDetails";
 import { JsonLd } from "@/components/JsonLd";
 import { Breadcrumbs, PageHeader, PhotoHeader } from "@/components/PageChrome";
@@ -36,7 +38,19 @@ export async function CmsPage({ path, page: given }: { path: string; page?: AnyP
       return (
         <>
           {!hasHero(p.body) ? <h1 className="sr-only">{p.title}</h1> : null}
-          <StreamField blocks={p.body} showcase />
+          {/* Tarihçe özeti ve Markalarımız, SSS/kapanış çağrısından hemen önce */}
+          {(() => {
+            const cut = p.body.findIndex((b) => b.type === "faq" || b.type === "cta_banner");
+            const at = cut === -1 ? p.body.length : cut;
+            return (
+              <>
+                <StreamField blocks={p.body.slice(0, at)} showcase />
+                <HistoryTeaser />
+                <Brands />
+                <StreamField blocks={p.body.slice(at)} hasH1 />
+              </>
+            );
+          })()}
           <JsonLd data={faqLd(p.body)} />
         </>
       );
@@ -46,8 +60,12 @@ export async function CmsPage({ path, page: given }: { path: string; page?: AnyP
       const heroFirst = hasHero(p.body);
       const isContact = p.schema_type === "ContactPage";
       const isAbout = p.schema_type === "AboutPage";
+      // Kentsel Dönüşüm ana sayfası bilgi deposunun girişidir: bölüm şeridi + alt sayfa kartları
+      const isKdHub = path === "/kentsel-donusum/";
+      const isSupport = path === "/devlet-destekleri/";
       return (
         <>
+          {isKdHub || isSupport ? <KdSubnav current={path} /> : null}
           {p.hero_image && !heroFirst ? (
             <PhotoHeader page={p} path={path} title={p.title} intro={p.intro} image={p.hero_image} eyebrow={p.schema_type === "Service" ? "Hizmet" : undefined} updated={p.last_reviewed} />
           ) : (
@@ -58,7 +76,16 @@ export async function CmsPage({ path, page: given }: { path: string; page?: AnyP
           )}
           {/* İletişim bilgileri Kurum bilgilerinden (tek kaynak): adres/telefon değişince tüm site güncellenir */}
           {isContact ? <ContactDetails site={await getSiteInfo()} /> : null}
-          <StreamField blocks={p.body} hasH1={!heroFirst} />
+          {isKdHub ? (
+            <>
+              <StreamField blocks={p.body.slice(0, heroFirst ? 1 : 0)} hasH1={!heroFirst} />
+              <KdHub />
+              <StreamField blocks={p.body.slice(heroFirst ? 1 : 0)} hasH1 />
+            </>
+          ) : (
+            <StreamField blocks={p.body} hasH1={!heroFirst} />
+          )}
+          {isAbout ? <Brands /> : null}
           <JsonLd
             data={[
               faqLd(p.body),
@@ -85,8 +112,8 @@ export async function CmsPage({ path, page: given }: { path: string; page?: AnyP
           <Breadcrumbs page={p} path={path} />
           <PageHeader title={p.title} intro={p.intro} updated={v?.published_at ?? p.last_reviewed ?? p.meta.last_published_at} />
           {v ? (
-            <p className="container-x text-sm text-stone-500">
-              Sürüm {v.version} · Dijital parmak izi (SHA-256): <code className="break-all text-xs">{v.content_hash.slice(0, 16)}…</code>
+            <p className="container-x text-[15px] text-stone-500">
+              Sürüm {v.version} · Dijital parmak izi (SHA-256): <code className="break-all text-sm">{v.content_hash.slice(0, 16)}…</code>
             </p>
           ) : null}
           <article className="container-x pb-24">
@@ -119,11 +146,11 @@ export async function CmsPage({ path, page: given }: { path: string; page?: AnyP
             {items.map((g) => (
               <li key={g.id}>
                 <Link href={toPath(g.meta.html_url) ?? "#"} className="group flex items-baseline justify-between gap-4 border-b hairline py-6 pr-6">
-                  <span className="display text-2xl group-hover:text-brand">
+                  <span className="display text-2xl group-hover:text-accent">
                     {g.label}
                     {g.label !== g.title ? <span className="sr-only"> kentsel dönüşüm rehberi</span> : null}
                   </span>
-                  <span className="text-brand opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true">→</span>
+                  <span className="text-accent opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true">→</span>
                 </Link>
               </li>
             ))}
@@ -151,7 +178,7 @@ export async function CmsPage({ path, page: given }: { path: string; page?: AnyP
           <PageHeader title={p.title} updated={p.last_reviewed} />
           {/* GEO: doğrudan cevap ilk paragrafta */}
           <p className="container-x">
-            <span className="display block max-w-4xl text-3xl leading-snug text-ink md:text-4xl lg:ml-[25%]">{p.answer_summary}</span>
+            <span className="display block max-w-4xl text-3xl leading-snug text-fg md:text-4xl lg:ml-[25%]">{p.answer_summary}</span>
           </p>
           <StreamField blocks={p.body} hasH1 />
           <StreamField blocks={p.faq} hasH1 />
@@ -163,7 +190,7 @@ export async function CmsPage({ path, page: given }: { path: string; page?: AnyP
               <ul className="flex flex-wrap gap-x-8 gap-y-3">
                 {p.nearby_guides.map((g) => (
                   <li key={g.slug}>
-                    <Link href={g.path} className="display text-2xl hover:text-brand">
+                    <Link href={g.path} className="display text-2xl hover:text-accent">
                       {g.name}
                     </Link>
                   </li>
@@ -179,7 +206,7 @@ export async function CmsPage({ path, page: given }: { path: string; page?: AnyP
           {p.district ? (
             <div className="bg-night">
               <div className="container-x flex flex-col justify-between gap-8 py-20 md:flex-row md:items-center">
-                <p className="display text-4xl leading-tight text-[#ede7dc] md:text-5xl">
+                <p className="display text-4xl leading-tight text-fg md:text-5xl">
                   {p.district.name} · binanız için ilk adım
                 </p>
                 <Link href={`/teklif-al/?ilce=${p.district.slug}`} className="btn btn-gilt shrink-0">
@@ -189,7 +216,7 @@ export async function CmsPage({ path, page: given }: { path: string; page?: AnyP
             </div>
           ) : null}
           {p.sources ? (
-            <section className="container-x py-16 text-sm">
+            <section className="container-x py-16 text-[15px]">
               <h2 className="eyebrow mb-4 text-stone-600">Kaynaklar</h2>
               <RichText html={p.sources} />
             </section>
@@ -219,7 +246,7 @@ export async function CmsPage({ path, page: given }: { path: string; page?: AnyP
           <Breadcrumbs page={p} path={path} />
           <PageHeader title={p.title} updated={p.last_reviewed} />
           <p className="container-x">
-            <span className="display block max-w-4xl text-3xl leading-snug text-ink md:text-4xl lg:ml-[25%]">{p.answer_summary}</span>
+            <span className="display block max-w-4xl text-3xl leading-snug text-fg md:text-4xl lg:ml-[25%]">{p.answer_summary}</span>
           </p>
           <StreamField blocks={p.body} hasH1 />
           <JsonLd data={[articleLd({ headline: p.title, path, dateModified: p.last_reviewed, datePublished: p.meta.first_published_at }), faqLd(p.body)]} />

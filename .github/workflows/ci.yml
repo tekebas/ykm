@@ -52,6 +52,8 @@ jobs:
           python manage.py runserver 8000 &
           sleep 5 && curl -sf http://localhost:8000/healthz
       - run: npm ci
+      - name: Site kuralları (CLAUDE.md)
+        run: npm run check:site
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run build

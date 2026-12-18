@@ -58,7 +58,7 @@ export function ProjectGallery({ items, title }: { items: GalleryItem[]; title: 
                 <button
                   type="button"
                   onClick={(e) => open(i, e.currentTarget)}
-                  className="group relative block h-full w-full overflow-hidden bg-stone-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                  className="group relative block h-full w-full overflow-hidden bg-stone-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                   aria-label={`${g.alt || title} — büyüt (${i + 1}/${count})`}
                 >
                   <Image
@@ -69,7 +69,7 @@ export function ProjectGallery({ items, title }: { items: GalleryItem[]; title: 
                     className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04] motion-reduce:transition-none"
                   />
                   <span
-                    className="absolute bottom-3 right-3 flex h-10 w-10 items-center justify-center bg-night/70 text-[#ede7dc] opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
+                    className="absolute bottom-3 right-3 flex h-10 w-10 items-center justify-center bg-night/70 text-fg opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
                     aria-hidden="true"
                   >
                     <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2">
@@ -77,7 +77,7 @@ export function ProjectGallery({ items, title }: { items: GalleryItem[]; title: 
                     </svg>
                   </span>
                   {g.caption ? (
-                    <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-night/80 to-transparent px-4 pb-3 pt-8 text-left text-xs text-[#ede7dc]">
+                    <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-night/80 to-transparent px-4 pb-3 pt-8 text-left text-sm text-fg">
                       {g.caption}
                     </span>
                   ) : null}
@@ -91,7 +91,7 @@ export function ProjectGallery({ items, title }: { items: GalleryItem[]; title: 
       <dialog
         ref={dialog}
         aria-label={`${title} galerisi`}
-        className="m-0 h-dvh max-h-none w-screen max-w-none bg-night/97 p-0 text-[#ede7dc] backdrop:bg-night/80"
+        className="m-0 h-dvh max-h-none w-screen max-w-none bg-night/97 p-0 text-fg backdrop:bg-night/80"
         onClick={(e) => {
           if (e.target === e.currentTarget) dialog.current?.close();
         }}
@@ -113,7 +113,7 @@ export function ProjectGallery({ items, title }: { items: GalleryItem[]; title: 
       >
         <div className="flex h-full flex-col">
           <div className="flex items-center justify-between px-5 py-4 md:px-10 md:py-6">
-            <p className="eyebrow !text-[10px] text-[#a69d8e]">
+            <p className="eyebrow !text-xs text-stone-500">
               <span className="text-gilt" aria-live="polite">
                 {pad(idx + 1)}
               </span>{" "}
@@ -166,7 +166,7 @@ export function ProjectGallery({ items, title }: { items: GalleryItem[]; title: 
             ) : null}
           </div>
           <div className="px-5 py-4 text-center md:py-6">
-            {cur.caption ? <p className="text-sm text-[#bdb3a2]">{cur.caption}</p> : null}
+            {cur.caption ? <p className="text-[15px] text-stone-600">{cur.caption}</p> : null}
             {items.length > 1 ? (
               <ul className="mt-3 flex justify-center gap-2" aria-hidden="true">
                 {items.map((g, i) => (

@@ -1,0 +1,77 @@
+{
+  "slug": "riskli-yapi-tespitine-itiraz",
+  "title": "Riskli yapı tespitine itiraz ve dava",
+  "category": "riskli-yapi",
+  "order": 21,
+  "summary": "Malikler riskli yapı tespitine tebliğden itibaren 15 gün içinde itiraz edebilir; itirazı teknik heyet inceler. İtiraz zorunlu değildir, 30 gün içinde idari yargıda dava da açılabilir.",
+  "updated": "2026-12-18",
+  "tags": [
+    "itiraz",
+    "dava",
+    "süre"
+  ],
+  "legal_basis": [
+    "6306 sayılı Kanun md. 3"
+  ],
+  "body": [
+    {
+      "type": "p",
+      "text": "Tebliğ tarihi, muhtarlıktaki 15 günlük ilanın son günüdür. İtiraz süresi bu tarihten başlar."
+    },
+    {
+      "type": "table",
+      "head": [
+        "Yol",
+        "Süre",
+        "Kim inceler?"
+      ],
+      "rows": [
+        [
+          "İtiraz",
+          "Tebliğden itibaren 15 gün",
+          "Teknik heyet"
+        ],
+        [
+          "İptal davası",
+          "30 gün",
+          "İdare mahkemesi"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "text": "İtiraz ya da dava süreci, diğer maliklerin karar alma ve hazırlık çalışmalarını kendiliğinden durdurmaz; yürütmenin durup durmayacağına mahkeme karar verir."
+    },
+    {
+      "type": "note",
+      "text": "Süreler hak düşürücüdür. Bu aşamada bir avukata danışın."
+    }
+  ],
+  "faq": [
+    {
+      "q": "İtiraz etmeden dava açabilir miyim?",
+      "a": "Evet. İtiraz zorunlu bir ön koşul değildir."
+    }
+  ],
+  "sources": [
+    {
+      "title": "6306 sayılı Afet Riski Altındaki Alanların Dönüştürülmesi Hakkında Kanun",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6306&MevzuatTur=1&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "kind": "resmi"
+    },
+    {
+      "title": "7471 sayılı Kanun ile yapılan değişiklikler",
+      "url": "https://www.resmigazete.gov.tr/eskiler/2023/11/20231109.htm",
+      "publisher": "Resmî Gazete",
+      "date": "2023-11-09",
+      "kind": "resmi"
+    }
+  ],
+  "review": {
+    "status": "yayinda",
+    "checked_on": "2026-12-18",
+    "checked_by": "Kanca İnşaat editörü",
+    "note": "Sitenin hukukçu kontrolünden geçmiş süreç ve SSS metinlerine dayanır (10.12.2026)."
+  }
+}

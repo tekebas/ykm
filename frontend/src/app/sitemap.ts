@@ -1,7 +1,10 @@
 import type { MetadataRoute } from "next";
 
 import { emptyOnError, listAllPages, type IndexedPage } from "@/lib/cms";
+import { KB_BASE, kbEntries, kbPath } from "@/lib/kb";
 import { absoluteUrl } from "@/lib/site";
+
+import spec from "../../content/kentsel-donusum/daire-yapilari.json";
 
 export const revalidate = 3600;
 
@@ -21,5 +24,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }));
   // Sihirbaz CMS dışı bir route; yalnız parametresiz URL girer
   entries.push({ url: absoluteUrl("/teklif-al/") });
+  // Bilgi deposu (koddaki içerik): yalnız editörün yayına aldığı maddeler
+  const kb = kbEntries();
+  entries.push(
+    { url: absoluteUrl("/kentsel-donusum/daire-yapilari/"), lastModified: spec.updated },
+    { url: absoluteUrl(`${KB_BASE}/`), lastModified: kb.map((e) => e.updated).sort().at(-1) },
+    ...kb.map((e) => ({ url: absoluteUrl(kbPath(e.slug)), lastModified: e.updated })),
+  );
   return entries;
 }

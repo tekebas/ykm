@@ -55,25 +55,25 @@ function ProjectRow({ p, index, total, flip, priority }: { p: ProjectSummary; in
       </Link>
       <div className={`lg:col-span-5 ${flip ? "lg:order-1 lg:pr-6" : "lg:pl-6"}`}>
         <div className="hidden items-center gap-6 md:flex">
-          <span className="display text-2xl text-brand" aria-hidden="true">
+          <span className="display text-2xl text-accent" aria-hidden="true">
             {pad(index)} <span className="text-stone-400">/ {pad(total)}</span>
           </span>
-          <span className="h-px flex-1 bg-ink/15" aria-hidden="true" />
+          <span className="h-px flex-1 bg-fg/15" aria-hidden="true" />
         </div>
-        <p className="eyebrow !text-[10px] text-stone-500 md:mt-8 md:!text-[11px]">{[p.district, "İstanbul"].filter(Boolean).join(", ")}</p>
+        <p className="eyebrow !text-xs text-stone-500 md:mt-8 md:!text-xs">{[p.district, "İstanbul"].filter(Boolean).join(", ")}</p>
         <h3 className="display mt-1.5 text-[1.55rem] leading-[1.08] md:mt-4 md:text-6xl md:leading-[1.02]">
-          <Link href={p.path} className="transition-colors hover:text-brand">
+          <Link href={p.path} className="transition-colors hover:text-accent">
             {p.title}
           </Link>
         </h3>
-        {p.status && STATUS_TEXT[p.status] ? <p className="mt-1.5 text-[13px] text-brand md:hidden">{STATUS_TEXT[p.status]}</p> : null}
-        <p className="mt-6 hidden max-w-md text-[15px] font-light leading-relaxed text-stone-600 md:block md:text-base">{p.summary}</p>
+        {p.status && STATUS_TEXT[p.status] ? <p className="mt-1.5 text-[15px] text-accent md:hidden">{STATUS_TEXT[p.status]}</p> : null}
+        <p className="mt-6 hidden max-w-md text-[17px] leading-relaxed text-stone-600 md:block md:text-base">{p.summary}</p>
         {p.unitCount ? (
-          <p className="mt-6 hidden border-t hairline pt-4 text-sm text-stone-500 md:block">
-            Bağımsız bölüm: <strong className="font-medium text-ink">{p.unitCount}</strong>
+          <p className="mt-6 hidden border-t hairline pt-4 text-[15px] text-stone-500 md:block">
+            Bağımsız bölüm: <strong className="font-medium text-fg">{p.unitCount}</strong>
           </p>
         ) : null}
-        <Link href={p.path} className="link-line mt-10 hidden text-ink md:inline-flex" aria-label={`${p.title} projesini incele`}>
+        <Link href={p.path} className="link-line mt-10 hidden text-fg md:inline-flex" aria-label={`${p.title} projesini incele`}>
           Projeyi incele <span aria-hidden="true">→</span>
         </Link>
       </div>
@@ -112,20 +112,20 @@ export async function ProjectIndex({ page, path }: { page: ProjectIndexPage; pat
   return (
     <>
       {/* Açılış: solda başlık + gerçek kayıtlardan sayılan künye, sağda proje kolajı (kapak fotoğrafları) */}
-      <header className="bg-night text-[#ede7dc]">
+      <header className="bg-night text-fg">
         <div className="container-x pb-10 pt-8 md:pb-20 md:pt-14">
           <Breadcrumbs page={page} path={path} tone="dark" />
           <div className="mt-8 grid gap-8 md:mt-14 md:gap-12 lg:grid-cols-12 lg:gap-14">
             <div className="flex flex-col lg:col-span-5">
               <p className="eyebrow text-gilt">Portföy · İstanbul</p>
               <h1 className="display mt-4 text-[2.8rem] leading-[0.98] md:mt-6 md:text-[5.5rem]">{page.title}</h1>
-              {page.intro ? <RichText html={page.intro} className="mt-6 !text-lg font-light !text-[#bdb3a2] [&_p]:mt-0" /> : null}
+              {page.intro ? <RichText html={page.intro} className="mt-6 !text-lg !text-stone-600 [&_p]:mt-0" /> : null}
               {projects.length ? (
                 <dl className="mt-auto grid grid-cols-4 border-t hairline-light pt-2 max-lg:mt-8 lg:grid-cols-2">
                   {stats.map((st, i) => (
                     <div key={st.label} className={`py-3 lg:py-5 ${i % 2 ? "lg:pl-6" : "lg:border-r lg:pr-6"} hairline-light ${i > 1 ? "lg:border-t" : ""}`}>
                       <dd className="display text-3xl text-gilt lg:text-5xl">{st.value}</dd>
-                      <dt className="eyebrow mt-2 !text-[9px] !tracking-[0.06em] text-[#a69d8e] lg:mt-3 lg:!text-[10px] lg:!tracking-[0.2em]">{st.label}</dt>
+                      <dt className="eyebrow mt-2 !text-xs !tracking-[0.06em] text-stone-500 lg:mt-3 lg:!text-xs lg:!tracking-[0.2em]">{st.label}</dt>
                     </div>
                   ))}
                 </dl>
@@ -154,7 +154,7 @@ export async function ProjectIndex({ page, path }: { page: ProjectIndexPage; pat
                         ) : null}
                         <span className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-night/90 to-transparent" aria-hidden="true" />
                         <span className="absolute inset-x-0 bottom-0 p-4 md:p-5">
-                          {p.district ? <span className="eyebrow block !text-[9px] text-gilt">{p.district}</span> : null}
+                          {p.district ? <span className="eyebrow block !text-xs text-gilt">{p.district}</span> : null}
                           <span className={`display mt-1 block leading-tight transition-colors group-hover:text-gilt ${big ? "text-3xl md:text-4xl" : "text-lg md:text-xl"}`}>
                             {p.title}
                           </span>
@@ -170,14 +170,14 @@ export async function ProjectIndex({ page, path }: { page: ProjectIndexPage; pat
       </header>
 
       {projects.length ? (
-        <div className="sticky top-20 z-30 border-b hairline bg-paper/95 backdrop-blur">
+        <div className="sticky top-20 z-30 border-b hairline bg-ground/95 backdrop-blur">
           <div className="container-x flex flex-col justify-between gap-4 py-3 md:flex-row md:items-center md:py-4">
             {/* Durum filtresi yerine sayfa içi çapa: ?durum= gibi parametre URL'leri üretmez (indeks hijyeni) */}
             <nav aria-label="Proje durumları">
               {/* Mobilde tek satır, yana kaydırılır (yapışkan çubuk ekranın yarısını kaplamasın) */}
               <ul className="-mx-6 flex gap-2 overflow-x-auto px-6 [scrollbar-width:none] md:mx-0 md:flex-wrap md:px-0">
                 <li>
-                  <a href="#projeler-listesi" className="eyebrow inline-flex items-center gap-2 whitespace-nowrap bg-night px-4 py-2.5 !text-[10px] text-[#ede7dc]">
+                  <a href="#projeler-listesi" className="eyebrow inline-flex items-center gap-2 whitespace-nowrap bg-night px-4 py-2.5 !text-xs text-fg">
                     Tümü <span className="text-gilt">{pad(projects.length)}</span>
                   </a>
                 </li>
@@ -186,7 +186,7 @@ export async function ProjectIndex({ page, path }: { page: ProjectIndexPage; pat
                       <li key={g.key}>
                         <a
                           href={`#${g.anchor}`}
-                          className="eyebrow inline-flex items-center gap-2 whitespace-nowrap border border-ink/20 px-4 py-2.5 !text-[10px] text-ink transition-colors hover:border-brand hover:text-brand"
+                          className="eyebrow inline-flex items-center gap-2 whitespace-nowrap border border-fg/20 px-4 py-2.5 !text-xs text-fg transition-colors hover:border-accent hover:text-accent"
                         >
                           {g.label} <span className="text-stone-500">{pad(g.items.length)}</span>
                         </a>
@@ -196,7 +196,7 @@ export async function ProjectIndex({ page, path }: { page: ProjectIndexPage; pat
               </ul>
             </nav>
             {hasDemo ? (
-              <p role="note" className="max-w-md text-sm text-stone-500 md:text-right">
+              <p role="note" className="max-w-md text-[15px] text-stone-500 md:text-right">
                 “Temsili” rozetli projeler örnek içeriktir; gerçek projeler eklendikçe kaldırılacaktır.
               </p>
             ) : null}
@@ -228,19 +228,19 @@ export async function ProjectIndex({ page, path }: { page: ProjectIndexPage; pat
         <p className="container-x py-16 text-stone-600">Projelerimiz yakında burada olacak.</p>
       )}
 
-      <section aria-labelledby="proje-cta" className="bg-sand">
+      <section aria-labelledby="proje-cta" className="bg-raised">
         <div className="container-x grid gap-10 py-20 md:py-28 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
-            <p className="eyebrow text-brand">Sıradaki proje sizin binanız olabilir</p>
+            <p className="eyebrow text-accent">Sıradaki proje sizin binanız olabilir</p>
             <h2 id="proje-cta" className="display mt-6 text-4xl leading-tight md:text-6xl">
-              Binanız için dönüşüm modelini <em className="text-brand">birlikte</em> çıkaralım.
+              Binanız için dönüşüm modelini <em className="text-accent">birlikte</em> çıkaralım.
             </h2>
           </div>
           <div className="flex flex-wrap gap-6 lg:col-span-4 lg:justify-end">
-            <Link href="/teklif-al/" className="btn btn-ink">
+            <Link href="/teklif-al/" className="btn btn-gilt">
               Ücretsiz ön analiz <span aria-hidden="true">→</span>
             </Link>
-            <Link href="/kentsel-donusum/" className="link-line self-center text-ink">
+            <Link href="/kentsel-donusum/" className="link-line self-center text-fg">
               Süreci inceleyin
             </Link>
           </div>

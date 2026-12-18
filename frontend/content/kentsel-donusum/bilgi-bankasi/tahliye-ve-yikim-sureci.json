@@ -1,0 +1,66 @@
+{
+  "slug": "tahliye-ve-yikim-sureci",
+  "title": "Tahliye ve yıkım süreci",
+  "category": "tahliye",
+  "order": 50,
+  "summary": "Riskli yapının yıktırılması için maliklere 90 günü geçmemek üzere süre verilir. Sürede yıkım yapılmazsa idare yıkar veya yıktırır. Tahliyeden önce elektrik, su ve doğalgaz kesilir; şartları taşıyanlar kira yardımına başvurur.",
+  "updated": "2026-12-18",
+  "tags": [
+    "tahliye",
+    "yıkım",
+    "90 gün"
+  ],
+  "legal_basis": [
+    "6306 sayılı Kanun md. 5"
+  ],
+  "body": [
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "İdare, maliklere yıkım için 90 günü geçmeyen bir süre verir.",
+        "Tahliye ve yıkım öncesinde elektrik, su ve doğalgaz hizmetleri durdurulur.",
+        "Süre içinde yıkım yapılmazsa idare yıkımı yapar veya yaptırır; masraflar maliklerden alınabilir.",
+        "Yıkım sonrası arsa üzerinde zemin etüdü ve ruhsat işlemleri başlar."
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Tahliyeden önce yapılacaklar"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Abonelikleri kapatın, sayaç son endekslerini fotoğraflayın.",
+        "Kiracınız varsa yazılı bildirim yapın; depozito ve peşin kira hesabını kapatın.",
+        "Kira yardımı başvurusu için gereken belgeleri hazırlayın."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Tahliye etmezsem ne olur?",
+      "a": "Verilen süre dolduğunda idare tahliye ve yıkımı kolluk desteğiyle gerçekleştirebilir."
+    }
+  ],
+  "sources": [
+    {
+      "title": "6306 sayılı Afet Riski Altındaki Alanların Dönüştürülmesi Hakkında Kanun",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6306&MevzuatTur=1&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "kind": "resmi"
+    },
+    {
+      "title": "Çevre, Şehircilik ve İklim Değişikliği İstanbul İl Müdürlüğü",
+      "url": "https://istanbul.csb.gov.tr/",
+      "publisher": "ÇŞB",
+      "kind": "resmi"
+    }
+  ],
+  "review": {
+    "status": "yayinda",
+    "checked_on": "2026-12-18",
+    "checked_by": "Kanca İnşaat editörü",
+    "note": "Sitenin hukukçu kontrolünden geçmiş süreç ve SSS metinlerine dayanır (10.12.2026)."
+  }
+}

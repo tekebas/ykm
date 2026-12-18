@@ -337,7 +337,7 @@ class TestimonialBlock(BaseSectionBlock):
 
 
 class CalculatorsBlock(BaseSectionBlock):
-    """Ziyaretçi hesaplama araçları (daire kapasitesi, kat karşılığı, maliyet, destek). Hesap tarayıcıda yapılır;
+    """Ziyaretçi hesaplama araçları (daire kapasitesi, maliyet, devlet desteği ve kredi). Hesap tarayıcıda yapılır;
     rakamlar kodda (frontend/src/components/calculators/Calculators.tsx), burada yalnız başlık ve giriş metni."""
 
     heading = blocks.CharBlock(max_length=120, default="Binanız için ön hesaplama")

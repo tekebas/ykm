@@ -26,13 +26,13 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export const viewport: Viewport = { themeColor: "#12110f", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#0a0f2e", width: "device-width", initialScale: 1 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const site = await getSiteInfo();
   return (
     <html lang="tr">
-      <body className="flex min-h-screen flex-col bg-paper font-sans text-ink antialiased">
+      <body className="flex min-h-screen flex-col bg-ground font-sans text-fg antialiased">
         <a href="#icerik" className="sr-only focus:not-sr-only">İçeriğe geç</a>
         <SiteHeader brand={site.organization.brand_name} />
         <main id="icerik" className="flex-1">{children}</main>

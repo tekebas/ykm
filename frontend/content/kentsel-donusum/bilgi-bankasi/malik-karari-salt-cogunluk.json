@@ -1,0 +1,71 @@
+{
+  "slug": "malik-karari-salt-cogunluk",
+  "title": "Malik kararı: salt çoğunluk nasıl hesaplanır?",
+  "category": "hak-sahipleri",
+  "order": 31,
+  "summary": "Riskli yapılarda yeniden yapım kararı, hisseleri oranında paydaşların salt çoğunluğuyla alınır. Kasım 2023'teki değişiklikten önce üçte iki çoğunluk aranıyordu. Hesap kişi sayısına göre değil arsa payına göre yapılır.",
+  "updated": "2026-12-18",
+  "tags": [
+    "salt çoğunluk",
+    "karar",
+    "arsa payı"
+  ],
+  "legal_basis": [
+    "6306 sayılı Kanun md. 6",
+    "7471 sayılı Kanun"
+  ],
+  "body": [
+    {
+      "type": "p",
+      "text": "7471 sayılı Kanun'la (Resmî Gazete, 9 Kasım 2023) karar yeter sayısı üçte ikiden salt çoğunluğa indirildi. Örneğin arsa paylarının toplamı 100 ise 50'den fazla paya sahip malikler kararı alabilir."
+    },
+    {
+      "type": "h",
+      "text": "Karara katılmayan malike ne olur?"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Alınan karar ve teklif, katılmayan maliklere bildirilir.",
+        "Maliklere 15 günlük süre verilir.",
+        "Teklifi kabul etmeyenlerin payları, Başkanlıkça belirlenen rayiç değerden az olmamak üzere açık artırmayla satılabilir. Satışta öncelik anlaşan maliklerdedir."
+      ]
+    },
+    {
+      "type": "note",
+      "text": "Toplantı çağrısının, tutanağın ve teklif bildiriminin usulüne uygun yapılması kararın geçerliliği için önemlidir."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Tüm maliklerin onayı gerekir mi?",
+      "a": "Hayır. Arsa payı çoğunluğu yeterlidir."
+    },
+    {
+      "q": "Oy hesabı daire sayısına göre mi yapılır?",
+      "a": "Hayır, tapudaki arsa paylarına göre yapılır."
+    }
+  ],
+  "sources": [
+    {
+      "title": "6306 sayılı Afet Riski Altındaki Alanların Dönüştürülmesi Hakkında Kanun",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6306&MevzuatTur=1&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "kind": "resmi"
+    },
+    {
+      "title": "7471 sayılı Kanun ile yapılan değişiklikler",
+      "url": "https://www.resmigazete.gov.tr/eskiler/2023/11/20231109.htm",
+      "publisher": "Resmî Gazete",
+      "date": "2023-11-09",
+      "kind": "resmi"
+    }
+  ],
+  "review": {
+    "status": "yayinda",
+    "checked_on": "2026-12-18",
+    "checked_by": "Kanca İnşaat editörü",
+    "note": "Sitenin hukukçu kontrolünden geçmiş süreç ve SSS metinlerine dayanır (10.12.2026)."
+  }
+}

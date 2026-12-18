@@ -66,7 +66,7 @@ export async function ProjectDetail({ page: p, path }: { page: ProjectPage; path
   return (
     <>
       {/* Tam genişlik kapak: başlık fotoğrafın üstünde (rakip vitrinlerindeki düzen) */}
-      <header className="relative isolate flex min-h-[560px] flex-col bg-night text-[#ede7dc] md:h-[86svh] md:max-h-[920px]">
+      <header className="relative isolate flex min-h-[560px] flex-col bg-night text-fg md:h-[86svh] md:max-h-[920px]">
         {p.cover_image ? (
           <Image
             src={withBase(p.cover_image.url)}
@@ -85,7 +85,7 @@ export async function ProjectDetail({ page: p, path }: { page: ProjectPage; path
         </div>
         <div className="container-x mt-auto pb-12 pt-24 md:pb-16">
           <div className="mb-6 flex flex-wrap items-center gap-6">
-            {p.district ? <span className="eyebrow text-[#ede7dc]/85">{p.district.name}</span> : null}
+            {p.district ? <span className="eyebrow text-fg/85">{p.district.name}</span> : null}
             <StatusBadge status={p.status} tone="dark" />
             {p.is_demo ? <DemoBadge /> : null}
           </div>
@@ -106,7 +106,7 @@ export async function ProjectDetail({ page: p, path }: { page: ProjectPage; path
             <dl className="rise rise-2 mt-12 grid grid-cols-2 border-t hairline-light sm:grid-cols-3 lg:flex">
               {shownFacts.map(([k, v]) => (
                 <div key={k} className="pr-6 pt-6 lg:flex-1 lg:border-l lg:border-white/15 lg:px-8 lg:first:border-0 lg:first:pl-0">
-                  <dt className="eyebrow !text-[10px] text-[#a69d8e]">{k}</dt>
+                  <dt className="eyebrow !text-xs text-stone-500">{k}</dt>
                   <dd className="display mt-2 text-2xl md:text-[1.7rem]">{String(v)}</dd>
                 </div>
               ))}
@@ -116,18 +116,18 @@ export async function ProjectDetail({ page: p, path }: { page: ProjectPage; path
       </header>
 
       {/* Sayfa içi bölüm menüsü: uzun proje sayfasında hızlı geçiş (yalnız var olan bölümler) */}
-      <nav aria-label="Proje bölümleri" className="sticky top-20 z-30 border-b hairline bg-paper/95 backdrop-blur">
+      <nav aria-label="Proje bölümleri" className="sticky top-20 z-30 border-b hairline bg-ground/95 backdrop-blur">
         <div className="container-x flex items-center justify-between gap-6">
           <ul className="-mx-3 flex overflow-x-auto [scrollbar-width:none]">
             {sections.map(([id, label]) => (
               <li key={id}>
-                <a href={`#${id}`} className="eyebrow block whitespace-nowrap px-3 py-5 !text-[10px] text-stone-600 transition-colors hover:text-brand">
+                <a href={`#${id}`} className="eyebrow block whitespace-nowrap px-3 py-5 !text-xs text-stone-600 transition-colors hover:text-accent">
                   {label}
                 </a>
               </li>
             ))}
           </ul>
-          <Link href="/iletisim/" className="eyebrow hidden shrink-0 !text-[10px] text-brand md:block">
+          <Link href="/iletisim/" className="eyebrow hidden shrink-0 !text-xs text-accent md:block">
             İletişime geç →
           </Link>
         </div>
@@ -135,7 +135,7 @@ export async function ProjectDetail({ page: p, path }: { page: ProjectPage; path
 
       {p.is_demo ? (
         <div role="note" className="container-x mt-10">
-          <p className="border-l-2 border-brand bg-stone-100 px-5 py-4 text-sm text-stone-700">
+          <p className="border-l-2 border-accent bg-stone-100 px-5 py-4 text-[15px] text-stone-700">
             <strong className="font-medium">Temsili proje:</strong> Bu sayfa, sitenin tasarımını ve içerik yapısını göstermek için eklenmiş örnek
             içeriktir; gerçek bir projeyi anlatmaz. Arama motorlarına kapalıdır.
           </p>
@@ -144,74 +144,74 @@ export async function ProjectDetail({ page: p, path }: { page: ProjectPage; path
 
       <section id="proje-hakkinda" aria-labelledby="proje-hakkinda-baslik" className="container-x grid scroll-mt-40 gap-14 py-20 md:py-28 lg:grid-cols-12">
         <div className="lg:col-span-7">
-          <h2 id="proje-hakkinda-baslik" className="eyebrow flex items-center gap-4 text-brand">
-            Proje hakkında <span className="h-px w-12 bg-brand/40" aria-hidden="true" />
+          <h2 id="proje-hakkinda-baslik" className="eyebrow flex items-center gap-4 text-accent">
+            Proje hakkında <span className="h-px w-12 bg-accent/40" aria-hidden="true" />
           </h2>
-          <p className="display reveal mt-8 text-3xl leading-[1.25] text-ink md:text-[2.6rem]">{p.summary}</p>
+          <p className="display reveal mt-8 text-3xl leading-[1.25] text-fg md:text-[2.6rem]">{p.summary}</p>
           {shownFacts.length ? (
             <dl className="reveal mt-12 grid border-t hairline sm:grid-cols-2">
               {shownFacts.map(([k, v]) => (
-                <div key={k} className="flex justify-between gap-4 border-b hairline py-4 text-[15px] sm:odd:pr-6 sm:even:pl-6">
+                <div key={k} className="flex justify-between gap-4 border-b hairline py-4 text-[17px] sm:odd:pr-6 sm:even:pl-6">
                   <dt className="text-stone-500">{k}</dt>
-                  <dd className="text-right text-ink">{String(v)}</dd>
+                  <dd className="text-right text-fg">{String(v)}</dd>
                 </div>
               ))}
             </dl>
           ) : null}
         </div>
         <aside className="space-y-8 lg:col-span-4 lg:col-start-9">
-          <div id="bilgi-al" className="scroll-mt-40 bg-night p-8 text-[#ede7dc] md:p-10">
+          <div id="bilgi-al" className="scroll-mt-40 bg-night p-8 text-fg md:p-10">
             <p className="eyebrow text-gilt">Bilgi al</p>
             <p className="display mt-4 text-3xl leading-tight">Bu proje hakkında bilgi alın</p>
-            <p className="mt-3 text-sm font-light leading-relaxed text-[#bdb3a2]">
+            <p className="mt-3 text-[15px] leading-relaxed text-stone-600">
               Daire, fiyat ve teslim bilgisi için bize ulaşın; ekibimiz size dönüş yapsın.
             </p>
             <Link href="/iletisim/" className="btn btn-gilt mt-8">
               İletişime geç <span aria-hidden="true">→</span>
             </Link>
             <div className="mt-6">
-              <Link href={quoteHref} className="link-line text-[#cfc6b6] hover:text-gilt">
+              <Link href={quoteHref} className="link-line text-stone-700 hover:text-gilt">
                 Kendi binanız için ön analiz
               </Link>
             </div>
           </div>
           {p.district?.guide_path ? (
             <Link href={p.district.guide_path} className="group block border-t hairline pt-6">
-              <span className="display text-2xl group-hover:text-brand">{p.district.name} kentsel dönüşüm rehberi</span>
-              <span className="mt-2 block text-sm text-stone-600">İlçeye özel süreç, belediye ve destek bilgileri →</span>
+              <span className="display text-2xl group-hover:text-accent">{p.district.name} kentsel dönüşüm rehberi</span>
+              <span className="mt-2 block text-[15px] text-stone-600">İlçeye özel süreç, belediye ve destek bilgileri →</span>
             </Link>
           ) : null}
         </aside>
       </section>
 
       {plans.length ? (
-        <section id="kat-planlari" aria-labelledby="kat-planlari-baslik" className="scroll-mt-32 bg-sand">
+        <section id="kat-planlari" aria-labelledby="kat-planlari-baslik" className="scroll-mt-32 bg-raised">
           <div className="container-x py-20 md:py-28">
             <div className="reveal mb-10 grid gap-6 border-t hairline pt-10 md:mb-14 lg:grid-cols-12 lg:items-end">
               <div className="lg:col-span-7">
-                <p className="eyebrow flex items-center gap-4 text-brand">
-                  Kat planları <span className="h-px w-12 bg-brand/40" aria-hidden="true" />
+                <p className="eyebrow flex items-center gap-4 text-accent">
+                  Kat planları <span className="h-px w-12 bg-accent/40" aria-hidden="true" />
                 </p>
                 <h2 id="kat-planlari-baslik" className="display mt-5 text-4xl leading-[1.05] md:text-6xl">
-                  Yaşayacağınız evi <em className="text-brand">metrekaresiyle</em> görün
+                  Yaşayacağınız evi <em className="text-accent">metrekaresiyle</em> görün
                 </h2>
               </div>
               <div className="flex flex-wrap gap-x-10 gap-y-4 lg:col-span-5 lg:justify-end">
-                <p className="hidden max-w-xs text-[15px] font-light leading-relaxed text-stone-600 md:block">
+                <p className="hidden max-w-xs text-[17px] leading-relaxed text-stone-600 md:block">
                   Planı seçin, büyütüp inceleyin; mekânların alanları tabloda.
                 </p>
                 <p>
-                  <span className="eyebrow block !text-[10px] text-stone-500">Plan</span>
+                  <span className="eyebrow block !text-xs text-stone-500">Plan</span>
                   <span className="phone mt-1 block text-3xl">{String(plans.length).padStart(2, "0")}</span>
                 </p>
               </div>
             </div>
             <FloorPlans plans={plans} title={p.title} />
             <div className="mt-12 flex flex-col items-start justify-between gap-5 border-t hairline pt-8 md:flex-row md:items-center">
-              <p className="max-w-xl text-[15px] font-light leading-relaxed text-stone-600">
+              <p className="max-w-xl text-[17px] leading-relaxed text-stone-600">
                 Planlar mimari projeden alınmıştır; uygulama projesinde küçük ölçü farkları olabilir. Daire ve fiyat bilgisi için bize yazın.
               </p>
-              <Link href="/iletisim/" className="btn btn-ink shrink-0">
+              <Link href="/iletisim/" className="btn btn-gilt shrink-0">
                 Bu proje için bilgi al <span aria-hidden="true">→</span>
               </Link>
             </div>
@@ -220,7 +220,7 @@ export async function ProjectDetail({ page: p, path }: { page: ProjectPage; path
       ) : null}
 
       {p.video_url ? (
-        <section id="tanitim-filmi" aria-labelledby="film-baslik" className="scroll-mt-32 bg-night text-[#ede7dc]">
+        <section id="tanitim-filmi" aria-labelledby="film-baslik" className="scroll-mt-32 bg-night text-fg">
           <div className="container-x py-20 md:py-28">
             <div className="reveal mb-10 flex items-end justify-between gap-6 border-t hairline-light pt-10">
               <h2 id="film-baslik" className="display text-4xl md:text-5xl">Tanıtım filmi</h2>
@@ -240,7 +240,7 @@ export async function ProjectDetail({ page: p, path }: { page: ProjectPage; path
       ) : null}
 
       {gallery ? (
-        <section id={gallery.anchor} aria-labelledby="galeri-baslik" className="scroll-mt-32 bg-paper">
+        <section id={gallery.anchor} aria-labelledby="galeri-baslik" className="scroll-mt-32 bg-ground">
           <div className="container-x pb-24 md:pb-32">
             <div className="reveal mb-10 flex items-end justify-between gap-6 border-t hairline pt-10">
               <h2 id="galeri-baslik" className="display text-4xl md:text-5xl">{gallery.heading}</h2>
@@ -253,7 +253,7 @@ export async function ProjectDetail({ page: p, path }: { page: ProjectPage; path
       <StreamField blocks={p.body} hasH1 />
 
       {next ? (
-        <nav aria-label="Diğer proje" className="relative isolate overflow-hidden bg-night text-[#ede7dc]">
+        <nav aria-label="Diğer proje" className="relative isolate overflow-hidden bg-night text-fg">
           {next.cover ?? next.thumb ? (
             <Image src={withBase((next.cover ?? next.thumb)!.url)} alt="" fill sizes="100vw" className="-z-10 object-cover opacity-45" />
           ) : null}
@@ -262,7 +262,7 @@ export async function ProjectDetail({ page: p, path }: { page: ProjectPage; path
             <span>
               <span className="eyebrow text-gilt">Sonraki proje</span>
               <span className="display mt-5 block text-5xl leading-none md:text-7xl">{next.title}</span>
-              {next.district ? <span className="eyebrow mt-5 block text-[#a69d8e]">{next.district}</span> : null}
+              {next.district ? <span className="eyebrow mt-5 block text-stone-500">{next.district}</span> : null}
             </span>
             <span
               className="flex h-16 w-16 shrink-0 items-center justify-center border border-white/30 text-xl transition-colors duration-500 group-hover:border-gilt group-hover:bg-gilt group-hover:text-night"
@@ -272,7 +272,7 @@ export async function ProjectDetail({ page: p, path }: { page: ProjectPage; path
             </span>
           </Link>
           <div className="container-x pb-10">
-            <Link href="/projeler/" className="link-line text-[#ede7dc]">
+            <Link href="/projeler/" className="link-line text-fg">
               Tüm projeler
             </Link>
           </div>

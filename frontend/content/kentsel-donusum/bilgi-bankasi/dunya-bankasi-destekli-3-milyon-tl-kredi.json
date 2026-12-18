@@ -1,0 +1,233 @@
+{
+  "slug": "dunya-bankasi-destekli-3-milyon-tl-kredi",
+  "title": "Dünya Bankası destekli 3 milyon TL kentsel dönüşüm kredisi",
+  "category": "kredi-destek",
+  "order": 71,
+  "summary": "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı, Dünya Bankası finansmanıyla riskli yapı maliklerine bağımsız bölüm başına 3 milyon TL'ye kadar kredi veriyor: aylık %0,69 faiz, ilk 12 ay ödemesiz, 180 aya kadar vade.",
+  "updated": "2026-12-18",
+  "tags": [
+    "3 milyon TL",
+    "Dünya Bankası",
+    "ÇŞB",
+    "kredi",
+    "%0,69"
+  ],
+  "legal_basis": [
+    "6306 sayılı Kanun"
+  ],
+  "body": [
+    {
+      "type": "p",
+      "text": "Kredi, Bakanlığın Dünya Bankası finansmanıyla yürüttüğü **İklim ve Afetlere Dayanıklı Şehirler Projesi** kapsamındadır. İstanbul için paket 3 Nisan 2026'da açıklandı; ilk etapta İstanbul, İzmir, Kocaeli, Sakarya, Tekirdağ, Manisa ve Kahramanmaraş kapsamdadır."
+    },
+    {
+      "type": "table",
+      "head": [
+        "Koşul",
+        "Değer"
+      ],
+      "rows": [
+        [
+          "Üst limit",
+          "Bağımsız bölüm başına 3.000.000 TL (tapu hissesi oranında)"
+        ],
+        [
+          "Faiz",
+          "Aylık %0,69"
+        ],
+        [
+          "Ödemesiz dönem",
+          "İlk 12 ay"
+        ],
+        [
+          "Vade",
+          "En çok 180 ay, eşit taksit"
+        ],
+        [
+          "Örnek taksit",
+          "3.000.000 TL için yaklaşık 29.157 TL/ay"
+        ],
+        [
+          "Gelir koşulu",
+          "Taksit, belgeli hane gelirinin %70'ini aşamaz"
+        ],
+        [
+          "Teminat",
+          "Kredi tutarının en az 2 katı, 1. derece ipotek"
+        ],
+        [
+          "Erken kapama",
+          "Ceza yok"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Kimler başvurabilir?"
+    },
+    {
+      "type": "list",
+      "items": [
+        "6306 sayılı Kanun'a göre riskli yapı tespiti yapılmış binaların gerçek kişi malikleri.",
+        "Her hak sahibi yalnız bir bağımsız bölüm için başvurabilir.",
+        "Yeni binada temel imalatına başlanmamış olmalıdır.",
+        "İcra, takip veya haciz kaydı bulunmamalıdır.",
+        "İştirak hâlindeki mülkiyet, başvurudan önce paylı mülkiyete çevrilmelidir."
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Faiz indirimi"
+    },
+    {
+      "type": "table",
+      "head": [
+        "Ölçüt",
+        "Yıllık indirim"
+      ],
+      "rows": [
+        [
+          "Riskli yapı dışında tapulu konutu olmayanlar",
+          "0,25 puan"
+        ],
+        [
+          "Hane geliri il eşiğinin altında olanlar (İstanbul: 72.314 TL)",
+          "0,25 puan"
+        ],
+        [
+          "Emekli, 65 yaş üstü, şehit yakını, gazi, dul/yetim, %40 engelli, kadın hane reisi",
+          "0,25 puan"
+        ],
+        [
+          "Yeni bina A sınıfı Enerji Kimlik Belgesi",
+          "0,50 puan"
+        ],
+        [
+          "Yeni bina B sınıfı Enerji Kimlik Belgesi",
+          "0,25 puan"
+        ],
+        [
+          "En yüksek toplam",
+          "1,25 puan"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Başvuru adımları"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Malikler, yetki belgesi uygun (en az G grubu) bir müteahhitle anlaşır.",
+        "Yapı ruhsatını alan müteahhit projeyi e-Devlet üzerinden Bakanlığın sistemine kaydeder.",
+        "Bakanlık onayından sonra malik e-Devlet'ten ön başvurusunu yapar.",
+        "Malik, onaydan itibaren üç ay içinde protokollü bankaya belgeleriyle başvurur.",
+        "Banka gelir ve kredi değerlendirmesini yapar; kredi malik adına blokeli hesaba yatar."
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Para müteahhide nasıl ödenir?"
+    },
+    {
+      "type": "table",
+      "head": [
+        "İnşaat aşaması",
+        "Serbest bırakılan oran"
+      ],
+      "rows": [
+        [
+          "Kazı ve temel",
+          "%15"
+        ],
+        [
+          "Taşıyıcı sistemin %40'ı",
+          "%20"
+        ],
+        [
+          "Kalan taşıyıcı sistem",
+          "%20"
+        ],
+        [
+          "Kaba inşaatın bitişi",
+          "%15"
+        ],
+        [
+          "Tesisat ve iç işler",
+          "%15"
+        ],
+        [
+          "Teslim",
+          "%15"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Yarısı Bizden ile farkı"
+    },
+    {
+      "type": "p",
+      "text": "Aynı kişi iki destekten birden yararlanamaz; aynı binadaki malikler farklı destekleri seçebilir. Yarısı Bizden'de hibe vardır ve gelire bakılmaz; bu kredide hibe yoktur, tutar daha yüksektir ve gelir koşulu aranır. Taksitinizi [hesaplama aracında](/kentsel-donusum/#destek) görebilirsiniz."
+    },
+    {
+      "type": "note",
+      "text": "Koşullar Bakanlığın uygulama kılavuzundan alınmıştır ve güncellenebilir. Başvurudan önce protokollü bankadan ve İl Müdürlüğü'nden teyit edin."
+    }
+  ],
+  "faq": [
+    {
+      "q": "3 milyon TL kredinin aylık taksiti ne kadar?",
+      "a": "Aylık %0,69 faiz ve 180 ay vadeyle yaklaşık 29.157 TL. Faiz indirimi koşullarını taşıyorsanız taksit düşer."
+    },
+    {
+      "q": "Yarısı Bizden'e başvurdum, bu krediyi de alabilir miyim?",
+      "a": "Aynı kişi iki destekten birlikte yararlanamaz. Birini seçmeniz gerekir."
+    },
+    {
+      "q": "Krediyi hangi bankalar veriyor?",
+      "a": "Kentsel Dönüşüm Başkanlığı ile protokol imzalayan bankalar. Güncel liste için Bakanlığın proje sayfasına bakın."
+    },
+    {
+      "q": "İlk yıl ödeme yapacak mıyım?",
+      "a": "Hayır, ilk 12 ay ödemesizdir; taksitler bu dönemin sonunda başlar."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Riskli Yapı Malikleri İçin Uygulama Kılavuzu (İklim ve Afetlere Dayanıklı Şehirler Projesi)",
+      "url": "https://webdosya.csb.gov.tr/v2/kentseldirenclilik/2026/06/riskli-yap-malikleri-k-lavuz-1-20260608115904.pdf",
+      "publisher": "ÇŞB Kentsel Dönüşüm Başkanlığı",
+      "date": "2026-06-08",
+      "kind": "resmi"
+    },
+    {
+      "title": "Bakanlık: İstanbul için yeni destek paketi",
+      "url": "https://csb.gov.tr/haberler/bakan-kurum-istanbul-un-donusumu-icin-yeni-destek-paketini-acikladi-304634",
+      "publisher": "ÇŞB",
+      "date": "2026-04-03",
+      "kind": "resmi"
+    },
+    {
+      "title": "İklim ve Afetlere Dayanıklı Şehirler Projesi",
+      "url": "https://kentseldirenclilik.csb.gov.tr/",
+      "publisher": "ÇŞB",
+      "kind": "resmi"
+    },
+    {
+      "title": "Milliyet: Yarısı Bizden'e başvuran kredi çekebilecek mi?",
+      "url": "https://www.milliyet.com.tr/7567196",
+      "publisher": "Milliyet",
+      "date": "2026-04-07",
+      "kind": "haber"
+    }
+  ],
+  "review": {
+    "status": "yayinda",
+    "checked_on": "2026-12-18",
+    "checked_by": "Kanca İnşaat editörü",
+    "note": "Resmî kaynaklarla karşılaştırıldı. Hukuki görüş değildir."
+  }
+}
