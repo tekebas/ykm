@@ -15,6 +15,8 @@ bu komut yalnız panelde saklanan içeriği günceller:
 Editörün panelden değiştirdiği metne dokunulmaz: her adım yalnız eski seed metnini tanırsa yazar.
 """
 
+import re
+
 from django.core.management.base import BaseCommand
 from django.db import transaction
 from wagtail.images import get_image_model
@@ -170,8 +172,14 @@ class Command(BaseCommand):
         if page is None:
             return None
         notes = []
-        if page.cover_image and f"{LEAD_COVER_OLD}." in page.cover_image.file.name:
-            new = get_image_model().objects.filter(file__contains=f"{LEAD_COVER_NEW}.").first()
+        # Canlıda dosya adı son ek alabilir (elmas-ik-1_AbC.webp); başlık "… — foto/görsel N" sabittir.
+        cover = page.cover_image
+        if cover and (re.search(r" 1$", cover.title) or re.search(rf"{LEAD_COVER_OLD}[._]", cover.file.name)):
+            Image = get_image_model()
+            new = (
+                Image.objects.filter(title=re.sub(r" 1$", " 4", cover.title)).exclude(pk=cover.pk).first()
+                or Image.objects.filter(file__regex=rf"{LEAD_COVER_NEW}[._]").first()
+            )
             if new:
                 page.cover_image = new
                 self._publish(page)
