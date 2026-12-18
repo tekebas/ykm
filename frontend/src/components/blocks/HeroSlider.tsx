@@ -89,6 +89,14 @@ export function HeroSlider({ slides, eyebrow }: { slides: HeroSlide[]; eyebrow?:
 
   const go = (d: number) => show((idx + d + count) % count);
   // Parmakla kaydırma: yatay hareket 40 px'i geçerse önceki/sonraki proje (dikey kaydırmaya karışmaz)
+  // Mobil proje şeridi: etkin kapak görünür alana kayar (sayfa dikey kaymaz)
+  const strip = useRef<HTMLOListElement>(null);
+  useEffect(() => {
+    const el = strip.current;
+    const item = el?.children[idx] as HTMLElement | undefined;
+    if (!el || !item) return;
+    el.scrollTo({ left: item.offsetLeft - el.offsetLeft - 24, behavior: "smooth" });
+  }, [idx]);
   const touch = useRef<{ x: number; y: number } | null>(null);
   const swiped = useRef(false);
   const onTouchStart = (e: React.TouchEvent) => {
@@ -116,7 +124,7 @@ export function HeroSlider({ slides, eyebrow }: { slides: HeroSlide[]; eyebrow?:
       aria-roledescription="vitrin"
       aria-label="Konut projelerimiz"
       data-hero-overlay=""
-      className="relative isolate -mt-20 h-[92svh] min-h-[620px] overflow-hidden bg-night text-fg md:h-auto md:min-h-0"
+      className="relative isolate -mt-20 h-[100svh] min-h-[640px] overflow-hidden bg-night text-fg md:h-auto md:min-h-0"
       onTouchStart={onTouchStart}
       onTouchEnd={onTouchEnd}
       // Fare üstündeyken DURMAZ: vitrin tam ekran olduğundan imleç hep üstünde, hiç ilerlemiyordu.
@@ -139,7 +147,7 @@ export function HeroSlider({ slides, eyebrow }: { slides: HeroSlide[]; eyebrow?:
       {/* Okunabilirlik: üstte menü için ince, altta yazı için koyu degrade; fotoğrafın ortası açık kalır */}
       <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-60 bg-gradient-to-b from-night/90 via-night/55 to-transparent md:h-44 md:from-night/85 md:via-night/40" aria-hidden="true" />
       <div className="pointer-events-none absolute inset-0 -z-10 hidden bg-gradient-to-r from-night/65 via-night/10 to-transparent md:block" aria-hidden="true" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[62%] bg-gradient-to-t from-night via-night/75 to-transparent md:h-1/2 md:from-night/95 md:via-night/45" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[55%] bg-gradient-to-t from-night via-night/60 to-transparent md:h-1/2 md:from-night/95 md:via-night/45" aria-hidden="true" />
       {/* Fotoğrafa dokununca projeye gider (yalnız mobil). Kaydırma tıklama sayılmaz. */}
       <Link
         href={cur.path}
@@ -152,88 +160,115 @@ export function HeroSlider({ slides, eyebrow }: { slides: HeroSlide[]; eyebrow?:
       />
 
       <div className="container-x pointer-events-none relative flex h-full flex-col justify-between pb-6 pt-[88px] md:min-h-[100svh] md:justify-end md:pb-10 md:pt-32">
-        {/* Mobil üst şerit: hikâye tarzı ilerleme çizgileri, sıra ve tüm projeler */}
-        {count > 1 ? (
-          <div className="pointer-events-auto md:hidden">
-            <ol className="flex gap-1.5" aria-label="Vitrin projeleri">
+        {/* Mobil üst satır: bölüm adı ve tüm projeler */}
+        <div className="pointer-events-auto flex items-center justify-between md:hidden">
+          <p className="eyebrow flex items-center gap-3 !text-xs text-gilt">
+            <span className="h-px w-8 bg-current" aria-hidden="true" />
+            Konut projelerimiz
+          </p>
+          <Link href="/projeler/" className="eyebrow inline-flex min-h-11 items-center gap-2 !text-xs text-fg">
+            Tümü <span aria-hidden="true" className="text-gilt">→</span>
+          </Link>
+        </div>
+
+        {/* Mobil: büyük dış hat sıra numarası (dekor), kare değişince yeniden gelir */}
+        <p
+          key={`n-${cur.id}`}
+          aria-hidden="true"
+          className={`display outline-text pointer-events-none absolute right-6 top-[150px] text-[7rem] font-semibold leading-none md:hidden ${anim ? "hero-in" : ""}`}
+        >
+          {pad(idx + 1)}
+        </p>
+
+        <div className="flex flex-col gap-3 md:block">
+          {/* Proje künyesi: mobilde buzlu cam panel; kare değişince yeniden canlanır (key) */}
+          <div
+            key={cur.id}
+            className="pointer-events-auto relative max-w-5xl max-md:border max-md:border-white/15 max-md:bg-night/50 max-md:p-4 max-md:backdrop-blur-md"
+            aria-live="polite"
+          >
+            <span className="absolute -top-px left-0 h-[2px] w-16 bg-gilt md:hidden" aria-hidden="true" />
+            {eyebrow ? (
+              <p className="eyebrow mb-5 hidden items-center gap-4 text-gilt md:flex">
+                <span className="h-px w-10 bg-current" aria-hidden="true" />
+                {eyebrow}
+              </p>
+            ) : null}
+            {/* Konum ve durum: tek sade satır, ör. "TAMAMLANDI  Esenyurt" */}
+            <p className={`rise ${anim ? "hero-in" : ""} flex flex-wrap items-center gap-x-3 gap-y-2 text-[17px] tracking-wide text-stone-800`}>
+              {status ? <span className="tone-gold px-3 py-1 text-sm font-semibold uppercase tracking-[0.12em]">{status}</span> : null}
+              {place ? <span>{place}</span> : null}
+            </p>
+            <p className={`display rise rise-2 ${anim ? "hero-in hero-in-2" : ""} mt-2 text-[2.35rem] font-semibold leading-[0.95] md:mt-6 md:text-8xl xl:text-[7.5rem]`}>{cur.title}</p>
+            {cur.facts?.length ? (
+              <>
+                {/* Mobil: künye rakamları büyük, açıklaması küçük ("80" / "bağımsız bölüm") */}
+                <dl className={`mt-3 flex flex-wrap gap-x-6 gap-y-1 md:hidden ${anim ? "hero-in hero-in-3" : ""}`}>
+                  {cur.facts.slice(0, 2).map((f) => {
+                    const m = f.match(/^([\d.,+]+)\s+(.+)$/);
+                    return (
+                      <div key={f} className="flex items-baseline gap-2">
+                        <dt className="sr-only">{m ? m[2] : f}</dt>
+                        <dd className="flex items-baseline gap-2">
+                          {m ? <span className="display text-3xl font-semibold leading-none text-gilt">{m[1]}</span> : null}
+                          <span className="text-sm uppercase tracking-[0.12em] text-stone-700">{m ? m[2] : f}</span>
+                        </dd>
+                      </div>
+                    );
+                  })}
+                </dl>
+                <ul className="rise rise-3 mt-6 hidden flex-wrap gap-x-8 gap-y-2 text-[17px] text-stone-700 md:flex">
+                  {cur.facts.map((f) => (
+                    <li key={f} className="flex items-center gap-3">
+                      <span className="h-px w-5 bg-gilt" aria-hidden="true" />
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : null}
+            <div className={`rise rise-4 ${anim ? "hero-in hero-in-4" : ""} mt-4 flex items-center gap-2 md:mt-10 md:flex-wrap md:gap-x-8 md:gap-y-5`}>
+              <Link href={cur.path} className="btn btn-gilt flex-1 justify-center whitespace-nowrap max-md:!px-4 md:flex-none">
+                Projeyi incele <span aria-hidden="true">→</span>
+              </Link>
+              {count > 1 ? (
+                <>
+                  <button type="button" onClick={() => go(-1)} aria-label="Önceki proje" className="flex h-11 w-11 shrink-0 items-center justify-center border border-white/25 md:hidden">
+                    <span aria-hidden="true">←</span>
+                  </button>
+                  <button type="button" onClick={() => go(1)} aria-label="Sonraki proje" className="flex h-11 w-11 shrink-0 items-center justify-center border border-white/25 md:hidden">
+                    <span aria-hidden="true">→</span>
+                  </button>
+                </>
+              ) : null}
+              <Link href="/projeler/" className="link-line hidden text-fg md:inline-flex">
+                Tüm projeler
+              </Link>
+            </div>
+          </div>
+
+          {/* Mobil proje şeridi: tüm projeler küçük kapaklarla yan yana; etkin olanın altında ilerleme çizgisi */}
+          {count > 1 ? (
+            <ol ref={strip} className="pointer-events-auto -mx-6 flex snap-x scroll-px-6 gap-3 overflow-x-auto px-6 pb-1 [scrollbar-width:none] md:hidden" aria-label="Vitrin projeleri">
               {slides.map((s, i) => (
-                <li key={s.id} className="flex-1">
-                  <button
-                    type="button"
-                    onClick={() => show(i)}
-                    aria-label={`${s.title} göster`}
-                    aria-current={i === idx}
-                    className="flex h-11 w-full items-center"
-                  >
-                    <span className="relative block h-[3px] w-full overflow-hidden bg-white/25">
+                <li key={s.id} className="w-[36%] shrink-0 snap-start">
+                  <button type="button" onClick={() => show(i)} aria-label={`${s.title} göster`} aria-current={i === idx} className="block w-full text-left">
+                    <span className={`relative block aspect-[3/2] overflow-hidden border bg-white/10 ${i === idx ? "border-gilt" : "border-white/15"}`}>
+                      {i === 0 || rest ? <Thumb s={s} /> : null}
+                    </span>
+                    <span className="relative mt-2 block h-[2px] w-full overflow-hidden bg-white/20">
                       <span
-                        className={`absolute inset-y-0 left-0 bg-gilt ${i === idx ? (paused ? "w-full" : "hero-progress") : i < idx ? "w-full" : "w-0"}`}
+                        className={`absolute inset-y-0 left-0 bg-gilt ${i === idx ? (paused ? "w-full" : "hero-progress") : "w-0"}`}
                         style={{ animationDuration: `${INTERVAL}ms` }}
                       />
+                    </span>
+                    <span className={`mt-1.5 block truncate text-sm ${i === idx ? "text-fg" : "text-stone-600"}`}>
+                      <span className="text-gilt">{pad(i + 1)}</span> {s.title}
                     </span>
                   </button>
                 </li>
               ))}
             </ol>
-            <div className="-mt-1 flex items-center justify-between">
-              <p className="eyebrow !text-xs text-stone-700" aria-hidden="true">
-                <span className="text-fg">{pad(idx + 1)}</span> / {pad(count)} · Projelerimiz
-              </p>
-              <Link href="/projeler/" className="eyebrow inline-flex min-h-11 items-center gap-2 !text-xs text-gilt">
-                Tümü <span aria-hidden="true">→</span>
-              </Link>
-            </div>
-          </div>
-        ) : (
-          <span />
-        )}
-
-        {/* Proje künyesi: kare değişince yeniden canlanır (key) */}
-        <div key={cur.id} className="pointer-events-auto max-w-5xl" aria-live="polite">
-          {eyebrow ? (
-            <p className="eyebrow mb-5 hidden items-center gap-4 text-gilt md:flex">
-              <span className="h-px w-10 bg-current" aria-hidden="true" />
-              {eyebrow}
-            </p>
-          ) : null}
-          {/* Konum ve durum: tek sade satır, ör. "Esenyurt  TAMAMLANDI" */}
-          <p className={`rise ${anim ? "hero-in" : ""} flex flex-wrap items-center gap-x-3 gap-y-2 text-[17px] tracking-wide text-stone-800`}>
-            {status ? <span className="tone-gold px-3 py-1 text-sm font-semibold uppercase tracking-[0.12em]">{status}</span> : null}
-            {place ? <span>{place}</span> : null}
-          </p>
-          <p className={`display rise rise-2 ${anim ? "hero-in hero-in-2" : ""} mt-3 text-[3.1rem] font-semibold leading-[0.94] md:mt-6 md:text-8xl xl:text-[7.5rem]`}>{cur.title}</p>
-          {cur.facts?.length ? (
-            <ul className={`rise rise-3 ${anim ? "hero-in hero-in-3" : ""} mt-4 flex flex-wrap gap-x-8 gap-y-2 text-[17px] text-stone-700 md:mt-6`}>
-              {cur.facts.map((f) => (
-                <li key={f} className="flex items-center gap-3">
-                  <span className="h-px w-5 bg-gilt" aria-hidden="true" />
-                  {f}
-                </li>
-              ))}
-            </ul>
-          ) : null}
-          <div className={`rise rise-4 ${anim ? "hero-in hero-in-4" : ""} mt-6 flex flex-wrap items-center gap-x-8 gap-y-5 md:mt-10`}>
-            <Link href={cur.path} className="btn btn-gilt w-full justify-center sm:w-auto">
-              Projeyi incele <span aria-hidden="true">→</span>
-            </Link>
-            <Link href="/projeler/" className="link-line hidden text-fg md:inline-flex">
-              Tüm projeler
-            </Link>
-          </div>
-          {/* Mobil: sıradaki proje kartı (önizleme + ad); dokununca vitrin ilerler */}
-          {count > 1 ? (
-            <button
-              type="button"
-              onClick={() => go(1)}
-              className="mt-4 flex w-full items-center gap-4 border border-white/20 bg-night/40 p-2 pr-4 text-left backdrop-blur-sm md:hidden"
-            >
-              <span className="relative block h-12 w-[72px] shrink-0 overflow-hidden bg-white/10">{rest ? <Thumb s={next} /> : null}</span>
-              <span className="min-w-0 flex-1">
-                <span className="block text-xs font-medium uppercase tracking-[0.16em] text-stone-600">Sıradaki proje</span>
-                <span className="display block truncate text-xl font-semibold leading-tight">{next.title}</span>
-              </span>
-              <span aria-hidden="true" className="text-gilt">→</span>
-            </button>
           ) : null}
         </div>
 
