@@ -143,7 +143,7 @@ export async function ProjectDetail({ page: p, path }: { page: ProjectPage; path
         </div>
       ) : null}
 
-      <section id="proje-hakkinda" aria-labelledby="proje-hakkinda-baslik" className="container-x grid scroll-mt-40 gap-14 py-20 md:py-28 lg:grid-cols-12">
+      <section id="proje-hakkinda" aria-labelledby="proje-hakkinda-baslik" className="container-x grid scroll-mt-40 gap-10 py-14 md:py-20 lg:grid-cols-12">
         <div className="lg:col-span-7">
           <h2 id="proje-hakkinda-baslik" className="eyebrow flex items-center gap-4 text-accent">
             Proje hakkında <span className="h-px w-12 bg-accent/40" aria-hidden="true" />
@@ -260,7 +260,7 @@ export async function ProjectDetail({ page: p, path }: { page: ProjectPage; path
             <Image src={withBase((next.cover ?? next.thumb)!.url)} alt="" fill sizes="100vw" className="-z-10 object-cover opacity-70" />
           ) : null}
           <div className="absolute inset-0 -z-10 bg-gradient-to-r from-night/90 via-night/50 to-transparent" aria-hidden="true" />
-          <Link href={next.path} className="group container-x flex flex-col justify-between gap-10 py-24 md:flex-row md:items-end md:py-32">
+          <Link href={next.path} className="group container-x flex flex-col justify-between gap-10 py-16 md:flex-row md:items-end md:py-24">
             <span>
               <span className="eyebrow text-gilt">Sonraki proje</span>
               <span className="display mt-5 block text-5xl font-semibold leading-none md:text-8xl">{next.title}</span>

@@ -7,7 +7,7 @@ export function Brands({ headingLevel = "h2" }: { headingLevel?: "h2" | "h3" }) 
   const H = headingLevel;
   return (
     <section id="markalarimiz" aria-labelledby="markalarimiz-baslik" data-tone="sand" className="sec tone-ivory scroll-mt-20 bg-raised text-fg">
-      <div className="container-x py-14 md:py-24">
+      <div className="container-x py-12 md:py-16">
         <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5">
             <p className="eyebrow text-gilt">Markalarımız</p>
@@ -48,7 +48,7 @@ export function Brands({ headingLevel = "h2" }: { headingLevel?: "h2" | "h3" }) 
 export function HistoryTeaser() {
   return (
     <section aria-labelledby="tarihce-ozet" className="tone-navy relative overflow-hidden bg-raised text-fg">
-      <div className="container-x grid gap-8 py-14 md:py-24 lg:grid-cols-12 lg:items-center lg:gap-12">
+      <div className="container-x grid gap-8 py-12 md:py-16 lg:grid-cols-12 lg:items-center lg:gap-12">
         <p className="display text-[6.5rem] font-semibold leading-none text-gilt [font-variant-numeric:lining-nums] md:text-[11rem] lg:col-span-5 xl:text-[13rem]" aria-hidden="true">
           {FOUNDING.year}
         </p>

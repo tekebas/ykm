@@ -20,10 +20,10 @@ from apps.pages.models import HomePage, ProjectPage
 ORDER = ["hero", "featured_projects", "services:hizmetler", "process_steps", "services:yaklasim", "faq", "cta_banner"]
 # Açılış vitrini: geniş, yüksek çözünürlüklü kapağı olan projeler (sıra = vitrin sırası)
 SHOWCASE = [
+    "elmas-istanbul-konaklari",  # ufuk, 2026-12-18: Elmas 1. sırada
     "bahcelievler-konut-projesi",
     "yenibosna-kentsel-donusum-projesi",
     "istanbul-rezidans-esenyurt",
-    "elmas-istanbul-konaklari",
 ]
 SHOWCASE_OLD = {"yenibosna-kentsel-donusum-projesi", "elmas-istanbul-konaklari", "istanbul-rezidans-esenyurt"}
 # Hero başlığı: eski seed metni duruyorsa (editör değiştirmediyse) yenisiyle değiştirilir

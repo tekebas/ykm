@@ -207,10 +207,6 @@ body { font-feature-settings: "kern", "liga"; font-size: 1.0625rem; line-height:
 @media (prefers-reduced-motion: no-preference) {
   .hero-kenburns { animation: kenburns 9s ease-out both; }
   @keyframes kenburns { from { transform: scale(1.1); } to { transform: scale(1); } }
-  /* Kayan şerit: içerik iki kez basılır, yarısı kadar kayar (kesintisiz döngü) */
-  .marquee-track { animation: marquee 38s linear infinite; }
-  .marquee:hover .marquee-track { animation-play-state: paused; }
-  @keyframes marquee { to { transform: translateX(-50%); } }
 }
 @media (prefers-reduced-motion: no-preference) {
   .hero-progress { animation: progress linear both; }
@@ -254,6 +250,8 @@ body:has([data-hero-overlay]) .site-header:not([data-scrolled]) { background: tr
 /* Büyük dış hat rakam/yazı (1992, bölüm numarası) */
 .outline-text { color: transparent; -webkit-text-stroke: 1px var(--color-gilt); }
 /* Menü bağlantısı: altın çizgi ortadan açılır */
-.link-nav { position: relative; }
+.link-nav { position: relative; -webkit-font-smoothing: auto; -moz-osx-font-smoothing: auto; }
+/* Fotoğrafın üstündeyken menü yazısı keskin okunsun */
+body:has([data-hero-overlay]) .site-header:not([data-scrolled]) .link-nav { text-shadow: 0 1px 2px rgb(10 15 46 / .55); }
 .link-nav::after { content: ""; position: absolute; left: 0; right: 0; bottom: .35rem; height: 1px; background: var(--color-gilt); transform: scaleX(0); transition: transform .5s var(--ease-out-soft); }
 .link-nav:hover::after { transform: scaleX(1); }

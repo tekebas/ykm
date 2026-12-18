@@ -30,7 +30,7 @@ export function SiteHeader({ brand }: { brand: string }) {
         </Link>
         <nav aria-label="Ana menü" className="hidden items-center gap-8 whitespace-nowrap xl:flex">
           {NAV.map((n) => (
-            <Link key={n.href} href={n.href} className="link-nav py-3 text-[15px] font-medium uppercase tracking-[0.14em] text-stone-800 transition-colors hover:text-gilt">
+            <Link key={n.href} href={n.href} className="link-nav py-3 text-[15px] font-medium uppercase tracking-[0.08em] text-fg transition-colors hover:text-gilt">
               {n.label}
             </Link>
           ))}

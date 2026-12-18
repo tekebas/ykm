@@ -47,9 +47,9 @@ export function SiteFooter({ site }: { site: SiteInfo }) {
     <footer className="bg-night text-stone-600">
       {/* Kapanış çağrısı: her sayfanın sonunda aynı tek eylem */}
       <div className="tone-gold">
-        <div className="container-x flex flex-col items-center gap-6 py-12 text-center md:flex-row md:items-center md:justify-between md:gap-8 md:py-20 md:text-left">
+        <div className="container-x flex flex-col items-center gap-6 py-12 text-center md:flex-row md:items-center md:justify-between md:gap-8 md:py-14 md:text-left">
           <div>
-            <p className="display text-[2.4rem] font-semibold leading-[1.02] md:text-7xl">
+            <p className="display text-[2.4rem] font-semibold leading-[1.02] md:text-6xl">
               Binanız için ilk adımı <em>bugün atın.</em>
             </p>
             <p className="mt-4 hidden max-w-lg text-lg leading-relaxed text-stone-700 md:block">

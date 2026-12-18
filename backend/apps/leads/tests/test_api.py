@@ -174,9 +174,26 @@ class QuoteRequestApiTests(TestCase):
         r = self.post(payload(building_type="arsa", floor_count=None, unit_count=None))
         self.assertEqual(r.status_code, 201, r.content)
 
-    def test_building_requires_floor_and_unit(self):
-        r = self.post(payload(floor_count=None))
-        self.assertEqual(r.status_code, 400)
+    def test_short_form_without_building_and_owner_fields(self):
+        """Kısa form (12/2026): yapı ve malik alanları gönderilmez; talep yine oluşur, alanlar boş kalır."""
+        data = payload()
+        for f in (
+            "building_type",
+            "construction_year",
+            "floor_count",
+            "unit_count",
+            "risk_report_status",
+            "applicant_role",
+            "agreement_level",
+        ):
+            data.pop(f, None)
+        r = self.post(data)
+        self.assertEqual(r.status_code, 201, r.content)
+        qr = QuoteRequest.objects.get(public_ref=r.json()["public_ref"])
+        self.assertEqual((qr.building_type, qr.agreement_level, qr.unit_count), ("", "", None))
+
+    def test_short_form_still_requires_location(self):
+        self.assertEqual(self.post(payload(ada="")).status_code, 400)
 
     def test_invalid_phone(self):
         self.assertEqual(self.post(payload(phone="12345")).status_code, 400)

@@ -93,16 +93,10 @@ class QuoteRequestCreateSerializer(serializers.ModelSerializer):
         if req:
             raise serializers.ValidationError(req)
 
-        if attrs["building_type"] == c.BuildingType.ARSA:
+        # Kısa form (12/2026): yapı ve malik alanları isteğe bağlı; gelmezse boş kalır, ekip panelden girer
+        if attrs.get("building_type") == c.BuildingType.ARSA:
             attrs["floor_count"] = None
             attrs["unit_count"] = None
-        else:
-            errs = {}
-            for f in ("floor_count", "unit_count"):
-                if not attrs.get(f):
-                    errs[f] = "Bu alan zorunlu."
-            if errs:
-                raise serializers.ValidationError(errs)
 
         extras = [t for t in attrs.get("extra_types", []) if t != attrs["primary_type"]]
         attrs["extra_types"] = list(dict.fromkeys(extras))

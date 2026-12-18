@@ -29,17 +29,34 @@ COLLECTION = "Dekoratif görseller (yapay zekâ)"
 
 # tur= anahtarı → (dosya, görsel başlığı / alt metin)
 DECOR = {
-    "kat_karsiligi": ("kanca-dekor-santiye.jpg", "Temsili görsel: İstanbul'da yükselen betonarme bina ve kule vinç"),
-    "anahtar_teslim": (
-        f"{PROJECT_PREFIX}elmas-ik-11.webp",
-        "Elmas İstanbul Konakları: teslime hazır salon ve yemek alanı (görselleştirme)",
+    "kat_karsiligi": (
+        "kanca-hizmet-donusum.jpg",
+        "Temsili görsel: eski apartmanın yanında yenilenmiş modern konut binası",
     ),
-    "riskli_yapi_tespiti": ("kanca-dekor-karot.jpg", "Temsili görsel: eski binada kolondan karot numunesi alınması"),
-    "kira_destek_danismanlik": ("kanca-dekor-danismanlik.jpg", "Temsili görsel: masada mimari planlar ve belgeler"),
+    "anahtar_teslim": (
+        "kanca-hizmet-anahtar-teslim.jpg",
+        "Temsili görsel: teslime hazırlanan yeni konut binası ve şantiye mühendisi",
+    ),
+    "riskli_yapi_tespiti": (
+        "kanca-hizmet-riskli-yapi.jpg",
+        "Temsili görsel: mühendisin eski binada kolon ölçümü yapması",
+    ),
+    "kira_destek_danismanlik": (
+        "kanca-hizmet-danismanlik.jpg",
+        "Temsili görsel: malik çiftle planlar üzerinde danışmanlık görüşmesi",
+    ),
 }
 
 # Kartlardan kaldırılan eski görseller (başlıkla): kartta duruyorsa DECOR'daki yenisi konur
-REPLACED = {"anahtar_teslim": "Temsili görsel: teslime hazır, gün ışığı alan yeni salon"}
+REPLACED = {
+    "kat_karsiligi": {"Temsili görsel: İstanbul'da yükselen betonarme bina ve kule vinç"},
+    "anahtar_teslim": {
+        "Temsili görsel: teslime hazır, gün ışığı alan yeni salon",
+        "Elmas İstanbul Konakları: teslime hazır salon ve yemek alanı (görselleştirme)",
+    },
+    "riskli_yapi_tespiti": {"Temsili görsel: eski binada kolondan karot numunesi alınması"},
+    "kira_destek_danismanlik": {"Temsili görsel: masada mimari planlar ve belgeler"},
+}
 
 
 def _key(href):
@@ -94,7 +111,7 @@ class Command(BaseCommand):
                     it = dict(it)
                     key = _key(it.get("href"))
                     old = it.get("image")
-                    stale = old is not None and REPLACED.get(key) == old.title
+                    stale = old is not None and old.title in REPLACED.get(key, ())
                     if key in DECOR and (not old or stale):
                         img = self._image(key)
                         if img:

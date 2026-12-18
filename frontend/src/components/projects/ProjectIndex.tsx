@@ -88,7 +88,10 @@ export async function ProjectIndex({ page, path }: { page: ProjectIndexPage; pat
     // Tamamlananlar en yeni teslimden eskiye
     if (g.key === "completed") items.sort((a, b) => (b.deliveredOn ?? "").localeCompare(a.deliveredOn ?? ""));
     return { ...g, items };
-  }).filter((g) => g.items.length);
+  })
+    .filter((g) => g.items.length)
+    // Panelde 1. sıraya alınan projenin grubu listede de en üstte açılır
+    .sort((a, b) => Number(b.items.includes(projects[0])) - Number(a.items.includes(projects[0])));
   const hasDemo = projects.some((p) => p.isDemo);
   const indexable = projects.filter((p) => !p.isDemo && !p.noindex);
   let n = 0;
@@ -209,9 +212,9 @@ export async function ProjectIndex({ page, path }: { page: ProjectIndexPage; pat
       <div id="projeler-listesi" className="scroll-mt-40" />
       {groups.length ? (
         groups.map((g) => (
-          <section key={g.key} id={g.anchor} aria-labelledby={`${g.anchor}-baslik`} className="container-x scroll-mt-40 py-10 md:py-28">
+          <section key={g.key} id={g.anchor} aria-labelledby={`${g.anchor}-baslik`} className="container-x scroll-mt-40 py-10 md:py-16">
             {/* Tek grup varsa başlık görsel olarak gizli: sayfa H1'i zaten "Projeler" */}
-            <h2 id={`${g.anchor}-baslik`} className={groups.length > 1 ? "display mb-6 text-3xl md:mb-16 md:text-5xl" : "sr-only"}>
+            <h2 id={`${g.anchor}-baslik`} className={groups.length > 1 ? "display mb-6 text-3xl font-semibold md:mb-10 md:text-5xl" : "sr-only"}>
               {g.key ? `${g.label} projeler` : g.label}
             </h2>
             <ul className="space-y-4 md:space-y-24 lg:space-y-36">
@@ -231,7 +234,7 @@ export async function ProjectIndex({ page, path }: { page: ProjectIndexPage; pat
       )}
 
       <section aria-labelledby="proje-cta" className="bg-raised">
-        <div className="container-x grid gap-10 py-20 md:py-28 lg:grid-cols-12 lg:items-end">
+        <div className="container-x grid gap-10 py-14 md:py-20 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
             <p className="eyebrow text-accent">Sıradaki proje sizin binanız olabilir</p>
             <h2 id="proje-cta" className="display mt-6 text-4xl font-semibold leading-[1.04] md:text-6xl">
