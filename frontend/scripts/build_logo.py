@@ -31,11 +31,18 @@ def mark(fg, gold, stem=14):
     )
 
 
+# Yazı ölçekleri: KANCA monogramın yüksekliğine yakın, İNŞAAT küçük ekranda (50 px logo) okunur boyda
+KANCA_SCALE = 1.5
+INSAAT_SCALE = 2.0
+WORD_X = 118
+VIEW = "4 -6 506 116"
+
+
 def word(fg, gold):
     k, i = WORD["kanca"], WORD["insaat"]
     return (
-        f'<path transform="translate({k["translate"][0]} {k["translate"][1]})" fill="{fg}" d="{k["d"]}"/>'
-        f'<path transform="translate({i["translate"][0]} {i["translate"][1]})" fill="{gold}" d="{i["d"]}"/>'
+        f'<path transform="translate({WORD_X} 62) scale({KANCA_SCALE})" fill="{fg}" d="{k["d"]}"/>'
+        f'<path transform="translate({WORD_X + 1} 97) scale({INSAAT_SCALE})" fill="{gold}" d="{i["d"]}"/>'
     )
 
 
@@ -49,8 +56,8 @@ def svg(view, body):
 def main():
     brand = ROOT / "public" / "brand"
     out = {
-        brand / "logo-on-dark.svg": svg("4 -6 394 112", mark(FG, GOLD) + word(FG, GOLD)),
-        brand / "logo-on-light.svg": svg("4 -6 394 112", mark(NAVY, GOLD_ON_LIGHT) + word(NAVY, GOLD_ON_LIGHT)),
+        brand / "logo-on-dark.svg": svg(VIEW, mark(FG, GOLD) + word(FG, GOLD)),
+        brand / "logo-on-light.svg": svg(VIEW, mark(NAVY, GOLD_ON_LIGHT) + word(NAVY, GOLD_ON_LIGHT)),
         brand / "mark-on-dark.svg": svg("0 0 100 100", mark(FG, GOLD)),
         brand / "mark-on-light.svg": svg("0 0 100 100", mark(NAVY, GOLD_ON_LIGHT)),
         # Sekme simgesi: lacivert kare içinde kalın K (16 px'te okunur)

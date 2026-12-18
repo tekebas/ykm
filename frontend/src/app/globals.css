@@ -260,3 +260,7 @@ body:has([data-hero-overlay]) .site-header:not([data-scrolled]) .link-nav { text
 
 /* Ön analiz sayfasının kendisinde alt bilgideki "ön analiz" bandı gösterilmez (sayfa zaten o form) */
 body:has([data-quote-page]) .closing-cta { display: none; }
+
+/* Mobil vitrin şeridi: kaydırma çubuğu gizli, kenar boşluğu kart ortalamasına dahil */
+.hero-rail { scrollbar-width: none; scroll-padding-inline: 1.5rem; -webkit-overflow-scrolling: touch; }
+.hero-rail::-webkit-scrollbar { display: none; }

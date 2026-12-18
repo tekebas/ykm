@@ -12,7 +12,10 @@ import type { SiteInfo } from "@/lib/types";
 
 export { displayPhone } from "@/lib/site";
 
-const COLUMNS: { title: string; links: { href: string; label: string; prefetch?: boolean }[] }[] = [
+const COLUMNS: {
+  title: string;
+  links: { href: string; label: string; prefetch?: boolean }[];
+}[] = [
   {
     title: "Keşfedin",
     links: [
@@ -22,7 +25,11 @@ const COLUMNS: { title: string; links: { href: string; label: string; prefetch?:
       { href: "/kentsel-donusum/daire-yapilari/", label: "Daire yapılarımız" },
       { href: "/devlet-destekleri/", label: "Devlet destekleri" },
       { href: "/kentsel-donusum/#hesaplama", label: "Hesaplama araçları" },
-      { href: "/kentsel-donusum/istanbul/", label: "İlçe rehberleri", prefetch: false },
+      {
+        href: "/kentsel-donusum/istanbul/",
+        label: "İlçe rehberleri",
+        prefetch: false,
+      },
       { href: "/sss/", label: "Sık sorulan sorular" },
     ],
   },
@@ -58,9 +65,7 @@ export function SiteFooter({ site }: { site: SiteInfo }) {
             <p className="display mt-4 text-[2.1rem] font-semibold leading-[1.05] md:mt-0 md:text-6xl">
               Binanız için ilk adımı <em>bugün atın.</em>
             </p>
-            <p className="mt-3 max-w-lg text-[17px] leading-relaxed text-stone-700 md:mt-4 md:text-lg">
-              Kısa formu doldurun, ekibimiz sizi arasın.
-            </p>
+            <p className="mt-3 max-w-lg text-[17px] leading-relaxed text-stone-700 md:mt-4 md:text-lg">Kısa formu doldurun, ekibimiz sizi arasın.</p>
           </div>
           <div className="flex flex-col gap-4 md:shrink-0 md:items-end">
             <Link href="/teklif-al/" className="btn btn-gilt w-full justify-center md:w-auto">
@@ -75,47 +80,52 @@ export function SiteFooter({ site }: { site: SiteInfo }) {
         </div>
       </div>
 
-      {/* Bilgi bankası: her sayfanın sonunda en çok sorulan sorulara kısa yol */}
-      <KbFooterLinks />
-
-      {/* Mobilde sola hizalı net bloklar: marka + iletişim, ardından iki bağlantı sütunu yan yana; md'den itibaren 12'li ızgara */}
-      <div className="container-x grid grid-cols-2 gap-x-6 gap-y-9 py-10 text-[17px] md:grid-cols-12 md:gap-10 md:py-14">
-        <div className="col-span-2 flex flex-col items-start md:col-span-6">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={withBase(BRAND_LOGO.onDark)} alt={o.brand_name} width={176} height={50} loading="lazy" className="h-[50px] w-auto" />
-          <p className="mt-5 text-base text-stone-700">
-            <span className="eyebrow mr-3 text-gilt">Markalarımız</span>
-            {SUB_BRANDS.map((b) => b.name).join(" · ")}
-          </p>
-          <div className="mt-6 w-full border-t border-white/10 pt-6 md:mt-6 md:border-0 md:pt-0">
-            <p className="eyebrow text-gilt md:hidden">İletişim</p>
-            {o.address.street_address ? (
-              <address className="mt-3 max-w-xs not-italic leading-relaxed md:mt-0">
-                {o.address.street_address}, {o.address.district}/{o.address.city}
-              </address>
-            ) : null}
-            {o.phone ? (
-              <a href={`tel:${o.phone}`} className="phone mt-3 inline-block py-1.5 text-xl text-fg hover:text-gilt">
-                {displayPhone(o.phone)}
-              </a>
-            ) : null}
-          </div>
+      {/* Mobil sıra: logo + iletişim, bağlantılar, bilgi bankası. Geniş ekranda bilgi bankası şeridi üstte kalır. */}
+      <div className="flex flex-col">
+        {/* Bilgi bankası: her sayfanın sonunda en çok sorulan sorulara kısa yol */}
+        <div className="order-2 md:order-1">
+          <KbFooterLinks />
         </div>
 
-        {COLUMNS.map((col) => (
-          <nav key={col.title} aria-label={col.title} className="border-t border-white/10 pt-6 md:col-span-3 md:border-0 md:pt-0">
-            <p className="eyebrow text-gilt">{col.title}</p>
-            <ul className="mt-3 md:mt-5 md:space-y-1">
-              {col.links.map((l) => (
-                <li key={l.href}>
-                  <Link href={l.href} prefetch={l.prefetch} className="inline-block py-2.5 leading-snug hover:text-gilt md:py-1.5">
-                    {l.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        ))}
+        {/* Mobilde sola hizalı net bloklar: logo + iletişim, iki bağlantı sütunu yan yana, markalar; md'den itibaren 12'li ızgara */}
+        <div className="container-x order-1 grid grid-cols-2 gap-x-6 gap-y-9 py-10 text-[17px] md:order-2 md:grid-cols-12 md:gap-10 md:py-14">
+          <div className="col-span-2 flex flex-col items-start md:col-span-6">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={withBase(BRAND_LOGO.onDark)} alt={o.brand_name} width={218} height={50} loading="lazy" className="h-[50px] w-auto" />
+            {/* Mobilde adres ve telefon logonun hemen altında (Kanca İnşaat'ın iletişimi), markalar satırı onların ardından */}
+            <p className="order-3 mt-6 w-full border-t border-white/10 pt-6 text-base text-stone-700 md:order-none md:mt-5 md:w-auto md:border-0 md:pt-0">
+              <span className="eyebrow mr-3 text-gilt">Markalarımız</span>
+              {SUB_BRANDS.map((b) => b.name).join(" · ")}
+            </p>
+            <div className="order-2 mt-6 md:order-none">
+              {o.address.street_address ? (
+                <address className="max-w-xs not-italic leading-relaxed">
+                  {o.address.street_address}, {o.address.district}/{o.address.city}
+                </address>
+              ) : null}
+              {o.phone ? (
+                <a href={`tel:${o.phone}`} className="phone mt-3 inline-block py-1.5 text-xl text-fg hover:text-gilt">
+                  {displayPhone(o.phone)}
+                </a>
+              ) : null}
+            </div>
+          </div>
+
+          {COLUMNS.map((col) => (
+            <nav key={col.title} aria-label={col.title} className="border-t border-white/10 pt-6 md:col-span-3 md:border-0 md:pt-0">
+              <p className="eyebrow text-gilt">{col.title}</p>
+              <ul className="mt-3 md:mt-5 md:space-y-1">
+                {col.links.map((l) => (
+                  <li key={l.href}>
+                    <Link href={l.href} prefetch={l.prefetch} className="inline-block py-2.5 leading-snug hover:text-gilt md:py-1.5">
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+        </div>
       </div>
 
       <div className="container-x">

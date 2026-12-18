@@ -19,6 +19,7 @@ Bu dosyadaki kurallar her oturumda geçerlidir. Bir kural değişecekse önce bu
 
 ## 3. Logo: `K KANCA`
 - Logo yalnız sade geometrik tek **K** monogramı + **KANCA** yazısıdır. K'nin altında kanca/vinç sembolü YOKTUR ve geri eklenmez.
+- KANCA yazısı monogramın boyuna yakın büyüklüktedir; altındaki İNŞAAT yazısı 50 px yüksekliğindeki logoda okunur kalmalıdır (ölçekler `build_logo.py` içinde `KANCA_SCALE`, `INSAAT_SCALE`; küçültülmez).
 - Kaynak: `frontend/scripts/build_logo.py` (çıktılar `frontend/public/brand/`, `src/app/icon.svg`, `apple-icon.png`). Logo dosyaları elle düzenlenmez; betik değiştirilip yeniden üretilir.
 - Kodda logo yolu yalnız `BRAND_LOGO` (`frontend/src/lib/site.ts`) üzerinden kullanılır. `logo-header-on-dark` gibi eski dosya adlarına başvuru olmaz.
 

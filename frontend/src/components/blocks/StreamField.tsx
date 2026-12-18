@@ -225,8 +225,11 @@ function Section({
   heading,
   intro,
   aside,
+  className = "",
   children,
 }: {
+  /** Ek sınıf (ör. mobilde gizleme) */
+  className?: string;
   anchor?: string;
   index?: number;
   tone?: Tone;
@@ -239,12 +242,12 @@ function Section({
   // Aynı zemin rengindeki ardışık bölümlerde üst boşluk ayrıca kaldırılır (globals.css: .sec + .sec).
   const compact = index === undefined;
   return (
-    <section id={anchor || undefined} data-tone={tone} className={`sec ${TONE[tone]} scroll-mt-20`}>
+    <section id={anchor || undefined} data-tone={tone} className={`sec ${TONE[tone]} scroll-mt-20 ${className}`}>
       <div className={`container-x ${compact ? "py-12 md:py-16" : "py-14 md:py-20"}`}>
         {heading ? (
           <div className="reveal">
             {index ? (
-              <p className="eyebrow mb-5 flex items-center gap-4 text-accent md:mb-7">
+              <p className="eyebrow mb-5 hidden items-center gap-4 text-accent md:mb-7 md:flex">
                 <span className="h-px w-10 bg-current" aria-hidden="true" />
                 {String(index).padStart(2, "0")}
               </p>
@@ -463,6 +466,8 @@ export function StreamField({
                 index={idx}
                 heading={v.heading}
                 tone="night"
+                // Ana sayfada mobil vitrin zaten proje şeridi: ikinci bir proje şeridi mobilde tekrar olur
+                className={showcase ? "hidden md:block" : ""}
                 aside={
                   <Link href="/projeler/" className="link-line shrink-0 text-fg">
                     Tüm projeler
