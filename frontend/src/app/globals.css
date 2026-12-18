@@ -270,6 +270,3 @@ body:has([data-hero-overlay]) .site-header:not([data-scrolled]) .link-nav { text
 
 /* Ön analiz sayfasının kendisinde alt bilgideki "ön analiz" bandı gösterilmez (sayfa zaten o form) */
 body:has([data-quote-page]) .closing-cta { display: none; }
-
-/* Mobil vitrin: çizgisel (içi boş) büyük sıra numarası */
-.hero-num { color: transparent; -webkit-text-stroke: 1px var(--gold-400); }
