@@ -1329,6 +1329,91 @@
     "renk_sapmasi_rb": 29.1
    },
    "sha": "88bb9b4b0b1530ff"
+  },
+  "backend/apps/pages/content/decor_images/kanca-hizmet-anahtar-teslim.jpg": {
+   "boyut": "1264x942",
+   "once": {
+    "parlaklik": 105.7,
+    "kontrast_araligi": 231.3,
+    "renk_sapmasi_rb": -0.1
+   },
+   "uyari": [
+    "düşük çözünürlük (1264x942): daha büyük özgün dosya istenmeli"
+   ],
+   "islem": [
+    "lacivert tonlama + netlik"
+   ],
+   "sonra": {
+    "parlaklik": 105.1,
+    "kontrast_araligi": 236.0,
+    "renk_sapmasi_rb": -2.2
+   },
+   "sha": "043a2158d95cbac0"
+  },
+  "backend/apps/pages/content/decor_images/kanca-hizmet-danismanlik.jpg": {
+   "boyut": "1264x942",
+   "once": {
+    "parlaklik": 130.0,
+    "kontrast_araligi": 247.9,
+    "renk_sapmasi_rb": 24.0
+   },
+   "uyari": [
+    "düşük çözünürlük (1264x942): daha büyük özgün dosya istenmeli"
+   ],
+   "islem": [
+    "renk dengesi",
+    "lacivert tonlama + netlik"
+   ],
+   "sonra": {
+    "parlaklik": 128.9,
+    "kontrast_araligi": 247.6,
+    "renk_sapmasi_rb": 14.8
+   },
+   "sha": "fe10b2932ac798fe"
+  },
+  "backend/apps/pages/content/decor_images/kanca-hizmet-donusum.jpg": {
+   "boyut": "1152x864",
+   "once": {
+    "parlaklik": 85.7,
+    "kontrast_araligi": 202.8,
+    "renk_sapmasi_rb": 5.5
+   },
+   "uyari": [
+    "düşük çözünürlük (1152x864): daha büyük özgün dosya istenmeli"
+   ],
+   "islem": [
+    "renk dengesi",
+    "kontrast",
+    "gölgeler açıldı",
+    "lacivert tonlama + netlik"
+   ],
+   "sonra": {
+    "parlaklik": 103.8,
+    "kontrast_araligi": 230.8,
+    "renk_sapmasi_rb": 3.1
+   },
+   "sha": "962555314b0465fa"
+  },
+  "backend/apps/pages/content/decor_images/kanca-hizmet-riskli-yapi.jpg": {
+   "boyut": "1264x942",
+   "once": {
+    "parlaklik": 109.4,
+    "kontrast_araligi": 236.2,
+    "renk_sapmasi_rb": 12.9
+   },
+   "uyari": [
+    "düşük çözünürlük (1264x942): daha büyük özgün dosya istenmeli"
+   ],
+   "islem": [
+    "renk dengesi",
+    "lacivert tonlama + netlik"
+   ],
+   "sonra": {
+    "parlaklik": 108.3,
+    "kontrast_araligi": 237.4,
+    "renk_sapmasi_rb": 6.7
+   },
+   "sha": "7407b9afbe54dafb"
   }
  }
 }
