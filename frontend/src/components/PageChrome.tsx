@@ -68,9 +68,9 @@ export async function PhotoHeader({
     <header className="relative isolate overflow-hidden bg-night text-fg">
       <Image src={withBase(image.url)} alt="" fill priority sizes="100vw" className="hero-kenburns -z-10 object-cover" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-night/90 via-night/55 to-transparent" aria-hidden="true" />
-      <div className="container-x pb-20 pt-10 md:pb-28 md:pt-14">
+      <div className="container-x pb-14 pt-8 md:pb-20 md:pt-12">
         <Breadcrumbs page={page} path={path} tone="dark" />
-        <div className="mt-20 max-w-3xl md:mt-28">
+        <div className="mt-14 max-w-3xl md:mt-20">
           {eyebrow ? <p className="eyebrow rise text-gilt">{eyebrow}</p> : null}
           <h1 className="display rise mt-6 text-[3.2rem] font-semibold leading-[0.96] md:text-[6.5rem]">{title}</h1>
           {intro ? <p className="rise rise-2 mt-8 max-w-2xl text-lg leading-relaxed text-stone-700 md:text-xl">{intro}</p> : null}
@@ -91,11 +91,11 @@ export function PageHeader({
   children?: React.ReactNode;
 }) {
   return (
-    <header className="container-x pb-14 pt-10 md:pb-20 md:pt-16">
+    <header className="container-x pb-10 pt-8 md:pb-14 md:pt-12">
       {children}
       <h1 className="display max-w-5xl text-[3.1rem] font-semibold leading-[0.98] md:text-[6rem]">{title}</h1>
       {intro ? <p className="mt-8 max-w-2xl text-lg leading-relaxed text-stone-600 md:text-xl">{intro}</p> : null}
-      <div className="mt-12 h-1 w-24 bg-gilt" aria-hidden="true" />
+      <div className="mt-8 h-1 w-24 bg-gilt" aria-hidden="true" />
     </header>
   );
 }

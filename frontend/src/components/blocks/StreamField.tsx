@@ -12,7 +12,6 @@ import { RichText } from "./RichText";
 import { Calculators } from "@/components/calculators/Calculators";
 import { FOUNDING } from "@/lib/brands";
 import { CountUp } from "@/components/motion/CountUp";
-import { Marquee } from "@/components/motion/Marquee";
 
 type Cta = { label: string; href: string; variant: "primary" | "secondary" };
 
@@ -99,7 +98,6 @@ function Hero({ v, isFirst, showcase = false }: { v: Record<string, unknown>; is
     return (
       <>
         <HeroSlider slides={slides} eyebrow="Kanca İnşaat · Konut projeleri" />
-        <Marquee items={[`${FOUNDING.year}'den bugüne`, "Kentsel dönüşüm", "Konut projeleri", "İstanbul", "Riskli yapı tespiti", "Ücretsiz ön analiz"]} />
         <UrbanIntro v={v} H={H} highlights={highlights} />
       </>
     );
@@ -166,7 +164,7 @@ function UrbanIntro({ v, H, highlights }: { v: Record<string, unknown>; H: "h1" 
   const ctas = ((v.ctas as Cta[] | undefined) ?? []).filter((c) => !c.href.startsWith("/projeler"));
   return (
     <section id="kentsel-donusum" data-tone="ivory" className="sec tone-ivory scroll-mt-20 bg-ground text-fg">
-      <div className="container-x py-16 md:py-32">
+      <div className="container-x py-14 md:py-20">
         <div className="grid gap-8 md:gap-12 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
             {v.eyebrow ? (
@@ -175,7 +173,7 @@ function UrbanIntro({ v, H, highlights }: { v: Record<string, unknown>; H: "h1" 
                 {String(v.eyebrow)}
               </p>
             ) : null}
-            <H className="display mt-5 text-[2.75rem] font-semibold leading-[1] md:mt-7 md:text-7xl xl:text-[6.25rem]">
+            <H className="display mt-5 text-[2.75rem] font-semibold leading-[1] md:mt-6 md:text-7xl xl:text-[5.5rem]">
               <Emph text={String(v.heading)} />
             </H>
           </div>
@@ -194,7 +192,7 @@ function UrbanIntro({ v, H, highlights }: { v: Record<string, unknown>; H: "h1" 
           </div>
         </div>
         {highlights.length ? (
-          <ul className={`mt-12 grid gap-4 md:mt-20 ${highlights.length === 4 ? "sm:grid-cols-2 lg:grid-cols-4" : "sm:grid-cols-3"}`}>
+          <ul className={`mt-10 grid gap-4 md:mt-12 ${highlights.length === 4 ? "sm:grid-cols-2 lg:grid-cols-4" : "sm:grid-cols-3"}`}>
             {highlights.map((h, i) => (
               <li key={h} className="group flex items-center gap-5 border hairline bg-surface px-6 py-5 transition-[transform,box-shadow] duration-500 hover:-translate-y-1 hover:shadow-[0_24px_50px_-28px_rgb(15_22_64/0.45)]">
                 <span className="display text-5xl leading-none text-accent">{String(i + 1).padStart(2, "0")}</span>
@@ -243,7 +241,7 @@ function Section({
   const compact = index === undefined;
   return (
     <section id={anchor || undefined} data-tone={tone} className={`sec ${TONE[tone]} scroll-mt-20`}>
-      <div className={`container-x ${compact ? "py-14 md:py-24" : "py-16 md:py-32"}`}>
+      <div className={`container-x ${compact ? "py-12 md:py-16" : "py-14 md:py-20"}`}>
         {heading ? (
           <div className="reveal">
             {index ? (
@@ -253,7 +251,7 @@ function Section({
               </p>
             ) : null}
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-              <h2 className={`display max-w-5xl font-semibold leading-[1.02] ${compact ? "text-[2.3rem] md:text-6xl" : "text-[2.6rem] md:text-7xl"}`}>
+              <h2 className={`display max-w-5xl font-semibold leading-[1.02] ${compact ? "text-[2.3rem] md:text-5xl" : "text-[2.6rem] md:text-6xl"}`}>
                 <Emph text={heading} />
               </h2>
               {aside}
@@ -261,7 +259,7 @@ function Section({
             {intro ? <p className="mt-5 max-w-2xl text-lg leading-relaxed text-stone-600 md:mt-7 md:text-xl">{intro}</p> : null}
           </div>
         ) : null}
-        <div className={heading ? (compact ? "mt-8 md:mt-12" : "mt-10 md:mt-16") : ""}>{children}</div>
+        <div className={heading ? (compact ? "mt-8 md:mt-10" : "mt-8 md:mt-12") : ""}>{children}</div>
       </div>
     </section>
   );
@@ -347,7 +345,7 @@ export function StreamField({
             if (v.anchor === "tarihce")
               return (
                 <section key={b.id} id="tarihce" data-tone="raised" className="sec tone-navy scroll-mt-20 bg-raised text-fg">
-                  <div className="container-x grid gap-8 py-12 md:py-20 lg:grid-cols-12 lg:gap-12">
+                  <div className="container-x grid gap-8 py-12 md:py-16 lg:grid-cols-12 lg:gap-12">
                     <div className="lg:col-span-4">
                       <p className="display text-[5.5rem] leading-none text-gilt md:text-[8.5rem]" aria-hidden="true">
                         {FOUNDING.year}
@@ -592,7 +590,7 @@ export function StreamField({
           case "cta_banner":
             return (
               <section key={b.id} id={v.anchor || undefined} data-tone="sand" className="sec tone-ivory bg-raised text-fg">
-                <div className="container-x grid gap-8 py-16 md:grid-cols-[1.5fr_1fr] md:items-center md:py-24">
+                <div className="container-x grid gap-8 py-14 md:grid-cols-[1.5fr_1fr] md:items-center md:py-16">
                   <div>
                     <h2 className="display text-4xl font-semibold leading-[1.04] md:text-6xl">
                       <Emph text={v.heading} />
@@ -626,11 +624,11 @@ function PortfolioStats({ stats }: { stats: Stats }) {
     [stats.districts, "İstanbul ilçesi"],
   ].filter(([n]) => Number(n) > 0) as [number, string][];
   return (
-    <dl className="mb-10 grid grid-cols-3 gap-3 md:mb-14 md:gap-10">
+    <dl className="mb-8 grid grid-cols-3 gap-3 md:mb-10 md:gap-10">
       {rows.map(([n, label]) => (
         <div key={label} className="flex flex-col border-l-2 border-gilt pl-3 md:pl-6">
           <dt className="eyebrow order-2 mt-2 block !text-xs !tracking-[0.08em] text-stone-600 md:!text-[13px] md:!tracking-[0.18em]">{label}</dt>
-          <dd className="display order-1 text-6xl font-semibold leading-none text-fg [font-variant-numeric:lining-nums] md:text-[6.5rem]">
+          <dd className="display order-1 text-6xl font-semibold leading-none text-fg [font-variant-numeric:lining-nums] md:text-[5rem]">
             <CountUp value={n} />
           </dd>
         </div>

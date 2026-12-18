@@ -88,9 +88,9 @@ class QuoteRequest(models.Model):
     parsel = models.CharField(max_length=10, blank=True)
     address_text = models.CharField(max_length=250, blank=True)
 
-    # Adım 3 — yapı
-    building_type = models.CharField("Yapı tipi", max_length=12, choices=c.BuildingType.choices)
-    construction_year = models.CharField("Yapım yılı", max_length=12, choices=c.ConstructionYear.choices)
+    # Yapı ve malik bilgileri: kısa form (12/2026) sormaz; ekip görüşmede öğrenip panelden girer
+    building_type = models.CharField("Yapı tipi", max_length=12, choices=c.BuildingType.choices, blank=True)
+    construction_year = models.CharField("Yapım yılı", max_length=12, choices=c.ConstructionYear.choices, blank=True)
     floor_count = models.PositiveSmallIntegerField(
         null=True, blank=True, validators=[MinValueValidator(1), MaxValueValidator(40)]
     )
@@ -105,13 +105,13 @@ class QuoteRequest(models.Model):
         validators=[MinValueValidator(20), MaxValueValidator(1000)],
         help_text="Ekip girer; ön teklif taslağında varsayılan daire büyüklüğünün yerine kullanılır",
     )
-    risk_report_status = models.CharField(max_length=12, choices=c.RiskReportStatus.choices)
+    risk_report_status = models.CharField(max_length=12, choices=c.RiskReportStatus.choices, blank=True)
     occupancy_permit = models.CharField(max_length=10, choices=c.OccupancyPermit.choices, blank=True)
 
     # Adım 4 — malik
-    applicant_role = models.CharField(max_length=10, choices=c.ApplicantRole.choices)
+    applicant_role = models.CharField(max_length=10, choices=c.ApplicantRole.choices, blank=True)
     owner_count = models.PositiveSmallIntegerField(null=True, blank=True)
-    agreement_level = models.CharField(max_length=12, choices=c.AgreementLevel.choices)
+    agreement_level = models.CharField(max_length=12, choices=c.AgreementLevel.choices, blank=True)
     has_contractor_offer = models.BooleanField(null=True, blank=True)
 
     # Adım 5 — iletişim

@@ -135,7 +135,7 @@ export function HeroSlider({ slides, eyebrow }: { slides: HeroSlide[]; eyebrow?:
         {/* Mobil: görselin altı koyu zemine yumuşakça karışır */}
         <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-night to-transparent md:hidden" aria-hidden="true" />
         {/* Saydam üst menünün arkası: logo ve menü her fotoğrafta okunsun */}
-        <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-night/70 to-transparent" aria-hidden="true" />
+        <div className="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-night/85 via-night/40 to-transparent" aria-hidden="true" />
         {/* Görsele dokununca projeye gider (yalnız mobil; geniş ekranda yazı katmanı üstte). Kaydırma tıklama sayılmaz. */}
         <Link
           href={cur.path}

@@ -8,6 +8,8 @@ bu komut yalnız panelde saklanan içeriği günceller:
 - Hakkımızda: en üste "Tarihçemiz" bölümü; "Biz kimiz?" girişindeki eski "vinç kancası" anlatımı düzeltilir;
   giriş/SEO açıklaması hâlâ eski seed metniyse yenilenir.
 - Kentsel Dönüşüm: hesaplama bölümünün girişindeki kat karşılığı payı ifadesi kalkar (araç siteden kaldırıldı).
+- Vitrin (2026-12-18, ufuk): Elmas İstanbul Konakları proje listesinde ve ana sayfa vitrinlerinde 1. sıraya alınır;
+  kapağı hâlâ ilk aktarımdaki kuşbakışı görselse havuzlu avlu görseliyle değişir.
 - Devlet destekleri: "3 milyon TL" bölümü, Bakanlık kılavuzundaki ayrıntılı kredi koşullarıyla değişir.
 
 Editörün panelden değiştirdiği metne dokunulmaz: her adım yalnız eski seed metnini tanırsa yazar.
@@ -19,13 +21,18 @@ from django.db import transaction
 from apps.core.models import OrganizationSettings
 from apps.pages.content import core_pages, support
 from apps.pages.management.commands.add_calculators_block import BLOCK as CALC_BLOCK
-from apps.pages.models import FlexPage
+from wagtail.images import get_image_model
+
+from apps.pages.models import FlexPage, HomePage, ProjectPage
 
 FOUNDING_YEAR = 1992
 EMAIL = "info@kancainsaat.com.tr"
 OLD_CALC_MARK = "kat karşılığında size kalacak payı"
 OLD_LOAN_MARK = "ayrıntılı yer almıyor"  # eski 3 milyon TL bölümünün son cümlesi
 OLD_SUMMARY_LI = "<li><b>Yeni destek paketi (Nisan 2026):</b>"
+LEAD_PROJECT = "elmas-istanbul-konaklari"
+LEAD_COVER_OLD = "elmas-ik-1"  # dosya adı parçası: kuşbakışı ilk kapak
+LEAD_COVER_NEW = "elmas-ik-4"  # havuzlu avlu
 OLD_ABOUT_INTRO_MARK = "projelerini planlama, açık iş kapsamı ve uygulama koordinasyonuyla yürütür."
 
 
@@ -44,7 +51,7 @@ class Command(BaseCommand):
 
     @transaction.atomic
     def handle(self, *args, **opts):
-        done = [m for m in (self._organization(), self._about(), self._calculators(), self._support()) if m]
+        done = [m for m in (self._organization(), self._about(), self._calculators(), self._support(), self._showcase()) if m]
         for m in done:
             self.stdout.write(f"- {m}")
         self.stdout.write(self.style.SUCCESS(f"Revizyon içeriği hazır ({len(done)} değişiklik)."))
@@ -153,3 +160,34 @@ class Command(BaseCommand):
         page.body = blocks
         self._publish(page)
         return f"Devlet destekleri: {', '.join(notes)}"
+
+    def _showcase(self):
+        """Elmas İstanbul Konakları: listede ve vitrinlerde ilk sıra, yeni kapak."""
+        page = ProjectPage.objects.filter(slug=LEAD_PROJECT).first()
+        if page is None:
+            return None
+        notes = []
+        if page.cover_image and f"{LEAD_COVER_OLD}." in page.cover_image.file.name:
+            new = get_image_model().objects.filter(file__contains=f"{LEAD_COVER_NEW}.").first()
+            if new:
+                page.cover_image = new
+                self._publish(page)
+                notes.append("kapak")
+        first = page.get_parent().get_children().first()
+        if first and first.pk != page.pk:
+            page.move(first, pos="left")
+            notes.append("liste sırası")
+        for target in filter(None, [HomePage.objects.first(), FlexPage.objects.filter(slug="kentsel-donusum").first()]):
+            changed = False
+            for block in target.body:
+                if block.block_type not in ("hero", "featured_projects") or not block.value.get("projects"):
+                    continue
+                current = [p for p in block.value["projects"] if p]
+                if current and current[0].pk == page.pk:
+                    continue
+                block.value["projects"] = ([page] + [p for p in current if p.pk != page.pk])[:6]
+                changed = True
+            if changed:
+                self._publish(target)
+                notes.append(f"vitrin ({target.slug})")
+        return f"Elmas İstanbul Konakları öne alındı: {', '.join(notes)}" if notes else None
