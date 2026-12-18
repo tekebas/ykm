@@ -45,8 +45,9 @@ export function displayPhone(e164: string) {
  * `onDark` koyu zeminde, `onLight` açık zeminde (e-posta, belge). PNG'ler JSON-LD / OG / e-posta içindir.
  */
 export const BRAND_LOGO = {
-  onDark: "/brand/logo-on-dark.svg",
-  onLight: "/brand/logo-on-light.svg",
+  // ?v: /brand/ dosyaları 7 gün önbelleklenir; logo yeniden üretilince sayı artırılır ki telefonlarda eski logo kalmasın
+  onDark: "/brand/logo-on-dark.svg?v=3",
+  onLight: "/brand/logo-on-light.svg?v=3",
   png: "/brand/logo-on-light.png",
   pngOnDark: "/brand/logo-on-dark.png",
   width: 1200,

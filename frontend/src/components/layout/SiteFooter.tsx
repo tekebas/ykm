@@ -80,10 +80,10 @@ export function SiteFooter({ site }: { site: SiteInfo }) {
         </div>
       </div>
 
-      {/* Mobil sıra: logo + iletişim, bağlantılar, bilgi bankası. Geniş ekranda bilgi bankası şeridi üstte kalır. */}
+      {/* Mobil sıra: logo + iletişim, bağlantılar. Geniş ekranda bilgi bankası şeridi üstte kalır. */}
       <div className="flex flex-col">
-        {/* Bilgi bankası: her sayfanın sonunda en çok sorulan sorulara kısa yol */}
-        <div className="order-2 md:order-1">
+        {/* Bilgi bankası soru şeridi yalnız geniş ekranda; mobilde alt bilgi sade kalır ("Bilgi bankası" bağlantısı Keşfedin'de) */}
+        <div className="hidden md:order-1 md:block">
           <KbFooterLinks />
         </div>
 

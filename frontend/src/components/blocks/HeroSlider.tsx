@@ -22,7 +22,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 const INTERVAL = 7000;
 /**
  * Kapak. Mobilde vitrin ekranı dolduran dikey sahnedir; fotoğraf yatay olduğundan etkin karede
- * ortalanmış ve sabit durur (gezinme efekti yok); yavaş yakınlaşma yalnız geniş ekrandadır.
+ * ortalanmış durur ve yerinde çok hafif yakınlaşır (yana gezinme efekti yok).
  */
 function SlideImage({ s, first, active }: { s: HeroSlide; first: boolean; active: boolean }) {
   // Alt metin: proje adı ve ilçe (Google Görseller + ekran okuyucu); kare başlığıyla aynı bilgi
