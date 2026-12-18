@@ -186,6 +186,6 @@ export const KEY_FACTS: { q: string; a: string; path: string }[] = [
   {
     q: "Binamın dönüşümünü önceden hesaplayabilir miyim?",
     a: "Sitedeki araçlar emsal ve daire kapasitesini, inşaat maliyetini (Aralık 2026 itibarıyla en az 34.000 TL/m² piyasa yapım maliyeti), devlet desteklerini ve 3 milyon TL'lik kredinin taksitini tahmini olarak hesaplar.",
-    path: "/kentsel-donusum/#hesaplama",
+    path: "/kentsel-donusum/hesaplama/",
   },
 ];

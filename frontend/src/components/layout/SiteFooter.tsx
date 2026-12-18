@@ -24,7 +24,7 @@ const COLUMNS: {
       { href: "/kentsel-donusum/bilgi-bankasi/", label: "Bilgi bankası" },
       { href: "/kentsel-donusum/daire-yapilari/", label: "Daire yapılarımız" },
       { href: "/devlet-destekleri/", label: "Devlet destekleri" },
-      { href: "/kentsel-donusum/#hesaplama", label: "Hesaplama araçları" },
+      { href: "/kentsel-donusum/hesaplama/", label: "Hesaplama araçları" },
       {
         href: "/kentsel-donusum/istanbul/",
         label: "İlçe rehberleri",
