@@ -205,8 +205,10 @@ body { font-feature-settings: "kern", "liga"; font-size: 1.0625rem; line-height:
 
 /* Ana sayfa vitrini: yavaş yakınlaşma (yalnız geniş ekran) + ilerleme çubuğu */
 @media (prefers-reduced-motion: no-preference) {
-  .hero-kenburns { animation: kenburns 9s ease-out both; }
-  @keyframes kenburns { from { transform: scale(1.1); } to { transform: scale(1); } }
+  /* Mobilde yakınlaşma çok hafif: fotoğrafın kenarları kesilmesin */
+  .hero-kenburns { animation: kenburns 9s ease-out both; --kb-from: 1.03; }
+  @media (min-width: 768px) { .hero-kenburns { --kb-from: 1.1; } }
+  @keyframes kenburns { from { transform: scale(var(--kb-from)); } to { transform: scale(1); } }
 }
 @media (prefers-reduced-motion: no-preference) {
   .hero-progress { animation: progress linear both; }

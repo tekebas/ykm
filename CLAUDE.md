@@ -25,6 +25,7 @@ Bu dosyadaki kurallar her oturumda geçerlidir. Bir kural değişecekse önce bu
 ## 4. Marka hiyerarşisi
 - Ana marka Kanca İnşaat (1992, kurucu Kemal Kanca; bugün 2. nesil Yusuf Kanca).
 - Alt markalar: **YKM** ve **Bir İstanbul Yapı**. Kalıp cümle aynen: `YKM, Kanca İnşaat'ın bir kuruluşudur.` (`frontend/src/lib/brands.ts` içindeki `BRAND_STATEMENT`).
+- Bu cümle alt bilgide (footer) yer ALMAZ (site sahibi 12/2026); Hakkımızda'daki markalar bölümünde kalır. Alt bilgide yalnız "Markalarımız: YKM · Bir İstanbul Yapı" satırı vardır.
 - "Bir YKM Grup şirketidir" ifadesi ve logoda "YKM GRUP" alt yazısı kullanılmaz (hiyerarşi tersine döndü).
 
 ## 5. Alt bilgi

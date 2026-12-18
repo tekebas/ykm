@@ -90,7 +90,6 @@ function Hero({ v, isFirst, showcase = false }: { v: Record<string, unknown>; is
         p.floor_count ? `${p.floor_count} kat` : "",
       ].filter(Boolean),
       url: (p.hero ?? p.cover ?? p.thumb)!.url,
-      squareUrl: p.hero_square?.url,
     }));
 
   // Ana sayfa: açılış ekranı gayrimenkul projesi vitrini; kentsel dönüşüm mesajı hemen altındaki bölümde
