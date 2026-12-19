@@ -11,7 +11,7 @@ import { readContactHandoff } from "@/components/zoning/handoff";
 
 import { AttachmentUploader } from "./AttachmentUploader";
 import * as O from "./options";
-import { Turnstile, TURNSTILE_SITE_KEY } from "./Turnstile";
+import { Turnstile, TURNSTILE_SITE_KEY, type TurnstileHandle } from "./Turnstile";
 import { uuid } from "@/lib/uuid";
 
 type District = { name: string; slug: string };
@@ -141,8 +141,8 @@ export function QuoteWizard({ districts, legal: initialLegal }: { districts: Dis
   const [nb, setNb] = useState<{ district: string; items: District[] }>({ district: "", items: [] });
   const [submitting, setSubmitting] = useState(false);
   const [serverError, setServerError] = useState("");
-  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
   const [turnstileReset, setTurnstileReset] = useState(0);
+  const turnstileRef = useRef<TurnstileHandle | null>(null);
   // Kullanıcıya gösterilen hukuki metin sürümleri; parmak izleri onayla birlikte gönderilir.
   const [legal, setLegal] = useState<LegalVersions>(initialLegal);
   const started = useRef(false);
@@ -239,12 +239,15 @@ export function QuoteWizard({ districts, legal: initialLegal }: { districts: Dis
       setServerError("Form şu an kullanılamıyor. Lütfen bizi telefonla arayın.");
       return;
     }
-    if (TURNSTILE_SITE_KEY && !turnstileToken) {
-      setServerError("Güvenlik doğrulaması tamamlanıyor, birkaç saniye sonra tekrar deneyin.");
-      return;
-    }
     setSubmitting(true);
     setServerError("");
+    // Belirteç henüz yoksa (ilk doğrulama sürüyor ya da önceki denemede kullanıldı) gelmesini bekle
+    const turnstileToken = TURNSTILE_SITE_KEY ? await turnstileRef.current?.getToken() : null;
+    if (TURNSTILE_SITE_KEY && !turnstileToken) {
+      setServerError("Güvenlik doğrulaması tamamlanamadı. Aşağıdaki güvenlik kutusu göründüyse işaretleyin, görünmediyse sayfayı yenileyip tekrar deneyin.");
+      setSubmitting(false);
+      return;
+    }
     const qs = new URLSearchParams(window.location.search);
     const payload = {
       ...f,
@@ -393,7 +396,7 @@ export function QuoteWizard({ districts, legal: initialLegal }: { districts: Dis
               </span>
             </label>
           ) : null}
-          <Turnstile action="quote_submit" onToken={setTurnstileToken} onError={setServerError} resetSignal={turnstileReset} />
+          <Turnstile action="quote_submit" handleRef={turnstileRef} onToken={() => {}} onError={setServerError} resetSignal={turnstileReset} />
         </div>
       )}
 
