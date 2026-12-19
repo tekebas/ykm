@@ -29,10 +29,10 @@ export function SiteHeader({ brand }: { brand: string }) {
           {/* K monogramı + KANCA / İNŞAAT (vektör, sabit boyut: CLS yok) */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={withBase(BRAND_LOGO.onDark)} alt={brand} width={218} height={50} className="h-[50px] w-auto" />
-          {/* Logonun altındaki kuruluş satırı: logo genişliğinde, tek satır */}
-          <span className="mt-0.5 whitespace-nowrap text-xs font-medium leading-4 tracking-[0.045em] text-gilt">{LOGO_TAGLINE}</span>
+          {/* Logonun altındaki kuruluş satırı, tek satır. Mobilde 12px (beğenildi); masaüstünde küçük kaldığı için md'den itibaren 16px (site sahibi 2026-12-19) */}
+          <span className="mt-0.5 whitespace-nowrap text-xs font-medium leading-4 tracking-[0.045em] text-gilt md:text-base md:leading-5 md:tracking-[0.02em]">{LOGO_TAGLINE}</span>
         </Link>
-        <nav aria-label="Ana menü" className="hidden items-center gap-8 whitespace-nowrap xl:flex">
+        <nav aria-label="Ana menü" className="hidden items-center gap-6 whitespace-nowrap xl:flex 2xl:gap-8">
           {NAV.map((n) => (
             <Link key={n.href} href={n.href} className="link-nav py-3 text-[15px] font-medium uppercase tracking-[0.08em] text-fg transition-colors hover:text-gilt">
               {n.label}
