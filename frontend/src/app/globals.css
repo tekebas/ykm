@@ -298,6 +298,8 @@ body:has([data-quote-page]) .closing-cta { display: none; }
   box-shadow: 0 0 22px -4px rgb(94 231 255 / 0.55), 0 0 44px -10px rgb(139 123 255 / 0.6);
   color: var(--ivory-50);
 }
+/* Sabit köşe düğmesi: ışık daha sakin, sayfayı bastırmasın */
+.ai-neon-soft { box-shadow: 0 0 12px -4px rgb(94 231 255 / 0.5), 0 0 22px -10px rgb(139 123 255 / 0.5); }
 .ai-neon:hover { box-shadow: 0 0 28px -2px rgb(94 231 255 / 0.75), 0 0 56px -8px rgb(139 123 255 / 0.75); }
 /* Işık küresi: asistanın simgesi */
 .ai-orb {

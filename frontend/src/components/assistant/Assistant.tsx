@@ -196,11 +196,12 @@ export function Assistant() {
             setOpen(true);
             track("assistant_open", { source: "launcher" });
           }}
-          className="ai-neon fixed bottom-[5.5rem] right-5 z-40 flex h-14 items-center gap-3 pl-4 pr-5 transition-[opacity,transform,box-shadow] duration-300 group-data-[hidden]/reveal:pointer-events-none group-data-[hidden]/reveal:translate-y-4 group-data-[hidden]/reveal:opacity-0 md:bottom-[6.5rem] md:right-8 md:group-data-[hidden]/reveal:pointer-events-auto md:group-data-[hidden]/reveal:translate-y-0 md:group-data-[hidden]/reveal:opacity-100"
+          className="ai-neon ai-neon-soft fixed bottom-5 right-[5.5rem] z-40 flex h-14 w-14 items-center justify-center transition-[opacity,transform,box-shadow] duration-300 group-data-[hidden]/reveal:pointer-events-none group-data-[hidden]/reveal:translate-y-4 group-data-[hidden]/reveal:opacity-0 sm:right-[12rem] md:bottom-8 md:right-[12.75rem] md:group-data-[hidden]/reveal:pointer-events-auto md:group-data-[hidden]/reveal:translate-y-0 md:group-data-[hidden]/reveal:opacity-100"
           aria-haspopup="dialog"
+          aria-label={ai ? "Yapay zekâya sorun" : "Akıllı asistana sorun"}
+          title={ai ? "Yapay zekâya sorun" : "Akıllı asistana sorun"}
         >
-          <span className="ai-orb h-6 w-6" aria-hidden="true" />
-          <span className="eyebrow !text-xs">{ai ? "Yapay zekâya sorun" : "Akıllı asistan"}</span>
+          <span className="ai-orb h-5 w-5" aria-hidden="true" />
         </button>
         </RevealOnScroll>
       )}
