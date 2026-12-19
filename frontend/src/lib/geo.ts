@@ -170,7 +170,7 @@ export const KEY_FACTS: { q: string; a: string; path: string }[] = [
   },
   {
     q: "Kanca İnşaat ne zaman kuruldu, markaları hangileri?",
-    a: "1992'de Kemal Kanca tarafından aile şirketi olarak kuruldu; bugün 2. nesil temsilci Yusuf Kanca yönetiyor. YKM, Kanca İnşaat'ın bir kuruluşudur; Bir İstanbul Yapı da Kanca İnşaat markasıdır.",
+    a: "1992'de Kemal Kanca tarafından aile şirketi olarak kuruldu; bugün 2. nesil temsilci Yusuf Kanca ile Mehmet Yıldız yürütüyor. YKM, Kanca İnşaat'ın bir kuruluşudur; Bir İstanbul Yapı da Kanca İnşaat markasıdır.",
     path: "/hakkimizda/",
   },
   {

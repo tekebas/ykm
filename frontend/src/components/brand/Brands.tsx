@@ -59,7 +59,7 @@ export function HistoryTeaser() {
           </h2>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-stone-700">
             {FOUNDING.year} yılında kurucumuz {FOUNDING.founder} tarafından bir aile şirketi olarak temelleri atılan Kanca
-            İnşaat, bugün 2. nesil temsilcimiz {FOUNDING.leader} liderliğinde faaliyetlerini sürdürmektedir. Bağcılar,
+            İnşaat, bugün 2. nesil temsilcimiz {FOUNDING.leader} ile {FOUNDING.partner} tarafından yürütülmektedir. Bağcılar,
             Bahçelievler, Esenyurt ve Beylikdüzü başta olmak üzere İstanbul&apos;un çeşitli bölgelerinde binlerce aileyi ev sahibi
             yaptık.
           </p>

@@ -14,10 +14,15 @@ def _rt(heading, html, anchor=""):
 HISTORY_HEADING = "Tarihçemiz"
 HISTORY_HTML = (
     "<p>1992 yılında kurucumuz <b>Kemal Kanca</b> tarafından bir aile şirketi olarak temelleri atılan "
-    "<b>Kanca İnşaat</b>, bugün 2. nesil temsilcimiz <b>Yusuf Kanca</b> liderliğinde faaliyetlerini "
-    "sürdürmektedir. Bağcılar, Bahçelievler, Esenyurt ve Beylikdüzü başta olmak üzere İstanbul'un çeşitli "
+    "<b>Kanca İnşaat</b>, bugün 2. nesil temsilcimiz <b>Yusuf Kanca</b> ile <b>Mehmet Yıldız</b> tarafından "
+    "yürütülmektedir. Bağcılar, Bahçelievler, Esenyurt ve Beylikdüzü başta olmak üzere İstanbul'un çeşitli "
     "bölgelerinde sayısız projeye imza attık. Bugüne kadar binlerce aileyi ev sahibi yaptık; yalnızca yapılar "
     "değil, güvenli ve mutlu yuvalar inşa etmeye devam ediyoruz.</p>"
+)
+# Tarihçe cümlesi (2026-12-19, ufuk): Yusuf Kanca ve Mehmet Yıldız birlikte anılır, unvan yazılmaz.
+HISTORY_LEADER_OLD = "bugün 2. nesil temsilcimiz <b>Yusuf Kanca</b> liderliğinde faaliyetlerini sürdürmektedir."
+HISTORY_LEADER_NEW = (
+    "bugün 2. nesil temsilcimiz <b>Yusuf Kanca</b> ile <b>Mehmet Yıldız</b> tarafından yürütülmektedir."
 )
 # Eski "Biz kimiz?" girişi: firma adını vinç kancasına bağlıyordu (yanlış; Kanca kurucu ailenin soyadı)
 ABOUT_WHO_OLD_MARK = "yükü taşıyan vinç"

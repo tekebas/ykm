@@ -383,7 +383,7 @@ export function StreamField({
                       <p className="display text-[5.5rem] leading-none text-gilt md:text-[8.5rem]" aria-hidden="true">
                         {FOUNDING.year}
                       </p>
-                      <p className="eyebrow mt-3 text-stone-500">Kurucu {FOUNDING.founder} · 2. nesil {FOUNDING.leader}</p>
+                      <p className="eyebrow mt-3 text-stone-500">Kurucu {FOUNDING.founder} · Bugün {FOUNDING.leader} ve {FOUNDING.partner}</p>
                     </div>
                     <div className="lg:col-span-8">
                       <h2 className="display text-[2.2rem] leading-[1.06] md:text-6xl">{v.heading}</h2>
