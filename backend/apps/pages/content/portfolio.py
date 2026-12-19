@@ -222,6 +222,7 @@ PROJECTS = [
         "slug": "elmas-istanbul-konaklari",
         "title": "Elmas İstanbul Konakları",
         "district": "Büyükçekmece",
+        "status": "completed",
         "unit_count": 80,
         "summary": "Büyükçekmece'de 2+1, 3+1 dubleks ve 4+1 dubleks dairelerden oluşan 80 daireli konut "
         "projemiz. A, B, C1 ve C2 bloklarında yatay mimariyi modern çizgilerle buluşturuyor; açık havuz, çocuk "

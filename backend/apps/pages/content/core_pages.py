@@ -158,7 +158,7 @@ CONTACT = {
     "body": [
         _rt(
             "İstanbul'daki binanız için",
-            "<p>Ofisimiz İstanbul Bahçelievler'dedir; <b>İstanbul'un tüm ilçelerinden</b> kentsel dönüşüm ve "
+            "<p>Ofisimiz İstanbul Esenyurt'tadır; <b>İstanbul'un tüm ilçelerinden</b> kentsel dönüşüm ve "
             "inşaat taleplerini alıyoruz. Binanızın ilçesini, yapı bilgilerini ve malik durumunu ön analiz formunda "
             "paylaşırsanız size daha hızlı ve somut dönüş yapabiliriz. Görüşme ve gerekiyorsa saha ziyareti "
             "talebinizin ardından birlikte planlanır.</p>",

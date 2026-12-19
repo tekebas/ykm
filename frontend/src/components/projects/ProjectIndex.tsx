@@ -153,7 +153,7 @@ export async function ProjectIndex({ page, path }: { page: ProjectIndexPage; pat
                       key={st.label}
                       className={`flex items-baseline gap-3 py-4 hairline-light sm:block sm:py-3 lg:py-5 ${i % 2 ? "pl-5 lg:pl-6" : "border-r pr-5 sm:border-r-0 lg:border-r lg:pr-6"} ${i > 1 ? "border-t sm:border-t-0 lg:border-t" : ""}`}
                     >
-                      <dd className="display text-[2.6rem] leading-none text-gilt sm:text-3xl lg:text-5xl">{st.value}</dd>
+                      <dd className="display text-[2.6rem] leading-none text-gilt [font-variant-numeric:lining-nums] sm:text-3xl lg:text-5xl">{st.value}</dd>
                       <dt className="text-base text-stone-700 sm:mt-2 sm:text-xs sm:font-medium sm:uppercase sm:tracking-[0.06em] sm:text-stone-500 lg:mt-3 lg:tracking-[0.2em]">{st.label}</dt>
                     </div>
                   ))}

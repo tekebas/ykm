@@ -1,4 +1,4 @@
-"""Ön analiz talebi e-postaları: antetli kağıt görünümlü HTML + düz metin yedeği.
+"""Ön analiz talebi e-postaları: sitenin lacivert + fildişi + altın kimliğinde HTML + düz metin yedeği.
 
 İki ileti gider: ekibe (tüm form bilgileri + panel bağlantısı, Reply-To başvuru sahibi) ve başvuru sahibine
 (e-posta verdiyse; kendi bilgilerinin özeti). Başvuru sahibi nüshasına serbest metin (mesaj) konmaz: formu
@@ -17,6 +17,9 @@ from django.utils import timezone
 from . import choices as c
 from .models import QuoteRequest
 
+# Üst menüde logonun altındaki satırla aynı (frontend/src/lib/brands.ts LOGO_TAGLINE)
+LOGO_TAGLINE = "YKM Yapı, Kanca İnşaat kuruluşudur"
+
 
 @dataclass
 class Row:
@@ -31,48 +34,28 @@ def _phone(e164: str) -> str:
     return e164
 
 
+def _upper_tr(text: str) -> str:
+    """Türkçe büyük harf: i → İ, ı → I (str.upper "İLETIŞIM" üretir)."""
+    return text.replace("i", "İ").replace("ı", "I").upper()
+
+
 def _yes_no(v: bool | None) -> str:
     return "" if v is None else ("Var" if v else "Yok")
 
 
 def _sections(qr: QuoteRequest, *, for_team: bool) -> list[tuple[str, list[Row]]]:
     extra = [str(c.RequestType(x).label) for x in qr.extra_types or [] if x in c.RequestType.values]
-    location = ", ".join(x for x in [qr.neighbourhood.name if qr.neighbourhood else "", qr.district.name] if x)
     parcel = " / ".join(x for x in [qr.ada and f"Ada {qr.ada}", qr.parsel and f"Parsel {qr.parsel}"] if x)
+    # Kısa form (12/2026): konum + iletişim. Yapı ve malik soruları formdan kalktı; eski kayıtlarda doluysa
+    # tek bölümde gösterilir, boş bölüm e-postaya girmez.
     sections = [
         (
-            "Talep",
+            "Binanın konumu",
             [
-                Row("Talep türü", qr.get_primary_type_display()),
-                Row("Ek talepler", ", ".join(extra)),
-            ],
-        ),
-        (
-            "Konum",
-            [
-                Row("Mahalle / ilçe", f"{location} / İstanbul"),
+                Row("İlçe", f"{qr.district.name} / İstanbul"),
+                Row("Mahalle", qr.neighbourhood.name if qr.neighbourhood else ""),
                 Row("Ada / parsel", parcel),
                 Row("Adres", qr.address_text),
-            ],
-        ),
-        (
-            "Yapı",
-            [
-                Row("Yapı tipi", qr.get_building_type_display()),
-                Row("Yapım yılı", qr.get_construction_year_display()),
-                Row("Kat sayısı", str(qr.floor_count or "")),
-                Row("Bağımsız bölüm", str(qr.unit_count or "")),
-                Row("Riskli yapı raporu", qr.get_risk_report_status_display()),
-                Row("İskân", qr.get_occupancy_permit_display() if qr.occupancy_permit else ""),
-            ],
-        ),
-        (
-            "Malikler",
-            [
-                Row("Başvuran", qr.get_applicant_role_display()),
-                Row("Malik sayısı", str(qr.owner_count or "")),
-                Row("Anlaşma durumu", qr.get_agreement_level_display()),
-                Row("Başka müteahhit teklifi", _yes_no(qr.has_contractor_offer)),
             ],
         ),
         (
@@ -83,6 +66,28 @@ def _sections(qr: QuoteRequest, *, for_team: bool) -> list[tuple[str, list[Row]]
                 Row("E-posta", qr.email),
                 Row("Tercih edilen kanal", qr.get_preferred_channel_display() if qr.preferred_channel else ""),
                 Row("Uygun zaman", qr.get_preferred_time_display() if qr.preferred_time else ""),
+            ],
+        ),
+        (
+            "Talep",
+            [
+                Row("Talep türü", qr.get_primary_type_display()),
+                Row("Ek talepler", ", ".join(extra)),
+            ],
+        ),
+        (
+            "Yapı ve malikler",
+            [
+                Row("Yapı tipi", qr.get_building_type_display()),
+                Row("Yapım yılı", qr.get_construction_year_display()),
+                Row("Kat sayısı", str(qr.floor_count or "")),
+                Row("Bağımsız bölüm", str(qr.unit_count or "")),
+                Row("Riskli yapı raporu", qr.get_risk_report_status_display()),
+                Row("İskân", qr.get_occupancy_permit_display() if qr.occupancy_permit else ""),
+                Row("Başvuran", qr.get_applicant_role_display()),
+                Row("Malik sayısı", str(qr.owner_count or "")),
+                Row("Anlaşma durumu", qr.get_agreement_level_display()),
+                Row("Başka müteahhit teklifi", _yes_no(qr.has_contractor_offer)),
             ],
         ),
     ]
@@ -101,7 +106,7 @@ def _sections(qr: QuoteRequest, *, for_team: bool) -> list[tuple[str, list[Row]]
                 ],
             )
         )
-    return [(title, [r for r in rows if r.value and r.value.strip(" /")]) for title, rows in sections]
+    return [(_upper_tr(title), [r for r in rows if r.value and r.value.strip(" /")]) for title, rows in sections]
 
 
 def _org():
@@ -122,7 +127,8 @@ def _context(qr: QuoteRequest, *, for_team: bool) -> dict:
         "org_phone": _phone(org.phone) if org.phone else "",
         "site_url": site,
         "site_host": site.split("://", 1)[-1],
-        "logo_url": f"{site}/brand/logo-on-light.png",
+        "logo_url": f"{site}/brand/logo-on-dark.png?v=4",  # lacivert üst bant; ?v logo değişince artar
+        "tagline": LOGO_TAGLINE,
         "panel_url": f"{settings.WAGTAILADMIN_BASE_URL}/cms/leads/quoterequest/inspect/{qr.pk}/",
     }
 
