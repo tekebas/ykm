@@ -120,9 +120,11 @@ export function Assistant() {
           const { done, value } = await reader.read();
           if (done) break;
           answer += dec.decode(value, { stream: true });
-          setMessages([...history, { role: "assistant", content: answer }]);
+          if (ai) setMessages([...history, { role: "assistant", content: answer }]);
         }
         if (!answer.trim()) throw new Error("Asistan şu anda yanıt veremiyor.");
+        // Arama modunda yanıt tek parça gelir: kısa bir "yazıyor" beklemesinden sonra kelime kelime yazılır
+        if (!ai) await typeOut(answer, (text) => setMessages([...history, { role: "assistant", content: text }]));
       } catch (e) {
         setMessages(history.slice(0, -1));
         setInput(q);
@@ -319,6 +321,26 @@ export function Assistant() {
       )}
     </>
   );
+}
+
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+/** Yanıtı yazılıyormuş gibi kelime kelime gösterir; hareket azaltma tercihinde hemen tamamını. */
+async function typeOut(answer: string, show: (text: string) => void) {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    show(answer);
+    return;
+  }
+  await sleep(500 + Math.random() * 400);
+  // Bağlantı ve kalın yazı bütün parça olarak eklenir: yarım "[metin](/yo" görünmesin
+  const parts = answer.match(/\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\)|\s+|[^\s*[]+|./g) ?? [answer];
+  // Uzun yanıtlar da en çok ~4 saniyede biter
+  const step = Math.max(1, Math.ceil(parts.length / 220));
+  for (let i = step; i < parts.length; i += step) {
+    show(parts.slice(0, i).join(""));
+    await sleep(14 + Math.random() * 22);
+  }
+  show(answer);
 }
 
 function Bubble({ role, children }: { role: ChatMessage["role"]; children: ReactNode }) {
