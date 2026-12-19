@@ -5,12 +5,13 @@ import { Fragment, useCallback, useEffect, useRef, useState, type ReactNode } fr
 
 import { RevealOnScroll } from "@/components/layout/RevealOnScroll";
 import { track } from "@/lib/analytics";
-import { ASSISTANT_API, LIMITS, type ChatMessage } from "@/lib/assistant/shared";
+import { ASSISTANT_API, LIMITS, type AssistantMode, type ChatMessage } from "@/lib/assistant/shared";
 import { withBase } from "@/lib/site";
 
 /**
- * Sitedeki yapay zekâ asistanı: sağ altta "Soru sorun" düğmesi + sohbet paneli (mobilde tam ekran).
- * Sunucuda anahtar yoksa (GET /api/asistan/ → enabled:false) hiçbir şey görünmez.
+ * Site asistanı: sağ altta "Soru sorun" düğmesi + sohbet paneli (mobilde tam ekran).
+ * İki mod (GET /api/asistan/ → mode): "search" ücretsiz, yapay zekâsız; sorular sitedeki hazır yanıtlarla
+ * eşleştirilir. "ai" Claude ile yanıtlar (API anahtarı gerekir) ve KVKK açık rıza kutusu gösterir.
  * Konuşma yalnız bu sekmede (sessionStorage) tutulur; sunucuda kaydedilmez.
  * Başka bileşenler paneli `openAssistant(soru?)` ile açar (AssistantBand).
  */
@@ -39,26 +40,27 @@ export function openAssistant(question?: string) {
   window.dispatchEvent(new CustomEvent(OPEN_EVENT, { detail: { question } }));
 }
 
-let enabledPromise: Promise<boolean> | null = null;
-/** Asistan açık mı (tek istek, sayfalar arası paylaşılır). */
-export function useAssistantEnabled() {
-  const [enabled, setEnabled] = useState(false);
+let modePromise: Promise<AssistantMode | null> | null = null;
+/** Asistan modu; kapalıysa null (tek istek, sayfalar arası paylaşılır). */
+export function useAssistantMode() {
+  const [mode, setMode] = useState<AssistantMode | null>(null);
   useEffect(() => {
-    enabledPromise ??= fetch(withBase(ASSISTANT_API))
-      .then((r) => (r.ok ? r.json() : { enabled: false }))
-      .then((d: { enabled?: boolean }) => Boolean(d.enabled))
-      .catch(() => false);
+    modePromise ??= fetch(withBase(ASSISTANT_API))
+      .then((r) => (r.ok ? r.json() : {}))
+      .then((d: { enabled?: boolean; mode?: AssistantMode }) => (d.enabled && (d.mode === "ai" || d.mode === "search") ? d.mode : null))
+      .catch(() => null);
     let live = true;
-    enabledPromise.then((v) => live && setEnabled(v));
+    modePromise.then((v) => live && setMode(v));
     return () => {
       live = false;
     };
   }, []);
-  return enabled;
+  return mode;
 }
 
 export function Assistant() {
-  const enabled = useAssistantEnabled();
+  const mode = useAssistantMode();
+  const ai = mode === "ai";
   const [open, setOpen] = useState(false);
   // Sunucuda panel hiç çizilmez (enabled ilk çizimde false), bu yüzden sekme deposundan okumak güvenli
   const [messages, setMessages] = useState<ChatMessage[]>(() => readStore<ChatMessage[]>(STORE_KEY, []));
@@ -83,13 +85,13 @@ export function Assistant() {
   }, [messages, open]);
 
   const userTurns = messages.filter((m) => m.role === "user").length;
-  const limitReached = userTurns >= LIMITS.userTurns;
+  const limitReached = ai && userTurns >= LIMITS.userTurns;
 
   const send = useCallback(
     async (text: string) => {
       const q = text.trim();
       if (!q || busy || limitReached) return;
-      if (!consent) {
+      if (ai && !consent) {
         setNeedConsent(true);
         setInput(q);
         return;
@@ -104,7 +106,8 @@ export function Assistant() {
         const res = await fetch(withBase(ASSISTANT_API), {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ consent: true, messages: history }),
+          // Arama modunda yalnız son soru gider (geçmiş gerekmez)
+          body: JSON.stringify(ai ? { consent: true, messages: history } : { messages: history.slice(-1) }),
         });
         if (!res.ok || !res.body) {
           const data = await res.json().catch(() => ({}));
@@ -128,7 +131,7 @@ export function Assistant() {
         setBusy(false);
       }
     },
-    [busy, consent, limitReached, messages],
+    [ai, busy, consent, limitReached, messages],
   );
 
   // Dışarıdan açma (bant, öneri soruları)
@@ -165,7 +168,7 @@ export function Assistant() {
     };
   }, [open]);
 
-  if (!enabled) return null;
+  if (!mode) return null;
 
   const acceptConsent = (v: boolean) => {
     setConsent(v);
@@ -203,7 +206,7 @@ export function Assistant() {
       {open && (
         <div
           role="dialog"
-          aria-label="Kanca İnşaat yapay zekâ asistanı"
+          aria-label="Kanca İnşaat soru-cevap asistanı"
           className="tone-ivory fixed inset-0 z-50 flex flex-col bg-ground shadow-[0_24px_80px_-20px_rgb(10_15_46/0.7)] sm:inset-auto sm:bottom-6 sm:right-6 sm:h-[min(40rem,calc(100dvh-3rem))] sm:w-[25rem] sm:border sm:hairline"
         >
           {/* Başlık */}
@@ -213,7 +216,7 @@ export function Assistant() {
             </span>
             <div className="min-w-0 flex-1">
               <p className="font-serif text-xl font-semibold leading-tight">Kanca Asistan</p>
-              <p className="text-xs uppercase tracking-[0.14em] text-stone-600">Yapay zekâ asistanı</p>
+              <p className="text-xs uppercase tracking-[0.14em] text-stone-600">{ai ? "Yapay zekâ asistanı" : "Sitedeki yanıtlarla"}</p>
             </div>
             {messages.length > 0 && (
               <button type="button" onClick={reset} disabled={busy} className="min-h-11 px-2 text-sm text-stone-600 underline-offset-4 hover:text-gilt hover:underline disabled:opacity-50">
@@ -230,7 +233,9 @@ export function Assistant() {
           {/* Mesajlar */}
           <div ref={listRef} className="flex-1 space-y-4 overflow-y-auto px-4 py-5" aria-live="polite">
             <Bubble role="assistant">
-              Merhaba, Kanca İnşaat&apos;ın yapay zekâ asistanıyım. Kentsel dönüşüm süreci, haklarınız, destekler ve projelerimiz hakkında sitedeki bilgilerle yanıt veririm.
+              {ai
+                ? "Merhaba, Kanca İnşaat'ın yapay zekâ asistanıyım. Kentsel dönüşüm süreci, haklarınız, destekler ve projelerimiz hakkında sitedeki bilgilerle yanıt veririm."
+                : "Merhaba! Kentsel dönüşüm süreci, haklarınız, destekler ya da projelerimiz hakkında sorunuzu yazın; bilgi bankamızdaki yanıtı hemen getireyim."}
             </Bubble>
             {messages.length === 0 && (
               <div className="flex flex-wrap gap-2">
@@ -266,7 +271,7 @@ export function Assistant() {
               void send(input);
             }}
           >
-            {!consent && (
+            {ai && !consent && (
               <label className={`mb-3 flex items-start gap-3 text-[13px] leading-snug text-stone-600 ${needConsent ? "outline outline-1 outline-offset-4 outline-[var(--color-gilt)]" : ""}`}>
                 <input type="checkbox" checked={consent} onChange={(e) => acceptConsent(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-[var(--navy-800)]" />
                 <span>
@@ -305,7 +310,9 @@ export function Assistant() {
               </button>
             </div>
             <p className="mt-2 text-xs leading-snug text-stone-600">
-              Yanıtlar yapay zekâ ile üretilir, hatalı olabilir; kesin bilgi için ekibimizle görüşün. Kimlik no, sağlık gibi kişisel bilgilerinizi yazmayın.
+              {ai
+                ? "Yanıtlar yapay zekâ ile üretilir, hatalı olabilir; kesin bilgi için ekibimizle görüşün. Kimlik no, sağlık gibi kişisel bilgilerinizi yazmayın."
+                : "Yanıtlar sitemizdeki genel bilgilerdir; binanıza özel değerlendirme için ekibimizle görüşün. Kişisel bilgilerinizi yazmayın."}
             </p>
           </form>
         </div>

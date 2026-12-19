@@ -1,4 +1,6 @@
 /** Asistanın tarayıcı ve sunucu ortak sınırları (lib/assistant). */
+export type AssistantMode = "ai" | "search";
+
 export type ChatMessage = { role: "user" | "assistant"; content: string };
 
 export const LIMITS = {

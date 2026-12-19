@@ -53,9 +53,10 @@ services:
       LEADS_SERVICE_TOKEN: ${LEADS_SERVICE_TOKEN:?LEADS_SERVICE_TOKEN gerekli}
       FRONTEND_REVALIDATE_SECRET: ${FRONTEND_REVALIDATE_SECRET:?FRONTEND_REVALIDATE_SECRET gerekli}
       TURNSTILE_SECRET_KEY: ${TURNSTILE_SECRET_KEY:-}
-      # Yapay zekâ asistanı (Claude): anahtar boşsa asistan ve alt bant görünmez
+      # Site asistanı: anahtar boşsa ücretsiz arama modu; doluysa Claude (ücretli)
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       ASSISTANT_ENABLED: ${ASSISTANT_ENABLED:-1}
+      ASSISTANT_MODE: ${ASSISTANT_MODE:-}
       ASSISTANT_MODEL: ${ASSISTANT_MODEL:-}
       ASSISTANT_DAILY_LIMIT: ${ASSISTANT_DAILY_LIMIT:-1500}
       CMS_API_URL: http://backend:8000

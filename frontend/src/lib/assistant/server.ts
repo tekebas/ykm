@@ -6,7 +6,7 @@ import { getSiteInfo } from "@/lib/cms";
 import { buildLlmsFull } from "@/lib/llms-full";
 import { displayPhone } from "@/lib/site";
 
-import { LIMITS, type ChatMessage } from "./shared";
+import { LIMITS, type AssistantMode, type ChatMessage } from "./shared";
 
 /**
  * Sitedeki yapay zekâ asistanı (Claude). Bilgi kaynağı /llms-full.txt ile aynı metindir: yayındaki sayfalar,
@@ -14,7 +14,7 @@ import { LIMITS, type ChatMessage } from "./shared";
  * sistem isteminde durur (prompt caching), her soru yalnız soru kadar ücretlenir.
  *
  * Ortam değişkenleri (yalnız sunucu):
- *   ANTHROPIC_API_KEY        yoksa asistan kapalıdır; düğme ve bant hiç görünmez
+ *   ANTHROPIC_API_KEY        yoksa ücretsiz arama asistanı (lib/assistant/search) çalışır
  *   ASSISTANT_ENABLED=0      anahtar dursa da kapatır
  *   ASSISTANT_MODEL          varsayılan claude-opus-5-5
  *   ASSISTANT_DAILY_LIMIT    sunucu genelinde günlük en çok yanıt (maliyet sigortası), varsayılan 1500
@@ -22,6 +22,15 @@ import { LIMITS, type ChatMessage } from "./shared";
  * Konuşma metni kaydedilmez; günlüğe yalnız token sayıları yazılır.
  */
 export const assistantEnabled = () => Boolean(process.env.ANTHROPIC_API_KEY) && process.env.ASSISTANT_ENABLED !== "0";
+
+/**
+ * Hangi asistan: "ai" (Claude, anahtar gerekir, ücretli) ya da "search" (lib/assistant/search, ücretsiz,
+ * yapay zekâsız; varsayılan). ASSISTANT_ENABLED=0 ikisini de kapatır.
+ */
+export function assistantMode(): AssistantMode | null {
+  if (process.env.ASSISTANT_ENABLED === "0") return null;
+  return assistantEnabled() && process.env.ASSISTANT_MODE !== "search" ? "ai" : "search";
+}
 
 const MODEL = process.env.ASSISTANT_MODEL || "claude-opus-5-5";
 

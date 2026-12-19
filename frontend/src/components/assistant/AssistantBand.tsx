@@ -1,24 +1,24 @@
 "use client";
 
-import { openAssistant, SUGGESTIONS, useAssistantEnabled } from "./Assistant";
+import { openAssistant, SUGGESTIONS, useAssistantMode } from "./Assistant";
 
 /**
  * Her sayfanın sonunda (alt bilginin üstünde) asistan bandı: rakip sitelerdeki "sorunuz mu var" bölümü.
  * Asistan kapalıysa görünmez. Öneri sorusuna basınca panel açılır ve soru gönderilir (onay verilmişse).
  */
 export function AssistantBand() {
-  const enabled = useAssistantEnabled();
-  if (!enabled) return null;
+  const mode = useAssistantMode();
+  if (!mode) return null;
   return (
     <section className="bg-raised border-t hairline" aria-labelledby="asistan-bandi">
       <div className="container-x grid gap-8 py-12 md:grid-cols-[1.1fr_1fr] md:items-center md:gap-14 md:py-16">
         <div>
-          <p className="eyebrow text-gilt">Yapay zekâ asistanı</p>
+          <p className="eyebrow text-gilt">{mode === "ai" ? "Yapay zekâ asistanı" : "Soru-cevap asistanı"}</p>
           <h2 id="asistan-bandi" className="mt-3 font-serif text-[2rem] font-semibold leading-[1.1] md:text-[2.75rem]">
             Kentsel dönüşümle ilgili sorunuz mu var?
           </h2>
           <p className="mt-4 max-w-xl text-stone-700">
-            Asistanımız sitemizdeki bilgi bankası, devlet destekleri ve projelerimizden yararlanarak hemen yanıtlar. Binanıza özel değerlendirmeyi ekibimiz yapar.
+            Sorunuzu yazın, bilgi bankamızdaki, devlet destekleri ve projeler sayfalarımızdaki yanıtı hemen getirelim. Binanıza özel değerlendirmeyi ekibimiz yapar.
           </p>
           <button type="button" onClick={() => openAssistant()} className="btn btn-gilt mt-7">
             Asistana sorun <span aria-hidden="true">→</span>
