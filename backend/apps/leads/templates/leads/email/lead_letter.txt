@@ -5,7 +5,7 @@
 Ücretsiz ön analiz talebiniz bize ulaştı (talep no {{ qr.public_ref }}). Uzmanımız en kısa sürede sizinle iletişime geçecek. Bilgilerinizin özeti:
 {% endif %}{{ created|date:"j F Y, H:i" }}
 {% for title, rows in sections %}{% if rows %}
-{{ title|upper }}
+{{ title }}
 {% for r in rows %}- {{ r.label }}: {{ r.value }}
 {% endfor %}{% endif %}{% endfor %}
 {% if for_team %}Panel: {{ panel_url }}{% else %}Düzeltmek istediğiniz bir bilgi varsa bu e-postayı yanıtlayabilir{% if org_phone %} veya {{ org_phone }} numarasından bizi arayabilirsiniz{% endif %}.{% endif %}
