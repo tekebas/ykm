@@ -1,12 +1,21 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, type RefObject } from "react";
 
 type TurnstileApi = {
   render: (el: HTMLElement, opts: Record<string, unknown>) => string;
   reset: (id: string) => void;
   remove: (id: string) => void;
+  getResponse: (id: string) => string | undefined;
+  isExpired: (id: string) => boolean;
 };
+
+/**
+ * Gönderim anında belirteç ister. Geçerli belirteç varsa hemen döner; yoksa (ilk doğrulama sürüyor,
+ * belirteç bir önceki gönderimde kullanıldı ya da süresi doldu) yenisini bekler. Cloudflare kullanıcıdan
+ * kutuyu işaretlemesini isterse kutu görünür alana kaydırılır. Süre dolarsa null.
+ */
+export type TurnstileHandle = { getToken: (timeoutMs?: number) => Promise<string | null> };
 declare global {
   interface Window {
     turnstile?: TurnstileApi;
@@ -45,18 +54,58 @@ export function Turnstile({
   onToken,
   onError,
   resetSignal,
+  handleRef,
 }: {
   action: string;
   onToken: (token: string | null) => void;
   onError: (message: string) => void;
   resetSignal: number;
+  handleRef?: RefObject<TurnstileHandle | null>;
 }) {
   const box = useRef<HTMLDivElement>(null);
   const widgetId = useRef<string | null>(null);
+  const waiters = useRef<((token: string | null) => void)[]>([]);
+  // Bekleyen getToken çağrılarını sonuçlandırır (yeni belirteç geldiğinde ya da bileşen kalkınca)
+  const settle = useCallback((token: string | null) => {
+    const list = waiters.current;
+    waiters.current = [];
+    for (const w of list) w(token);
+  }, []);
   const cb = useRef({ onToken, onError });
   useEffect(() => {
     cb.current = { onToken, onError };
   });
+
+  useEffect(() => {
+    if (!handleRef) return;
+    handleRef.current = {
+      getToken: (timeoutMs = 20000) => {
+        if (!TURNSTILE_SITE_KEY) return Promise.resolve(null);
+        const ts = window.turnstile;
+        const id = widgetId.current;
+        if (ts && id) {
+          const current = ts.getResponse(id);
+          if (current && !ts.isExpired(id)) return Promise.resolve(current);
+          if (ts.isExpired(id)) ts.reset(id);
+        }
+        return new Promise<string | null>((resolve) => {
+          const timer = window.setTimeout(() => {
+            waiters.current = waiters.current.filter((w) => w !== done);
+            resolve(null);
+          }, timeoutMs);
+          const done = (token: string | null) => {
+            window.clearTimeout(timer);
+            resolve(token);
+          };
+          waiters.current.push(done);
+        });
+      },
+    };
+    return () => {
+      handleRef.current = null;
+      settle(null);
+    };
+  }, [handleRef, settle]);
 
   useEffect(() => {
     if (!TURNSTILE_SITE_KEY) return;
@@ -71,11 +120,17 @@ export function Turnstile({
           theme: "light",
           size: "flexible",
           appearance: "interaction-only",
-          callback: (t: string) => cb.current.onToken(t),
+          callback: (t: string) => {
+            cb.current.onToken(t);
+            settle(t);
+          },
+          // Cloudflare etkileşim isterse kutu görünür olsun (gönderim düğmesinden uzakta kalmasın)
+          "before-interactive-callback": () => box.current?.scrollIntoView({ behavior: "smooth", block: "center" }),
           "expired-callback": () => cb.current.onToken(null),
           "timeout-callback": () => cb.current.onToken(null),
           "error-callback": () => {
             cb.current.onToken(null);
+            settle(null);
             cb.current.onError("Güvenlik doğrulaması yüklenemedi. Sayfayı yenileyip tekrar deneyin.");
             return true; // hatayı konsola atma, biz gösteriyoruz
           },
@@ -87,7 +142,7 @@ export function Turnstile({
       if (widgetId.current && window.turnstile) window.turnstile.remove(widgetId.current);
       widgetId.current = null;
     };
-  }, [action]);
+  }, [action, settle]);
 
   useEffect(() => {
     if (resetSignal && widgetId.current && window.turnstile) {

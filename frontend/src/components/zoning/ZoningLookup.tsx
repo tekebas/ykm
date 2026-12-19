@@ -8,7 +8,7 @@ import { withBase } from "@/lib/site";
 import type { LegalVersions } from "@/lib/types";
 import type { ZoningContact, ZoningInfo, ZoningResult } from "@/lib/zoning/types";
 
-import { Turnstile, TURNSTILE_SITE_KEY } from "@/components/wizard/Turnstile";
+import { Turnstile, TURNSTILE_SITE_KEY, type TurnstileHandle } from "@/components/wizard/Turnstile";
 
 import { readZoningHandoff, writeContactHandoff } from "./handoff";
 
@@ -97,8 +97,8 @@ export function ZoningLookup({ districts, legal: initialLegal }: { districts: Op
   const [busy, setBusy] = useState(false);
   const [errors, setErrors] = useState<Errors>({});
   const [result, setResult] = useState<ZoningResult | null>(null);
-  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
   const [turnstileReset, setTurnstileReset] = useState(0);
+  const turnstileRef = useRef<TurnstileHandle | null>(null);
   const resultRef = useRef<HTMLDivElement>(null);
   const firstFieldRef = useRef<HTMLInputElement>(null);
   const setC = <K extends keyof Contact>(k: K, v: Contact[K]) => setContact((c) => ({ ...c, [k]: v }));
@@ -107,12 +107,16 @@ export function ZoningLookup({ districts, legal: initialLegal }: { districts: Op
     setResult(null);
     const e = check(q.district, q.block, q.parcel, contact);
     if (!legal.aydinlatma) e.form = "Sorgu şu anda yapılamıyor. Lütfen daha sonra tekrar deneyin.";
-    if (!Object.keys(e).length && TURNSTILE_SITE_KEY && !turnstileToken) {
-      e.form = "Güvenlik doğrulaması tamamlanıyor, birkaç saniye sonra tekrar deneyin.";
-    }
     setErrors(e);
     if (Object.keys(e).length) return;
     setBusy(true);
+    // Belirteç henüz yoksa (ilk doğrulama sürüyor ya da önceki sorguda kullanıldı) gelmesini bekle
+    const turnstileToken = TURNSTILE_SITE_KEY ? await turnstileRef.current?.getToken() : null;
+    if (TURNSTILE_SITE_KEY && !turnstileToken) {
+      setErrors({ form: "Güvenlik doğrulaması tamamlanamadı. Aşağıdaki güvenlik kutusu göründüyse işaretleyin, görünmediyse sayfayı yenileyip tekrar deneyin." });
+      setBusy(false);
+      return;
+    }
     resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
     try {
       const res = await fetch(withBase("/api/imar/"), {
@@ -125,7 +129,6 @@ export function ZoningLookup({ districts, legal: initialLegal }: { districts: Op
         }),
       });
       // Belirteç tek kullanımlık: her sorgudan sonra yenilenir
-      setTurnstileToken(null);
       setTurnstileReset((n) => n + 1);
       if (!res.ok) throw new Error();
       const data = (await res.json()) as ZoningResult;
@@ -254,7 +257,7 @@ export function ZoningLookup({ districts, legal: initialLegal }: { districts: Op
           {busy ? "Sorgulanıyor…" : "İmar durumunu sorgula"}
         </button>
         <div className="sm:col-span-2 lg:col-span-4">
-          <Turnstile action="imar_sorgu" onToken={setTurnstileToken} onError={(m) => setErrors((x) => ({ ...x, form: m }))} resetSignal={turnstileReset} />
+          <Turnstile action="imar_sorgu" handleRef={turnstileRef} onToken={() => {}} onError={(m) => setErrors((x) => ({ ...x, form: m }))} resetSignal={turnstileReset} />
         </div>
         {errors.form ? <p role="alert" className="text-base text-red-300 sm:col-span-2 lg:col-span-4">{errors.form}</p> : null}
         <p className="text-[15px] leading-relaxed text-stone-600 sm:col-span-2 lg:col-span-4">
