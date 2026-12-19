@@ -29,7 +29,14 @@ function SlideImage({ s, first, active }: { s: HeroSlide; first: boolean; active
   const alt = [s.title, s.district].filter(Boolean).join(", ");
   const { props } = getImageProps({ alt, fill: true, priority: first, quality: 80, src: withBase(s.url), sizes: "100vw" });
   // eslint-disable-next-line jsx-a11y/alt-text, @next/next/no-img-element -- alt props içinde; srcSet getImageProps ile üretilir
-  return <img {...props} className={`object-cover ${active ? "hero-kenburns" : ""}`} />;
+  return <img {...props} className={`object-contain md:object-cover ${active ? "hero-kenburns" : ""}`} />;
+}
+
+/** Mobil zemin: aynı fotoğrafın küçük kopyası, bulanık ve büyütülmüş (şeritteki küçük görselle aynı dosya, ek indirme yok). */
+function Backdrop({ s }: { s: HeroSlide }) {
+  const { props } = getImageProps({ alt: "", fill: true, quality: 70, src: withBase(s.url), sizes: "120px" });
+  // eslint-disable-next-line jsx-a11y/alt-text, @next/next/no-img-element -- dekoratif (alt="")
+  return <img {...props} className="scale-125 object-cover blur-2xl" />;
 }
 
 /** Mobil "Sıradaki proje" kartındaki küçük önizleme (yalnız diğer kareler yüklendikten sonra). */
@@ -124,7 +131,7 @@ export function HeroSlider({ slides, eyebrow }: { slides: HeroSlide[]; eyebrow?:
       aria-roledescription="vitrin"
       aria-label="Konut projelerimiz"
       data-hero-overlay=""
-      className="relative isolate -mt-20 h-[100svh] min-h-[640px] overflow-hidden bg-night text-fg md:h-auto md:min-h-0"
+      className="relative isolate -mt-20 overflow-hidden bg-night text-fg"
       onTouchStart={onTouchStart}
       onTouchEnd={onTouchEnd}
       // Fare üstündeyken DURMAZ: vitrin tam ekran olduğundan imleç hep üstünde, hiç ilerlemiyordu.
@@ -132,8 +139,18 @@ export function HeroSlider({ slides, eyebrow }: { slides: HeroSlide[]; eyebrow?:
       onFocusCapture={(e) => setPaused(e.target.matches(":focus-visible"))}
       onBlurCapture={() => setPaused(false)}
     >
-      {/* Görsel: her ekranda tam zemin; saydam üst menü fotoğrafın üstünde durur */}
-      <div className="absolute inset-0 -z-20 overflow-hidden">
+      {/* Mobil zemin: fotoğrafın bulanık kopyası + koyu ton; asıl fotoğraf üstte kırpılmadan durur */}
+      <div className="absolute inset-0 -z-30 overflow-hidden md:hidden" aria-hidden="true">
+        {slides.map((s, i) => (
+          <div key={s.id} className={`absolute inset-0 transition-opacity duration-[1400ms] ease-out ${i === idx ? "opacity-100" : "opacity-0"}`}>
+            {i === 0 || rest ? <Backdrop s={s} /> : null}
+          </div>
+        ))}
+      </div>
+      <div className="pointer-events-none absolute inset-0 -z-20 bg-night/75 md:hidden" aria-hidden="true" />
+      {/* Görsel. Mobil: menünün altında 3:2 kutu, fotoğrafın TAMAMI görünür (kırpma ve yakınlaşma yok; site sahibi 2026-12-19).
+          Geniş ekran: tam zemin, saydam üst menü fotoğrafın üstünde durur. */}
+      <div className="absolute inset-x-0 top-[132px] -z-10 aspect-[3/2] overflow-hidden md:inset-0 md:-z-20 md:aspect-auto">
         {slides.map((s, i) => (
           <div
             key={s.id}
@@ -145,21 +162,21 @@ export function HeroSlider({ slides, eyebrow }: { slides: HeroSlide[]; eyebrow?:
         ))}
       </div>
       {/* Okunabilirlik: üstte menü için ince, altta yazı için koyu degrade; fotoğrafın ortası açık kalır */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-60 bg-gradient-to-b from-night/90 via-night/55 to-transparent md:h-44 md:from-night/85 md:via-night/40" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 hidden h-44 bg-gradient-to-b from-night/85 via-night/40 to-transparent md:block" aria-hidden="true" />
       <div className="pointer-events-none absolute inset-0 -z-10 hidden bg-gradient-to-r from-night/65 via-night/10 to-transparent md:block" aria-hidden="true" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[58%] bg-gradient-to-t from-night via-night/70 to-transparent md:h-1/2 md:from-night/95 md:via-night/45" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 hidden h-1/2 bg-gradient-to-t from-night/95 via-night/45 to-transparent md:block" aria-hidden="true" />
       {/* Fotoğrafa dokununca projeye gider (yalnız mobil). Kaydırma tıklama sayılmaz. */}
       <Link
         href={cur.path}
         tabIndex={-1}
         aria-hidden="true"
-        className="absolute inset-0 md:hidden"
+        className="absolute inset-x-0 top-[132px] aspect-[3/2] md:hidden"
         onClick={(e) => {
           if (swiped.current) e.preventDefault();
         }}
       />
 
-      <div className="container-x pointer-events-none relative flex h-full flex-col justify-between pb-6 pt-[88px] md:min-h-[100svh] md:justify-end md:pb-10 md:pt-32">
+      <div className="container-x pointer-events-none relative flex min-h-[100svh] flex-col gap-4 pb-6 pt-[88px] md:justify-end md:gap-0 md:pb-10 md:pt-32">
         {/* Mobil üst satır: bölüm adı ve tüm projeler */}
         <div className="pointer-events-auto flex items-center justify-between md:hidden">
           <p className="eyebrow flex items-center gap-3 !text-xs text-gilt">
@@ -170,17 +187,19 @@ export function HeroSlider({ slides, eyebrow }: { slides: HeroSlide[]; eyebrow?:
             Tümü <span aria-hidden="true" className="text-gilt">→</span>
           </Link>
         </div>
+        {/* Mobil: fotoğraf kutusunun akıştaki yeri (fotoğraf arkada mutlak konumlu) */}
+        <div className="-mx-6 -mt-4 aspect-[3/2] shrink-0 md:hidden" aria-hidden="true" />
 
         {/* Mobil: büyük dış hat sıra numarası (dekor), kare değişince yeniden gelir */}
         <p
           key={`n-${cur.id}`}
           aria-hidden="true"
-          className={`display outline-text pointer-events-none absolute right-6 top-[150px] text-[7rem] font-semibold leading-none md:hidden ${anim ? "hero-in" : ""}`}
+          className={`display outline-text pointer-events-none absolute right-6 top-[calc(132px+66.667vw+0.5rem)] text-[3.75rem] font-semibold leading-none md:hidden ${anim ? "hero-in" : ""}`}
         >
           {pad(idx + 1)}
         </p>
 
-        <div className="flex flex-col gap-3 md:block">
+        <div className="flex flex-1 flex-col justify-between gap-4 md:block md:flex-none">
           {/* Proje künyesi: mobilde buzlu cam panel; kare değişince yeniden canlanır (key) */}
           <div
             key={cur.id}
