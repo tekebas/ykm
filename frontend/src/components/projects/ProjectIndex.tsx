@@ -111,38 +111,65 @@ export async function ProjectIndex({ page, path }: { page: ProjectIndexPage; pat
     .map((x) => ({ ...x, value: pad(x.value) }));
   // Kolaj: kapaklı ilk 5 proje (panel sırası); büyük kare ilk proje
   const collage = projects.filter((p) => p.cover ?? p.thumb).slice(0, 5);
+  const lead = collage[0];
+  const leadImg = lead ? (lead.cover ?? lead.thumb) : null;
 
   return (
     <>
-      {/* Açılış: solda başlık + gerçek kayıtlardan sayılan künye, sağda proje kolajı (kapak fotoğrafları) */}
+      {/* Açılış: solda başlık + gerçek kayıtlardan sayılan künye, sağda proje kolajı (kapak fotoğrafları).
+          Mobilde ilk proje fotoğrafı ekranı enine doldurur, başlık üstüne oturur; diğer projeler yana kayan şeritte. */}
       <header className="bg-night text-fg">
-        <div className="container-x pb-10 pt-8 md:pb-20 md:pt-14">
-          <Breadcrumbs page={page} path={path} tone="dark" />
-          <div className="mt-8 grid gap-8 md:mt-14 md:gap-12 lg:grid-cols-12 lg:gap-14">
+        <div className="container-x pb-10 sm:pt-8 md:pb-20 md:pt-14">
+          <div className="grid gap-7 md:gap-12 lg:grid-cols-12 lg:gap-14">
             <div className="flex flex-col lg:col-span-5">
-              <p className="eyebrow text-gilt">Portföy · İstanbul</p>
-              <h1 className="display mt-4 text-[3rem] font-semibold leading-[0.96] md:mt-6 md:text-[6.5rem]">{page.title}</h1>
+              <div className="relative -mx-6 flex min-h-[31rem] flex-col justify-between px-6 pb-7 pt-6 sm:mx-0 sm:min-h-0 sm:block sm:p-0">
+                {lead && leadImg ? (
+                  <div className="absolute inset-0 sm:hidden" aria-hidden="true">
+                    <Image src={withBase(leadImg.url)} alt="" fill priority sizes="100vw" className="object-cover" />
+                    <span className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-night/85 to-transparent" />
+                    <span className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-night via-night/70 to-transparent" />
+                  </div>
+                ) : null}
+                <div className="relative">
+                  <Breadcrumbs page={page} path={path} tone="dark" />
+                </div>
+                <div className="relative sm:mt-8 md:mt-14">
+                  <p className="eyebrow text-gilt">Portföy · İstanbul</p>
+                  <h1 className="display mt-3 text-[4.4rem] font-semibold leading-[0.9] sm:text-[3rem] md:mt-6 md:text-[6.5rem]">{page.title}</h1>
+                  {lead ? (
+                    <Link href={lead.path} className="mt-4 inline-flex min-h-11 items-center gap-3 text-[17px] text-fg sm:hidden">
+                      <span className="h-px w-8 bg-gilt" aria-hidden="true" />
+                      {lead.title}
+                      <span className="text-gilt" aria-hidden="true">→</span>
+                    </Link>
+                  ) : null}
+                </div>
+              </div>
               {page.intro ? <RichText html={page.intro} className="mt-6 !text-lg !text-stone-600 [&_p]:mt-0" /> : null}
               {projects.length ? (
-                <dl className="mt-auto grid grid-cols-4 border-t hairline-light pt-2 max-lg:mt-8 lg:grid-cols-2">
+                <dl className="mt-auto grid grid-cols-2 border-t hairline-light max-lg:mt-7 sm:grid-cols-4 sm:pt-2 lg:grid-cols-2">
                   {stats.map((st, i) => (
-                    <div key={st.label} className={`py-3 lg:py-5 ${i % 2 ? "lg:pl-6" : "lg:border-r lg:pr-6"} hairline-light ${i > 1 ? "lg:border-t" : ""}`}>
-                      <dd className="display text-3xl text-gilt lg:text-5xl">{st.value}</dd>
-                      <dt className="eyebrow mt-2 !text-xs !tracking-[0.06em] text-stone-500 lg:mt-3 lg:!text-xs lg:!tracking-[0.2em]">{st.label}</dt>
+                    <div
+                      key={st.label}
+                      className={`flex items-baseline gap-3 py-4 hairline-light sm:block sm:py-3 lg:py-5 ${i % 2 ? "pl-5 lg:pl-6" : "border-r pr-5 sm:border-r-0 lg:border-r lg:pr-6"} ${i > 1 ? "border-t sm:border-t-0 lg:border-t" : ""}`}
+                    >
+                      <dd className="display text-[2.6rem] leading-none text-gilt sm:text-3xl lg:text-5xl">{st.value}</dd>
+                      <dt className="text-base text-stone-700 sm:mt-2 sm:text-xs sm:font-medium sm:uppercase sm:tracking-[0.06em] sm:text-stone-500 lg:mt-3 lg:tracking-[0.2em]">{st.label}</dt>
                     </div>
                   ))}
                 </dl>
               ) : null}
             </div>
             {collage.length ? (
-              <ul className="grid grid-cols-2 gap-3 sm:grid-cols-6 sm:grid-rows-[repeat(3,minmax(0,1fr))] lg:col-span-7 sm:h-[36rem]">
+              <ul className="-mx-6 flex snap-x gap-3 overflow-x-auto px-6 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-6 sm:grid-rows-[repeat(3,minmax(0,1fr))] sm:overflow-visible sm:px-0 lg:col-span-7 sm:h-[36rem]">
                 {collage.map((p, i) => {
                   const img = p.cover ?? p.thumb;
                   const big = i === 0;
                   return (
                     <li
                       key={p.id}
-                      className={`relative ${big ? "col-span-2 aspect-[4/3] sm:col-span-4 sm:row-span-2 sm:aspect-auto" : i < 3 ? "aspect-[4/3] sm:col-span-2 sm:aspect-auto max-sm:hidden" : "aspect-[4/3] sm:col-span-3 sm:aspect-auto max-sm:hidden"}`}
+                      // Mobil: ilk proje üstteki tam ekran fotoğraf olduğundan şeritte yok; diğerleri yana kayan kartlar
+                      className={`relative ${big ? "max-sm:hidden sm:col-span-4 sm:row-span-2" : `aspect-[4/3] w-[64%] shrink-0 snap-start sm:aspect-auto sm:w-auto ${i < 3 ? "sm:col-span-2" : "sm:col-span-3"}`}`}
                     >
                       <Link href={p.path} className="group absolute inset-0 overflow-hidden bg-stone-800">
                         {img ? (
