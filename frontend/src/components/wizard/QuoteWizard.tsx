@@ -7,6 +7,8 @@ import { track } from "@/lib/analytics";
 import { withBase } from "@/lib/site";
 import type { LegalVersions } from "@/lib/types";
 
+import { readContactHandoff } from "@/components/zoning/handoff";
+
 import { AttachmentUploader } from "./AttachmentUploader";
 import * as O from "./options";
 import { Turnstile, TURNSTILE_SITE_KEY } from "./Turnstile";
@@ -170,6 +172,13 @@ export function QuoteWizard({ districts, legal: initialLegal }: { districts: Dis
     if (parsel && /^\d{1,6}$/.test(parsel)) form.parsel = parsel;
     // İmar sorgusundan gelen mahalle adları (idari, sonra tapu): mahalle listesi yüklenince eşleştirilir
     pendingNb.current = [qs.get("mahalle"), qs.get("tapu")].filter((x): x is string => Boolean(x)).map(nbKey);
+    // İmar sorgusunda yazılan iletişim bilgisi (oturumda): boş alanlara konur
+    const c = readContactHandoff();
+    if (c) {
+      form.full_name ||= c.fullName;
+      form.phone ||= c.phone;
+      form.email ||= c.email;
+    }
     dispatch({ type: "hydrate", state: { ...saved, form: form as Form, idempotencyKey: saved.idempotencyKey || uuid().replace(/-/g, "") } });
   }, [districts]);
 

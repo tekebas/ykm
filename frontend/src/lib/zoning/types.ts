@@ -1,3 +1,5 @@
+import type { LegalVersions } from "@/lib/types";
+
 /**
  * Ada / parsel imar durumu sorgulama: servis sözleşmesi (yalnız İstanbul).
  *
@@ -52,17 +54,33 @@ export type ZoningInfo = {
   source: { name: string; date: string | null; url?: string };
 };
 
+/** Her sorguda zorunlu iletişim bilgisi ve KVKK aydınlatma onayı (sorgu panelde "İmar sorguları"na kaydedilir) */
+export type ZoningContact = {
+  firstName: string;
+  lastName: string;
+  phone: string;
+  email: string;
+  kvkkNoticeAck: boolean;
+  /** Kullanıcıya gösterilen aydınlatma metninin parmak izi */
+  kvkkNoticeHash: string;
+  website?: string;
+};
+
 export type ZoningResult =
   | { status: "ok"; query: ZoningQuery; info: ZoningInfo }
   | { status: "not_found"; query: ZoningQuery }
   /** Aynı ada/parsel birden çok tapu mahallesinde: ziyaretçi seçer */
   | { status: "multiple"; query: ZoningQuery; options: string[] }
   /** Kaynak servis yanıt vermedi ya da sağlayıcı bağlı değil */
-  | { status: "unavailable"; query: ZoningQuery; message: string };
+  | { status: "unavailable"; query: ZoningQuery; message: string }
+  /** İletişim alanlarında hata: alan → mesaj (firstName, lastName, phone, email, kvkkNoticeAck) */
+  | { status: "invalid"; query: ZoningQuery; errors: Record<string, string> }
+  /** Aydınlatma metni değişti: güncel sürümlerle yeniden onay istenir */
+  | { status: "legal_changed"; query: ZoningQuery; legal: LegalVersions };
 
 export interface ZoningProvider {
   readonly name: string;
   /** Veri seti bağlı mı? false ise arayüz "hazırlanıyor" durumunu gösterir. */
   readonly ready: boolean;
-  lookup(query: ZoningQuery, ctx?: { clientIp?: string }): Promise<ZoningResult>;
+  lookup(query: ZoningQuery, ctx: { contact: ZoningContact; clientIp?: string; userAgent?: string }): Promise<ZoningResult>;
 }

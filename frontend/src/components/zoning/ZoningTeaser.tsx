@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { getSiteInfo } from "@/lib/cms";
+import { getLegalVersions, getSiteInfo } from "@/lib/cms";
 import { ZONING_PATH } from "@/lib/zoning/path";
 
 import { ZoningLookup } from "./ZoningLookup";
@@ -29,7 +29,7 @@ export async function ZoningIntroBox() {
 
 /** Kentsel Dönüşüm sayfası: sorgu ekranının kendisi (sonuç ve harita aynı sayfada). */
 export async function ZoningSection() {
-  const districts = await districtOptions();
+  const [districts, legal] = await Promise.all([districtOptions(), getLegalVersions()]);
   return (
     <section aria-labelledby="imar-sorgu" className="tone-navy bg-ground text-fg">
       <div className="container-x py-12 md:py-20">
@@ -40,7 +40,7 @@ export async function ZoningSection() {
         <p className="mt-5 mb-8 max-w-2xl text-lg leading-relaxed text-stone-600">
           Ada ve parsel numarasıyla parselinizi haritada sınırlarıyla görün; alan, emsal, kat adedi ve plan kararını öğrenin.
         </p>
-        <ZoningLookup districts={districts} />
+        <ZoningLookup districts={districts} legal={legal} />
       </div>
     </section>
   );

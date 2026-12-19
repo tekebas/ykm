@@ -25,3 +25,30 @@ export function readZoningHandoff(): ZoningHandoff | null {
     return null;
   }
 }
+
+const CONTACT_KEY = "imar:iletisim";
+
+export type ContactHandoff = { fullName: string; phone: string; email: string };
+
+/** İmar sorgusunda yazılan iletişim bilgisi: ön analiz formu aynı oturumda yeniden sormaz. URL'ye yazılmaz. */
+export function writeContactHandoff(c: ContactHandoff) {
+  try {
+    sessionStorage.setItem(CONTACT_KEY, JSON.stringify({ ...c, at: Date.now() }));
+  } catch {
+    /* gizli sekme: yok say */
+  }
+}
+
+export function readContactHandoff(): ContactHandoff | null {
+  try {
+    const raw = sessionStorage.getItem(CONTACT_KEY);
+    if (!raw) return null;
+    const v = JSON.parse(raw) as Partial<ContactHandoff> & { at?: number };
+    if (!v.at || Date.now() - v.at > 60 * 60 * 1000) return null;
+    const ok = (x: unknown, max: number) => typeof x === "string" && x.length <= max;
+    if (!ok(v.fullName, 81) || !ok(v.phone, 30) || !ok(v.email, 254)) return null;
+    return { fullName: v.fullName!, phone: v.phone!, email: v.email! };
+  } catch {
+    return null;
+  }
+}

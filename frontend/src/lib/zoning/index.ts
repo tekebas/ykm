@@ -1,7 +1,7 @@
 import "server-only";
 
 import { backendProvider } from "./providers/backend";
-import type { ZoningProvider, ZoningQuery } from "./types";
+import type { ZoningContact, ZoningProvider, ZoningQuery } from "./types";
 
 export * from "./types";
 
@@ -13,6 +13,29 @@ export const zoningProvider: ZoningProvider = backendProvider;
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const NUM = /^\d{1,6}$/;
 const TAPU = /^[A-Za-zÇĞİÖŞÜÂÎÛçğıöşüâîû0-9 ().\-/]{1,80}$/;
+
+const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/;
+const HASH = /^[0-9a-f]{64}$/;
+
+/** İletişim bilgisi biçim denetimi (asıl doğrulama backend'de; burada yalnız açık bozuk istek elenir). */
+export function parseZoningContact(body: unknown): ZoningContact | null {
+  if (!body || typeof body !== "object") return null;
+  const c = (body as Record<string, unknown>).contact as Record<string, unknown> | undefined;
+  if (!c || typeof c !== "object") return null;
+  const str = (v: unknown, max: number) => String(v ?? "").trim().slice(0, max);
+  const contact: ZoningContact = {
+    firstName: str(c.firstName, 40),
+    lastName: str(c.lastName, 40),
+    phone: str(c.phone, 30),
+    email: str(c.email, 254),
+    kvkkNoticeAck: c.kvkkNoticeAck === true,
+    kvkkNoticeHash: str(c.kvkkNoticeHash, 64),
+    website: str(c.website, 200),
+  };
+  if (contact.email && !EMAIL.test(contact.email)) return null;
+  if (contact.kvkkNoticeHash && !HASH.test(contact.kvkkNoticeHash)) return null;
+  return contact;
+}
 
 /** İstek gövdesini doğrular; geçersizse null. */
 export function parseZoningQuery(body: unknown): ZoningQuery | null {

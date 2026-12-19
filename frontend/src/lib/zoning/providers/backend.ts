@@ -2,7 +2,19 @@ import "server-only";
 
 import { leadsApi } from "@/lib/backend";
 
+import type { LegalVersions } from "@/lib/types";
+
 import type { ZoningInfo, ZoningProvider, ZoningQuery, ZoningResult } from "../types";
+
+/** backend alan adı → arayüz alan adı */
+const FIELD: Record<string, string> = {
+  first_name: "firstName",
+  last_name: "lastName",
+  phone: "phone",
+  email: "email",
+  kvkk_notice_ack: "kvkkNoticeAck",
+  kvkk_notice_hash: "kvkkNoticeAck",
+};
 
 /** backend `apps.zoning.istanbul.Zoning` alanları */
 type Raw = {
@@ -96,12 +108,20 @@ export const backendProvider: ZoningProvider = {
     try {
       res = await leadsApi("zoning/istanbul/", {
         method: "POST",
-        clientIp: ctx?.clientIp,
+        clientIp: ctx.clientIp,
+        userAgent: ctx.userAgent,
         body: JSON.stringify({
           district: query.district,
           block: query.block,
           parcel: query.parcel,
           ...(query.tapuMahalle ? { tapu_mahalle: query.tapuMahalle } : {}),
+          first_name: ctx.contact.firstName,
+          last_name: ctx.contact.lastName,
+          phone: ctx.contact.phone,
+          email: ctx.contact.email,
+          kvkk_notice_ack: ctx.contact.kvkkNoticeAck,
+          kvkk_notice_hash: ctx.contact.kvkkNoticeHash,
+          website: ctx.contact.website ?? "",
         }),
         signal: AbortSignal.timeout(45_000),
       });
@@ -109,6 +129,20 @@ export const backendProvider: ZoningProvider = {
       return { status: "unavailable", query, message: UNAVAILABLE };
     }
     if (res.status === 404) return { status: "not_found", query };
+    if (res.status === 400) {
+      const body = (await res.json().catch(() => ({}))) as Record<string, unknown>;
+      const errors: Record<string, string> = {};
+      for (const [k, v] of Object.entries(body)) {
+        const key = FIELD[k];
+        if (key && !errors[key]) errors[key] = Array.isArray(v) ? String(v[0]) : String(v);
+      }
+      if (!Object.keys(errors).length) errors.form = "Bilgileri kontrol edip tekrar deneyin.";
+      return { status: "invalid", query, errors };
+    }
+    if (res.status === 409) {
+      const body = (await res.json().catch(() => ({}))) as { legal?: LegalVersions };
+      if (body.legal) return { status: "legal_changed", query, legal: body.legal };
+    }
     if (res.status === 429) {
       return { status: "unavailable", query, message: "Çok sayıda sorgu yapıldı. Lütfen biraz sonra tekrar deneyin." };
     }

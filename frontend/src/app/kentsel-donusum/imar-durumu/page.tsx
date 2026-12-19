@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { Crumbs, KdSubnav } from "@/components/kb/KbChrome";
 import { ZoningLookup } from "@/components/zoning/ZoningLookup";
-import { getSiteInfo } from "@/lib/cms";
+import { getLegalVersions, getSiteInfo } from "@/lib/cms";
 import { staticMetadata } from "@/lib/seo";
 import { ZONING_PUBLIC } from "@/lib/zoning";
 import { ZONING_PATH } from "@/lib/zoning/path";
@@ -18,7 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Page() {
-  const site = await getSiteInfo();
+  const [site, legal] = await Promise.all([getSiteInfo(), getLegalVersions()]);
   const districts = [...site.served_districts].sort((a, b) => a.name.localeCompare(b.name, "tr")).map((d) => ({ name: d.name, slug: d.slug }));
   return (
     <>
@@ -33,7 +33,7 @@ export default async function Page() {
         </p>
       </header>
       <section className="container-x pb-16 md:pb-24">
-        <ZoningLookup districts={districts} />
+        <ZoningLookup districts={districts} legal={legal} />
       </section>
     </>
   );

@@ -5,9 +5,10 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 import { withBase } from "@/lib/site";
-import type { ZoningInfo, ZoningResult } from "@/lib/zoning/types";
+import type { LegalVersions } from "@/lib/types";
+import type { ZoningContact, ZoningInfo, ZoningResult } from "@/lib/zoning/types";
 
-import { readZoningHandoff } from "./handoff";
+import { readZoningHandoff, writeContactHandoff } from "./handoff";
 
 // Leaflet yalnız sonuç geldiğinde, tarayıcıda yüklenir
 const ParcelMap = dynamic(() => import("./ParcelMap").then((m) => m.ParcelMap), {
@@ -16,8 +17,30 @@ const ParcelMap = dynamic(() => import("./ParcelMap").then((m) => m.ParcelMap), 
 });
 
 type Option = { name: string; slug: string };
+type Contact = Omit<ZoningContact, "kvkkNoticeHash">;
+type Errors = Partial<Record<"district" | "block" | "firstName" | "lastName" | "phone" | "email" | "kvkkNoticeAck" | "form", string>>;
+
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+/** Arayüzde ön denetim (asıl doğrulama sunucuda). */
+function check(d: string, b: string, p: string, c: Contact): Errors {
+  const e: Errors = {};
+  if (!d) e.district = "İlçe seçin.";
+  if (!/^\d{1,6}$/.test(b) || !/^\d{1,6}$/.test(p)) e.block = "Ada ve parsel numaralarını rakamla yazın.";
+  if (c.firstName.trim().length < 2) e.firstName = "Adınızı yazın.";
+  if (c.lastName.trim().length < 2) e.lastName = "Soyadınızı yazın.";
+  const digits = c.phone.replace(/\D/g, "").replace(/^90/, "").replace(/^0/, "");
+  if (!/^[2-5]\d{9}$/.test(digits)) e.phone = "Geçerli bir telefon numarası yazın (ör. 0532 123 45 67).";
+  if (!EMAIL.test(c.email.trim())) e.email = "Geçerli bir e-posta adresi yazın.";
+  if (!c.kvkkNoticeAck) e.kvkkNoticeAck = "Sorgu için aydınlatma metnini onaylayın.";
+  return e;
+}
 
 const fieldCls = "mt-2 block w-full border border-white/25 bg-surface px-4 py-3.5 text-lg text-fg outline-none focus:border-gilt disabled:opacity-50";
+
+function Err({ msg }: { msg?: string }) {
+  return msg ? <span role="alert" className="mt-1.5 block text-[15px] font-normal text-red-300">{msg}</span> : null;
+}
 
 const n = (v: number, digits = 2) => v.toLocaleString("tr-TR", { maximumFractionDigits: digits });
 const m2 = (v: number) => `${n(v, 0)} m²`;
@@ -60,36 +83,53 @@ function estimates(info: ZoningInfo): [string, string][] {
 /**
  * Ada / parsel imar durumu sorgulama (yalnız İstanbul). Sorgu `/api/imar/` üzerinden backend'e gider.
  * Sonuç: önce parsel sınırları çizili harita, altında imar bilgileri. Aynı ada/parsel birden çok tapu
- * mahallesinde çıkarsa ziyaretçi mahalleyi seçer. Ana sayfadaki kısa formdan gelen sorgu otomatik çalışır.
+ * mahallesinde çıkarsa ziyaretçi mahalleyi seçer. Her sorguda ad, soyad, telefon, e-posta ve KVKK onayı zorunlu;
+ * ana sayfadaki kısa formdan gelen ilçe/ada/parsel doldurulur, sorgu iletişim bilgisi yazılınca çalışır.
  */
-export function ZoningLookup({ districts }: { districts: Option[] }) {
+export function ZoningLookup({ districts, legal: initialLegal }: { districts: Option[]; legal: LegalVersions }) {
   const [district, setDistrict] = useState("");
   const [block, setBlock] = useState("");
   const [parcel, setParcel] = useState("");
+  const [contact, setContact] = useState<Contact>({ firstName: "", lastName: "", phone: "", email: "", kvkkNoticeAck: false, website: "" });
+  const [legal, setLegal] = useState<LegalVersions>(initialLegal);
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
+  const [errors, setErrors] = useState<Errors>({});
   const [result, setResult] = useState<ZoningResult | null>(null);
   const resultRef = useRef<HTMLDivElement>(null);
+  const firstFieldRef = useRef<HTMLInputElement>(null);
+  const setC = <K extends keyof Contact>(k: K, v: Contact[K]) => setContact((c) => ({ ...c, [k]: v }));
 
   const run = async (q: { district: string; block: string; parcel: string; tapuMahalle?: string }) => {
-    setError("");
     setResult(null);
-    if (!q.district || !/^\d{1,6}$/.test(q.block) || !/^\d{1,6}$/.test(q.parcel)) {
-      setError("İlçe seçin; ada ve parsel numaralarını rakamla yazın.");
-      return;
-    }
+    const e = check(q.district, q.block, q.parcel, contact);
+    if (!legal.aydinlatma) e.form = "Sorgu şu anda yapılamıyor. Lütfen daha sonra tekrar deneyin.";
+    setErrors(e);
+    if (Object.keys(e).length) return;
     setBusy(true);
     resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
     try {
       const res = await fetch(withBase("/api/imar/"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(q),
+        body: JSON.stringify({ ...q, contact: { ...contact, kvkkNoticeHash: legal.aydinlatma!.content_hash } }),
       });
       if (!res.ok) throw new Error();
-      setResult((await res.json()) as ZoningResult);
+      const data = (await res.json()) as ZoningResult;
+      if (data.status === "invalid") {
+        setErrors(data.errors as Errors);
+        return;
+      }
+      if (data.status === "legal_changed") {
+        setLegal(data.legal);
+        setC("kvkkNoticeAck", false);
+        setErrors({ kvkkNoticeAck: `Aydınlatma metni güncellendi (sürüm ${data.legal.aydinlatma?.version ?? "?"}). Lütfen okuyup yeniden onaylayın.` });
+        return;
+      }
+      // Ön analiz formu aynı oturumda ad, telefon ve e-postayı yeniden sormasın (URL'ye yazılmaz)
+      writeContactHandoff({ fullName: `${contact.firstName.trim()} ${contact.lastName.trim()}`, phone: contact.phone, email: contact.email.trim() });
+      setResult(data);
     } catch {
-      setError("Sorgu şu anda yapılamadı. Lütfen daha sonra tekrar deneyin.");
+      setErrors({ form: "Sorgu şu anda yapılamadı. Lütfen daha sonra tekrar deneyin." });
     } finally {
       setBusy(false);
     }
@@ -104,9 +144,10 @@ export function ZoningLookup({ districts }: { districts: Option[] }) {
     queueMicrotask(() => {
       setDistrict(d);
       if (h) {
+        // Sorgu iletişim bilgisi istediği için otomatik çalışmaz: değerler dolar, ziyaretçi bilgilerini yazar
         setBlock(h.block);
         setParcel(h.parcel);
-        void run({ district: d, block: h.block, parcel: h.parcel });
+        firstFieldRef.current?.focus({ preventScroll: true });
       }
     });
     // Yalnız ilk açılışta
@@ -133,34 +174,74 @@ export function ZoningLookup({ districts }: { districts: Option[] }) {
 
   return (
     <div className="grid gap-8 lg:gap-10">
-      <form onSubmit={submit} noValidate className="grid gap-5 border border-white/15 bg-raised p-5 sm:grid-cols-2 md:p-7 lg:grid-cols-[1fr_1.3fr_1fr_1fr_auto] lg:items-end">
+      <form onSubmit={submit} noValidate className="grid gap-5 border border-white/15 bg-raised p-5 sm:grid-cols-2 md:p-7 lg:grid-cols-4">
         <label className="block text-base font-medium text-fg">
           İl
           <input value="İstanbul" disabled className={fieldCls} />
         </label>
         <label className="block text-base font-medium text-fg">
-          İlçe
-          <select value={district} onChange={(e) => setDistrict(e.target.value)} className={fieldCls} required>
+          İlçe *
+          <select value={district} onChange={(e) => setDistrict(e.target.value)} className={fieldCls} required aria-invalid={Boolean(errors.district)}>
             <option value="">Seçin</option>
             {districts.map((d) => (
               <option key={d.slug} value={d.slug}>{d.name}</option>
             ))}
           </select>
+          <Err msg={errors.district} />
         </label>
         <label className="block text-base font-medium text-fg">
-          Ada
-          <input inputMode="numeric" value={block} onChange={(e) => setBlock(e.target.value.replace(/\D/g, ""))} className={fieldCls} placeholder="ör. 185" maxLength={6} />
+          Ada *
+          <input inputMode="numeric" value={block} onChange={(e) => setBlock(e.target.value.replace(/\D/g, ""))} className={fieldCls} placeholder="ör. 185" maxLength={6} aria-invalid={Boolean(errors.block)} />
+          <Err msg={errors.block} />
         </label>
         <label className="block text-base font-medium text-fg">
-          Parsel
-          <input inputMode="numeric" value={parcel} onChange={(e) => setParcel(e.target.value.replace(/\D/g, ""))} className={fieldCls} placeholder="ör. 21" maxLength={6} />
+          Parsel *
+          <input inputMode="numeric" value={parcel} onChange={(e) => setParcel(e.target.value.replace(/\D/g, ""))} className={fieldCls} placeholder="ör. 21" maxLength={6} aria-invalid={Boolean(errors.block)} />
         </label>
-        <button type="submit" disabled={busy} className="btn btn-gilt justify-center sm:col-span-2 lg:col-span-1">
-          {busy ? "Sorgulanıyor…" : "Sorgula"}
+
+        <fieldset className="grid gap-5 border-t border-white/10 pt-5 sm:col-span-2 sm:grid-cols-2 lg:col-span-4 lg:grid-cols-4">
+          <legend className="float-left mb-1 w-full text-[17px] leading-relaxed text-stone-600 sm:col-span-2 lg:col-span-4">
+            Sonucu size özel hazırlayabilmemiz için iletişim bilgilerinizi yazın.
+          </legend>
+          <label className="block text-base font-medium text-fg">
+            Ad *
+            <input ref={firstFieldRef} autoComplete="given-name" value={contact.firstName} onChange={(e) => setC("firstName", e.target.value)} className={fieldCls} maxLength={40} aria-invalid={Boolean(errors.firstName)} />
+            <Err msg={errors.firstName} />
+          </label>
+          <label className="block text-base font-medium text-fg">
+            Soyad *
+            <input autoComplete="family-name" value={contact.lastName} onChange={(e) => setC("lastName", e.target.value)} className={fieldCls} maxLength={40} aria-invalid={Boolean(errors.lastName)} />
+            <Err msg={errors.lastName} />
+          </label>
+          <label className="block text-base font-medium text-fg">
+            Telefon *
+            <input type="tel" inputMode="tel" autoComplete="tel" value={contact.phone} onChange={(e) => setC("phone", e.target.value)} className={fieldCls} placeholder="0532 123 45 67" maxLength={20} aria-invalid={Boolean(errors.phone)} />
+            <Err msg={errors.phone} />
+          </label>
+          <label className="block text-base font-medium text-fg">
+            E-posta *
+            <input type="email" inputMode="email" autoComplete="email" value={contact.email} onChange={(e) => setC("email", e.target.value)} className={fieldCls} maxLength={254} aria-invalid={Boolean(errors.email)} />
+            <Err msg={errors.email} />
+          </label>
+          {/* Bot tuzağı: kullanıcı görmez */}
+          <input type="text" tabIndex={-1} autoComplete="off" value={contact.website ?? ""} onChange={(e) => setC("website", e.target.value)} className="hidden" aria-hidden="true" />
+        </fieldset>
+
+        <label className="flex min-h-11 items-start gap-3 text-[17px] leading-relaxed text-stone-600 sm:col-span-2 lg:col-span-3">
+          <input type="checkbox" checked={contact.kvkkNoticeAck} onChange={(e) => setC("kvkkNoticeAck", e.target.checked)} className="mt-1.5 size-5 shrink-0 accent-gilt" aria-invalid={Boolean(errors.kvkkNoticeAck)} />
+          <span>
+            <Link href={legal.aydinlatma?.path ?? "/kvkk/"} target="_blank" className="underline">KVKK Aydınlatma Metni</Link>’ni
+            {legal.aydinlatma ? ` (sürüm ${legal.aydinlatma.version})` : ""} okudum; iletişim bilgilerimin ve sorguladığım ada/parselin
+            bu kapsamda işlenmesini anladım. *
+            <Err msg={errors.kvkkNoticeAck} />
+          </span>
+        </label>
+        <button type="submit" disabled={busy} className="btn btn-gilt justify-center self-start sm:col-span-2 lg:col-span-1">
+          {busy ? "Sorgulanıyor…" : "İmar durumunu sorgula"}
         </button>
-        {error ? <p role="alert" className="text-base text-red-300 sm:col-span-2 lg:col-span-5">{error}</p> : null}
-        <p className="text-[15px] leading-relaxed text-stone-600 sm:col-span-2 lg:col-span-5">
-          Ada ve parsel numarası tapu senedinizde yazar. Sorgu birkaç saniye sürebilir; sorguladığınız bilgiler kaydedilmez.
+        {errors.form ? <p role="alert" className="text-base text-red-300 sm:col-span-2 lg:col-span-4">{errors.form}</p> : null}
+        <p className="text-[15px] leading-relaxed text-stone-600 sm:col-span-2 lg:col-span-4">
+          Ada ve parsel numarası tapu senedinizde yazar. Sorgu birkaç saniye sürebilir. Bilgileriniz yalnız size dönüş yapmak için kullanılır.
         </p>
       </form>
 
@@ -241,7 +322,7 @@ export function ZoningLookup({ districts }: { districts: Option[] }) {
             <p className="mt-3 max-w-3xl text-[17px] leading-relaxed text-stone-600">
               {result.status === "not_found"
                 ? "İlçeyi ve numaraları tapunuzla karşılaştırın; parsel yakın zamanda ifraz veya tevhit gördüyse kayıt farklı olabilir."
-                : result.message}{" "}
+                : "message" in result ? result.message : ""}{" "}
               {result.query.block} ada {result.query.parcel} parsel için imar durumunu sizin adınıza çıkarıp ücretsiz ön analizle
               birlikte iletelim.
             </p>

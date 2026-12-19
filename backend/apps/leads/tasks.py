@@ -177,6 +177,19 @@ def purge_expired_leads():
     if result.anonymized or result.failed:
         log.info("Saklama süresi: %d anonimleştirildi, %d başarısız", len(result.anonymized), len(result.failed))
 
+    # İmar sorguları (ad, telefon, e-posta): teklif talepleriyle aynı süre sonunda silinir
+    from datetime import timedelta
+
+    from django.conf import settings
+    from django.utils import timezone
+
+    from apps.zoning.models import ZoningQuery
+
+    cutoff = timezone.now() - timedelta(days=settings.LEADS_RETENTION_DAYS)
+    deleted, _ = ZoningQuery.objects.filter(created_at__lt=cutoff).delete()
+    if deleted:
+        log.info("Saklama süresi: %d imar sorgusu silindi", deleted)
+
 
 @db_task(retries=2, retry_delay=30)
 def notify_prequote_response(prequote_id: str):

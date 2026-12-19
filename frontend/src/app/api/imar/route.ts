@@ -1,18 +1,25 @@
 import { NextResponse } from "next/server";
 
 import { clientIpFrom } from "@/lib/backend";
-import { parseZoningQuery, zoningProvider } from "@/lib/zoning";
+import { parseZoningContact, parseZoningQuery, zoningProvider } from "@/lib/zoning";
 
 export const maxDuration = 60;
 
 /**
- * POST /api/imar/  { district, block, parcel, tapuMahalle? }  →  ZoningResult
+ * POST /api/imar/  { district, block, parcel, tapuMahalle?, contact }  →  ZoningResult
+ * Her sorguda ad, soyad, telefon, e-posta ve KVKK aydınlatma onayı zorunlu; backend sorguyu kaydeder.
  * Yalnız İstanbul; veri backend `apps.zoning` servisinden gelir (lib/zoning).
  * POST: ada/parsel URL'ye yazılmaz (indeks hijyeni, günlüklerde parametre birikmez).
  */
 export async function POST(request: Request) {
-  const query = parseZoningQuery(await request.json().catch(() => null));
-  if (!query) return NextResponse.json({ error: "Geçersiz ilçe, ada veya parsel." }, { status: 400 });
-  const result = await zoningProvider.lookup(query, { clientIp: clientIpFrom(request) });
+  const body = await request.json().catch(() => null);
+  const query = parseZoningQuery(body);
+  const contact = parseZoningContact(body);
+  if (!query || !contact) return NextResponse.json({ error: "Geçersiz istek." }, { status: 400 });
+  const result = await zoningProvider.lookup(query, {
+    contact,
+    clientIp: clientIpFrom(request),
+    userAgent: request.headers.get("user-agent") ?? "",
+  });
   return NextResponse.json(result, { headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
 }
