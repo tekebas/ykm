@@ -76,6 +76,19 @@ const TTL = 60 * 60 * 1000;
 
 const plain = (s: string) => s.replace(/\s+/g, " ").trim();
 
+/**
+ * Panelde 160 karakterde kesilmiş açıklamalar (ör. proje özetleri) yarım cümleyle bitmesin:
+ * tam cümleyle bitmiyorsa son tam cümlede, o da yoksa son kelimede kesilip "…" eklenir.
+ */
+export function clip(text: string): string {
+  const t = plain(text);
+  if (!t || /[.!?…)]$/.test(t)) return t;
+  const end = Math.max(t.lastIndexOf(". "), t.lastIndexOf("! "), t.lastIndexOf("? "));
+  if (end > 40) return t.slice(0, end + 1);
+  const space = t.lastIndexOf(" ");
+  return `${(space > 0 ? t.slice(0, space) : t).replace(/[,;:·–-]+$/, "")}…`;
+}
+
 async function buildIndex(): Promise<Index> {
   const [site, pages] = await Promise.all([getSiteInfo(), listAllPages().catch(emptyOnError<IndexedPage>)]);
   const o = site.organization;
@@ -99,7 +112,7 @@ async function buildIndex(): Promise<Index> {
     const facts = [f?.district, f?.status, f?.unit_count ? `${f.unit_count} daire` : null].filter(Boolean).join(" · ");
     add({
       title: p.title,
-      answer: [facts, p.search_description].filter(Boolean).join(". "),
+      answer: [facts, clip(p.search_description)].filter(Boolean).join(". "),
       path: p.path,
       link: "Projeyi inceleyin",
 
@@ -123,14 +136,14 @@ async function buildIndex(): Promise<Index> {
 
   // İlçe rehberleri ve diğer içerik sayfaları
   for (const p of pages.filter((x) => !x.noindex && ["DistrictGuidePage", "NeighbourhoodGuidePage"].includes(x.type))) {
-    add({ title: p.title, answer: p.search_description || `${p.title} için süreç, başvuru yerleri ve sık sorulan sorular.`, path: p.path, link: "Rehberi okuyun", keywords: "ilce rehber belediye basvuru" });
+    add({ title: p.title, answer: clip(p.search_description) || `${p.title} için süreç, başvuru yerleri ve sık sorulan sorular.`, path: p.path, link: "Rehberi okuyun", keywords: "ilce rehber belediye basvuru" });
   }
   const about = pages.find((p) => p.path === "/hakkimizda/");
   add({
     title: "Kanca İnşaat hakkında",
     answer: [
       "Kanca İnşaat 1992'de Kemal Kanca tarafından kuruldu; bugün ikinci nesil Yusuf Kanca ile sürüyor. YKM ve Bir İstanbul Yapı, Kanca İnşaat'ın markalarıdır.",
-      about?.search_description,
+      about ? clip(about.search_description) : "",
     ]
       .filter(Boolean)
       .join(" "),
