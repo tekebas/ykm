@@ -69,7 +69,7 @@ const withSynonyms = (q: string[]) => [...new Set(q.flatMap((t) => [t, ...(SYNON
 /* ---------- Dizin ---------- */
 
 type Field = { tf: Map<string, number>[]; len: number[]; avg: number };
-type Index = { docs: Doc[]; title: Field; body: Field; df: Map<string, number>; vocab: string[]; contact: string };
+type Index = { docs: Doc[]; title: Field; body: Field; df: Map<string, number>; vocab: string[]; contact: string; cta: string };
 
 let cache: { index: Index; at: number } | null = null;
 const TTL = 60 * 60 * 1000;
@@ -218,7 +218,16 @@ async function buildIndex(): Promise<Index> {
   const body = field(docs.map((d) => d.match));
   const df = new Map<string, number>();
   for (const m of body.tf) for (const k of m.keys()) df.set(k, (df.get(k) ?? 0) + 1);
-  return { docs, title, body, df, vocab: [...df.keys()], contact };
+  // Her yanıtın sonunda: ziyaretçiyi ekibe yönlendiren kısa çağrı (telefon, WhatsApp, ön analiz)
+  const reach = [
+    o.phone ? `[${displayPhone(o.phone)}](tel:${o.phone}) numarasından arayın` : "",
+    o.whatsapp ? `[WhatsApp'tan yazın](https://wa.me/${o.whatsapp.replace(/\D/g, "")})` : "",
+  ].filter(Boolean);
+  const cta = [
+    "**Binanıza özel net yanıt için ekibimizle görüşün.**",
+    [...reach, "[ücretsiz ön analiz isteyin](/teklif-al/)"].join(", ").replace(/^\[(.)/, (_, c: string) => `[${c.toLocaleUpperCase("tr-TR")}`) + ".",
+  ].join(" ");
+  return { docs, title, body, df, vocab: [...df.keys()], contact, cta };
 }
 
 async function getIndex(): Promise<Index> {
@@ -321,6 +330,8 @@ export async function answerFromSite(question: string): Promise<string> {
     best.doc.answer,
     "",
     `[${best.doc.link}](${best.doc.path})`,
+    // İletişim sorusunun yanıtı zaten iletişim bilgisi; orada çağrıyı tekrarlama
+    ...(best.doc.path === "/iletisim/" ? [] : ["", ix.cta]),
     ...(related.length ? ["", "Şunlar da ilginizi çekebilir:", ...related.map((d) => `- [${plain(d.title)}](${d.path})`)] : []),
   ].join("\n");
 }
