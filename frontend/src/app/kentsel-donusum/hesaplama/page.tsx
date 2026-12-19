@@ -4,7 +4,7 @@ import { Calculators } from "@/components/calculators/Calculators";
 import { JsonLd } from "@/components/JsonLd";
 import { Crumbs, KbFooterCta, KdSubnav } from "@/components/kb/KbChrome";
 import { getSiteInfo } from "@/lib/cms";
-import { webPageLd } from "@/lib/jsonld";
+import { webAppLd } from "@/lib/jsonld";
 import { staticMetadata } from "@/lib/seo";
 
 const PATH = "/kentsel-donusum/hesaplama/";
@@ -36,7 +36,14 @@ export default function Page() {
         </div>
       </div>
       <KbFooterCta />
-      <JsonLd data={webPageLd({ type: "WebPage", name: TITLE, description: DESCRIPTION, path: PATH })} />
+      <JsonLd
+        data={webAppLd({
+          name: TITLE,
+          description: DESCRIPTION,
+          path: PATH,
+          featureList: ["Emsal ve daire kapasitesi", "İnşaat maliyeti", "Devlet destekleri ve kredi taksiti"],
+        })}
+      />
     </>
   );
 }

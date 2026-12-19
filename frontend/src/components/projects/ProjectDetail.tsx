@@ -4,7 +4,7 @@ import Link from "next/link";
 import { StreamField } from "@/components/blocks/StreamField";
 import { JsonLd } from "@/components/JsonLd";
 import { Breadcrumbs, fmtDate } from "@/components/PageChrome";
-import { projectLd } from "@/lib/jsonld";
+import { projectLd, videoLd } from "@/lib/jsonld";
 import { withBase } from "@/lib/site";
 import type { Image as Img, ProjectPage, StreamBlock } from "@/lib/types";
 
@@ -312,6 +312,18 @@ export async function ProjectDetail({ page: p, path }: { page: ProjectPage; path
             images: gallery?.items.map((g) => g.url),
             district: p.district?.name,
             units: p.unit_count,
+          })}
+        />
+      ) : null}
+      {!p.is_demo && !p.noindex && p.video_url ? (
+        <JsonLd
+          data={videoLd({
+            name: `${p.title} tanıtım filmi`,
+            description: p.summary,
+            contentUrl: p.video_url,
+            thumbnail: p.cover_image?.url,
+            uploadDate: p.meta.first_published_at,
+            path,
           })}
         />
       ) : null}

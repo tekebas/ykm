@@ -85,9 +85,9 @@ function Tool({ id, n, title, intro, children, result }: { id: string; n: string
       <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-5">
           <p className="eyebrow text-accent">{n}</p>
-          <h3 id={`${id}-baslik`} className="display mt-3 text-3xl leading-tight md:text-[2.6rem]">
+          <h2 id={`${id}-baslik`} className="display mt-3 text-3xl leading-tight md:text-[2.6rem]">
             {title}
-          </h3>
+          </h2>
           <p className="mt-4 text-[17px] leading-relaxed text-stone-600">{intro}</p>
           <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">{children}</div>
         </div>

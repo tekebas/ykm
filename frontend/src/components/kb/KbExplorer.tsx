@@ -71,7 +71,7 @@ export function KbExplorer({ cards, categories }: { cards: KbCard[]; categories:
             <li key={c.slug}>
               <Link href={`/kentsel-donusum/bilgi-bankasi/${c.slug}/`} className="group flex h-full flex-col border border-white/15 bg-raised p-6 transition-colors hover:border-gilt md:p-7">
                 <span className="eyebrow text-gilt">{c.categoryLabel}</span>
-                <span className="display mt-3 text-[1.6rem] leading-tight text-fg md:text-[1.85rem]">{c.title}</span>
+                <h2 className="display mt-3 text-[1.6rem] leading-tight text-fg md:text-[1.85rem]">{c.title}</h2>
                 <span className="mt-3 line-clamp-4 text-[17px] leading-relaxed text-stone-600">{c.summary}</span>
                 <span className="mt-auto flex items-center justify-between pt-5 text-base text-stone-500">
                   {c.faqCount ? <span>{c.faqCount} soru-cevap</span> : <span />}
