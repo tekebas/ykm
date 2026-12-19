@@ -1,5 +1,6 @@
-import { absoluteMediaUrl, absoluteUrl, BRAND_LOGO, SITE_URL } from "./site";
+import { absoluteMediaUrl, absoluteUrl, BRAND_LOGO, DEFAULT_OG_IMAGE, SITE_URL } from "./site";
 import { FOUNDING, SUB_BRANDS } from "./brands";
+import { SERVICES } from "./geo";
 import type { SiteInfo, StreamBlock } from "./types";
 
 type Json = Record<string, unknown>;
@@ -56,6 +57,21 @@ export function organizationLd({ organization: o, served_districts, serves_all_i
     areaServed: serves_all_istanbul
       ? { "@type": "City", name: "İstanbul", addressCountry: "TR" }
       : served_districts.map((d) => ({ "@type": "AdministrativeArea", name: `${d.name}, İstanbul` })),
+    // GEO: yapay zekâ motorlarının firmayı hangi konularla eşleştireceği (hizmetler + yasal çerçeve)
+    knowsAbout: [
+      "Kentsel dönüşüm",
+      "6306 sayılı Afet Riski Altındaki Alanların Dönüştürülmesi Hakkında Kanun",
+      "Konut inşaatı",
+      ...SERVICES.filter((s) => s.path !== "/teklif-al/").map((s) => s.name),
+    ],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Hizmetler",
+      itemListElement: SERVICES.map((s) => ({
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name: s.name, description: s.text, url: absoluteUrl(s.path) },
+      })),
+    },
     sameAs: o.same_as.length ? o.same_as : undefined,
     contactPoint: o.phone
       ? {
@@ -152,6 +168,10 @@ export function articleLd(opts: {
   datePublished?: string | null;
   description?: string;
   aboutId?: string;
+  /** Google Article önerisi: görsel. Verilmezse sitenin paylaşım görseli. */
+  image?: string | null;
+  /** Maddenin dayandığı kaynaklar (mevzuat, Bakanlık): GEO'da alıntı güvenilirliği */
+  citations?: { title: string; url: string; publisher?: string }[];
 }): Json {
   return {
     "@context": "https://schema.org",
@@ -160,6 +180,16 @@ export function articleLd(opts: {
     description: opts.description,
     about: opts.aboutId ? { "@id": opts.aboutId } : undefined,
     mainEntityOfPage: absoluteUrl(opts.path),
+    inLanguage: "tr-TR",
+    image: absoluteMediaUrl(opts.image || DEFAULT_OG_IMAGE.url),
+    citation: opts.citations?.length
+      ? opts.citations.map((c) => ({
+          "@type": "CreativeWork",
+          name: c.title,
+          url: c.url,
+          publisher: c.publisher ? { "@type": "Organization", name: c.publisher } : undefined,
+        }))
+      : undefined,
     datePublished: opts.datePublished ?? undefined,
     dateModified: opts.dateModified ?? opts.datePublished ?? undefined,
     author: { "@id": ORG_ID },
@@ -228,5 +258,51 @@ export function faqPairsLd(items: { q: string; a: string }[]): Json | null {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     mainEntity: items.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  };
+}
+
+/**
+ * Proje tanıtım filmi: VideoObject (Google video sonuçları). Yükleme tarihi sayfanın ilk yayın tarihidir;
+ * küçük resim kapak görselidir. Tarih ya da görsel yoksa üretilmez (zorunlu alanlar).
+ */
+export function videoLd(opts: {
+  name: string;
+  description: string;
+  contentUrl: string;
+  thumbnail?: string | null;
+  uploadDate?: string | null;
+  path: string;
+}): Json | null {
+  if (!opts.thumbnail || !opts.uploadDate) return null;
+  return {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name: opts.name,
+    description: opts.description,
+    contentUrl: absoluteMediaUrl(opts.contentUrl),
+    thumbnailUrl: absoluteMediaUrl(opts.thumbnail),
+    uploadDate: opts.uploadDate,
+    inLanguage: "tr-TR",
+    url: `${absoluteUrl(opts.path)}#tanitim-filmi`,
+    publisher: { "@id": ORG_ID },
+  };
+}
+
+/** Sitedeki ücretsiz araçlar (imar sorgusu, hesaplayıcılar): WebApplication, tarayıcıda çalışır. */
+export function webAppLd(opts: { name: string; description: string; path: string; featureList?: string[] }): Json {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: opts.name,
+    description: opts.description,
+    url: absoluteUrl(opts.path),
+    applicationCategory: "UtilitiesApplication",
+    operatingSystem: "Tüm tarayıcılar",
+    inLanguage: "tr-TR",
+    isAccessibleForFree: true,
+    offers: { "@type": "Offer", price: "0", priceCurrency: "TRY" },
+    featureList: opts.featureList,
+    provider: { "@id": ORG_ID },
+    isPartOf: { "@id": WEBSITE_ID },
   };
 }

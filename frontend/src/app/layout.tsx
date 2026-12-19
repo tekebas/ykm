@@ -9,7 +9,7 @@ import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { getSiteInfo } from "@/lib/cms";
 import { organizationLd, websiteLd } from "@/lib/jsonld";
-import { shareImage } from "@/lib/seo";
+import { clipDescription, shareImage } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 
 import "./globals.css";
@@ -21,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     metadataBase: new URL(SITE_URL),
     title: { default: `Kentsel Dönüşüm ve İnşaat | ${organization.brand_name}`, template: `%s | ${organization.brand_name}` },
-    description: organization.short_description || undefined,
+    description: clipDescription(organization.short_description),
     openGraph: { siteName: organization.brand_name, locale: "tr_TR", type: "website", images: [image] },
     twitter: { card: "summary_large_image", images: [image.url] },
     formatDetection: { telephone: false },

@@ -1,8 +1,12 @@
 """Yayın/geri çekme olayında Next.js ISR önbelleğini hedefli yeniler (on-demand revalidation)."""
 
+from urllib.parse import quote
+
+from django.conf import settings
 from django.db import transaction
 from wagtail.signals import page_published, page_unpublished
 
+from . import indexnow
 from .tasks import revalidate_frontend
 
 
@@ -17,6 +21,10 @@ def _on_change(sender, instance, **kwargs):
     if path:
         tags = [f"page:{instance.pk}", f"type:{instance.specific_class.__name__}"]
         transaction.on_commit(lambda: revalidate_frontend(path=path, tags=tags))
+        # Bing/Yandex'e anında bildir (yayından kalkan adres de bildirilir: 404'ü hızla görsünler)
+        if indexnow.enabled():
+            url = f"{settings.FRONTEND_URL}{quote(path, safe='/%')}"
+            transaction.on_commit(lambda: indexnow.notify([url]))
     # Proje yayını/geri çekilmesi listenin noindex durumunu değiştirebilir (gerçek proje var mı?)
     from .models import ProjectPage
 
