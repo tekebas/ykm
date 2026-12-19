@@ -374,6 +374,8 @@ PROJECTS = [
         "Mehmet Akif Ersoy",
         "kanca-apt-mae",
         2,
+        units=12,  # Word notunda "Kanca apt 1"; beyaz cepheli bina (ufuk, 2026-12-19)
+        years="2014–2015",
     ),
     _apt(
         "erten-apartmani",
@@ -403,6 +405,8 @@ PROJECTS = [
         "Mehterçeşme",
         "kanca-apt-mehtercesme",
         2,
+        units=18,  # Word notunda "Kanca apt 2" (ufuk, 2026-12-19)
+        years="2016–2017",
     ),
     _apt(
         "mehtercesme-cumhuriyet-caddesi-projesi",
