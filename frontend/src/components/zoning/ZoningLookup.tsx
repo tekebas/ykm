@@ -268,7 +268,7 @@ export function ZoningLookup({ districts, legal: initialLegal }: { districts: Op
       <div ref={resultRef} aria-live="polite" aria-busy={busy} className="scroll-mt-28">
         {busy ? (
           <div className="border border-white/15 bg-raised p-6 md:p-8">
-            <p className="text-lg leading-relaxed text-stone-600">İBB ve ilçe belediyesinden bilgiler alınıyor…</p>
+            <p className="text-lg leading-relaxed text-stone-600">Sorgulanıyor…</p>
           </div>
         ) : !result ? null : result.status === "ok" ? (
           <article className="border border-white/15 bg-raised">
@@ -312,7 +312,7 @@ export function ZoningLookup({ districts, legal: initialLegal }: { districts: Op
                   <p key={note} className="mt-4 text-[15px] leading-relaxed text-stone-600">{note}</p>
                 ))}
                 <p className="mt-4 text-[15px] leading-relaxed text-stone-600">
-                  Kaynak: {result.info.source.name}. Bilgi amaçlıdır; resmî imar durumu belgesi ilçe belediyesinden alınır.
+                  Bilgi amaçlıdır; resmî imar durumu belgesi ilçe belediyesinden alınır.
                 </p>
                 <Link href={quoteHref} className="btn btn-gilt mt-6">
                   Bu parsel için ücretsiz ön analiz iste <span aria-hidden="true">→</span>
