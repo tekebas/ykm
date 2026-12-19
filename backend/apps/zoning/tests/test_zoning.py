@@ -215,7 +215,7 @@ class ZoningAdminTest(TestCase):
 
         notice = publish_legal_text(lc.LegalTextKind.AYDINLATMA, "<p>Aydınlatma metni</p>")
         ZoningQuery.objects.create(
-            first_name='=HYPERLINK("http://kotu.example","tikla")', last_name="@SUM(1)", phone="+905321112233",
+            first_name='=HYPERLINK("http://x.co","a")', last_name="@SUM(1)", phone="+905321112233",
             email="a@example.com", district="Bağcılar", block="185", parcel="21",
             notice_version=notice, notice_hash=notice.content_hash,
         )  # fmt: skip
