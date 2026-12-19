@@ -15,18 +15,50 @@ export function shareImage(site: SiteInfo | null, own?: Image | null) {
 }
 
 /**
+ * Arama sonucu açıklaması: Google masaüstünde ~155-160 karakter gösterir. Uzun ya da 160'ta kesilmiş
+ * (yarım kelimeyle biten) metni tam cümlede, olmazsa kelime sınırında bitirir; yarım kelime görünmez.
+ */
+export function clipDescription(text: string | null | undefined, max = 158): string | undefined {
+  const s = (text ?? "").replace(/\s+/g, " ").trim();
+  if (!s) return undefined;
+  const hardCut = s.length >= 160 && !/[.!?…)"']$/.test(s);
+  if (s.length <= max && !hardCut) return s;
+  const head = s.slice(0, Math.min(max, s.length));
+  const sentence = head.match(/^.*[.!?](?=\s|$)/)?.[0];
+  if (sentence && sentence.length >= 90) return sentence;
+  const words = head.slice(0, max - 1).replace(/\s+\S*$/, "").replace(/[\s,;:–—-]+$/, "");
+  return `${words}…`;
+}
+
+/**
+ * Proje başlığı: içe aktarmanın ürettiği "Ad — İlçe | Konut Projesi" kalıbı marka içermez. Marka adı
+ * aramalarda ve yapay zekâ özetlerinde projeyi firmaya bağlar: "Ad, İlçe | Kanca İnşaat".
+ * Editörün elle yazdığı başka bir başlığa dokunulmaz.
+ */
+function projectTitle(raw: string, brand?: string): string {
+  const m = raw.match(/^(.+?)(?:\s+—\s+(.+?))?\s*\|\s*Konut Projesi$/);
+  if (!m || !brand) return raw;
+  const [, name, district] = m;
+  return `${name}${district && !name.includes(district) ? `, ${district}` : ""} | ${brand}`;
+}
+
+/**
  * Sayfa metadata'sı: title, description, canonical, robots, OpenGraph, Twitter.
  * Editör SEO başlığına markayı kendisi yazdıysa ("… | Kanca İnşaat") şablon ikinci kez eklemez.
  */
 export function pageMetadata(page: BasePage, path: string, site: SiteInfo | null = null): Metadata {
-  const raw = page.meta.seo_title || page.title;
   const brand = site?.organization.brand_name;
+  const type = page.meta.type.replace(/^pages\./, "");
+  const seo = page.meta.seo_title || page.title;
+  const raw = type === "ProjectPage" ? projectTitle(seo, brand) : seo;
   const hasBrand = raw.includes("|") || (!!brand && raw.trim().endsWith(brand));
   const title = hasBrand ? { absolute: raw } : raw;
   const fullTitle = hasBrand || !brand ? raw : `${raw} | ${brand}`;
-  const description = page.meta.search_description || page.search_description || undefined;
+  // Proje: içe aktarma açıklamayı 160'ta kesik saklar; tam özet varsa ondan kırpılır
+  const summary = type === "ProjectPage" ? (page as { summary?: string }).summary : undefined;
+  const stored = page.meta.search_description || page.search_description;
+  const description = clipDescription(summary && stored && summary.startsWith(stored.slice(0, 120)) ? summary : stored);
   const url = absoluteUrl(path);
-  const type = page.meta.type.replace(/^pages\./, "");
   // Proje sayfası: ayrı paylaşım görseli yoksa kapak (1200x630) — her proje kendi fotoğrafıyla paylaşılır
   const image = shareImage(site, page.og_image ?? (page as { cover_share?: Image | null }).cover_share);
   const isArticle = ARTICLE_TYPES.has(type);
@@ -63,9 +95,10 @@ export function staticMetadata(
   const url = absoluteUrl(opts.path);
   const image = shareImage(site);
   const fullTitle = brand ? `${opts.title} | ${brand}` : opts.title;
+  const description = clipDescription(opts.description);
   return {
     title: opts.title,
-    description: opts.description,
+    description,
     alternates: { canonical: url },
     robots: opts.noindex ? { index: false, follow: true } : undefined,
     openGraph: {

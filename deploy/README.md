@@ -152,6 +152,19 @@ Ardından sayfa önbelleğini yenileyin (`/api/revalidate/`) ve `sh deploy/warm-
 `apply_site_revision` tekrar çalıştırılabilir; editörün panelden değiştirdiği metne dokunmaz ve yaptığı her değişikliği satır satır yazar.
 Bilgi bankası, Daire Yapılarımız ve imar durumu sayfaları CMS'te değil repodadır (`frontend/content/kentsel-donusum/`); derlemeyle yayına girer.
 
+## IndexNow (Bing, Yandex: ChatGPT arama ve Copilot'un dizini)
+
+Panelden yayınlanan her sayfa kendiliğinden bildirilir (worker kuyruğu). Koddaki içerik (bilgi bankası, imar sorgusu,
+hesaplama) değişip canlıya alındıktan sonra bir kez:
+
+```
+exec backend python manage.py indexnow_submit          # sitemap'teki tüm adresler; --dry-run yalnız sayar
+```
+
+Anahtar dosyası `frontend/public/6d1c78035d1d77242605044b94775145.txt` (gizli değildir). Yalnız indekslenebilir
+canlı sitede çalışır (`SITE_ENV=production` ya da `SITE_INDEXABLE=1`, https). Bing Webmaster Tools'a site eklenirse
+gönderimler orada "IndexNow" altında görünür.
+
 ## Site asistanı ("Soru sorun" düğmesi ve sayfa sonu bandı)
 
 İki modu var, varsayılan **ücretsiz** olanı:

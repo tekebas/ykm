@@ -152,7 +152,14 @@ export default async function Page({ params }: Props) {
       <KbFooterCta />
       <JsonLd
         data={[
-          articleLd({ headline: e.title, path, description: e.summary, dateModified: e.updated, datePublished: e.updated }),
+          articleLd({
+            headline: e.title,
+            path,
+            description: e.summary,
+            dateModified: e.updated,
+            datePublished: e.updated,
+            citations: e.sources.filter((s) => s.kind !== "uzman").map((s) => ({ title: s.title, url: s.url, publisher: s.publisher })),
+          }),
           faqPairsLd(e.faq.map((f) => ({ q: f.q, a: plain(f.a) }))),
         ]}
       />
