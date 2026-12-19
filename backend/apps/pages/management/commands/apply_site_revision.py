@@ -12,6 +12,7 @@ bu komut yalnız panelde saklanan içeriği günceller:
   kapağı hâlâ ilk aktarımdaki kuşbakışı görselse havuzlu avlu görseliyle değişir.
 - Adres (2026-12-19, ufuk): ofis Esenyurt'a taşındı. Kurum adresi hâlâ Bahçelievler ise yenisiyle değişir;
   hukuki metinlerdeki eski adres ve İletişim sayfasındaki "Ofisimiz İstanbul Bahçelievler'dedir" cümlesi güncellenir.
+- Hakkımızda tarihçesi: şirketi Yusuf Kanca ile Mehmet Yıldız yürütür (2026-12-19, ufuk); yalnız eski cümle duruyorsa.
 - Elmas İstanbul Konakları'nın durumu boşsa "tamamlandı" yapılır (2026-12-19, ufuk).
 - Devlet destekleri: "3 milyon TL" bölümü, Bakanlık kılavuzundaki ayrıntılı kredi koşullarıyla değişir.
 
@@ -147,6 +148,11 @@ class Command(BaseCommand):
                 ),
             )
             notes.append("Tarihçemiz eklendi")
+        for i, (t, v) in enumerate(blocks):
+            if t == "rich_text" and v.get("anchor") == "tarihce" and core_pages.HISTORY_LEADER_OLD in _body_html(v):
+                html = _body_html(v).replace(core_pages.HISTORY_LEADER_OLD, core_pages.HISTORY_LEADER_NEW)
+                blocks[i] = (t, {**dict(v), "body": html})
+                notes.append("Tarihçe: Yusuf Kanca ile Mehmet Yıldız")
         for i, (t, v) in enumerate(blocks):
             if t == "rich_text" and core_pages.ABOUT_WHO_OLD_MARK in _body_html(v):
                 blocks[i] = (t, {**dict(v), "body": core_pages.ABOUT_WHO_HTML})

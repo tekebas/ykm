@@ -142,7 +142,7 @@ async function buildIndex(): Promise<Index> {
   add({
     title: "Kanca İnşaat hakkında",
     answer: [
-      "Kanca İnşaat 1992'de Kemal Kanca tarafından kuruldu; bugün ikinci nesil Yusuf Kanca ile sürüyor. YKM ve Bir İstanbul Yapı, Kanca İnşaat'ın markalarıdır.",
+      "Kanca İnşaat 1992'de Kemal Kanca tarafından kuruldu; bugün ikinci nesil Yusuf Kanca ile Mehmet Yıldız tarafından yürütülüyor. YKM ve Bir İstanbul Yapı, Kanca İnşaat'ın markalarıdır.",
       about ? clip(about.search_description) : "",
     ]
       .filter(Boolean)

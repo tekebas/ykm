@@ -24,7 +24,7 @@ Bu dosyadaki kurallar her oturumda geçerlidir. Bir kural değişecekse önce bu
 - Kodda logo yolu yalnız `BRAND_LOGO` (`frontend/src/lib/site.ts`) üzerinden kullanılır. `logo-header-on-dark` gibi eski dosya adlarına başvuru olmaz.
 
 ## 4. Marka hiyerarşisi
-- Ana marka Kanca İnşaat (1992, kurucu Kemal Kanca; bugün 2. nesil Yusuf Kanca).
+- Ana marka Kanca İnşaat (1992, kurucu Kemal Kanca; bugün 2. nesil Yusuf Kanca ile Mehmet Yıldız yürütür; ikisi için de unvan yazılmaz, site sahibi 2026-12-19).
 - Alt markalar: **YKM** ve **Bir İstanbul Yapı**. Kalıp cümle aynen: `YKM, Kanca İnşaat'ın bir kuruluşudur.` (`frontend/src/lib/brands.ts` içindeki `BRAND_STATEMENT`).
 - Bu cümle alt bilgide (footer) yer ALMAZ (site sahibi 12/2026); Hakkımızda'daki markalar bölümünde kalır. Alt bilgide yalnız "Markalarımız: YKM · Bir İstanbul Yapı" satırı vardır.
 - Üst menüde logonun altında tek satır `YKM Yapı, Kanca İnşaat kuruluşudur` yazar (site sahibi 2026-12-19; `LOGO_TAGLINE`, logo dosyasına gömülmez, alt bilgide yer almaz).
