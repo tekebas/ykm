@@ -102,7 +102,7 @@ function Hero({
       neighbourhood: p.neighbourhood,
       status: p.status,
       facts: [
-        p.unit_count ? `${p.unit_count} bağımsız bölüm` : "",
+        p.unit_count ? `${p.unit_count} daire` : "",
         p.floor_count ? `${p.floor_count} kat` : "",
       ].filter(Boolean),
       url: (p.hero ?? p.cover ?? p.thumb)!.url,

@@ -31,18 +31,37 @@ function galleryOf(blocks: StreamBlock[]): { heading: string; anchor: string; it
   return items.length ? { heading: v.heading || "Proje görselleri", anchor: v.anchor || "galeri", items } : null;
 }
 
+const HERO_FACTS = new Set(["Konum", "Durum", "Daire", "Kat", "Yapım", "Teslim", "Planlanan teslim"]);
+
+/** Dükkân künyesi: adet ve/veya toplam alan ("2", "1.500 m²", "2 · 1.500 m²"). */
+function shops(count?: number | null, area?: number | null) {
+  const parts = [count ? String(count) : "", area ? `${area.toLocaleString("tr-TR")} m²` : ""].filter(Boolean);
+  return parts.length ? parts.join(" · ") : null;
+}
+
 export async function ProjectDetail({ page: p, path }: { page: ProjectPage; path: string }) {
   const place = [p.neighbourhood?.name, p.district?.name].filter(Boolean).join(", ");
   const facts: [string, string | number | null | undefined][] = [
     ["Konum", place ? `${place}, İstanbul` : null],
     ["Durum", STATUS_LABEL[p.status] || null],
     ["Dönüşüm modeli", DELIVERY_LABEL[p.delivery_type]],
-    ["Bağımsız bölüm", p.unit_count],
-    ["Kat sayısı", p.floor_count],
-    ["Başlangıç", fmtDate(p.started_on, "month")],
-    [p.status === "completed" || !p.status ? "Teslim" : "Planlanan teslim", fmtDate(p.delivered_on, "month")],
+    ["Daire", p.unit_count],
+    ["Daire tipleri", p.unit_mix],
+    ["Dükkân", shops(p.shop_count, p.commercial_area)],
+    ["Blok", p.block_count],
+    ["Kat", p.floors_label || p.floor_count],
+    ["Kapalı otopark", p.parking_floors ? `${p.parking_floors} kat` : null],
+    // Yapım yılları (ör. 2014–2015) girildiyse tarihlerin yerine geçer
+    ...((p.build_years
+      ? [["Yapım", p.build_years]]
+      : [
+          ["Başlangıç", fmtDate(p.started_on, "month")],
+          [p.status === "completed" || !p.status ? "Teslim" : "Planlanan teslim", fmtDate(p.delivered_on, "month")],
+        ]) as [string, string | null | undefined][]),
   ];
   const shownFacts = facts.filter(([, v]) => v !== null && v !== undefined && v !== "");
+  // Kapakta yalnız ana künye (en çok 5); tamamı "Proje hakkında" bölümündeki listede
+  const heroFacts = shownFacts.filter(([k]) => HERO_FACTS.has(k)).slice(0, 5);
   const gallery = galleryOf(p.gallery);
   const plans = (p.floor_plans ?? []).filter((b) => b.type === "plan").map((b) => b.value as unknown as FloorPlan).filter((x) => x.image);
   const sections: [string, string][] = [
@@ -101,10 +120,10 @@ export async function ProjectDetail({ page: p, path }: { page: ProjectPage; path
               </a>
             ) : null}
           </div>
-          {shownFacts.length ? (
+          {heroFacts.length ? (
             // Künye hero'nun altında (rakip vitrinlerindeki gibi): yalnız panelde dolu alanlar
             <dl className="rise rise-2 mt-12 grid grid-cols-2 border-t hairline-light sm:grid-cols-3 lg:flex">
-              {shownFacts.map(([k, v]) => (
+              {heroFacts.map(([k, v]) => (
                 <div key={k} className="pr-6 pt-6 lg:flex-1 lg:border-l lg:border-white/15 lg:px-8 lg:first:border-0 lg:first:pl-0">
                   <dt className="eyebrow !text-xs text-stone-500">{k}</dt>
                   <dd className="display mt-2 text-2xl md:text-[1.7rem]">{String(v)}</dd>

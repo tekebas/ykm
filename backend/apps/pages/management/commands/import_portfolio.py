@@ -29,6 +29,11 @@ from apps.pages.content.core_pages import ABOUT
 from apps.pages.models import FlexPage, HomePage, ProjectIndexPage, ProjectPage
 
 IMAGES_DIR = Path(portfolio.__file__).with_name("portfolio_images")
+# Künye alanları: yeni sayfada kaynaktan yazılır, var olan sayfada yalnız boşsa doldurulur
+KUNYE = (
+    "unit_count", "unit_mix", "shop_count", "commercial_area", "block_count", "floor_count", "floors_label",
+    "parking_floors", "build_years", "started_on", "delivered_on",
+)  # fmt: skip
 
 DEMO_INDEX_MARKER = "riskli yapı tespitinden iskâna kadar süreci malikler adına yönetiyoruz"
 INDEX_TEXT = {
@@ -125,8 +130,7 @@ class Command(BaseCommand):
             status=spec.get("status", ""),  # kaynakta durum yoksa doğrulanana kadar boş
             district=self._district(spec),
             neighbourhood=self._neighbourhood(spec),
-            unit_count=spec.get("unit_count"),
-            floor_count=spec.get("floor_count"),
+            **{f: spec[f] for f in KUNYE if spec.get(f)},
             summary=spec["summary"],
             cover_image=images[0],
             video_url=spec.get("video_url", ""),
@@ -213,8 +217,9 @@ class Command(BaseCommand):
     def _refresh(self, page, spec):
         """Var olan sayfaya kaynaktaki yeni bilgiyi işler; editörün girdiğine dokunmaz.
 
-        - Boş künye alanları (durum, ilçe, mahalle, daire/kat sayısı, görselleştirme notu) doldurulur.
-        - Özet yalnız `replaces_summary` ile birebir aynıysa (editör değiştirmemişse) yenilenir.
+        - Boş künye alanları (durum, ilçe, mahalle, KUNYE alanları, görselleştirme notu) doldurulur.
+        - Özet yalnız `replaces_summary` (ya da listesindeki bir önceki sürüm) ile birebir aynıysa
+          (editör değiştirmemişse) yenilenir.
         - Galeri yalnız `replaces_gallery` verilmiş ve galeri hâlâ ilk aktarımın görselleriyse yenilenir.
         """
         changed = False
@@ -222,9 +227,8 @@ class Command(BaseCommand):
             ("status", spec.get("status")),
             ("district", self._district(spec)),
             ("neighbourhood", self._neighbourhood(spec)),
-            ("unit_count", spec.get("unit_count")),
-            ("floor_count", spec.get("floor_count")),
             ("is_visualization", spec.get("is_visualization")),
+            *((f, spec.get(f)) for f in KUNYE),
         ):
             if value and not getattr(page, field):
                 setattr(page, field, value)
@@ -232,11 +236,12 @@ class Command(BaseCommand):
         if page.district and page.seo_title == f"{spec['title']} | Konut Projesi":
             page.seo_title = self._seo_title(spec)
             changed = True
-        old = spec.get("replaces_summary")
-        if old and page.summary == old:
-            page.summary = spec["summary"]
-            if page.search_description == old[:160]:
+        old = spec.get("replaces_summary") or ()
+        olds = [old] if isinstance(old, str) else list(old)
+        if page.summary in olds and page.summary != spec["summary"]:
+            if page.search_description in {o[:160] for o in olds}:
                 page.search_description = spec["summary"][:160]
+            page.summary = spec["summary"]
             changed = True
         if spec.get("replaces_gallery") and self._gallery_is_first_import(page, spec):
             legacy_cover = page.cover_image_id in self._gallery_image_ids(page) or page.cover_image_id is None

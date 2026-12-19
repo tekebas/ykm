@@ -223,8 +223,25 @@ class ProjectPage(BasePage):
     cover_image = models.ForeignKey(
         "wagtailimages.Image", null=True, blank=True, on_delete=models.SET_NULL, related_name="+"
     )
-    unit_count = models.PositiveIntegerField("Bağımsız bölüm sayısı", null=True, blank=True)
+    unit_count = models.PositiveIntegerField("Daire sayısı", null=True, blank=True)
+    unit_mix = models.CharField("Daire tipleri", max_length=80, blank=True, help_text="Ör. 2+1, 3+1, 4+1")
+    shop_count = models.PositiveSmallIntegerField("Dükkân sayısı", null=True, blank=True)
+    commercial_area = models.PositiveIntegerField("Dükkân alanı (m²)", null=True, blank=True)
+    block_count = models.PositiveSmallIntegerField("Blok sayısı", null=True, blank=True)
     floor_count = models.PositiveSmallIntegerField("Kat sayısı", null=True, blank=True)
+    floors_label = models.CharField(
+        "Kat (metin)",
+        max_length=40,
+        blank=True,
+        help_text="Kat sayısı tek rakamla anlatılamıyorsa (ör. 'Zemin + 11', '7 ve 8 kat'). Doluysa sitede bu görünür.",
+    )
+    parking_floors = models.PositiveSmallIntegerField("Kapalı otopark (kat)", null=True, blank=True)
+    build_years = models.CharField(
+        "Yapım yılları",
+        max_length=20,
+        blank=True,
+        help_text="Ör. 2014–2015. Doluysa sitede başlangıç/teslim tarihleri yerine bu görünür.",
+    )
     started_on = models.DateField("Başlangıç", null=True, blank=True)
     delivered_on = models.DateField("Teslim", null=True, blank=True)
     delivery_type = models.CharField(
@@ -267,7 +284,14 @@ class ProjectPage(BasePage):
                 FieldPanel("neighbourhood"),
                 FieldPanel("delivery_type"),
                 FieldPanel("unit_count"),
+                FieldPanel("unit_mix"),
+                FieldPanel("shop_count"),
+                FieldPanel("commercial_area"),
+                FieldPanel("block_count"),
                 FieldPanel("floor_count"),
+                FieldPanel("floors_label"),
+                FieldPanel("parking_floors"),
+                FieldPanel("build_years"),
                 FieldPanel("started_on"),
                 FieldPanel("delivered_on"),
             ],
@@ -295,7 +319,14 @@ class ProjectPage(BasePage):
         APIField("cover_share", serializer=ImageRenditionField("fill-1200x630", source="cover_image")),
         APIField("photo_count"),
         APIField("unit_count"),
+        APIField("unit_mix"),
+        APIField("shop_count"),
+        APIField("commercial_area"),
+        APIField("block_count"),
         APIField("floor_count"),
+        APIField("floors_label"),
+        APIField("parking_floors"),
+        APIField("build_years"),
         APIField("started_on"),
         APIField("delivered_on"),
         APIField("delivery_type"),

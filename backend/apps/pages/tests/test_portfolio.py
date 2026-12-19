@@ -49,7 +49,8 @@ class PortfolioImportTests(TestCase):
             self.assertEqual(p.status, spec.get("status", ""))
             self.assertEqual(p.unit_count, spec.get("unit_count"))
             self.assertEqual(p.floor_count, spec.get("floor_count"))
-            self.assertIsNone(p.delivered_on)  # hiçbir kaynakta teslim tarihi yok
+            self.assertEqual(p.delivered_on, spec.get("delivered_on"))  # yalnız Word notunda tarih olanlarda
+            self.assertEqual(p.build_years, spec.get("build_years", ""))
             self.assertIsNotNone(p.cover_image)
             self.assertEqual(len(p.gallery[0].value["images"]), len(spec["images"]))
         esenyurt = real.get(slug="istanbul-rezidans-esenyurt")
@@ -81,7 +82,7 @@ class PortfolioImportTests(TestCase):
             )
             for i in (1, 2, 3)
         ]
-        page.status, page.unit_count, page.summary = "", None, spec["replaces_summary"]
+        page.status, page.unit_count, page.summary = "", None, spec["replaces_summary"][0]
         page.cover_image = legacy[0]
         page.gallery = [
             (
@@ -184,14 +185,14 @@ class PortfolioImportTests(TestCase):
         data = r.json()
         self.assertFalse(data["is_demo"])
         self.assertEqual(data["status"], "completed")
-        self.assertEqual(data["photo_count"], 6)
+        self.assertEqual(data["photo_count"], 11)
 
     def test_listing_has_wide_cover_and_photo_count(self):
         r = self.client.get(
             "/api/v2/pages/", {"type": "pages.ProjectPage", "fields": "cover_wide,photo_count", "order": "title"}
         )
         items = {i["title"]: i for i in r.json()["items"]}
-        self.assertEqual(items["Elmas İstanbul Konakları"]["photo_count"], 20)
+        self.assertEqual(items["Elmas İstanbul Konakları"]["photo_count"], 34)
         self.assertIn("fill-1600x1000", items["İstanbul Rezidans Esenyurt"]["cover_wide"]["url"])
 
     def test_stale_about_blocks_replaced_but_editor_text_kept(self):
@@ -292,7 +293,7 @@ class FloorPlanImportTests(TestCase):
         with mock.patch("apps.pages.management.commands.import_portfolio.IMAGES_DIR", IMAGES):
             call_command("import_portfolio", verbosity=0)
         page.refresh_from_db()
-        self.assertEqual(page.photo_count, 20)
+        self.assertEqual(page.photo_count, 34)
         self.assertEqual(len(page.floor_plans), 1)
 
 
@@ -312,7 +313,7 @@ class SitemapAndLlmsDataTests(TestCase):
         elmas = rows["/projeler/elmas-istanbul-konaklari/"]
         self.assertEqual(elmas["project"]["unit_count"], 80)
         self.assertEqual(elmas["project"]["plan_count"], 3)
-        self.assertEqual(len(elmas["images"]), 20 + 3)  # kapak galerinin ilk fotoğrafı: tekrar yazılmaz
+        self.assertEqual(len(elmas["images"]), 34 + 3)  # kapak galerinin ilk fotoğrafı: tekrar yazılmaz
         self.assertEqual(rows["/"]["images"], [])
 
     def test_llms_full_has_floor_plan_areas(self):
@@ -406,3 +407,52 @@ class AdReviewFixesTests(TestCase):
     def test_project_share_image_is_cover(self):
         res = self.client.get("/api/v2/pages/find/?html_path=/projeler/elmas-istanbul-konaklari/", follow=True).json()
         self.assertIn("fill-1200x630", res["cover_share"]["url"])
+
+
+@override_settings(DEBUG=True, MEDIA_ROOT=MEDIA)
+@mock.patch("apps.pages.management.commands.import_portfolio.IMAGES_DIR", IMAGES)
+class PortfolioKunyeTests(TestCase):
+    """KANCA İNŞAAT klasörü (2026-12-19): Word notlarındaki künye ve yeni planlar var olan sayfalara işlenir."""
+
+    @classmethod
+    def setUpTestData(cls):
+        _fake_images()
+        call_command("bootstrap_site", "--dev", verbosity=0)
+        call_command("seed_districts", verbosity=0)
+        with mock.patch("apps.pages.management.commands.import_portfolio.IMAGES_DIR", IMAGES):
+            call_command("import_portfolio", verbosity=0)
+
+    @classmethod
+    def tearDownClass(cls):
+        super().tearDownClass()
+        shutil.rmtree(IMAGES, ignore_errors=True)
+
+    def _rerun(self):
+        with mock.patch("apps.pages.management.commands.import_portfolio.IMAGES_DIR", IMAGES):
+            call_command("import_portfolio", verbosity=0)
+
+    def test_empty_kunye_and_previous_summary_refreshed_editor_values_kept(self):
+        spec = next(s for s in portfolio.PROJECTS if s["slug"] == "elmas-istanbul-konaklari")
+        page = ProjectPage.objects.get(slug=spec["slug"])
+        # Önceki sürümdeki hâli: künye boş, özet önceki metin, editör blok sayısını kendisi girmiş
+        page.unit_mix, page.parking_floors, page.started_on, page.block_count = "", None, None, 9
+        page.summary = spec["replaces_summary"][1]
+        page.save_revision().publish()
+        self._rerun()
+        page.refresh_from_db()
+        self.assertEqual((page.unit_mix, page.parking_floors), ("2+1, 3+1, 4+1, 5+2", 1))
+        self.assertEqual(str(page.started_on), "2018-08-10")
+        self.assertEqual(page.block_count, 9)  # editörün değeri korunur
+        self.assertEqual(page.summary, spec["summary"])
+
+    def test_new_floor_plans_and_gallery_photos(self):
+        bah = ProjectPage.objects.get(slug="bahcelievler-konut-projesi")
+        self.assertEqual(len(bah.floor_plans), 8)
+        rez = ProjectPage.objects.get(slug="istanbul-rezidans-esenyurt")
+        tips = [b.value["title"] for b in rez.floor_plans]
+        self.assertEqual(tips[0], "Tip 01")
+        self.assertEqual(len(tips), 8)
+        self.assertEqual(rez.floor_plans[0].value["net_area"], 88)
+        self.assertEqual((rez.floors_label, rez.commercial_area, rez.build_years), ("Zemin + 11", 1400, "2017–2019"))
+        sen = ProjectPage.objects.get(slug="sen-apartmani")
+        self.assertEqual((sen.unit_count, sen.shop_count, sen.build_years), (4, 2, "2013–2014"))

@@ -1414,6 +1414,581 @@
     "renk_sapmasi_rb": 6.7
    },
    "sha": "7407b9afbe54dafb"
+  },
+  "backend/apps/pages/content/portfolio_images/bahcelievler-konut-plan-a1-normal.webp": {
+   "boyut": "1696x2400",
+   "once": {
+    "parlaklik": 241.7,
+    "kontrast_araligi": 254.0,
+    "renk_sapmasi_rb": 0.0
+   },
+   "uyari": [],
+   "islem": [
+    "kat planı: renk işlemi uygulanmaz"
+   ],
+   "sha": "8ffd49a6bda69a68"
+  },
+  "backend/apps/pages/content/portfolio_images/bahcelievler-konut-plan-a1-zemin.webp": {
+   "boyut": "1578x2400",
+   "once": {
+    "parlaklik": 241.7,
+    "kontrast_araligi": 254.0,
+    "renk_sapmasi_rb": 0.0
+   },
+   "uyari": [],
+   "islem": [
+    "kat planı: renk işlemi uygulanmaz"
+   ],
+   "sha": "5134c8a25c54dfdd"
+  },
+  "backend/apps/pages/content/portfolio_images/bahcelievler-konut-plan-a2-bodrum.webp": {
+   "boyut": "1663x2400",
+   "once": {
+    "parlaklik": 240.7,
+    "kontrast_araligi": 255.0,
+    "renk_sapmasi_rb": 0.0
+   },
+   "uyari": [],
+   "islem": [
+    "kat planı: renk işlemi uygulanmaz"
+   ],
+   "sha": "3789c0cda9a7c4e9"
+  },
+  "backend/apps/pages/content/portfolio_images/bahcelievler-konut-plan-a2a3-normal.webp": {
+   "boyut": "1921x2400",
+   "once": {
+    "parlaklik": 239.3,
+    "kontrast_araligi": 255.0,
+    "renk_sapmasi_rb": 0.0
+   },
+   "uyari": [],
+   "islem": [
+    "kat planı: renk işlemi uygulanmaz"
+   ],
+   "sha": "8cd6dac645b67539"
+  },
+  "backend/apps/pages/content/portfolio_images/bahcelievler-konut-plan-a2a3-zemin.webp": {
+   "boyut": "1921x2400",
+   "once": {
+    "parlaklik": 240.1,
+    "kontrast_araligi": 254.0,
+    "renk_sapmasi_rb": 0.0
+   },
+   "uyari": [],
+   "islem": [
+    "kat planı: renk işlemi uygulanmaz"
+   ],
+   "sha": "2981159b35a14997"
+  },
+  "backend/apps/pages/content/portfolio_images/bahcelievler-konut-plan-a3-bodrum.webp": {
+   "boyut": "1666x2400",
+   "once": {
+    "parlaklik": 240.9,
+    "kontrast_araligi": 255.0,
+    "renk_sapmasi_rb": 0.0
+   },
+   "uyari": [],
+   "islem": [
+    "kat planı: renk işlemi uygulanmaz"
+   ],
+   "sha": "a58126ff9d4d4fb2"
+  },
+  "backend/apps/pages/content/portfolio_images/bahcelievler-konut-plan-a4-normal.webp": {
+   "boyut": "1932x2400",
+   "once": {
+    "parlaklik": 240.1,
+    "kontrast_araligi": 255.0,
+    "renk_sapmasi_rb": 0.0
+   },
+   "uyari": [],
+   "islem": [
+    "kat planı: renk işlemi uygulanmaz"
+   ],
+   "sha": "2d46ec738f06e976"
+  },
+  "backend/apps/pages/content/portfolio_images/bahcelievler-konut-plan-a4-zemin.webp": {
+   "boyut": "1839x2400",
+   "once": {
+    "parlaklik": 241.6,
+    "kontrast_araligi": 254.0,
+    "renk_sapmasi_rb": 0.0
+   },
+   "uyari": [],
+   "islem": [
+    "kat planı: renk işlemi uygulanmaz"
+   ],
+   "sha": "3b85e7fc017a0ae4"
+  },
+  "backend/apps/pages/content/portfolio_images/elmas-ik-21.webp": {
+   "boyut": "1600x900",
+   "once": {
+    "parlaklik": 130.8,
+    "kontrast_araligi": 211.1,
+    "renk_sapmasi_rb": 5.2
+   },
+   "uyari": [],
+   "islem": [
+    "kontrast",
+    "lacivert tonlama + netlik"
+   ],
+   "sonra": {
+    "parlaklik": 130.4,
+    "kontrast_araligi": 234.5,
+    "renk_sapmasi_rb": 4.5
+   },
+   "sha": "2d0242d0b48f1262"
+  },
+  "backend/apps/pages/content/portfolio_images/elmas-ik-22.webp": {
+   "boyut": "1600x900",
+   "once": {
+    "parlaklik": 103.6,
+    "kontrast_araligi": 188.6,
+    "renk_sapmasi_rb": -16.7
+   },
+   "uyari": [],
+   "islem": [
+    "renk dengesi",
+    "kontrast",
+    "lacivert tonlama + netlik"
+   ],
+   "sonra": {
+    "parlaklik": 105.4,
+    "kontrast_araligi": 213.4,
+    "renk_sapmasi_rb": -13.9
+   },
+   "sha": "6562c6a5f2e83550"
+  },
+  "backend/apps/pages/content/portfolio_images/elmas-ik-23.webp": {
+   "boyut": "1600x900",
+   "once": {
+    "parlaklik": 125.1,
+    "kontrast_araligi": 211.5,
+    "renk_sapmasi_rb": 14.8
+   },
+   "uyari": [],
+   "islem": [
+    "renk dengesi",
+    "kontrast",
+    "lacivert tonlama + netlik"
+   ],
+   "sonra": {
+    "parlaklik": 119.9,
+    "kontrast_araligi": 233.7,
+    "renk_sapmasi_rb": 8.7
+   },
+   "sha": "d52fa308cf369a41"
+  },
+  "backend/apps/pages/content/portfolio_images/elmas-ik-24.webp": {
+   "boyut": "1600x900",
+   "once": {
+    "parlaklik": 122.3,
+    "kontrast_araligi": 211.1,
+    "renk_sapmasi_rb": 0.5
+   },
+   "uyari": [],
+   "islem": [
+    "kontrast",
+    "lacivert tonlama + netlik"
+   ],
+   "sonra": {
+    "parlaklik": 121.9,
+    "kontrast_araligi": 232.7,
+    "renk_sapmasi_rb": -0.9
+   },
+   "sha": "0bae7e16dbe8316c"
+  },
+  "backend/apps/pages/content/portfolio_images/elmas-ik-25.webp": {
+   "boyut": "1600x900",
+   "once": {
+    "parlaklik": 147.1,
+    "kontrast_araligi": 234.6,
+    "renk_sapmasi_rb": -5.9
+   },
+   "uyari": [],
+   "islem": [
+    "lacivert tonlama + netlik"
+   ],
+   "sonra": {
+    "parlaklik": 146.7,
+    "kontrast_araligi": 243.9,
+    "renk_sapmasi_rb": -6.1
+   },
+   "sha": "ae43e2bdd1b40876"
+  },
+  "backend/apps/pages/content/portfolio_images/elmas-ik-26.webp": {
+   "boyut": "1600x900",
+   "once": {
+    "parlaklik": 139.7,
+    "kontrast_araligi": 215.5,
+    "renk_sapmasi_rb": -4.2
+   },
+   "uyari": [],
+   "islem": [
+    "kontrast",
+    "lacivert tonlama + netlik"
+   ],
+   "sonra": {
+    "parlaklik": 141.0,
+    "kontrast_araligi": 239.9,
+    "renk_sapmasi_rb": -5.4
+   },
+   "sha": "f553a3d0f83b6293"
+  },
+  "backend/apps/pages/content/portfolio_images/elmas-ik-27.webp": {
+   "boyut": "1600x900",
+   "once": {
+    "parlaklik": 132.7,
+    "kontrast_araligi": 229.6,
+    "renk_sapmasi_rb": -0.3
+   },
+   "uyari": [],
+   "islem": [
+    "lacivert tonlama + netlik"
+   ],
+   "sonra": {
+    "parlaklik": 132.3,
+    "kontrast_araligi": 241.3,
+    "renk_sapmasi_rb": -1.3
+   },
+   "sha": "172e1107d3f3ac56"
+  },
+  "backend/apps/pages/content/portfolio_images/elmas-ik-28.webp": {
+   "boyut": "1600x900",
+   "once": {
+    "parlaklik": 151.0,
+    "kontrast_araligi": 243.1,
+    "renk_sapmasi_rb": -3.5
+   },
+   "uyari": [],
+   "islem": [
+    "lacivert tonlama + netlik"
+   ],
+   "sonra": {
+    "parlaklik": 150.6,
+    "kontrast_araligi": 249.6,
+    "renk_sapmasi_rb": -3.9
+   },
+   "sha": "22462bcf44413b11"
+  },
+  "backend/apps/pages/content/portfolio_images/elmas-ik-29.webp": {
+   "boyut": "1600x900",
+   "once": {
+    "parlaklik": 129.8,
+    "kontrast_araligi": 231.4,
+    "renk_sapmasi_rb": 9.5
+   },
+   "uyari": [],
+   "islem": [
+    "renk dengesi",
+    "lacivert tonlama + netlik"
+   ],
+   "sonra": {
+    "parlaklik": 127.1,
+    "kontrast_araligi": 238.3,
+    "renk_sapmasi_rb": 4.7
+   },
+   "sha": "9eb107872c50b03b"
+  },
+  "backend/apps/pages/content/portfolio_images/elmas-ik-30.webp": {
+   "boyut": "1600x900",
+   "once": {
+    "parlaklik": 142.1,
+    "kontrast_araligi": 230.0,
+    "renk_sapmasi_rb": 9.9
+   },
+   "uyari": [],
+   "islem": [
+    "renk dengesi",
+    "lacivert tonlama + netlik"
+   ],
+   "sonra": {
+    "parlaklik": 140.7,
+    "kontrast_araligi": 236.9,
+    "renk_sapmasi_rb": 5.7
+   },
+   "sha": "8b992aef75a7f56d"
+  },
+  "backend/apps/pages/content/portfolio_images/elmas-ik-31.webp": {
+   "boyut": "1600x900",
+   "once": {
+    "parlaklik": 133.5,
+    "kontrast_araligi": 239.9,
+    "renk_sapmasi_rb": 2.1
+   },
+   "uyari": [],
+   "islem": [
+    "lacivert tonlama + netlik"
+   ],
+   "sonra": {
+    "parlaklik": 133.0,
+    "kontrast_araligi": 244.6,
+    "renk_sapmasi_rb": 1.0
+   },
+   "sha": "351688f3959eb99d"
+  },
+  "backend/apps/pages/content/portfolio_images/elmas-ik-32.webp": {
+   "boyut": "1600x900",
+   "once": {
+    "parlaklik": 144.9,
+    "kontrast_araligi": 226.7,
+    "renk_sapmasi_rb": 40.6
+   },
+   "uyari": [],
+   "islem": [
+    "renk dengesi",
+    "kontrast",
+    "lacivert tonlama + netlik"
+   ],
+   "sonra": {
+    "parlaklik": 137.4,
+    "kontrast_araligi": 244.2,
+    "renk_sapmasi_rb": 30.3
+   },
+   "sha": "b8b7bf619d1c6bd9"
+  },
+  "backend/apps/pages/content/portfolio_images/elmas-ik-33.webp": {
+   "boyut": "1600x900",
+   "once": {
+    "parlaklik": 86.6,
+    "kontrast_araligi": 214.8,
+    "renk_sapmasi_rb": 9.6
+   },
+   "uyari": [],
+   "islem": [
+    "renk dengesi",
+    "kontrast",
+    "gölgeler açıldı",
+    "lacivert tonlama + netlik"
+   ],
+   "sonra": {
+    "parlaklik": 104.3,
+    "kontrast_araligi": 237.5,
+    "renk_sapmasi_rb": 2.2
+   },
+   "sha": "da1ac94c8081e4a9"
+  },
+  "backend/apps/pages/content/portfolio_images/elmas-ik-34.webp": {
+   "boyut": "1600x900",
+   "once": {
+    "parlaklik": 148.3,
+    "kontrast_araligi": 223.3,
+    "renk_sapmasi_rb": 12.1
+   },
+   "uyari": [],
+   "islem": [
+    "renk dengesi",
+    "lacivert tonlama + netlik"
+   ],
+   "sonra": {
+    "parlaklik": 146.8,
+    "kontrast_araligi": 236.8,
+    "renk_sapmasi_rb": 7.2
+   },
+   "sha": "99d1dedff22fbac0"
+  },
+  "backend/apps/pages/content/portfolio_images/rezidans-esenyurt-10.webp": {
+   "boyut": "2400x1030",
+   "once": {
+    "parlaklik": 123.4,
+    "kontrast_araligi": 206.3,
+    "renk_sapmasi_rb": 63.5
+   },
+   "uyari": [],
+   "islem": [
+    "renk dengesi",
+    "kontrast",
+    "lacivert tonlama + netlik"
+   ],
+   "sonra": {
+    "parlaklik": 119.2,
+    "kontrast_araligi": 227.1,
+    "renk_sapmasi_rb": 50.0
+   },
+   "sha": "0710b977135fca6e"
+  },
+  "backend/apps/pages/content/portfolio_images/rezidans-esenyurt-11.webp": {
+   "boyut": "2400x1109",
+   "once": {
+    "parlaklik": 122.9,
+    "kontrast_araligi": 186.9,
+    "renk_sapmasi_rb": 19.7
+   },
+   "uyari": [],
+   "islem": [
+    "renk dengesi",
+    "kontrast",
+    "lacivert tonlama + netlik"
+   ],
+   "sonra": {
+    "parlaklik": 132.6,
+    "kontrast_araligi": 210.6,
+    "renk_sapmasi_rb": 13.1
+   },
+   "sha": "9b34e94d09e8142a"
+  },
+  "backend/apps/pages/content/portfolio_images/rezidans-esenyurt-7.webp": {
+   "boyut": "2400x1647",
+   "once": {
+    "parlaklik": 90.9,
+    "kontrast_araligi": 216.0,
+    "renk_sapmasi_rb": 40.5
+   },
+   "uyari": [],
+   "islem": [
+    "renk dengesi",
+    "kontrast",
+    "gölgeler açıldı",
+    "lacivert tonlama + netlik"
+   ],
+   "sonra": {
+    "parlaklik": 107.1,
+    "kontrast_araligi": 234.1,
+    "renk_sapmasi_rb": 29.6
+   },
+   "sha": "8194048a87f01a36"
+  },
+  "backend/apps/pages/content/portfolio_images/rezidans-esenyurt-8.webp": {
+   "boyut": "2400x1125",
+   "once": {
+    "parlaklik": 154.9,
+    "kontrast_araligi": 218.7,
+    "renk_sapmasi_rb": 19.0
+   },
+   "uyari": [],
+   "islem": [
+    "renk dengesi",
+    "lacivert tonlama + netlik"
+   ],
+   "sonra": {
+    "parlaklik": 154.2,
+    "kontrast_araligi": 223.4,
+    "renk_sapmasi_rb": 12.8
+   },
+   "sha": "9f147f9829d6b0bd"
+  },
+  "backend/apps/pages/content/portfolio_images/rezidans-esenyurt-9.webp": {
+   "boyut": "2400x1489",
+   "once": {
+    "parlaklik": 150.6,
+    "kontrast_araligi": 209.5,
+    "renk_sapmasi_rb": 15.4
+   },
+   "uyari": [],
+   "islem": [
+    "renk dengesi",
+    "kontrast",
+    "lacivert tonlama + netlik"
+   ],
+   "sonra": {
+    "parlaklik": 149.4,
+    "kontrast_araligi": 230.8,
+    "renk_sapmasi_rb": 10.5
+   },
+   "sha": "2814d5ea8701c696"
+  },
+  "backend/apps/pages/content/portfolio_images/rezidans-esenyurt-plan-tip01.webp": {
+   "boyut": "2400x1709",
+   "once": {
+    "parlaklik": 161.7,
+    "kontrast_araligi": 253.0,
+    "renk_sapmasi_rb": 26.6
+   },
+   "uyari": [],
+   "islem": [
+    "kat planı: renk işlemi uygulanmaz"
+   ],
+   "sha": "7cd72c64379c5f0c"
+  },
+  "backend/apps/pages/content/portfolio_images/rezidans-esenyurt-plan-tip02.webp": {
+   "boyut": "2400x1594",
+   "once": {
+    "parlaklik": 159.2,
+    "kontrast_araligi": 253.0,
+    "renk_sapmasi_rb": 26.1
+   },
+   "uyari": [],
+   "islem": [
+    "kat planı: renk işlemi uygulanmaz"
+   ],
+   "sha": "77b55f05c53dc156"
+  },
+  "backend/apps/pages/content/portfolio_images/rezidans-esenyurt-plan-tip03.webp": {
+   "boyut": "2106x1586",
+   "once": {
+    "parlaklik": 140.6,
+    "kontrast_araligi": 253.0,
+    "renk_sapmasi_rb": 26.1
+   },
+   "uyari": [],
+   "islem": [
+    "kat planı: renk işlemi uygulanmaz"
+   ],
+   "sha": "a6f3fd1f9864f935"
+  },
+  "backend/apps/pages/content/portfolio_images/rezidans-esenyurt-plan-tip04.webp": {
+   "boyut": "2106x1586",
+   "once": {
+    "parlaklik": 140.3,
+    "kontrast_araligi": 248.0,
+    "renk_sapmasi_rb": 26.5
+   },
+   "uyari": [],
+   "islem": [
+    "kat planı: renk işlemi uygulanmaz"
+   ],
+   "sha": "ef7950ab0f6a88e5"
+  },
+  "backend/apps/pages/content/portfolio_images/rezidans-esenyurt-plan-tip05.webp": {
+   "boyut": "2064x1950",
+   "once": {
+    "parlaklik": 137.8,
+    "kontrast_araligi": 250.0,
+    "renk_sapmasi_rb": 21.2
+   },
+   "uyari": [],
+   "islem": [
+    "kat planı: renk işlemi uygulanmaz"
+   ],
+   "sha": "53ffbcb3ac2402f3"
+  },
+  "backend/apps/pages/content/portfolio_images/rezidans-esenyurt-plan-tip06.webp": {
+   "boyut": "2064x1950",
+   "once": {
+    "parlaklik": 138.6,
+    "kontrast_araligi": 248.0,
+    "renk_sapmasi_rb": 21.9
+   },
+   "uyari": [],
+   "islem": [
+    "kat planı: renk işlemi uygulanmaz"
+   ],
+   "sha": "3401c5f94f3b7d4d"
+  },
+  "backend/apps/pages/content/portfolio_images/rezidans-esenyurt-plan-tip07.webp": {
+   "boyut": "1462x1831",
+   "once": {
+    "parlaklik": 141.8,
+    "kontrast_araligi": 251.3,
+    "renk_sapmasi_rb": 23.7
+   },
+   "uyari": [],
+   "islem": [
+    "kat planı: renk işlemi uygulanmaz"
+   ],
+   "sha": "5d6e99a9efca1396"
+  },
+  "backend/apps/pages/content/portfolio_images/rezidans-esenyurt-plan-tip08.webp": {
+   "boyut": "2400x1507",
+   "once": {
+    "parlaklik": 158.1,
+    "kontrast_araligi": 250.0,
+    "renk_sapmasi_rb": 26.7
+   },
+   "uyari": [],
+   "islem": [
+    "kat planı: renk işlemi uygulanmaz"
+   ],
+   "sha": "5f23a5b44d6c38a7"
   }
  }
 }

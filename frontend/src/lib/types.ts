@@ -40,7 +40,14 @@ export type ProjectPage = BasePage & {
   cover_image: Image;
   cover_thumb: Image;
   unit_count: number | null;
+  unit_mix?: string;
+  shop_count?: number | null;
+  commercial_area?: number | null;
+  block_count?: number | null;
   floor_count: number | null;
+  floors_label?: string;
+  parking_floors?: number | null;
+  build_years?: string;
   started_on: string | null;
   delivered_on: string | null;
   delivery_type: string;

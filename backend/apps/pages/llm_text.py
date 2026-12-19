@@ -194,8 +194,16 @@ def page_markdown(page) -> str:
             ("Durum", p.get_status_display()),
             ("İlçe", p.district.name if p.district else ""),
             ("Teslim modeli", p.get_delivery_type_display() if p.delivery_type else ""),
-            ("Bağımsız bölüm", str(p.unit_count) if p.unit_count else ""),
-            ("Kat", str(p.floor_count) if p.floor_count else ""),
+            ("Daire", str(p.unit_count) if p.unit_count else ""),
+            ("Daire tipleri", p.unit_mix),
+            ("Dükkân", str(p.shop_count) if p.shop_count else ""),
+            ("Dükkân alanı", f"{p.commercial_area} m²" if p.commercial_area else ""),
+            ("Blok", str(p.block_count) if p.block_count else ""),
+            ("Kat", p.floors_label or (str(p.floor_count) if p.floor_count else "")),
+            ("Kapalı otopark", f"{p.parking_floors} kat" if p.parking_floors else ""),
+            ("Yapım yılları", p.build_years),
+            ("Başlangıç", p.started_on.strftime("%m/%Y") if p.started_on else ""),
+            ("Teslim", p.delivered_on.strftime("%m/%Y") if p.delivered_on else ""),
         ]
         out += [p.summary, "\n".join(f"- {k}: {v}" for k, v in facts if v), blocks_to_markdown(p.body), _plans(p)]
     return "\n\n".join(s.strip() for s in out if s and s.strip())

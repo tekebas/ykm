@@ -53,9 +53,9 @@ export type ProjectCardData = {
   photoCount?: number;
 };
 
-/** "120 bağımsız bölüm" gibi kısa künye; yalnız bilinen alanlar. */
+/** "120 daire" gibi kısa künye; yalnız bilinen alanlar. */
 export function projectMeta(p: Pick<ProjectCardData, "unitCount">) {
-  return p.unitCount ? `${p.unitCount} bağımsız bölüm` : "";
+  return p.unitCount ? `${p.unitCount} daire` : "";
 }
 
 /**

@@ -9,11 +9,11 @@ const clean = (s: string) => s.replace(/\s+/g, " ").trim();
 
 const line = (p: IndexedPage) => `- [${p.title}](${absoluteUrl(p.path)})${p.search_description ? `: ${clean(p.search_description)}` : ""}`;
 
-/** Proje satırı: künye (ilçe · durum · bağımsız bölüm · kat planı) + açıklama. */
+/** Proje satırı: künye (ilçe · durum · daire · kat planı) + açıklama. */
 const projectLine = (p: IndexedPage) => {
   const f = p.project;
   const facts = f
-    ? [f.district, f.status, f.unit_count ? `${f.unit_count} bağımsız bölüm` : null, f.plan_count ? `${f.plan_count} kat/daire planı` : null]
+    ? [f.district, f.status, f.unit_count ? `${f.unit_count} daire` : null, f.plan_count ? `${f.plan_count} kat/daire planı` : null]
     : [];
   const meta = facts.filter(Boolean).join(" · ");
   return `- [${p.title}](${absoluteUrl(p.path)}): ${[meta, p.search_description ? clean(p.search_description) : ""].filter(Boolean).join(". ")}`;
