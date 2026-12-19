@@ -209,3 +209,19 @@ class ZoningAdminTest(TestCase):
         self.assertEqual(self.client.get(f"/cms/zoning/queries/inspect/{z.pk}/").status_code, 200)
         self.assertEqual(self.client.get("/cms/zoning/queries/?export=csv").status_code, 200)
         self.assertNotEqual(self.client.get("/cms/zoning/queries/add/").status_code, 200)
+
+    def test_csv_export_neutralises_formulas(self):
+        from django.contrib.auth import get_user_model
+
+        notice = publish_legal_text(lc.LegalTextKind.AYDINLATMA, "<p>Aydınlatma metni</p>")
+        ZoningQuery.objects.create(
+            first_name='=HYPERLINK("http://kotu.example","tikla")', last_name="@SUM(1)", phone="+905321112233",
+            email="a@example.com", district="Bağcılar", block="185", parcel="21",
+            notice_version=notice, notice_hash=notice.content_hash,
+        )  # fmt: skip
+        admin = get_user_model().objects.create_superuser("admin", "admin@example.com", "x")
+        self.client.force_login(admin)
+        body = b"".join(self.client.get("/cms/zoning/queries/?export=csv").streaming_content).decode()
+        self.assertIn("'=HYPERLINK", body)
+        self.assertIn("'@SUM(1)", body)
+        self.assertIn(",+905321112233,", body)  # doğrulanmış telefon olduğu gibi kalır
