@@ -31,7 +31,8 @@ function galleryOf(blocks: StreamBlock[]): { heading: string; anchor: string; it
   return items.length ? { heading: v.heading || "Proje görselleri", anchor: v.anchor || "galeri", items } : null;
 }
 
-const HERO_FACTS = new Set(["Konum", "Durum", "Daire", "Kat", "Yapım", "Teslim", "Planlanan teslim"]);
+// Durum kapakta rozet olarak zaten görünür; yerine başlangıç/bitiş tarihleri
+const HERO_FACTS = new Set(["Konum", "Daire", "Kat", "Yapım", "Başlangıç", "Bitiş", "Planlanan bitiş"]);
 
 /** Dükkân künyesi: adet ve/veya toplam alan ("2", "1.500 m²", "2 · 1.500 m²"). */
 function shops(count?: number | null, area?: number | null) {
@@ -55,8 +56,8 @@ export async function ProjectDetail({ page: p, path }: { page: ProjectPage; path
     ...((p.build_years
       ? [["Yapım", p.build_years]]
       : [
-          ["Başlangıç", fmtDate(p.started_on, "month")],
-          [p.status === "completed" || !p.status ? "Teslim" : "Planlanan teslim", fmtDate(p.delivered_on, "month")],
+          ["Başlangıç", fmtDate(p.started_on)],
+          [p.status === "completed" || !p.status ? "Bitiş" : "Planlanan bitiş", fmtDate(p.delivered_on)],
         ]) as [string, string | null | undefined][]),
   ];
   const shownFacts = facts.filter(([, v]) => v !== null && v !== undefined && v !== "");

@@ -21,7 +21,8 @@ Görseller `portfolio_images/` altında; asıllarından en uzun kenar ≤2400 px
 
 Alanlar: status ("completed" | "ongoing" | "planned" | ""), district, neighbourhood, unit_count (daire),
 unit_mix, shop_count, commercial_area (dükkân m²), block_count, floor_count, floors_label, parking_floors,
-build_years ("2014–2015"), started_on / delivered_on (date), is_visualization, caption, video_url,
+build_years ("2014–2015"), started_on / delivered_on (date), replaces_kunye ({alan: önceki aktarımın değeri}),
+is_visualization, caption, video_url,
 first (listede ilk sıraya al),
 floor_plans (kat planları; ProjectPage.floor_plans boşsa doldurulur, bkz. _plan).
 Var olan sayfalar için (import_portfolio yeniden çalışınca): boş künye alanları doldurulur;
@@ -263,7 +264,8 @@ PROJECTS = [
         "unit_count": 138,
         "unit_mix": "3+1",
         "block_count": 4,
-        "floors_label": "7 ve 8 kat",
+        "floors_label": "2 blok 8, 2 blok 7 kat",
+        "replaces_kunye": {"floors_label": "7 ve 8 kat"},
         "parking_floors": 2,
         "started_on": date(2027, 3, 20),
         "delivered_on": date(2028, 12, 15),

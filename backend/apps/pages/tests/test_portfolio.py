@@ -456,3 +456,16 @@ class PortfolioKunyeTests(TestCase):
         self.assertEqual((rez.floors_label, rez.commercial_area, rez.build_years), ("Zemin + 11", 1400, "2017–2019"))
         sen = ProjectPage.objects.get(slug="sen-apartmani")
         self.assertEqual((sen.unit_count, sen.shop_count, sen.build_years), (4, 2, "2013–2014"))
+
+    def test_previous_import_kunye_value_replaced_but_editor_value_kept(self):
+        bah = ProjectPage.objects.get(slug="bahcelievler-konut-projesi")
+        bah.floors_label = "7 ve 8 kat"  # önceki aktarımın değeri
+        bah.save_revision().publish()
+        self._rerun()
+        bah.refresh_from_db()
+        self.assertEqual(bah.floors_label, "2 blok 8, 2 blok 7 kat")
+        bah.floors_label = "Editörün yazdığı"
+        bah.save_revision().publish()
+        self._rerun()
+        bah.refresh_from_db()
+        self.assertEqual(bah.floors_label, "Editörün yazdığı")

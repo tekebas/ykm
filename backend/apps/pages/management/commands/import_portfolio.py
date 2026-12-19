@@ -230,7 +230,10 @@ class Command(BaseCommand):
             ("is_visualization", spec.get("is_visualization")),
             *((f, spec.get(f)) for f in KUNYE),
         ):
-            if value and not getattr(page, field):
+            # boşsa ya da önceki aktarımın değeri duruyorsa (replaces_kunye; editör değiştirmemiş) yaz
+            old = spec.get("replaces_kunye", {}).get(field)
+            current = getattr(page, field)
+            if value and (not current or (old is not None and current == old and current != value)):
                 setattr(page, field, value)
                 changed = True
         if page.district and page.seo_title == f"{spec['title']} | Konut Projesi":
