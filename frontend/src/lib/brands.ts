@@ -4,6 +4,9 @@
  */
 export const BRAND_STATEMENT = "YKM, Kanca İnşaat'ın bir kuruluşudur.";
 
+/** Üst menüde logonun altında görünen satır (ufuk, 2026-12-19). Alt bilgide kullanılmaz. */
+export const LOGO_TAGLINE = "YKM Yapı, Kanca İnşaat kuruluşudur";
+
 export const FOUNDING = { year: 1992, founder: "Kemal Kanca", leader: "Yusuf Kanca" } as const;
 
 export type SubBrand = { key: string; name: string; role: string; description: string; url?: string };

@@ -10,6 +10,9 @@ bu komut yalnız panelde saklanan içeriği günceller:
 - Kentsel Dönüşüm: hesaplama bölümünün girişindeki kat karşılığı payı ifadesi kalkar (araç siteden kaldırıldı).
 - Vitrin (2026-12-18, ufuk): Elmas İstanbul Konakları proje listesinde ve ana sayfa vitrinlerinde 1. sıraya alınır;
   kapağı hâlâ ilk aktarımdaki kuşbakışı görselse havuzlu avlu görseliyle değişir.
+- Adres (2026-12-19, ufuk): ofis Esenyurt'a taşındı. Kurum adresi hâlâ Bahçelievler ise yenisiyle değişir;
+  hukuki metinlerdeki eski adres ve İletişim sayfasındaki "Ofisimiz İstanbul Bahçelievler'dedir" cümlesi güncellenir.
+- Elmas İstanbul Konakları'nın durumu boşsa "tamamlandı" yapılır (2026-12-19, ufuk).
 - Devlet destekleri: "3 milyon TL" bölümü, Bakanlık kılavuzundaki ayrıntılı kredi koşullarıyla değişir.
 
 Editörün panelden değiştirdiği metne dokunulmaz: her adım yalnız eski seed metnini tanırsa yazar.
@@ -24,10 +27,15 @@ from wagtail.images import get_image_model
 from apps.core.models import OrganizationSettings
 from apps.pages.content import core_pages, support
 from apps.pages.management.commands.add_calculators_block import BLOCK as CALC_BLOCK
-from apps.pages.models import FlexPage, HomePage, ProjectPage
+from apps.pages.management.commands.seed_core_pages import org_context
+from apps.pages.models import FlexPage, HomePage, LegalPage, ProjectPage
 
 FOUNDING_YEAR = 1992
 EMAIL = "info@kancainsaat.com.tr"
+OLD_DISTRICT = "Bahçelievler"
+NEW_ADDRESS = {"street_address": "Mehterçeşme Mahallesi Ufuk Caddesi 1972. Sokak No: 3", "district": "Esenyurt"}
+OLD_OFFICE_MARK = "Ofisimiz İstanbul Bahçelievler'dedir"
+NEW_OFFICE_MARK = "Ofisimiz İstanbul Esenyurt'tadır"
 OLD_CALC_MARK = "kat karşılığında size kalacak payı"
 OLD_LOAN_MARK = "ayrıntılı yer almıyor"  # eski 3 milyon TL bölümünün son cümlesi
 OLD_SUMMARY_LI = "<li><b>Yeni destek paketi (Nisan 2026):</b>"
@@ -54,7 +62,14 @@ class Command(BaseCommand):
     def handle(self, *args, **opts):
         done = [
             m
-            for m in (self._organization(), self._about(), self._calculators(), self._support(), self._showcase())
+            for m in (
+                self._organization(),
+                self._address(),
+                self._about(),
+                self._calculators(),
+                self._support(),
+                self._showcase(),
+            )
             if m
         ]
         for m in done:
@@ -79,6 +94,38 @@ class Command(BaseCommand):
             return None
         org.save()
         return f"Kurum bilgileri: {', '.join(fields)}"
+
+    def _address(self):
+        """Ofis adresi Esenyurt: kurum bilgileri, hukuki metinler ve İletişim sayfasındaki ofis cümlesi."""
+        org = OrganizationSettings.load()
+        notes = []
+        if org.district == OLD_DISTRICT:
+            old = org_context(org)["{org_address}"]
+            for field, value in NEW_ADDRESS.items():
+                setattr(org, field, value)
+            org.postal_code = ""
+            org.latitude = org.longitude = None
+            org.save()
+            notes.append("kurum adresi")
+            new = org_context(org)["{org_address}"]
+            for page in LegalPage.objects.all():
+                if old != "—" and old in page.body:
+                    page.body = page.body.replace(old, new)
+                    self._publish(page)
+                    notes.append(f"hukuki metin ({page.slug})")
+        page = FlexPage.objects.filter(slug="iletisim").first()
+        if page is not None:
+            blocks = _raw(page)
+            hit = False
+            for i, (t, v) in enumerate(blocks):
+                if t == "rich_text" and OLD_OFFICE_MARK in _body_html(v):
+                    blocks[i] = (t, {**dict(v), "body": _body_html(v).replace(OLD_OFFICE_MARK, NEW_OFFICE_MARK)})
+                    hit = True
+            if hit:
+                page.body = blocks
+                self._publish(page)
+                notes.append("İletişim metni")
+        return f"Adres Esenyurt: {', '.join(notes)}" if notes else None
 
     def _about(self):
         page = FlexPage.objects.filter(slug="hakkimizda").first()
@@ -172,6 +219,10 @@ class Command(BaseCommand):
         if page is None:
             return None
         notes = []
+        if not page.status:
+            page.status = "completed"
+            self._publish(page)
+            notes.append("durum: tamamlandı")
         # Canlıda dosya adı son ek alabilir (elmas-ik-1_AbC.webp); başlık "… — foto/görsel N" sabittir.
         cover = page.cover_image
         if cover and (re.search(r" 1$", cover.title) or re.search(rf"{LEAD_COVER_OLD}[._]", cover.file.name)):

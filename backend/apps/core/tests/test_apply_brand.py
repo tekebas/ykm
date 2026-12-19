@@ -20,6 +20,6 @@ class ApplyBrandTests(TestCase):
         org.save()
         call_command("apply_brand", stdout=io.StringIO())
         org = OrganizationSettings.load()
-        self.assertEqual((org.brand_name, org.city, org.district), ("Kanca İnşaat", "İstanbul", "Bahçelievler"))
+        self.assertEqual((org.brand_name, org.city, org.district), ("Kanca İnşaat", "İstanbul", "Esenyurt"))
         self.assertEqual(org.phone, "+902128541790")
         self.assertEqual(org.email, "info@ornek.com")

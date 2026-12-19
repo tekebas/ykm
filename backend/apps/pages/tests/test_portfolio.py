@@ -55,7 +55,7 @@ class PortfolioImportTests(TestCase):
         esenyurt = real.get(slug="istanbul-rezidans-esenyurt")
         self.assertEqual(esenyurt.district.name, "Esenyurt")
         self.assertEqual((esenyurt.status, esenyurt.unit_count), ("completed", 99))
-        self.assertEqual(real.get(slug="elmas-istanbul-konaklari").status, "")
+        self.assertEqual(real.get(slug="elmas-istanbul-konaklari").status, "completed")
         self.assertEqual(real.get(slug="bagcilar-kirazli-konut-projesi").status, "planned")
 
     def test_neighbourhood_set_when_known(self):

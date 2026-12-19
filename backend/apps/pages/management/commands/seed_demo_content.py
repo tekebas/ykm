@@ -39,8 +39,8 @@ ORGANIZATION = {
     "tadilat ve dekorasyon projelerini planlama, açık iş kapsamı ve uygulama koordinasyonuyla yürütür.",
     "phone": "+902128541790",
     "whatsapp": "+905494411008",
-    "street_address": "Bahçelievler Mahallesi Kalender Sokak No: 2",
-    "district": "Bahçelievler",
+    "street_address": "Mehterçeşme Mahallesi Ufuk Caddesi 1972. Sokak No: 3",
+    "district": "Esenyurt",
     "city": "İstanbul",
 }
 

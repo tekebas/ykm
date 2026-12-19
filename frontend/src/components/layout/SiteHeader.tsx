@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { LOGO_TAGLINE } from "@/lib/brands";
 import { BRAND_LOGO, withBase } from "@/lib/site";
 
 import { HeaderShell } from "./HeaderShell";
@@ -23,10 +24,12 @@ export function SiteHeader({ brand }: { brand: string }) {
   return (
     <HeaderShell>
       <div className="container-x flex h-20 items-center justify-between gap-6">
-        <Link href="/" className="shrink-0" aria-label={`${brand} ana sayfa`}>
+        <Link href="/" className="flex shrink-0 flex-col items-start" aria-label={`${brand} ana sayfa`}>
           {/* K monogramı + KANCA / İNŞAAT (vektör, sabit boyut: CLS yok) */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={withBase(BRAND_LOGO.onDark)} alt={brand} width={218} height={50} className="h-[50px] w-auto" />
+          {/* Logonun altındaki kuruluş satırı: logo genişliğinde, tek satır */}
+          <span className="mt-0.5 whitespace-nowrap text-xs font-medium leading-4 tracking-[0.045em] text-gilt">{LOGO_TAGLINE}</span>
         </Link>
         <nav aria-label="Ana menü" className="hidden items-center gap-8 whitespace-nowrap xl:flex">
           {NAV.map((n) => (
