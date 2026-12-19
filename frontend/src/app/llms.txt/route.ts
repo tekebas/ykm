@@ -36,6 +36,7 @@ export async function GET() {
     ...section("Kentsel dönüşüm rehberi", [
       ...core.filter((p) => !support.includes(p)).map(line),
       `- [Kentsel dönüşüm hesaplama araçları](${absoluteUrl("/kentsel-donusum/hesaplama/")}): emsal ve daire kapasitesi, inşaat maliyeti, devlet desteği ve 3 milyon TL kredi taksiti hesaplayıcıları.`,
+      `- [İstanbul ada parsel imar durumu sorgulama](${absoluteUrl("/kentsel-donusum/imar-durumu/")}): İstanbul'un 39 ilçesinde ada ve parsel numarasıyla parsel sınırı (harita), tapu alanı, uygulama ve nazım imar planı kararı; ilçe belediyesi verisi olan ilçelerde emsal, TAKS, kat adedi ve inşaat nizamı. Kaynak: İBB e-Plan ve ilçe belediyelerinin e-İmar sistemleri; bilgi amaçlıdır.`,
     ]),
     ...section("Devlet destekleri", support.map(line)),
     ...section("Kentsel dönüşüm bilgi bankası", [

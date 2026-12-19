@@ -141,6 +141,8 @@ class Zoning:
     yogunluk: int | None = None
     sit_alani: bool = False
     center: tuple[float, float] | None = None
+    # Parsel sınırı (WGS84): halkalar, her biri [enlem, boylam] noktaları
+    polygon: list[list[list[float]]] = field(default_factory=list)
     kaynaklar: list[str] = field(default_factory=list)
     belediye_durumu: str = "yok"  # "ok" | "bulunamadi" | "hata" | "desteklenmiyor"
 
@@ -224,6 +226,9 @@ def ibb_detail(session: requests.Session, object_id: int, z: Zoning) -> None:
     z.idari_mahalle = _text(a.get("MAHALLE_ADI"))
     z.alan_m2 = _num(a.get("TAPUALAN")) or z.alan_m2
     rings = (p.get("geometry") or {}).get("rings") or []
+    z.polygon = [
+        [[round(c, 7) for c in _to_wgs84(x, y)] for x, y in ring[:2000]] for ring in rings[:20] if len(ring) >= 3
+    ]
     pts = [pt for ring in rings for pt in ring]
     if pts:
         z.center = _to_wgs84(sum(x for x, _ in pts) / len(pts), sum(y for _, y in pts) / len(pts))

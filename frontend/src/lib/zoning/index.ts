@@ -5,11 +5,8 @@ import type { ZoningProvider, ZoningQuery } from "./types";
 
 export * from "./types";
 
-/**
- * Deneme aşaması: sayfa çalışır ama noindex kalır ve hiçbir yerden bağlantı verilmez.
- * Site sahibi onaylayınca true yapılır (bkz. types.ts).
- */
-export const ZONING_PUBLIC = false;
+/** Yayında (site sahibi onayı 19.12.2026): indekslenir, menü ve iç sayfalardan bağlanır. */
+export const ZONING_PUBLIC = true;
 
 export const zoningProvider: ZoningProvider = backendProvider;
 

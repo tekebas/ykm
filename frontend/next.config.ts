@@ -23,6 +23,8 @@ const TURNSTILE = "https://challenges.cloudflare.com";
 // Ölçüm (GA4/GTM) yalnız kimlik verilmişse CSP'ye eklenir; betik çerez onayından sonra yüklenir
 const ANALYTICS = process.env.NEXT_PUBLIC_GA_ID || process.env.NEXT_PUBLIC_GTM_ID;
 const GTAG_SCRIPT = ANALYTICS ? " https://www.googletagmanager.com" : "";
+// İmar sorgusu haritası: OpenStreetMap karoları (yalnız görsel; çerez yok)
+const MAP_TILES = " https://tile.openstreetmap.org";
 const GTAG_CONNECT = ANALYTICS
   ? " https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com"
   : "";
@@ -33,7 +35,7 @@ const csp = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline' ${TURNSTILE}${GTAG_SCRIPT}${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  `img-src 'self' data: blob:${cmsMedia ? ` ${cmsMedia.origin}` : ""}${GTAG_CONNECT}`,
+  `img-src 'self' data: blob:${MAP_TILES}${cmsMedia ? ` ${cmsMedia.origin}` : ""}${GTAG_CONNECT}`,
   "font-src 'self'",
   `connect-src 'self' ${TURNSTILE}${GTAG_CONNECT}${uploadOrigin ? ` ${uploadOrigin}` : ""}${isDev ? " ws:" : ""}`,
   `frame-src ${TURNSTILE}`,

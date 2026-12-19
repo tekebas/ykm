@@ -44,6 +44,7 @@ export const KD_SECTIONS = [
   { href: "/kentsel-donusum/bilgi-bankasi/", label: "Bilgi bankası", desc: "Ne kadar sürer, ne öderim, kaç metrekare alırım: soru soru cevaplar" },
   { href: "/devlet-destekleri/", label: "Destekler ve kredi", desc: "Yarısı Bizden, 3 milyon TL kredi, muafiyetler" },
   { href: "/kentsel-donusum/hesaplama/", label: "Hesaplama", desc: "Daire kapasitesi, maliyet, destek ve taksit" },
+  { href: "/kentsel-donusum/imar-durumu/", label: "İmar durumu", desc: "Ada ve parselle alan, emsal, kat ve harita" },
   { href: "/kentsel-donusum/istanbul/", label: "İlçe rehberleri", desc: "İstanbul'un 39 ilçesi için rehber" },
 ] as const;
 

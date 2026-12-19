@@ -124,3 +124,22 @@ class ZoningApiTest(TestCase):
         self.assertEqual(res["status"], "ok")
         self.assertEqual(res["data"]["belediye_durumu"], "desteklenmiyor")
         self.assertEqual(res["data"]["alan_m2"], 300.0)
+
+
+class IbbDetailTest(TestCase):
+    def test_polygon_in_wgs84(self):
+        ring = [[3231343.43, 5010866.14], [3231360.57, 5010864.85], [3231359.76, 5010860.96], [3231343.43, 5010866.14]]
+        data = {
+            "parcel": [{"attributes": {"TAPUALAN": 178.5, "TAPUMAHADI": "OSMANAĞA"}, "geometry": {"rings": [ring]}}],
+            "functions": [],
+        }
+        session = mock.Mock()
+        session.post.return_value = _resp(json=data)
+        cache.set("zoning:ibb:token", "t")
+        z = istanbul.Zoning(ada="47", parsel="35", ilce="Kadıköy")
+        istanbul.ibb_detail(session, 1, z)
+        lat, lon = z.polygon[0][0]
+        self.assertAlmostEqual(lat, 40.99, places=2)
+        self.assertAlmostEqual(lon, 29.03, places=2)
+        self.assertEqual(len(z.polygon[0]), 4)
+        self.assertEqual(z.alan_m2, 178.5)

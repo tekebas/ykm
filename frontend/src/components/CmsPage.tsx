@@ -10,10 +10,12 @@ import { JsonLd } from "@/components/JsonLd";
 import { Breadcrumbs, PageHeader, PhotoHeader, ProcessHeader } from "@/components/PageChrome";
 import { ProjectDetail } from "@/components/projects/ProjectDetail";
 import { ProjectIndex } from "@/components/projects/ProjectIndex";
+import { ZoningTeaser } from "@/components/zoning/ZoningTeaser";
 import { getPageByPath, getSiteInfo, listPages, pageType, toPath } from "@/lib/cms";
 import { articleLd, faqItems, faqLd, faqPairsLd, itemListLd, placeLd, serviceLd, webPageLd } from "@/lib/jsonld";
 import { SUPPORT_QUESTIONS } from "@/lib/kb";
 import { districtQuestions } from "@/lib/kb/district";
+import { ZONING_PATH } from "@/lib/zoning/path";
 import type {
   AnyPage,
   DistrictGuidePage,
@@ -47,6 +49,7 @@ export async function CmsPage({ path, page: given }: { path: string; page?: AnyP
             return (
               <>
                 <StreamField blocks={p.body.slice(0, at)} showcase />
+                <ZoningTeaser />
                 <KbQuestions limit={4} />
                 <HistoryTeaser />
                 <Brands />
@@ -207,6 +210,19 @@ export async function CmsPage({ path, page: given }: { path: string; page?: AnyP
           </p>
           <StreamField blocks={p.body} hasH1 />
           <StreamField blocks={p.faq} hasH1 />
+          {p.district ? (
+            <aside aria-label="İmar durumu sorgusu" className="container-x py-10 md:py-14">
+              <div className="flex flex-col gap-5 border border-gilt/40 p-6 md:flex-row md:items-center md:justify-between md:p-8">
+                <p className="text-lg leading-relaxed text-fg md:text-xl">
+                  {p.district.name} ilçesindeki arsanızın imar durumunu ada ve parsel numarasıyla sorgulayın; parseli
+                  haritada sınırlarıyla görün.
+                </p>
+                <Link href={`${ZONING_PATH}?ilce=${p.district.slug}`} className="btn btn-gilt shrink-0">
+                  İmar durumunu sorgula <span aria-hidden="true">→</span>
+                </Link>
+              </div>
+            </aside>
+          ) : null}
           {p.district ? <DistrictQuestions district={p.district.name} /> : null}
           <KbQuestions district={p.district?.name} limit={4} tone="tone-navy" />
           {p.nearby_guides?.length ? (

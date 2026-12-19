@@ -37,7 +37,7 @@ class IstanbulZoningView(APIView):
         district = get_object_or_404(District, slug=q["district"])
         block, parcel = q["block"].lstrip("0") or "0", q["parcel"].lstrip("0") or "0"
         tapu = (q.get("tapu_mahalle") or "").strip() or None
-        key = f"zoning:v1:{district.slug}:{block}:{parcel}:{istanbul.norm(tapu)}"
+        key = f"zoning:v2:{district.slug}:{block}:{parcel}:{istanbul.norm(tapu)}"
         result = cache.get(key)
         if result is None:
             result = istanbul.lookup(district.slug, district.name, block, parcel, tapu)

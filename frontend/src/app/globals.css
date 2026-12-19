@@ -276,3 +276,8 @@ body:has([data-quote-page]) .closing-cta { display: none; }
 
 /* Başlık vurgusu (*kelime*): renk tona göre döner. Koyu zeminde altın, fildişinde canlı lacivert. */
 .display em.text-accent, .display em.text-gilt { color: var(--color-emph); }
+
+/* İmar sorgusu haritası: Leaflet katmanları (z-index 400+) sabit başlığın üstüne çıkmasın */
+.parcel-map { position: relative; z-index: 0; isolation: isolate; background: var(--navy-900); }
+.parcel-map .leaflet-control-attribution { font-size: 12px; }
+.parcel-tip { font: 600 14px/1.2 inherit; }

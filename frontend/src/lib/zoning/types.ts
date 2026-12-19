@@ -2,9 +2,8 @@
  * Ada / parsel imar durumu sorgulama: servis sözleşmesi (yalnız İstanbul).
  *
  * Veri backend'deki `apps.zoning` servisinden gelir (İBB e-Plan + ilçe belediyesi e-İmar; ayrıntı
- * `backend/apps/zoning/istanbul.py`). Sayfa `/kentsel-donusum/imar-durumu/` deneme aşamasında:
- * `ZONING_PUBLIC` false iken noindex kalır ve hiçbir menüden/sayfadan bağlantı verilmez.
- * Yayına açılınca: `ZONING_PUBLIC = true`, sayfayı KD_SECTIONS, sitemap ve llms.txt'ye ekleyin.
+ * `backend/apps/zoning/istanbul.py`). Sayfa `/kentsel-donusum/imar-durumu/` yayında (12/2026, site sahibi onayı):
+ * ana menü, KD_SECTIONS, alt bilgi, ana sayfa (ZoningTeaser), ilçe rehberleri, sitemap ve llms.txt'den bağlı.
  */
 export type ZoningQuery = {
   /** Yalnız İstanbul desteklenir */
@@ -43,6 +42,9 @@ export type ZoningInfo = {
   masterPlanName: string | null;
   densityPerHa: number | null;
   heritageSite: boolean;
+  /** Parsel sınırı (WGS84 [enlem, boylam] halkaları) ve merkezi; harita için */
+  polygon: [number, number][][];
+  center: [number, number] | null;
   /** İlçe belediyesi uygulama planı verisi alınabildi mi */
   municipalData: "ok" | "missing";
   notes: string[];

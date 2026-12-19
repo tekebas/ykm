@@ -27,6 +27,8 @@ type Raw = {
   nazim_plan_adi: string | null;
   yogunluk: number | null;
   sit_alani: boolean;
+  polygon: [number, number][][];
+  center: [number, number] | null;
   kaynaklar: string[];
   belediye_durumu: "ok" | "bulunamadi" | "hata" | "desteklenmiyor";
 };
@@ -77,6 +79,8 @@ function toInfo(r: Raw): ZoningInfo {
     masterPlanName: tidy(r.nazim_plan_adi),
     densityPerHa: r.yogunluk,
     heritageSite: r.sit_alani,
+    polygon: r.polygon ?? [],
+    center: r.center ?? null,
     municipalData: municipal ? "ok" : "missing",
     notes,
     source: { name: r.kaynaklar.join(" ve ") || "İBB e-Plan", date: null },
