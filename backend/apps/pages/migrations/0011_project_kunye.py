@@ -34,7 +34,7 @@ class Migration(migrations.Migration):
             name="floors_label",
             field=models.CharField(
                 blank=True,
-                help_text="Kat sayısı tek rakamla anlatılamıyorsa: ör. 'Zemin + 11' ya da '7 ve 8 kat'. Doluysa sitede bu görünür.",
+                help_text="Kat sayısı tek rakamla anlatılamıyorsa (ör. 'Zemin + 11', '7 ve 8 kat'). Doluysa sitede bu görünür.",
                 max_length=40,
                 verbose_name="Kat (metin)",
             ),
