@@ -119,7 +119,15 @@ export function ZoningLookup({ districts }: { districts: Option[] }) {
   };
 
   const q = result?.query;
-  const quoteHref = q ? `/teklif-al/?ilce=${q.district}&ada=${q.block}&parsel=${q.parcel}` : "/teklif-al/";
+  const quoteHref = (() => {
+    if (!q) return "/teklif-al/";
+    const p = new URLSearchParams({ ilce: q.district, ada: q.block, parsel: q.parcel });
+    const info = result?.status === "ok" ? result.info : null;
+    if (info?.neighbourhood) p.set("mahalle", info.neighbourhood);
+    const tapu = info?.tapuNeighbourhood || q.tapuMahalle;
+    if (tapu) p.set("tapu", tapu);
+    return `/teklif-al/?${p.toString()}`;
+  })();
   const est = result?.status === "ok" ? estimates(result.info) : [];
   const districtName = (slug: string) => districts.find((d) => d.slug === slug)?.name ?? "";
 

@@ -13,6 +13,14 @@ import { Turnstile, TURNSTILE_SITE_KEY } from "./Turnstile";
 import { uuid } from "@/lib/uuid";
 
 type District = { name: string; slug: string };
+
+/** Mahalle adı karşılaştırması: Türkçe harf, boşluk ve "mahallesi" eki yok sayılır. */
+const nbKey = (s: string) =>
+  s
+    .toLocaleUpperCase("tr-TR")
+    .replace(/[ÇĞİÖŞÜÂÎÛ]/g, (c) => ({ Ç: "C", Ğ: "G", İ: "I", Ö: "O", Ş: "S", Ü: "U", Â: "A", Î: "I", Û: "U" })[c] ?? c)
+    .replace(/[^A-Z0-9]/g, "")
+    .replace(/(MAHALLESI|MAH)$/, "");
 type Form = {
   primary_type: string;
   extra_types: string[];
@@ -141,6 +149,7 @@ export function QuoteWizard({ districts, legal: initialLegal }: { districts: Dis
   const done = s.done ?? null;
   const set = <K extends keyof Form>(field: K, value: Form[K]) => dispatch({ type: "set", field, value });
 
+  const pendingNb = useRef<string[]>([]);
   // Taslağı geri yükle + rehber linklerinden ön doldurma (?ilce=kadikoy&tur=kat_karsiligi&ada=12&parsel=3)
   useEffect(() => {
     try {
@@ -159,6 +168,8 @@ export function QuoteWizard({ districts, legal: initialLegal }: { districts: Dis
     const ada = qs.get("ada"), parsel = qs.get("parsel");
     if (ada && /^\d{1,6}$/.test(ada)) form.ada = ada;
     if (parsel && /^\d{1,6}$/.test(parsel)) form.parsel = parsel;
+    // İmar sorgusundan gelen mahalle adları (idari, sonra tapu): mahalle listesi yüklenince eşleştirilir
+    pendingNb.current = [qs.get("mahalle"), qs.get("tapu")].filter((x): x is string => Boolean(x)).map(nbKey);
     dispatch({ type: "hydrate", state: { ...saved, form: form as Form, idempotencyKey: saved.idempotencyKey || uuid().replace(/-/g, "") } });
   }, [districts]);
 
@@ -174,7 +185,14 @@ export function QuoteWizard({ districts, legal: initialLegal }: { districts: Dis
     const district = f.district;
     fetch(withBase(`/api/locations/${district}/`), { signal: ctrl.signal })
       .then((r) => (r.ok ? r.json() : []))
-      .then((items: District[]) => setNb({ district, items }))
+      .then((items: District[]) => {
+        setNb({ district, items });
+        const want = pendingNb.current;
+        if (!want.length) return;
+        pendingNb.current = [];
+        const hit = want.map((w) => items.find((i) => nbKey(i.name) === w)).find(Boolean);
+        if (hit) dispatch({ type: "set", field: "neighbourhood", value: hit.slug });
+      })
       .catch(() => {});
     return () => ctrl.abort();
   }, [f.district]);

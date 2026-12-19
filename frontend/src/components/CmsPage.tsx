@@ -10,7 +10,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { Breadcrumbs, PageHeader, PhotoHeader, ProcessHeader } from "@/components/PageChrome";
 import { ProjectDetail } from "@/components/projects/ProjectDetail";
 import { ProjectIndex } from "@/components/projects/ProjectIndex";
-import { ZoningTeaser } from "@/components/zoning/ZoningTeaser";
+import { ZoningIntroBox, ZoningSection } from "@/components/zoning/ZoningTeaser";
 import { getPageByPath, getSiteInfo, listPages, pageType, toPath } from "@/lib/cms";
 import { articleLd, faqItems, faqLd, faqPairsLd, itemListLd, placeLd, serviceLd, webPageLd } from "@/lib/jsonld";
 import { SUPPORT_QUESTIONS } from "@/lib/kb";
@@ -48,8 +48,7 @@ export async function CmsPage({ path, page: given }: { path: string; page?: AnyP
             const at = cut === -1 ? p.body.length : cut;
             return (
               <>
-                <StreamField blocks={p.body.slice(0, at)} showcase />
-                <ZoningTeaser />
+                <StreamField blocks={p.body.slice(0, at)} showcase introExtra={<ZoningIntroBox />} />
                 <KbQuestions limit={4} />
                 <HistoryTeaser />
                 <Brands />
@@ -92,9 +91,11 @@ export async function CmsPage({ path, page: given }: { path: string; page?: AnyP
           {isKdHub ? (
             <>
               <StreamField blocks={p.body.slice(0, heroFirst ? 1 : 0)} hasH1={!heroFirst} />
+              <ZoningSection />
               <KdHub />
               <KbQuestions />
-              <StreamField blocks={p.body.slice(heroFirst ? 1 : 0)} hasH1 />
+              {/* Sondaki çağrı bandı alt bilgideki "ilk adım" bandıyla aynı (site sahibi 12/2026): gösterilmez */}
+              <StreamField blocks={p.body.slice(heroFirst ? 1 : 0).filter((b) => b.type !== "cta_banner")} hasH1 />
             </>
           ) : (
             <StreamField blocks={p.body} hasH1={!heroFirst} />

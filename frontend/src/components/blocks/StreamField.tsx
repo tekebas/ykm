@@ -62,7 +62,17 @@ function CtaLink({ cta, onDark = false }: { cta: Cta; onDark?: boolean }) {
   );
 }
 
-function Hero({ v, isFirst, showcase = false }: { v: Record<string, unknown>; isFirst: boolean; showcase?: boolean }) {
+function Hero({
+  v,
+  isFirst,
+  showcase = false,
+  introExtra,
+}: {
+  v: Record<string, unknown>;
+  isFirst: boolean;
+  showcase?: boolean;
+  introExtra?: React.ReactNode;
+}) {
   const H = isFirst ? "h1" : "h2"; // sayfada tek H1
   const image = v.image as Img;
   const highlights = (v.highlights as string[] | undefined) ?? [];
@@ -103,7 +113,7 @@ function Hero({ v, isFirst, showcase = false }: { v: Record<string, unknown>; is
     return (
       <>
         <HeroSlider slides={slides} eyebrow="Kanca İnşaat · Konut projeleri" />
-        <UrbanIntro v={v} H={H} highlights={highlights} />
+        <UrbanIntro v={v} H={H} highlights={highlights} extra={introExtra} />
       </>
     );
   }
@@ -165,7 +175,18 @@ function Hero({ v, isFirst, showcase = false }: { v: Record<string, unknown>; is
  * Ana sayfada proje vitrininin hemen altı: kentsel dönüşüm mesajı (hero bloğunun başlık, metin ve
  * düğmeleri; panelden düzenlenir). Sayfanın H1'i burada. Proje bağlantısı vitrinde olduğu için tekrar edilmez.
  */
-function UrbanIntro({ v, H, highlights }: { v: Record<string, unknown>; H: "h1" | "h2"; highlights: string[] }) {
+function UrbanIntro({
+  v,
+  H,
+  highlights,
+  extra,
+}: {
+  v: Record<string, unknown>;
+  H: "h1" | "h2";
+  highlights: string[];
+  /** Ana sayfa: başlığın hemen altında imar sorgusu kısa formu */
+  extra?: React.ReactNode;
+}) {
   const ctas = ((v.ctas as Cta[] | undefined) ?? []).filter((c) => !c.href.startsWith("/projeler"));
   return (
     <section id="kentsel-donusum" data-tone="ivory" className="sec tone-ivory scroll-mt-20 bg-ground text-fg">
@@ -196,6 +217,7 @@ function UrbanIntro({ v, H, highlights }: { v: Record<string, unknown>; H: "h1" 
             ) : null}
           </div>
         </div>
+        {extra}
         {highlights.length ? (
           <ul className={`mt-10 grid gap-4 md:mt-12 ${highlights.length === 4 ? "sm:grid-cols-2 lg:grid-cols-4" : "sm:grid-cols-3"}`}>
             {highlights.map((h, i) => (
@@ -330,11 +352,14 @@ export function StreamField({
   blocks,
   hasH1 = false,
   showcase = false,
+  introExtra,
 }: {
   blocks: StreamBlock[];
   hasH1?: boolean;
   /** Ana sayfa: hero proje vitrinine dönüşür, kentsel dönüşüm mesajı altına iner */
   showcase?: boolean;
+  /** Ana sayfada kentsel dönüşüm mesajının altına eklenen içerik (imar sorgusu) */
+  introExtra?: React.ReactNode;
 }) {
   // Sayfada tek H1: yalnız ilk hero bloğu (sayfa başlığı ayrıca H1 değilse)
   const h1HeroId = hasH1 ? null : (blocks.find((b) => b.type === "hero")?.id ?? null);
@@ -347,7 +372,7 @@ export function StreamField({
         const idx = !hasH1 && v.heading && b.type !== "hero" && b.type !== "cta_banner" ? ++n : undefined;
         switch (b.type) {
           case "hero":
-            return <Hero key={b.id} v={v} isFirst={b.id === h1HeroId} showcase={showcase && b.id === h1HeroId} />;
+            return <Hero key={b.id} v={v} isFirst={b.id === h1HeroId} showcase={showcase && b.id === h1HeroId} introExtra={introExtra} />;
           case "rich_text":
             // Hakkımızda > Tarihçemiz: kuruluş yılı büyük rakamla, metin panelden
             if (v.anchor === "tarihce")
