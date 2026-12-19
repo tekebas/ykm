@@ -151,3 +151,12 @@ exec backend python manage.py import_portfolio         # iyileştirilen görsell
 Ardından sayfa önbelleğini yenileyin (`/api/revalidate/`) ve `sh deploy/warm-image-cache.sh https://kancainsaat.com.tr` çalıştırın.
 `apply_site_revision` tekrar çalıştırılabilir; editörün panelden değiştirdiği metne dokunmaz ve yaptığı her değişikliği satır satır yazar.
 Bilgi bankası, Daire Yapılarımız ve imar durumu sayfaları CMS'te değil repodadır (`frontend/content/kentsel-donusum/`); derlemeyle yayına girer.
+
+## Site asistanı ("Soru sorun" düğmesi ve sayfa sonu bandı)
+
+İki modu var, varsayılan **ücretsiz** olanı:
+
+* **search (varsayılan, ücretsiz):** yapay zekâ ve dış servis yok. Soru, sitedeki hazır yanıtlarla (bilgi bankası maddeleri ve SSS'leri, kısa yanıtlar, projeler, ilçe rehberleri, iletişim) Türkçe arama ile eşleştirilir; yanıt sitedeki metnin aynısıdır. Kod: `frontend/src/lib/assistant/search.ts`. Bilgi bankasına madde eklendikçe kendiliğinden öğrenir.
+* **ai (isteğe bağlı, ücretli):** `.env.prod`'a `ANTHROPIC_API_KEY` girilirse Claude ile serbest sohbet. Bilgi kaynağı `/llms-full.txt` metni. Ziyaretçiye KVKK açık rıza kutusu çıkar. Kod: `frontend/src/lib/assistant/server.ts`.
+
+Mod değişince yalnız frontend yeniden başlar: `$C up -d frontend`. Tamamen kapatmak: `ASSISTANT_ENABLED=0`. Anahtar varken aramaya dönmek: `ASSISTANT_MODE=search`.

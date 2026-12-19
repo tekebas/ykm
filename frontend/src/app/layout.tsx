@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 
 import { Analytics } from "@/components/analytics/Analytics";
+import { Assistant } from "@/components/assistant/Assistant";
+import { AssistantBand } from "@/components/assistant/AssistantBand";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
@@ -36,8 +38,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <a href="#icerik" className="sr-only focus:not-sr-only">İçeriğe geç</a>
         <SiteHeader brand={site.organization.brand_name} />
         <main id="icerik" className="flex-1">{children}</main>
+        <AssistantBand />
         <SiteFooter site={site} />
         <Analytics />
+        <Assistant />
         <WhatsAppButton number={site.organization.whatsapp} brand={site.organization.brand_name} />
         {/* Her sayfada: WebPage.isPartOf ve Article.publisher bu düğümlere @id ile bağlanır */}
         <JsonLd data={[organizationLd(site), websiteLd(site)]} />
