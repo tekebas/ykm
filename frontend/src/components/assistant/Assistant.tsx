@@ -1,0 +1,413 @@
+"use client";
+
+import Link from "next/link";
+import { Fragment, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+
+import { RevealOnScroll } from "@/components/layout/RevealOnScroll";
+import { track } from "@/lib/analytics";
+import { ASSISTANT_API, LIMITS, type ChatMessage } from "@/lib/assistant/shared";
+import { withBase } from "@/lib/site";
+
+/**
+ * Sitedeki yapay zekâ asistanı: sağ altta "Soru sorun" düğmesi + sohbet paneli (mobilde tam ekran).
+ * Sunucuda anahtar yoksa (GET /api/asistan/ → enabled:false) hiçbir şey görünmez.
+ * Konuşma yalnız bu sekmede (sessionStorage) tutulur; sunucuda kaydedilmez.
+ * Başka bileşenler paneli `openAssistant(soru?)` ile açar (AssistantBand).
+ */
+const OPEN_EVENT = "kanca:asistan-ac";
+const STORE_KEY = "kanca-asistan";
+const CONSENT_KEY = "kanca-asistan-onay";
+
+export const SUGGESTIONS = [
+  "Kentsel dönüşüm ne kadar sürer?",
+  "Kentsel dönüşümde para öder miyim?",
+  "Kiracı olarak haklarım neler?",
+  "Hangi projeleriniz var?",
+];
+
+function readStore<T>(key: string, fallback: T): T {
+  if (typeof window === "undefined") return fallback;
+  try {
+    const v = sessionStorage.getItem(key);
+    return v ? (JSON.parse(v) as T) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+export function openAssistant(question?: string) {
+  window.dispatchEvent(new CustomEvent(OPEN_EVENT, { detail: { question } }));
+}
+
+let enabledPromise: Promise<boolean> | null = null;
+/** Asistan açık mı (tek istek, sayfalar arası paylaşılır). */
+export function useAssistantEnabled() {
+  const [enabled, setEnabled] = useState(false);
+  useEffect(() => {
+    enabledPromise ??= fetch(withBase(ASSISTANT_API))
+      .then((r) => (r.ok ? r.json() : { enabled: false }))
+      .then((d: { enabled?: boolean }) => Boolean(d.enabled))
+      .catch(() => false);
+    let live = true;
+    enabledPromise.then((v) => live && setEnabled(v));
+    return () => {
+      live = false;
+    };
+  }, []);
+  return enabled;
+}
+
+export function Assistant() {
+  const enabled = useAssistantEnabled();
+  const [open, setOpen] = useState(false);
+  // Sunucuda panel hiç çizilmez (enabled ilk çizimde false), bu yüzden sekme deposundan okumak güvenli
+  const [messages, setMessages] = useState<ChatMessage[]>(() => readStore<ChatMessage[]>(STORE_KEY, []));
+  const [input, setInput] = useState("");
+  const [consent, setConsent] = useState(() => readStore(CONSENT_KEY, false));
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [needConsent, setNeedConsent] = useState(false);
+  const listRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
+  const pending = useRef<string | null>(null);
+
+  // Sekme içi kalıcılık: sayfa yenilense de konuşma ve onay kalsın
+  useEffect(() => {
+    try {
+      if (!busy) sessionStorage.setItem(STORE_KEY, JSON.stringify(messages));
+    } catch {}
+  }, [messages, busy]);
+
+  useEffect(() => {
+    listRef.current?.scrollTo({ top: listRef.current.scrollHeight });
+  }, [messages, open]);
+
+  const userTurns = messages.filter((m) => m.role === "user").length;
+  const limitReached = userTurns >= LIMITS.userTurns;
+
+  const send = useCallback(
+    async (text: string) => {
+      const q = text.trim();
+      if (!q || busy || limitReached) return;
+      if (!consent) {
+        setNeedConsent(true);
+        setInput(q);
+        return;
+      }
+      setError("");
+      const history: ChatMessage[] = [...messages, { role: "user", content: q.slice(0, LIMITS.userChars) }];
+      setMessages([...history, { role: "assistant", content: "" }]);
+      setInput("");
+      setBusy(true);
+      track("assistant_message", { turn: history.filter((m) => m.role === "user").length });
+      try {
+        const res = await fetch(withBase(ASSISTANT_API), {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ consent: true, messages: history }),
+        });
+        if (!res.ok || !res.body) {
+          const data = await res.json().catch(() => ({}));
+          throw new Error((data as { error?: string }).error || "Asistan şu anda yanıt veremiyor.");
+        }
+        const reader = res.body.getReader();
+        const dec = new TextDecoder();
+        let answer = "";
+        for (;;) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          answer += dec.decode(value, { stream: true });
+          setMessages([...history, { role: "assistant", content: answer }]);
+        }
+        if (!answer.trim()) throw new Error("Asistan şu anda yanıt veremiyor.");
+      } catch (e) {
+        setMessages(history.slice(0, -1));
+        setInput(q);
+        setError(e instanceof Error ? e.message : "Asistan şu anda yanıt veremiyor.");
+      } finally {
+        setBusy(false);
+      }
+    },
+    [busy, consent, limitReached, messages],
+  );
+
+  // Dışarıdan açma (bant, öneri soruları)
+  useEffect(() => {
+    const on = (e: Event) => {
+      const q = (e as CustomEvent<{ question?: string }>).detail?.question;
+      setOpen(true);
+      track("assistant_open", { source: "band" });
+      if (q) pending.current = q;
+    };
+    window.addEventListener(OPEN_EVENT, on);
+    return () => window.removeEventListener(OPEN_EVENT, on);
+  }, []);
+  useEffect(() => {
+    if (open && pending.current) {
+      const q = pending.current;
+      pending.current = null;
+      void send(q);
+    }
+  }, [open, send]);
+
+  useEffect(() => {
+    if (!open) return;
+    inputRef.current?.focus({ preventScroll: true });
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    // Mobilde panel tam ekran: arkadaki sayfa kaymasın
+    const mq = window.matchMedia("(max-width: 639px)");
+    const prev = document.body.style.overflow;
+    if (mq.matches) document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prev;
+    };
+  }, [open]);
+
+  if (!enabled) return null;
+
+  const acceptConsent = (v: boolean) => {
+    setConsent(v);
+    setNeedConsent(false);
+    try {
+      sessionStorage.setItem(CONSENT_KEY, JSON.stringify(v));
+    } catch {}
+  };
+
+  const reset = () => {
+    setMessages([]);
+    setError("");
+    setInput("");
+  };
+
+  return (
+    <>
+      {!open && (
+        <RevealOnScroll>
+        <button
+          type="button"
+          onClick={() => {
+            setOpen(true);
+            track("assistant_open", { source: "launcher" });
+          }}
+          className="fixed bottom-[5.5rem] right-5 z-40 flex h-14 items-center gap-3 border border-white/15 bg-night pl-4 pr-5 text-fg shadow-[0_12px_40px_-12px_rgb(18_17_15/0.6)] transition-[opacity,transform,border-color] duration-300 hover:border-gilt group-data-[hidden]/reveal:pointer-events-none group-data-[hidden]/reveal:translate-y-4 group-data-[hidden]/reveal:opacity-0 md:bottom-[6.5rem] md:right-8 md:group-data-[hidden]/reveal:pointer-events-auto md:group-data-[hidden]/reveal:translate-y-0 md:group-data-[hidden]/reveal:opacity-100"
+          aria-haspopup="dialog"
+        >
+          <ChatIcon />
+          <span className="eyebrow !text-xs">Soru sorun</span>
+        </button>
+        </RevealOnScroll>
+      )}
+
+      {open && (
+        <div
+          role="dialog"
+          aria-label="Kanca İnşaat yapay zekâ asistanı"
+          className="tone-ivory fixed inset-0 z-50 flex flex-col bg-ground shadow-[0_24px_80px_-20px_rgb(10_15_46/0.7)] sm:inset-auto sm:bottom-6 sm:right-6 sm:h-[min(40rem,calc(100dvh-3rem))] sm:w-[25rem] sm:border sm:hairline"
+        >
+          {/* Başlık */}
+          <div className="bg-night flex items-center gap-3 px-4 py-3">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-white/15 text-gilt">
+              <ChatIcon />
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="font-serif text-xl font-semibold leading-tight">Kanca Asistan</p>
+              <p className="text-xs uppercase tracking-[0.14em] text-stone-600">Yapay zekâ asistanı</p>
+            </div>
+            {messages.length > 0 && (
+              <button type="button" onClick={reset} disabled={busy} className="min-h-11 px-2 text-sm text-stone-600 underline-offset-4 hover:text-gilt hover:underline disabled:opacity-50">
+                Yeni sohbet
+              </button>
+            )}
+            <button type="button" onClick={() => setOpen(false)} className="flex h-11 w-11 items-center justify-center text-fg hover:text-gilt" aria-label="Asistanı kapat">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+                <path d="M6 6l12 12M18 6 6 18" />
+              </svg>
+            </button>
+          </div>
+
+          {/* Mesajlar */}
+          <div ref={listRef} className="flex-1 space-y-4 overflow-y-auto px-4 py-5" aria-live="polite">
+            <Bubble role="assistant">
+              Merhaba, Kanca İnşaat&apos;ın yapay zekâ asistanıyım. Kentsel dönüşüm süreci, haklarınız, destekler ve projelerimiz hakkında sitedeki bilgilerle yanıt veririm.
+            </Bubble>
+            {messages.length === 0 && (
+              <div className="flex flex-wrap gap-2">
+                {SUGGESTIONS.map((s) => (
+                  <button key={s} type="button" onClick={() => void send(s)} className="min-h-11 border hairline bg-surface px-3 py-2 text-left text-[15px] leading-snug text-fg hover:border-gilt">
+                    {s}
+                  </button>
+                ))}
+              </div>
+            )}
+            {messages.map((m, i) => (
+              <Bubble key={i} role={m.role}>
+                {m.role === "assistant" ? (
+                  m.content ? <Markdown text={m.content} onNavigate={() => window.matchMedia("(max-width: 639px)").matches && setOpen(false)} /> : <Typing />
+                ) : (
+                  m.content
+                )}
+              </Bubble>
+            ))}
+            {limitReached && !busy && (
+              <p className="text-[15px] text-stone-600">
+                Bu sohbette soru sınırına ulaşıldı. Ayrıntılı değerlendirme için <Link href="/teklif-al/" className="text-accent underline">ücretsiz ön analiz</Link> isteyebilir ya da <Link href="/iletisim/" className="text-accent underline">bizi arayabilirsiniz</Link>.
+              </p>
+            )}
+            {error && <p className="text-[15px] text-stone-700" role="alert">{error}</p>}
+          </div>
+
+          {/* Giriş */}
+          <form
+            className="border-t hairline bg-surface px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3"
+            onSubmit={(e) => {
+              e.preventDefault();
+              void send(input);
+            }}
+          >
+            {!consent && (
+              <label className={`mb-3 flex items-start gap-3 text-[13px] leading-snug text-stone-600 ${needConsent ? "outline outline-1 outline-offset-4 outline-[var(--color-gilt)]" : ""}`}>
+                <input type="checkbox" checked={consent} onChange={(e) => acceptConsent(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-[var(--navy-800)]" />
+                <span>
+                  Mesajlarımın yanıtlanması için yurt dışındaki yapay zekâ hizmet sağlayıcısına aktarılmasına{" "}
+                  <Link href="/kvkk/" className="text-accent underline">KVKK</Link> kapsamında açık rıza veriyorum.
+                </span>
+              </label>
+            )}
+            <div className="flex items-end gap-2">
+              <textarea
+                ref={inputRef}
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
+                    e.preventDefault();
+                    void send(input);
+                  }
+                }}
+                rows={1}
+                maxLength={LIMITS.userChars}
+                disabled={limitReached}
+                placeholder="Sorunuzu yazın…"
+                aria-label="Sorunuz"
+                className="max-h-32 min-h-12 flex-1 resize-none border hairline bg-ground px-3 py-3 text-[17px] leading-snug text-fg placeholder:text-stone-500 focus:border-gilt focus:outline-none"
+              />
+              <button
+                type="submit"
+                disabled={busy || !input.trim() || limitReached}
+                className="btn btn-gilt !min-h-12 !px-4 !py-3 disabled:opacity-50"
+                aria-label="Gönder"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                  <path d="M4 12h15M13 6l6 6-6 6" />
+                </svg>
+              </button>
+            </div>
+            <p className="mt-2 text-xs leading-snug text-stone-600">
+              Yanıtlar yapay zekâ ile üretilir, hatalı olabilir; kesin bilgi için ekibimizle görüşün. Kimlik no, sağlık gibi kişisel bilgilerinizi yazmayın.
+            </p>
+          </form>
+        </div>
+      )}
+    </>
+  );
+}
+
+function Bubble({ role, children }: { role: ChatMessage["role"]; children: ReactNode }) {
+  return role === "user" ? (
+    <div className="ml-10 bg-raised px-4 py-3 text-[17px] leading-[1.6] text-fg">{children}</div>
+  ) : (
+    <div className="mr-4 border-l-2 border-[var(--color-gilt)] bg-surface px-4 py-3 text-[17px] leading-[1.65] text-stone-800">{children}</div>
+  );
+}
+
+function Typing() {
+  return (
+    <span className="inline-flex gap-1 py-2" aria-label="Yanıt yazılıyor">
+      {[0, 1, 2].map((i) => (
+        <span key={i} className="h-1.5 w-1.5 animate-pulse bg-[var(--color-gilt)]" style={{ animationDelay: `${i * 150}ms` }} />
+      ))}
+    </span>
+  );
+}
+
+function ChatIcon() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="text-gilt" aria-hidden="true">
+      <path d="M4 5h16v11H9l-5 4V5Z" />
+      <path d="M8 9.5h8M8 12.5h5" />
+    </svg>
+  );
+}
+
+/* ---- Yanıt biçimi: yalnız **kalın**, "- " maddeler ve [metin](bağlantı). HTML yorumlanmaz. ---- */
+
+const SITE_HOST = /^https?:\/\/(www\.)?kancainsaat\.com\.tr(?=\/|$)/i;
+
+function Inline({ text, onNavigate }: { text: string; onNavigate: () => void }) {
+  const parts: ReactNode[] = [];
+  const re = /\*\*([^*]+)\*\*|\[([^\]]+)\]\(([^)\s]+)\)/g;
+  let last = 0;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(text))) {
+    if (m.index > last) parts.push(text.slice(last, m.index));
+    if (m[1] !== undefined) {
+      parts.push(<strong key={m.index} className="font-medium text-fg">{m[1]}</strong>);
+    } else {
+      const label = m[2];
+      const href = m[3].replace(SITE_HOST, "") || "/";
+      const cls = "text-accent underline underline-offset-[3px] decoration-1";
+      if (href.startsWith("/") && !href.startsWith("//")) {
+        parts.push(<Link key={m.index} href={href} onClick={onNavigate} className={cls}>{label}</Link>);
+      } else if (/^(https:\/\/|tel:|mailto:)/i.test(href)) {
+        parts.push(<a key={m.index} href={href} target="_blank" rel="noopener nofollow" className={cls}>{label}</a>);
+      } else {
+        parts.push(label);
+      }
+    }
+    last = re.lastIndex;
+  }
+  if (last < text.length) parts.push(text.slice(last));
+  return <>{parts}</>;
+}
+
+function Markdown({ text, onNavigate }: { text: string; onNavigate: () => void }) {
+  const blocks: ReactNode[] = [];
+  let list: string[] = [];
+  let para: string[] = [];
+  const flushPara = () => {
+    if (para.length) blocks.push(<p key={blocks.length}><Inline text={para.join(" ")} onNavigate={onNavigate} /></p>);
+    para = [];
+  };
+  const flushList = () => {
+    if (list.length)
+      blocks.push(
+        <ul key={blocks.length} className="space-y-1">
+          {list.map((li, i) => (
+            <li key={i} className="relative pl-4 before:absolute before:left-0 before:top-[0.8em] before:h-px before:w-2 before:bg-[var(--color-accent)]">
+              <Inline text={li} onNavigate={onNavigate} />
+            </li>
+          ))}
+        </ul>,
+      );
+    list = [];
+  };
+  for (const raw of text.split("\n")) {
+    const line = raw.trim().replace(/^#{1,6}\s+/, "");
+    const item = /^(?:[-*•]|\d+[.)])\s+(.*)$/.exec(line);
+    if (item) {
+      flushPara();
+      list.push(item[1]);
+    } else if (!line) {
+      flushPara();
+      flushList();
+    } else {
+      flushList();
+      para.push(line);
+    }
+  }
+  flushPara();
+  flushList();
+  return <div className="space-y-3">{blocks.map((b, i) => <Fragment key={i}>{b}</Fragment>)}</div>;
+}

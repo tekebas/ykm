@@ -151,3 +151,13 @@ exec backend python manage.py import_portfolio         # iyileştirilen görsell
 Ardından sayfa önbelleğini yenileyin (`/api/revalidate/`) ve `sh deploy/warm-image-cache.sh https://kancainsaat.com.tr` çalıştırın.
 `apply_site_revision` tekrar çalıştırılabilir; editörün panelden değiştirdiği metne dokunmaz ve yaptığı her değişikliği satır satır yazar.
 Bilgi bankası, Daire Yapılarımız ve imar durumu sayfaları CMS'te değil repodadır (`frontend/content/kentsel-donusum/`); derlemeyle yayına girer.
+
+## Yapay zekâ asistanı (Claude)
+
+Sağ alttaki "Soru sorun" düğmesi ve sayfa sonundaki bant. Bilgi kaynağı `/llms-full.txt` ile aynı metindir (sayfalar, projeler, bilgi bankası); ayrıca içerik girilmez, saatte bir tazelenir. Kod: `frontend/src/lib/assistant/`, `frontend/src/app/api/asistan/route.ts`, `frontend/src/components/assistant/`.
+
+1. `.env.prod` içine `ANTHROPIC_API_KEY=...` (Anthropic Console → API Keys; Console'da aylık harcama sınırı da konmalı).
+2. Yalnız frontend yeniden başlar, derleme gerekmez: `$C up -d frontend` (anahtar çalışma anında okunur).
+3. Kapatmak için `ASSISTANT_ENABLED=0` + `$C up -d frontend`.
+
+Konuşma metni sunucuda saklanmaz; günlüğe yalnız token sayıları düşer (`docker logs ykm-frontend-1 | grep asistan`). Ziyaretçi başına 10 dakikada 15, günde 60 soru; sunucu genelinde `ASSISTANT_DAILY_LIMIT`.
