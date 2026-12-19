@@ -9,7 +9,8 @@ import type { NextConfig } from "next";
  *   UPLOAD_ORIGIN     Teklif eklerinin tarayıcıdan imzalı POST ile gittiği özel bucket'ın origin'i (CSP connect-src).
  *   NEXT_PUBLIC_BASE_PATH  Alt yolda yayın (ör. /ykm). Alan adına taşınınca boş.
  *   NEXT_PUBLIC_GA_ID / NEXT_PUBLIC_GTM_ID  Ölçüm kimlikleri (boşsa ölçüm ve çerez bandı yok), bkz. src/lib/analytics.ts
- *   SITE_ENV          production → HSTS + zorunlu CSP. Diğer değerlerde CSP yalnız raporlanır (Report-Only).
+ *   SITE_ENV          production → HSTS + zorunlu CSP. Alan adı HTTPS'te yayındaysa (SITE_INDEXABLE=1) de aynı;
+ *                     önizleme/yerelde CSP yalnız raporlanır (Report-Only). Acil geri dönüş: CSP_REPORT_ONLY=1.
  */
 const CMS = (process.env.CMS_API_URL ?? "http://localhost:8000").replace(/\/$/, "");
 const cmsMedia = process.env.CMS_MEDIA_HOST ? new URL(process.env.CMS_MEDIA_HOST) : null;
@@ -18,15 +19,18 @@ const isProd = process.env.SITE_ENV === "production";
 // Arama motorlarına açık mı: canlı ortam ya da SITE_INDEXABLE=1 (alan adı yayında, ortam henüz staging)
 const indexable = isProd || process.env.SITE_INDEXABLE === "1";
 const isDev = process.env.NODE_ENV === "development";
+// Sıkı güvenlik başlıkları (zorunlu CSP + HSTS): site gerçek alan adında HTTPS ile yayındaysa. Turnstile
+// anahtarları yüzünden ortam hâlâ "staging" olsa da tarayıcı korumaları beklemez.
+const strict = indexable && process.env.CSP_REPORT_ONLY !== "1";
 
 const TURNSTILE = "https://challenges.cloudflare.com";
 // Ölçüm (GA4/GTM) yalnız kimlik verilmişse CSP'ye eklenir; betik çerez onayından sonra yüklenir
 const ANALYTICS = process.env.NEXT_PUBLIC_GA_ID || process.env.NEXT_PUBLIC_GTM_ID;
-const GTAG_SCRIPT = ANALYTICS ? " https://www.googletagmanager.com" : "";
+const GTAG_SCRIPT = ANALYTICS ? " https://*.googletagmanager.com" : "";
 // İmar sorgusu haritası: OpenStreetMap karoları (yalnız görsel; çerez yok)
 const MAP_TILES = " https://tile.openstreetmap.org";
 const GTAG_CONNECT = ANALYTICS
-  ? " https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com"
+  ? " https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.g.doubleclick.net https://www.google.com"
   : "";
 
 // Next.js satır içi betik ürettiği (RSC yükü, JSON-LD) için 'unsafe-inline' gerekir; nonce tabanlı CSP tüm
@@ -44,18 +48,18 @@ const csp = [
   "base-uri 'self'",
   "form-action 'self'",
   "frame-ancestors 'self'",
-  ...(isProd ? ["upgrade-insecure-requests"] : []),
+  ...(strict ? ["upgrade-insecure-requests"] : []),
 ].join("; ");
 
 const securityHeaders = [
-  { key: isProd ? "Content-Security-Policy" : "Content-Security-Policy-Report-Only", value: csp },
+  { key: strict ? "Content-Security-Policy" : "Content-Security-Policy-Report-Only", value: csp },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
   { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
   // İlk yayında 30 gün; HTTPS oturunca HSTS_MAX_AGE=31536000 yapın.
-  ...(isProd
+  ...(strict
     ? [{ key: "Strict-Transport-Security", value: `max-age=${process.env.HSTS_MAX_AGE ?? "2592000"}` }]
     : []),
 ];

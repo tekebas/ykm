@@ -1,4 +1,5 @@
 from wagtail import hooks
+from wagtail.admin.views.generic import IndexView
 from wagtail.admin.viewsets.model import ModelViewSet
 from wagtail.permission_policies import ModelPermissionPolicy
 
@@ -17,8 +18,29 @@ class QueryLogPolicy(ModelPermissionPolicy):
         return any(self.user_has_permission(user, a) for a in actions)
 
 
+# Ziyaretçinin yazdığı metin "=", "+", "-", "@" ile başlarsa Excel/LibreOffice CSV'yi açarken formül
+# sanıp çalıştırabilir (CSV enjeksiyonu). Wagtail bunu yalnız XLSX'te önlüyor; CSV için başa ' eklenir.
+FORMULA_PREFIXES = ("=", "+", "-", "@", "\t", "\r")
+
+
+def csv_safe(value):
+    if isinstance(value, str) and value.startswith(FORMULA_PREFIXES):
+        return "'" + value
+    return value
+
+
+class QueryIndexView(IndexView):
+    def preprocess_field_value(self, field, value, export_format):
+        value = super().preprocess_field_value(field, value, export_format)
+        # Telefon doğrulanmış +90… biçiminde; başına ' eklenirse numara bozulur
+        if export_format == self.FORMAT_CSV and field != "phone":
+            return csv_safe(value)
+        return value
+
+
 class ZoningQueryViewSet(ModelViewSet):
     model = ZoningQuery
+    index_view_class = QueryIndexView
     url_prefix = "zoning/queries"
     icon = "site"
     menu_label = "İmar sorguları"

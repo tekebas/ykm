@@ -48,8 +48,9 @@ docker compose -f docker-compose.prod.yml --env-file .env.prod exec backend pyth
 
 ## 3. Güvenlik ve önbellek (kodda hazır)
 
-* **Frontend:** CSP (üçüncü taraf yalnız Turnstile ve yükleme bucket'ı), HSTS, `X-Frame-Options`, `Permissions-Policy`, COOP. `SITE_ENV≠production` iken CSP yalnız raporlar. Değerler derleme anında gömülür: `.env.prod` değişince `--build` gerekir.
+* **Frontend:** CSP (üçüncü taraf yalnız Turnstile ve yükleme bucket'ı), HSTS, `X-Frame-Options`, `Permissions-Policy`, COOP. CSP ve HSTS, site alan adında yayındaysa (`SITE_ENV=production` ya da `SITE_INDEXABLE=1`) zorunludur; önizlemede yalnız raporlar. Bir üçüncü taraf betik (ör. GTM'e eklenen yeni etiket) engellenirse acil geri dönüş: `.env.prod`'a `CSP_REPORT_ONLY=1` + frontend `--build`. Değerler derleme anında gömülür: `.env.prod` değişince `--build` gerekir.
 * **Backend:** `DEBUG=0` iken HTTPS yönlendirme, güvenli çerezler, HSTS; PostgreSQL, Redis ve tüm sırlar zorunlu (eksikse açılmaz). Hız sınırı sayaçları Redis'te (tüm işçiler ortak).
+* **Hız sınırı (nginx, `nginx-domain.conf`):** panel girişi/parola sıfırlama IP başına dakikada 5, form/sorgu API'leri saniyede 2 (patlama 10); aşılınca 429. Wagtail'in kendi giriş deneme sınırı yoktur, bu yüzden nginx katmanı şarttır. `/healthz` dışarı açık değildir.
 * **İstemci IP'si:** `X-Forwarded-For`'un sağdan `TRUSTED_PROXY_COUNT`'uncu değeri (ilk değer sahte olabilir). Önüne Cloudflare proxy konursa 2 yapın ve Caddyfile'a `trusted_proxies` ekleyin.
 * **Önbellek:** Sayfalar ISR (Wagtail yayınlayınca hedefli yenileme), görseller `immutable` + Next görsel önbelleği (30 gün, kalıcı volume), `/brand/*` 7 gün.
 * **Medya:** S3 yoksa CMS görselleri `media` volume'unda; Django yalnız rendition'ları (`/media/images/`) sunar, orijinaller (EXIF) sunulmaz.

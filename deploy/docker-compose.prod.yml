@@ -47,6 +47,7 @@ services:
         UPLOAD_ORIGIN: ${UPLOAD_ORIGIN:-}
         HSTS_MAX_AGE: ${HSTS_MAX_AGE:-2592000}
         SITE_INDEXABLE: ${SITE_INDEXABLE:-}
+        CSP_REPORT_ONLY: ${CSP_REPORT_ONLY:-}
     restart: unless-stopped
     # Yalnız gereken değerler (Django/DB sırları frontend'e verilmez)
     environment:
