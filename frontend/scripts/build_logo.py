@@ -7,6 +7,7 @@ Renkler globals.css'teki token'larla aynı tutulur. PNG'ler için: scripts/rende
 """
 
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -33,17 +34,50 @@ def mark(fg, gold, stem=14):
 
 # Yazı ölçekleri: KANCA monogramın yüksekliğine yakın, İNŞAAT küçük ekranda (50 px logo) okunur boyda
 KANCA_SCALE = 1.5
-INSAAT_SCALE = 2.0
+INSAAT_SCALE = 2.2
 WORD_X = 118
 VIEW = "4 -6 506 116"
+INSAAT_BASELINE = 100  # monogramın alt kenarıyla aynı çizgi
+# KANCA'daki K harfinin dikey gövdesinin sol kenarı (çizgi verisinde). İ buraya hizalanır: K'nin ince
+# tırnağına (serif) hizalanınca İ sola taşmış gibi duruyordu.
+K_STEM_X = 7.424
+
+# İNŞAAT harfleri (çizgi verisindeki alt yollar): İ = gövde + nokta, Ş = gövde + çengel, A = bacaklar + çizgi
+INSAAT_LETTERS = [(0, 1), (2,), (3, 4), (5, 6), (7, 8), (9,)]
+_NUM = re.compile(r"-?\d*\.?\d+(?:e-?\d+)?")
+
+
+def _x_range(d):
+    """Mutlak komutlu (M L H V C Q Z) yol verisinin yatay sınırları."""
+    xs = []
+    for cmd, args in re.findall(r"([MLHVCQZ])([^MLHVCQZ]*)", d):
+        n = [float(t) for t in _NUM.findall(args)]
+        if cmd == "H":
+            xs += n
+        elif cmd != "V":
+            xs += n[0::2]
+    return min(xs), max(xs)
 
 
 def word(fg, gold):
+    """KANCA ve altında İNŞAAT. İNŞAAT'ın ilk harfi K'nin gövdesine, son harfi A'nın sağ kenarına
+    oturur; aradaki harfler eşit aralıkla dağılır. Böylece iki satır tek blok gibi durur."""
     k, i = WORD["kanca"], WORD["insaat"]
-    return (
-        f'<path transform="translate({WORD_X} 62) scale({KANCA_SCALE})" fill="{fg}" d="{k["d"]}"/>'
-        f'<path transform="translate({WORD_X + 1} 97) scale({INSAAT_SCALE})" fill="{gold}" d="{i["d"]}"/>'
-    )
+    _, k_max = _x_range(k["d"])
+    left = WORD_X + K_STEM_X * KANCA_SCALE
+    right = WORD_X + k_max * KANCA_SCALE
+    subs = re.findall(r"M[^M]*", i["d"])
+    letters = ["".join(subs[j] for j in idx) for idx in INSAAT_LETTERS]
+    spans = [_x_range(d) for d in letters]
+    widths = [(b - a) * INSAAT_SCALE for a, b in spans]
+    gap = (right - left - sum(widths)) / (len(letters) - 1)
+    out = f'<path transform="translate({WORD_X} 62) scale({KANCA_SCALE})" fill="{fg}" d="{k["d"]}"/>'
+    x = left
+    for d, (a, _), w in zip(letters, spans, widths):
+        tx = round(x - a * INSAAT_SCALE, 2)
+        out += f'<path transform="translate({tx} {INSAAT_BASELINE}) scale({INSAAT_SCALE})" fill="{gold}" d="{d}"/>'
+        x += w + gap
+    return out
 
 
 def svg(view, body):
