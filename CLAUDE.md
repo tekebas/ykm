@@ -63,5 +63,5 @@ Görsel denetim: `qa-mobile-ui` alt ajanı (Playwright varsa ekran görüntüsü
 - Sunucu başka bir canlı mağazayla ortaktır: yalnız `/opt/ykm` ve `ykm` compose projesine dokunulur. Canlıya alma her seferinde site sahibinin onayıyla yapılır.
 
 ## Bekleyen işler (arayüzü hazır, veri bekliyor)
-- `TODO(imar-verisi)`: Ada/Parsel imar durumu sorgusu (yalnız İstanbul). Sözleşme `frontend/src/lib/zoning/`, sayfa `/kentsel-donusum/imar-durumu/`.
+- İmar durumu sorgusu (yalnız İstanbul) çalışıyor ama DENEME aşamasında: sayfa `/kentsel-donusum/imar-durumu/` noindex ve hiçbir yerden bağlantı almaz (`ZONING_PUBLIC = false`, `frontend/src/lib/zoning/index.ts`). Site sahibi onaylamadan menüye/ana sayfaya taşınmaz. Veri: `backend/apps/zoning/istanbul.py` (İBB e-Plan + ilçe belediyesi e-İmar).
 - `TODO(birim-fiyat)`: m² birim fiyat tablosu. `frontend/content/kentsel-donusum/birim-fiyatlar.json` + `frontend/src/lib/unit-prices.ts`.

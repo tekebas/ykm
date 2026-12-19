@@ -141,7 +141,7 @@ export function QuoteWizard({ districts, legal: initialLegal }: { districts: Dis
   const done = s.done ?? null;
   const set = <K extends keyof Form>(field: K, value: Form[K]) => dispatch({ type: "set", field, value });
 
-  // Taslağı geri yükle + rehber linklerinden ön doldurma (?ilce=kadikoy&tur=kat_karsiligi)
+  // Taslağı geri yükle + rehber linklerinden ön doldurma (?ilce=kadikoy&tur=kat_karsiligi&ada=12&parsel=3)
   useEffect(() => {
     try {
       const d = JSON.parse(sessionStorage.getItem(DONE_KEY) ?? "null") as Done | null;
@@ -155,6 +155,10 @@ export function QuoteWizard({ districts, legal: initialLegal }: { districts: Dis
     const form: Partial<Form> = { ...(saved.form ?? {}) };
     if (ilce && districts.some((d) => d.slug === ilce)) form.district = ilce;
     if (tur && O.REQUEST_TYPES.some(([v]) => v === tur)) form.primary_type = tur;
+    // İmar durumu sorgusundan gelen ada/parsel (yalnız rakam)
+    const ada = qs.get("ada"), parsel = qs.get("parsel");
+    if (ada && /^\d{1,6}$/.test(ada)) form.ada = ada;
+    if (parsel && /^\d{1,6}$/.test(parsel)) form.parsel = parsel;
     dispatch({ type: "hydrate", state: { ...saved, form: form as Form, idempotencyKey: saved.idempotencyKey || uuid().replace(/-/g, "") } });
   }, [districts]);
 

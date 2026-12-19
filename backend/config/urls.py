@@ -17,6 +17,7 @@ urlpatterns = [
     path("api/v1/", include("apps.core.api_urls")),
     path("api/v1/", include("apps.locations.urls")),
     path("api/v1/", include("apps.leads.urls")),
+    path("api/v1/", include("apps.zoning.urls")),
 ]
 
 if settings.SERVE_MEDIA:

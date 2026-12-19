@@ -34,6 +34,7 @@ INSTALLED_APPS = [
     "apps.locations",
     "apps.pages",
     "apps.leads",
+    "apps.zoning",
     # Wagtail
     "wagtail.api.v2",
     "wagtail.contrib.forms",
@@ -177,7 +178,12 @@ REST_FRAMEWORK = {
     "DEFAULT_PARSER_CLASSES": ["rest_framework.parsers.JSONParser"],
     "DEFAULT_AUTHENTICATION_CLASSES": [],
     "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.AllowAny"],
-    "DEFAULT_THROTTLE_RATES": {"quote_create": "10/hour", "quote_upload": "60/hour", "prequote": "120/hour"},
+    "DEFAULT_THROTTLE_RATES": {
+        "quote_create": "10/hour",
+        "quote_upload": "60/hour",
+        "prequote": "120/hour",
+        "zoning": "60/hour",
+    },
     "NUM_PROXIES": int(env("NUM_PROXIES", "1")),
 }
 
