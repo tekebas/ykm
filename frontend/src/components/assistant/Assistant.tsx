@@ -196,11 +196,11 @@ export function Assistant() {
             setOpen(true);
             track("assistant_open", { source: "launcher" });
           }}
-          className="fixed bottom-[5.5rem] right-5 z-40 flex h-14 items-center gap-3 border border-white/15 bg-night pl-4 pr-5 text-fg shadow-[0_12px_40px_-12px_rgb(18_17_15/0.6)] transition-[opacity,transform,border-color] duration-300 hover:border-gilt group-data-[hidden]/reveal:pointer-events-none group-data-[hidden]/reveal:translate-y-4 group-data-[hidden]/reveal:opacity-0 md:bottom-[6.5rem] md:right-8 md:group-data-[hidden]/reveal:pointer-events-auto md:group-data-[hidden]/reveal:translate-y-0 md:group-data-[hidden]/reveal:opacity-100"
+          className="ai-neon fixed bottom-[5.5rem] right-5 z-40 flex h-14 items-center gap-3 pl-4 pr-5 transition-[opacity,transform,box-shadow] duration-300 group-data-[hidden]/reveal:pointer-events-none group-data-[hidden]/reveal:translate-y-4 group-data-[hidden]/reveal:opacity-0 md:bottom-[6.5rem] md:right-8 md:group-data-[hidden]/reveal:pointer-events-auto md:group-data-[hidden]/reveal:translate-y-0 md:group-data-[hidden]/reveal:opacity-100"
           aria-haspopup="dialog"
         >
-          <ChatIcon />
-          <span className="eyebrow !text-xs">Soru sorun</span>
+          <span className="ai-orb h-6 w-6" aria-hidden="true" />
+          <span className="eyebrow !text-xs">{ai ? "Yapay zekâya sorun" : "Akıllı asistan"}</span>
         </button>
         </RevealOnScroll>
       )}
@@ -209,16 +209,16 @@ export function Assistant() {
         <div
           role="dialog"
           aria-label="Kanca İnşaat soru-cevap asistanı"
-          className="tone-ivory fixed inset-0 z-50 flex flex-col bg-ground shadow-[0_24px_80px_-20px_rgb(10_15_46/0.7)] sm:inset-auto sm:bottom-6 sm:right-6 sm:h-[min(40rem,calc(100dvh-3rem))] sm:w-[25rem] sm:border sm:hairline"
+          className="bg-night ai-grid fixed inset-0 z-50 flex flex-col shadow-[0_0_60px_-12px_var(--neon-violet)] sm:inset-auto sm:bottom-6 sm:right-6 sm:h-[min(40rem,calc(100dvh-3rem))] sm:w-[25rem] sm:border sm:border-[var(--neon-cyan)]/40"
         >
           {/* Başlık */}
-          <div className="bg-night flex items-center gap-3 px-4 py-3">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-white/15 text-gilt">
-              <ChatIcon />
+          <div className="flex items-center gap-3 border-b border-[var(--neon-cyan)]/30 px-4 py-3 shadow-[0_6px_24px_-12px_var(--neon-cyan)]">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center" aria-hidden="true">
+              <span className="ai-orb h-7 w-7" />
             </span>
             <div className="min-w-0 flex-1">
               <p className="font-serif text-xl font-semibold leading-tight">Kanca Asistan</p>
-              <p className="text-xs uppercase tracking-[0.14em] text-stone-600">{ai ? "Yapay zekâ asistanı" : "Sitedeki yanıtlarla"}</p>
+              <p className="ai-glow text-xs uppercase tracking-[0.14em]">{ai ? "Yapay zekâ · çevrimiçi" : "Çevrimiçi"}</p>
             </div>
             {messages.length > 0 && (
               <button type="button" onClick={reset} disabled={busy} className="min-h-11 px-2 text-sm text-stone-600 underline-offset-4 hover:text-gilt hover:underline disabled:opacity-50">
@@ -242,7 +242,7 @@ export function Assistant() {
             {messages.length === 0 && (
               <div className="flex flex-wrap gap-2">
                 {SUGGESTIONS.map((s) => (
-                  <button key={s} type="button" onClick={() => void send(s)} className="min-h-11 border hairline bg-surface px-3 py-2 text-left text-[15px] leading-snug text-fg hover:border-gilt">
+                  <button key={s} type="button" onClick={() => void send(s)} className="min-h-11 border border-[var(--neon-cyan)]/30 bg-surface/70 px-3 py-2 text-left text-[15px] leading-snug text-fg transition-[border-color,box-shadow] hover:border-[var(--neon-cyan)] hover:shadow-[0_0_16px_-6px_var(--neon-cyan)]">
                     {s}
                   </button>
                 ))}
@@ -267,7 +267,7 @@ export function Assistant() {
 
           {/* Giriş */}
           <form
-            className="border-t hairline bg-surface px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3"
+            className="border-t border-[var(--neon-cyan)]/25 bg-night/90 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3"
             onSubmit={(e) => {
               e.preventDefault();
               void send(input);
@@ -298,12 +298,12 @@ export function Assistant() {
                 disabled={limitReached}
                 placeholder="Sorunuzu yazın…"
                 aria-label="Sorunuz"
-                className="max-h-32 min-h-12 flex-1 resize-none border hairline bg-ground px-3 py-3 text-[17px] leading-snug text-fg placeholder:text-stone-500 focus:border-gilt focus:outline-none"
+                className="max-h-32 min-h-12 flex-1 resize-none border border-[var(--neon-cyan)]/30 bg-surface px-3 py-3 text-[17px] leading-snug text-fg placeholder:text-stone-500 focus:border-[var(--neon-cyan)] focus:shadow-[0_0_18px_-6px_var(--neon-cyan)] focus:outline-none"
               />
               <button
                 type="submit"
                 disabled={busy || !input.trim() || limitReached}
-                className="btn btn-gilt !min-h-12 !px-4 !py-3 disabled:opacity-50"
+                className="btn ai-neon !min-h-12 !px-4 !py-3 disabled:opacity-50"
                 aria-label="Gönder"
               >
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
@@ -345,9 +345,9 @@ async function typeOut(answer: string, show: (text: string) => void) {
 
 function Bubble({ role, children }: { role: ChatMessage["role"]; children: ReactNode }) {
   return role === "user" ? (
-    <div className="ml-10 bg-raised px-4 py-3 text-[17px] leading-[1.6] text-fg">{children}</div>
+    <div className="ml-10 border border-[var(--neon-violet)]/40 bg-raised px-4 py-3 text-[17px] leading-[1.6] text-fg">{children}</div>
   ) : (
-    <div className="mr-4 border-l-2 border-[var(--color-gilt)] bg-surface px-4 py-3 text-[17px] leading-[1.65] text-stone-800">{children}</div>
+    <div className="mr-4 border-l-2 border-[var(--neon-cyan)] bg-surface/90 px-4 py-3 text-[17px] leading-[1.65] text-stone-800 shadow-[-6px_0_18px_-10px_var(--neon-cyan)]">{children}</div>
   );
 }
 
@@ -355,20 +355,12 @@ function Typing() {
   return (
     <span className="inline-flex gap-1 py-2" aria-label="Yanıt yazılıyor">
       {[0, 1, 2].map((i) => (
-        <span key={i} className="h-1.5 w-1.5 animate-pulse bg-[var(--color-gilt)]" style={{ animationDelay: `${i * 150}ms` }} />
+        <span key={i} className="h-1.5 w-1.5 animate-pulse rounded-full bg-[var(--neon-cyan)] shadow-[0_0_8px_var(--neon-cyan)]" style={{ animationDelay: `${i * 150}ms` }} />
       ))}
     </span>
   );
 }
 
-function ChatIcon() {
-  return (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="text-gilt" aria-hidden="true">
-      <path d="M4 5h16v11H9l-5 4V5Z" />
-      <path d="M8 9.5h8M8 12.5h5" />
-    </svg>
-  );
-}
 
 /* ---- Yanıt biçimi: yalnız **kalın**, "- " maddeler ve [metin](bağlantı). HTML yorumlanmaz. ---- */
 

@@ -281,3 +281,53 @@ body:has([data-quote-page]) .closing-cta { display: none; }
 .parcel-map { position: relative; z-index: 0; isolation: isolate; background: var(--navy-900); }
 .parcel-map .leaflet-control-attribution { font-size: 12px; }
 .parcel-tip { font: 600 14px/1.2 inherit; }
+
+/* ---- Site asistanı: neon ışıklı "teknoloji" görünümü (ufuk, 12/2026). Renkler yalnız burada. ---- */
+:root {
+  --neon-cyan: #5ee7ff;
+  --neon-violet: #8b7bff;
+  --neon-gold: #e7cfa3;
+}
+@property --ai-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+/* Dönen neon çerçeve: koyu dolgu + konik degrade kenar + dış ışıma */
+.ai-neon {
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(var(--navy-950), var(--navy-950)) padding-box,
+    conic-gradient(from var(--ai-angle), var(--neon-cyan), var(--neon-violet), var(--neon-gold), var(--neon-cyan)) border-box;
+  box-shadow: 0 0 22px -4px rgb(94 231 255 / 0.55), 0 0 44px -10px rgb(139 123 255 / 0.6);
+  color: var(--ivory-50);
+}
+.ai-neon:hover { box-shadow: 0 0 28px -2px rgb(94 231 255 / 0.75), 0 0 56px -8px rgb(139 123 255 / 0.75); }
+/* Işık küresi: asistanın simgesi */
+.ai-orb {
+  position: relative;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 32% 30%, var(--ivory-50) 0 8%, var(--neon-cyan) 26%, var(--neon-violet) 62%, var(--navy-800) 100%);
+  box-shadow: 0 0 14px 2px rgb(94 231 255 / 0.6), 0 0 30px 4px rgb(139 123 255 / 0.35);
+}
+.ai-orb::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 9999px;
+  border: 1px solid rgb(94 231 255 / 0.55);
+}
+.ai-glow { color: var(--neon-cyan); text-shadow: 0 0 10px rgb(94 231 255 / 0.7); }
+.ai-grid {
+  background-image:
+    radial-gradient(ellipse 60% 80% at 85% 20%, rgb(139 123 255 / 0.22), transparent 70%),
+    radial-gradient(ellipse 50% 70% at 10% 90%, rgb(94 231 255 / 0.14), transparent 70%),
+    linear-gradient(rgb(94 231 255 / 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(94 231 255 / 0.06) 1px, transparent 1px);
+  background-size: auto, auto, 32px 32px, 32px 32px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ai-neon { animation: ai-spin 4s linear infinite; }
+  .ai-orb { animation: ai-pulse 2.4s ease-in-out infinite; }
+  .ai-orb::after { animation: ai-ring 2.4s ease-out infinite; }
+  @keyframes ai-spin { to { --ai-angle: 360deg; } }
+  @keyframes ai-pulse { 50% { box-shadow: 0 0 22px 5px rgb(94 231 255 / 0.8), 0 0 44px 8px rgb(139 123 255 / 0.5); } }
+  @keyframes ai-ring { from { transform: scale(0.85); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }
+}
