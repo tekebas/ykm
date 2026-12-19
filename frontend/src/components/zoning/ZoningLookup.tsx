@@ -8,6 +8,8 @@ import { withBase } from "@/lib/site";
 import type { LegalVersions } from "@/lib/types";
 import type { ZoningContact, ZoningInfo, ZoningResult } from "@/lib/zoning/types";
 
+import { Turnstile, TURNSTILE_SITE_KEY } from "@/components/wizard/Turnstile";
+
 import { readZoningHandoff, writeContactHandoff } from "./handoff";
 
 // Leaflet yalnız sonuç geldiğinde, tarayıcıda yüklenir
@@ -95,6 +97,8 @@ export function ZoningLookup({ districts, legal: initialLegal }: { districts: Op
   const [busy, setBusy] = useState(false);
   const [errors, setErrors] = useState<Errors>({});
   const [result, setResult] = useState<ZoningResult | null>(null);
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+  const [turnstileReset, setTurnstileReset] = useState(0);
   const resultRef = useRef<HTMLDivElement>(null);
   const firstFieldRef = useRef<HTMLInputElement>(null);
   const setC = <K extends keyof Contact>(k: K, v: Contact[K]) => setContact((c) => ({ ...c, [k]: v }));
@@ -103,6 +107,9 @@ export function ZoningLookup({ districts, legal: initialLegal }: { districts: Op
     setResult(null);
     const e = check(q.district, q.block, q.parcel, contact);
     if (!legal.aydinlatma) e.form = "Sorgu şu anda yapılamıyor. Lütfen daha sonra tekrar deneyin.";
+    if (!Object.keys(e).length && TURNSTILE_SITE_KEY && !turnstileToken) {
+      e.form = "Güvenlik doğrulaması tamamlanıyor, birkaç saniye sonra tekrar deneyin.";
+    }
     setErrors(e);
     if (Object.keys(e).length) return;
     setBusy(true);
@@ -111,8 +118,15 @@ export function ZoningLookup({ districts, legal: initialLegal }: { districts: Op
       const res = await fetch(withBase("/api/imar/"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...q, contact: { ...contact, kvkkNoticeHash: legal.aydinlatma!.content_hash } }),
+        body: JSON.stringify({
+          ...q,
+          contact: { ...contact, kvkkNoticeHash: legal.aydinlatma!.content_hash },
+          turnstileToken: turnstileToken ?? undefined,
+        }),
       });
+      // Belirteç tek kullanımlık: her sorgudan sonra yenilenir
+      setTurnstileToken(null);
+      setTurnstileReset((n) => n + 1);
       if (!res.ok) throw new Error();
       const data = (await res.json()) as ZoningResult;
       if (data.status === "invalid") {
@@ -239,6 +253,9 @@ export function ZoningLookup({ districts, legal: initialLegal }: { districts: Op
         <button type="submit" disabled={busy} className="btn btn-gilt justify-center self-start sm:col-span-2 lg:col-span-1">
           {busy ? "Sorgulanıyor…" : "İmar durumunu sorgula"}
         </button>
+        <div className="sm:col-span-2 lg:col-span-4">
+          <Turnstile action="imar_sorgu" onToken={setTurnstileToken} onError={(m) => setErrors((x) => ({ ...x, form: m }))} resetSignal={turnstileReset} />
+        </div>
         {errors.form ? <p role="alert" className="text-base text-red-300 sm:col-span-2 lg:col-span-4">{errors.form}</p> : null}
         <p className="text-[15px] leading-relaxed text-stone-600 sm:col-span-2 lg:col-span-4">
           Ada ve parsel numarası tapu senedinizde yazar. Sorgu birkaç saniye sürebilir. Bilgileriniz yalnız size dönüş yapmak için kullanılır.

@@ -33,6 +33,7 @@ export function clientIpFrom(req: Request): string {
 }
 
 export const TURNSTILE_ACTION = "quote_submit";
+export const TURNSTILE_ZONING_ACTION = "imar_sorgu";
 
 type SiteverifyResult = { success?: boolean; action?: string; hostname?: string; "error-codes"?: string[] };
 
@@ -41,7 +42,12 @@ type SiteverifyResult = { success?: boolean; action?: string; hostname?: string;
  * Canlıda ek olarak hostname ve action eşleşmesi aranır (başka siteden/formdan alınmış belirteç geçmez).
  * Cloudflare'e ulaşılamazsa kapalı başarısız olur (fail-closed); kullanıcı yeniden dener.
  */
-export async function verifyTurnstile(token: string | undefined, ip: string, idempotencyKey?: string): Promise<boolean> {
+export async function verifyTurnstile(
+  token: string | undefined,
+  ip: string,
+  idempotencyKey?: string,
+  action: string = TURNSTILE_ACTION,
+): Promise<boolean> {
   const secret = process.env.TURNSTILE_SECRET_KEY;
   const production = process.env.SITE_ENV === "production";
   // Anahtar yoksa yalnız canlı OLMAYAN ortamda atlanır; canlıda Turnstile zorunlu
@@ -67,7 +73,7 @@ export async function verifyTurnstile(token: string | undefined, ip: string, ide
     return false;
   }
   if (data.success !== true) return false;
-  if (data.action && data.action !== TURNSTILE_ACTION) return false;
+  if (data.action && data.action !== action) return false;
   if (production) {
     const expected = process.env.NEXT_PUBLIC_SITE_URL ? new URL(process.env.NEXT_PUBLIC_SITE_URL).hostname : "";
     if (expected && data.hostname !== expected) return false;
