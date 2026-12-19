@@ -38,6 +38,9 @@ INSAAT_SCALE = 2.2
 WORD_X = 118
 VIEW = "4 -6 506 116"
 INSAAT_BASELINE = 100  # monogramın alt kenarıyla aynı çizgi
+# KANCA'daki K harfinin dikey gövdesinin sol kenarı (çizgi verisinde). İ buraya hizalanır: K'nin ince
+# tırnağına (serif) hizalanınca İ sola taşmış gibi duruyordu.
+K_STEM_X = 7.424
 
 # İNŞAAT harfleri (çizgi verisindeki alt yollar): İ = gövde + nokta, Ş = gövde + çengel, A = bacaklar + çizgi
 INSAAT_LETTERS = [(0, 1), (2,), (3, 4), (5, 6), (7, 8), (9,)]
@@ -57,11 +60,11 @@ def _x_range(d):
 
 
 def word(fg, gold):
-    """KANCA ve altında İNŞAAT. İNŞAAT'ın ilk harfi K'nin sol kenarına, son harfi A'nın sağ kenarına
+    """KANCA ve altında İNŞAAT. İNŞAAT'ın ilk harfi K'nin gövdesine, son harfi A'nın sağ kenarına
     oturur; aradaki harfler eşit aralıkla dağılır. Böylece iki satır tek blok gibi durur."""
     k, i = WORD["kanca"], WORD["insaat"]
-    k_min, k_max = _x_range(k["d"])
-    left = WORD_X + k_min * KANCA_SCALE
+    _, k_max = _x_range(k["d"])
+    left = WORD_X + K_STEM_X * KANCA_SCALE
     right = WORD_X + k_max * KANCA_SCALE
     subs = re.findall(r"M[^M]*", i["d"])
     letters = ["".join(subs[j] for j in idx) for idx in INSAAT_LETTERS]
