@@ -136,7 +136,7 @@ sunucudaki certbot alır. Aynı sunucudaki diğer sitelere dokunulmaz (yalnız b
    alan adına yönlenir, :8080 paneli /cms/'e). Panel artık HTTPS'te olduğundan 8080'i kapatın: `ufw delete allow 8080/tcp`.
 7. Sayfaları yenileyin: `POST https://kancainsaat.com.tr/api/revalidate/` (FRONTEND_REVALIDATE_SECRET).
 
-**Her deploy'dan sonra:** revalidate, ardından `./warm-image-cache.sh https://kancainsaat.com.tr`
+**Her deploy'dan sonra:** revalidate, ardından `./warm-image-cache.sh https://kancainsaat.com.tr`, en sonda derleme önbelleğini budayın: `docker builder prune -f --filter until=48h && docker image prune -f` (etiketsiz imajlar; `-a` kullanmayın, rollback etiketleri ve sunucudaki diğer sitenin imajları kalır). Budanmazsa önbellek her derlemede birikir (12/2026: 53 GB'a ulaştı).
 (görsel dönüştürmeleri önceden yapılır; ilk mobil ziyaret beklemez).
 
 ## Aralık 2026 revizyonu (lacivert tema, K KANCA logosu, bilgi deposu)
