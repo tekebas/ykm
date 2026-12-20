@@ -61,7 +61,7 @@ export async function CmsPage({ path, page: given }: { path: string; page?: AnyP
               </>
             );
           })()}
-          <JsonLd data={faqLd(p.body)} />
+          <JsonLd data={faqLd(p.body, lang)} />
         </>
       );
     }
@@ -121,7 +121,7 @@ export async function CmsPage({ path, page: given }: { path: string; page?: AnyP
           {isAbout ? <Brands /> : null}
           <JsonLd
             data={[
-              faqLd(p.body),
+              faqLd(p.body, lang),
               p.schema_type === "Service" ? serviceLd({ name: p.title, description: p.intro, path, lang }) : null,
               isContact || isAbout
                 ? webPageLd({
@@ -206,8 +206,9 @@ export async function CmsPage({ path, page: given }: { path: string; page?: AnyP
               itemListLd(
                 p.title,
                 items.map((g) => ({ name: g.title, path: toPath(g.meta.html_url) ?? "" })).filter((g) => g.path),
+                lang,
               ),
-              faqLd(p.body),
+              faqLd(p.body, lang),
             ]}
           />
         </>
@@ -295,7 +296,7 @@ export async function CmsPage({ path, page: given }: { path: string; page?: AnyP
               }),
               serviceLd({ lang, name: t("{d} kentsel dönüşüm", { d: dname }), description: p.answer_summary, path, areaId: placeId }),
               // Tek FAQPage: paneldeki SSS + sayfada görünen ilçe soruları
-              faqPairsLd([...faqItems(p.faq), ...(p.district ? districtQuestions(p.district.name, lang).map(({ q, a }) => ({ q, a })) : [])]),
+              faqPairsLd([...faqItems(p.faq), ...(p.district ? districtQuestions(p.district.name, lang).map(({ q, a }) => ({ q, a })) : [])], lang),
             ]}
           />
         </>
@@ -311,7 +312,7 @@ export async function CmsPage({ path, page: given }: { path: string; page?: AnyP
             <span className="display block max-w-4xl text-3xl leading-snug text-fg md:text-4xl">{p.answer_summary}</span>
           </p>
           <StreamField blocks={p.body} hasH1 />
-          <JsonLd data={[articleLd({ lang, headline: p.title, path, dateModified: p.last_reviewed, datePublished: p.meta.first_published_at }), faqLd(p.body)]} />
+          <JsonLd data={[articleLd({ lang, headline: p.title, path, dateModified: p.last_reviewed, datePublished: p.meta.first_published_at }), faqLd(p.body, lang)]} />
         </>
       );
     }

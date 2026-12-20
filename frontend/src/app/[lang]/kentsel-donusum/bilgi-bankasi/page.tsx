@@ -58,9 +58,9 @@ export default async function Page() {
       <KbFooterCta />
       <JsonLd
         data={[
-          itemListLd(t(H1), entries.map((e) => ({ name: e.title, path: L(kbPath(e.slug)) }))),
+          itemListLd(t(H1), entries.map((e) => ({ name: e.title, path: L(kbPath(e.slug)) })), lang),
           // Başlığı soru olan maddeler: kartta görünen soru + doğrudan cevap
-          faqPairsLd(entries.filter((e) => /[?؟]$/.test(e.title.trim())).map((e) => ({ q: e.title, a: plain(e.summary) }))),
+          faqPairsLd(entries.filter((e) => /[?؟]$/.test(e.title.trim())).map((e) => ({ q: e.title, a: plain(e.summary) })), lang),
         ]}
       />
     </>

@@ -80,7 +80,7 @@ export default async function QuotePage() {
       </div>
       <JsonLd
         data={[
-          faqLd(faqBlocks),
+          faqLd(faqBlocks, lang),
           serviceLd({ lang, name: t("Kentsel dönüşüm ön analizi"), path: L("/teklif-al/") }),
           breadcrumbLd([
             { name: t("Ana sayfa"), path: L("/") },

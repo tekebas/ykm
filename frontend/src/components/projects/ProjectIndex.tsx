@@ -285,7 +285,7 @@ export async function ProjectIndex({ page, path }: { page: ProjectIndexPage; pat
       </section>
       </div>
 
-      <JsonLd data={itemListLd(page.title, indexable.map((p) => ({ name: p.title, path: p.path })))} />
+      <JsonLd data={itemListLd(page.title, indexable.map((p) => ({ name: p.title, path: p.path })), lang)} />
     </>
   );
 }

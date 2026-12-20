@@ -122,7 +122,7 @@ export default async function Page() {
               path: L(PATH),
               featureList: ["Parsel sınırı harita üzerinde", "Tapu alanı", "Emsal (KAKS) ve TAKS", "Kat adedi ve inşaat nizamı", "Plan kararı"].map((x) => t(x)),
             }),
-            faqPairsLd(faq.map(({ q, a }) => ({ q, a }))),
+            faqPairsLd(faq.map(({ q, a }) => ({ q, a })), lang),
           ]}
         />
       ) : null}
