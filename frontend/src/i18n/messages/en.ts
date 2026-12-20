@@ -329,7 +329,6 @@ const messages: Messages = {
   "Hizmetler": "Services",
   "İBB ek kira desteği (aynı tutar)": "İBB additional rent support (same amount)",
   "İBB ek kira desteğini de ekle (Bakanlık tutarı kadar; 29.11.2026'da duyuruldu)": "Also add İBB additional rent support (equal to the Ministry amount; announced on 29.11.2026)",
-  "Sorgulanıyor…": "Searching…",
   "İçeriğe geç": "Skip to content",
   "İfraz / DOP kesintisi": "Subdivision / DOP deduction",
   "İki nesildir": "For two generations",

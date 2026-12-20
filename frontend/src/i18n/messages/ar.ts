@@ -332,7 +332,6 @@ const messages: Messages = {
   "Hizmetler": "الخدمات",
   "İBB ek kira desteği (aynı tutar)": "دعم الإيجار الإضافي من بلدية إسطنبول الكبرى (المبلغ نفسه)",
   "İBB ek kira desteğini de ekle (Bakanlık tutarı kadar; 29.11.2026'da duyuruldu)": "أضف أيضًا دعم الإيجار الإضافي من بلدية إسطنبول الكبرى (بمقدار مبلغ الوزارة؛ أُعلن في 29.11.2026)",
-  "Sorgulanıyor…": "جارٍ الاستعلام…",
   "İçeriğe geç": "انتقل إلى المحتوى",
   "İfraz / DOP kesintisi": "الإفراز / اقتطاع DOP",
   "İki nesildir": "منذ جيلين",
