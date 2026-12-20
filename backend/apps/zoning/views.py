@@ -54,17 +54,17 @@ class ZoningQuerySerializer(serializers.Serializer):
     def validate_phone(self, v):
         e164 = normalize_tr_phone(v)
         if not PHONE_RE.match(e164):
-            raise serializers.ValidationError("Geçerli bir Türkiye telefon numarası girin.")
+            raise serializers.ValidationError("Geçerli bir Türkiye telefon numarası girin.")  # i18n
         return e164
 
     def validate_kvkk_notice_ack(self, v):
         if v is not True:
-            raise serializers.ValidationError("Aydınlatma metnini okuduğunuzu onaylamalısınız.")
+            raise serializers.ValidationError("Aydınlatma metnini okuduğunuzu onaylamalısınız.")  # i18n
         return v
 
     def validate(self, attrs):
         if attrs.get("website"):
-            raise serializers.ValidationError("Geçersiz istek.")
+            raise serializers.ValidationError("Geçersiz istek.")  # i18n
         return attrs
 
 
@@ -96,12 +96,12 @@ class IstanbulZoningView(APIView):
         district = get_object_or_404(District, slug=q["district"])
         notice = LegalTextVersion.current(lc.LegalTextKind.AYDINLATMA)
         if notice is None:
-            return Response({"detail": "Sorgu şu an alınamıyor."}, status=status.HTTP_503_SERVICE_UNAVAILABLE)
+            return Response({"detail": "Sorgu şu an alınamıyor."}, status=status.HTTP_503_SERVICE_UNAVAILABLE)  # i18n
         if q["kvkk_notice_hash"] != notice.content_hash:
             return Response(
                 {
                     "code": "legal_text_changed",
-                    "detail": "Aydınlatma metni güncellendi. Lütfen güncel metni okuyup yeniden onaylayın.",
+                    "detail": "Aydınlatma metni güncellendi. Lütfen güncel metni okuyup yeniden onaylayın.",  # i18n
                     "legal": legal.current_versions(),
                 },
                 status=status.HTTP_409_CONFLICT,

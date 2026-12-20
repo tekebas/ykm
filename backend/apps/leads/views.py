@@ -59,6 +59,7 @@ class QuoteRequestCreateView(APIView):
                 {
                     "code": "legal_text_changed",
                     "kind": str(e.kind),
+                    # i18n: sonraki satırdaki metin arayüzde çevrilir
                     "detail": "Aydınlatma veya onay metni güncellendi. Lütfen güncel metni okuyup yeniden onaylayın.",
                     "legal": legal.current_versions(),
                 },
@@ -76,7 +77,7 @@ class _UploadBase(APIView):
         qr = get_object_or_404(QuoteRequest, public_ref=ref)
         tok = services.get_valid_upload_token(qr, raw_token)
         if tok is None:
-            raise ValidationError({"detail": "Yükleme süresi dolmuş veya geçersiz."})
+            raise ValidationError({"detail": "Yükleme süresi dolmuş veya geçersiz."})  # i18n
         return qr, tok
 
 
@@ -97,7 +98,7 @@ class AttachmentPresignView(_UploadBase):
                 .update(remaining_files=F("remaining_files") - 1)
             )
             if not updated:
-                raise ValidationError({"detail": "Dosya sınırına ulaşıldı."})
+                raise ValidationError({"detail": "Dosya sınırına ulaşıldı."})  # i18n
             att = Attachment.objects.create(
                 request=qr,
                 kind=ser.validated_data["kind"],
@@ -119,10 +120,10 @@ class AttachmentCompleteView(_UploadBase):
         except StorageNotConfigured as e:
             return Response({"detail": str(e)}, status=status.HTTP_503_SERVICE_UNAVAILABLE)
         except Exception:
-            raise ValidationError({"detail": "Dosya depoda bulunamadı."}) from None
+            raise ValidationError({"detail": "Dosya depoda bulunamadı."}) from None  # i18n
         size = meta.get("ContentLength") or 0
         if size > MAX_FILE_BYTES or meta.get("ContentType", "") != att.declared_mime:
-            raise ValidationError({"detail": "Dosya beklenen türde veya boyutta değil."})
+            raise ValidationError({"detail": "Dosya beklenen türde veya boyutta değil."})  # i18n
         att.size = size
         att.uploaded_at = timezone.now()
         att.save(update_fields=["size", "uploaded_at"])
