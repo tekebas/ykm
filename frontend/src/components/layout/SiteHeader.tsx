@@ -29,7 +29,7 @@ export async function SiteHeader({ brand }: { brand: string }) {
   const nav = NAV.map((n) => ({ href: L(n.href), label: t(n.label) }));
   return (
     <HeaderShell>
-      <div className="container-x flex h-20 items-center justify-between gap-6">
+      <div className="container-x flex h-20 items-center justify-between gap-3 md:gap-6">
         <Link href={L("/")} className="flex shrink-0 flex-col items-start" aria-label={t("{brand} ana sayfa", { brand })}>
           {/* K monogramı + KANCA / İNŞAAT (vektör, sabit boyut: CLS yok) */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -44,9 +44,12 @@ export async function SiteHeader({ brand }: { brand: string }) {
             </Link>
           ))}
         </nav>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 md:gap-3">
           <div className="hidden md:block">
             <LanguageSwitcher />
+          </div>
+          <div className="md:hidden">
+            <LanguageSwitcher variant="compact" />
           </div>
           <Link href={L("/teklif-al/")} className="btn btn-gilt hidden whitespace-nowrap !min-h-0 !px-5 !py-3 sm:inline-flex">
             {t("Ön analiz talep et")}

@@ -38,7 +38,7 @@ function walk(dir, out = []) {
   return out;
 }
 
-const SCHEMA_TYPES = new Set(["Article", "Answer", "Question", "City", "Country", "Place", "Service", "Organization", "WebSite", "WebPage", "Person", "Offer", "Thing", "Residence", "Product", "Event", "Review", "Rating", "Turkish", "AdministrativeArea", "GeneralContractor", "GeoCoordinates", "ContactPoint", "CreativeWork", "ImageObject", "ItemList", "FAQPage", "BreadcrumbList", "ApartmentComplex", "DistrictGuidePage"]);
+const SCHEMA_TYPES = new Set(["Article", "Answer", "Question", "City", "Country", "Place", "Service", "Organization", "WebSite", "WebPage", "Person", "Offer", "Thing", "Residence", "Product", "Event", "Review", "Rating", "Turkish", "English", "Arabic", "AdministrativeArea", "GeneralContractor", "GeoCoordinates", "ContactPoint", "CreativeWork", "ImageObject", "ItemList", "FAQPage", "BreadcrumbList", "ApartmentComplex", "DistrictGuidePage"]);
 const CLASSY = /^[a-z0-9:[\]/\-.%#_()!&>*=,'"+]+$/;
 function looksLikeText(s) {
   const v = s.trim();
