@@ -88,7 +88,7 @@ export function organizationLd(site: SiteInfo, lang: Lang = DEFAULT_LANG): Json 
           "@type": "ContactPoint",
           telephone: o.phone,
           contactType: "customer service",
-          availableLanguage: "Turkish",
+          availableLanguage: ["Turkish", "English", "Arabic"],
           areaServed: { "@type": "City", name: "İstanbul" },
         }
       : undefined,
