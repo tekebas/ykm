@@ -177,7 +177,7 @@ export default async function Page({ params }: Props) {
             datePublished: e.updated,
             citations: e.sources.filter((s) => s.kind !== "uzman").map((s) => ({ title: s.title, url: s.url, publisher: s.publisher })),
           }),
-          faqPairsLd(e.faq.map((f) => ({ q: f.q, a: plain(f.a) }))),
+          faqPairsLd(e.faq.map((f) => ({ q: f.q, a: plain(f.a) })), lang),
         ]}
       />
     </>

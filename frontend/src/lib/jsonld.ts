@@ -134,8 +134,8 @@ export function faqItems(blocks: StreamBlock[]): { q: string; a: string }[] {
 }
 
 /** FAQPage yalnız sayfada GÖRÜNEN SSS bloklarından üretilir. */
-export function faqLd(blocks: StreamBlock[]): Json | null {
-  return faqPairsLd(faqItems(blocks));
+export function faqLd(blocks: StreamBlock[], lang: Lang = DEFAULT_LANG): Json | null {
+  return faqPairsLd(faqItems(blocks), lang);
 }
 
 /** İlçe rehberinin konusu olan yer: AdministrativeArea (Place alt tipi), İstanbul'un içinde. */
@@ -240,12 +240,13 @@ export function projectLd(opts: {
 }
 
 /** Liste sayfası: ItemList (yalnız gerçek, indekslenebilir öğeler). */
-export function itemListLd(name: string, items: { name: string; path: string }[]): Json | null {
+export function itemListLd(name: string, items: { name: string; path: string }[], lang: Lang = DEFAULT_LANG): Json | null {
   if (!items.length) return null;
   return {
     "@context": "https://schema.org",
     "@type": "ItemList",
     name,
+    inLanguage: IN_LANGUAGE[lang],
     itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.name, url: absoluteUrl(it.path) })),
   };
 }
@@ -267,11 +268,12 @@ export function webPageLd(opts: { type: "AboutPage" | "ContactPage" | "WebPage";
 }
 
 /** Koddaki (CMS dışı) sayfalar için FAQPage: yalnız sayfada görünen soru-cevaplardan. */
-export function faqPairsLd(items: { q: string; a: string }[]): Json | null {
+export function faqPairsLd(items: { q: string; a: string }[], lang: Lang = DEFAULT_LANG): Json | null {
   if (!items.length) return null;
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    inLanguage: IN_LANGUAGE[lang],
     mainEntity: items.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
   };
 }
