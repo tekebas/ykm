@@ -1,0 +1,60 @@
+{
+  "slug": "mortgaged-or-seized-flat-in-urban-transformation",
+  "title": "Is a mortgaged or seized flat included in urban transformation?",
+  "summary": "Yes. Mortgages, seizures and similar annotations on the title deed do not stop urban transformation. When the building is demolished, these rights continue over the owner's land share; in the new building they are carried over only to the independent unit allocated to that owner and do not affect the other owners.",
+  "tags": [
+    "mortgage",
+    "seizure",
+    "annotation",
+    "title deed"
+  ],
+  "legal_basis": [
+    "Law No. 6306 Art. 6/1"
+  ],
+  "body": [
+    {
+      "type": "list",
+      "items": [
+        "When the building is demolished and the property becomes land, the real and personal rights in the register and annotations restricting transfer **continue over the shares**.",
+        "These rights and annotations **do not prevent** merger, subdivision, dedication, registration, establishing condominium servitude or condominium ownership, and the consent of the right holder is not required for these procedures.",
+        "When condominium servitude is established for the new building, the mortgage and seizure continue **only over the independent units allocated to the debtor owner**."
+      ]
+    },
+    {
+      "type": "h",
+      "text": "If your share is sold"
+    },
+    {
+      "type": "p",
+      "text": "If your land share is sold at public auction because you did not join the decision, rights such as mortgage, precautionary attachment, seizure and usufruct continue over the sale price."
+    },
+    {
+      "type": "h",
+      "text": "Regarding government support"
+    },
+    {
+      "type": "p",
+      "text": "For the Ministry's loan of up to 3 million TL there must be no enforcement, collection or seizure record; for details see the [loan article](/kentsel-donusum/bilgi-bankasi/dunya-bankasi-destekli-3-milyon-tl-kredi/)."
+    },
+    {
+      "type": "note",
+      "text": "If you still owe a housing loan, inform your bank about the process; your obligations under the loan agreement continue."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does the seizure on my neighbour's flat pass to my flat?",
+      "a": "No. In the new building, annotations continue only on the independent unit allocated to the owner who is liable."
+    },
+    {
+      "q": "Do I need the bank's consent for my mortgaged flat?",
+      "a": "The Law provides that the consent of those concerned is not required for procedures such as condominium servitude and registration; the mortgage continues on your new flat."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Law No. 6306 on the Transformation of Areas under Disaster Risk (in Turkish)",
+      "publisher": "Legislation Information System"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "slug": "what-do-the-presidency-directorate-and-municipality-do",
+  "title": "What do the Urban Transformation Presidency, the provincial directorate and the district municipality do?",
+  "summary": "The Urban Transformation Presidency sets the rules and the rent assistance amount. The Ministry's Urban Transformation Directorate in the province examines risky building reports, receives objections and runs share sales. The district municipality issues demolition and building permits; in Istanbul it also receives rent assistance applications.",
+  "tags": [
+    "Urban Transformation Presidency",
+    "urban transformation directorate",
+    "district municipality",
+    "urban transformation office",
+    "ALO 181"
+  ],
+  "legal_basis": [
+    "Law No. 6306 Art. 2",
+    "Implementing Regulation Art. 7, 8, 15/A, 16"
+  ],
+  "body": [
+    {
+      "type": "table",
+      "head": [
+        "Institution",
+        "Role",
+        "What does an owner go there for?"
+      ],
+      "rows": [
+        [
+          "Urban Transformation Presidency (under the Ministry)",
+          "Sets the monthly rent assistance amount, signs loan protocols with banks, runs risky area and reserve building area processes",
+          "A direct application is rarely needed; announcements are made from here"
+        ],
+        [
+          "Urban Transformation Directorate (the Ministry's provincial organisation in Istanbul)",
+          "Examines risky building assessment reports, receives objections to assessments, runs the share sales of owners who do not join the decision",
+          "Objection to an assessment, share sale application, removal of the annotation after strengthening"
+        ],
+        [
+          "District municipality",
+          "Issues demolition and building permits, serves vacating and demolition notices; in Istanbul receives rent assistance applications",
+          "Demolition permit, building permit, rent assistance, occupancy permit"
+        ],
+        [
+          "Licensed institution",
+          "Carries out the risky building assessment and uploads the report to the system",
+          "Risky building assessment application"
+        ],
+        [
+          "Land registry office",
+          "Enters the risky building annotation, registers the land after demolition and the condominium servitude of the new building",
+          "Title deed records"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Contact in Istanbul"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Ministry call line: **ALO 181**",
+        "The Ministry's directorate in Istanbul: Altunizade Mah. Ord. Prof. Fahrettin Kerim Gökay Cad. No: 34 Üsküdar, +90 216 547 21 00",
+        "The name of the unit handling the procedures differs between district municipalities; ask the municipality's call centre for the unit dealing with urban transformation."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "For a short roadmap by procedure, see [where to apply in Istanbul](/kentsel-donusum/bilgi-bankasi/istanbulda-kentsel-donusum-icin-nereye-basvurulur/)."
+    },
+    {
+      "type": "note",
+      "text": "Where authority has been delegated, the district municipality carries out some of the Directorate's tasks. Confirm by phone where each procedure is done before you go."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Where is the urban transformation directorate?",
+      "a": "The Ministry's directorate in Istanbul is in Altunizade, Üsküdar. For permits and rent assistance, go to the district municipality where the building is."
+    },
+    {
+      "q": "Where do you go first for urban transformation?",
+      "a": "To a Ministry-licensed institution for the risky building assessment. Permits and rent assistance are handled at the district municipality."
+    },
+    {
+      "q": "How do you reach the Urban Transformation Presidency?",
+      "a": "Through the Ministry's ALO 181 call line and the provincial directorate."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Law No. 6306 on the Transformation of Areas under Disaster Risk (in Turkish)",
+      "publisher": "Legislation Information System"
+    },
+    {
+      "title": "Implementing Regulation of Law No. 6306 (last amended 4 February 2026, in Turkish)",
+      "publisher": "Legislation Information System"
+    },
+    {
+      "title": "Ministry Istanbul page: rent assistance (in Turkish)",
+      "publisher": "Ministry of Environment, Urbanisation and Climate Change"
+    }
+  ]
+}

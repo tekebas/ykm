@@ -1,0 +1,95 @@
+{
+  "slug": "when-is-the-occupancy-permit-obtained",
+  "title": "When is the occupancy permit obtained for the new building?",
+  "summary": "The occupancy permit (building use permit) is obtained from the authority that issued the building permit once the building has been completed in line with the permit and its annexes. The authority must conclude the application within 30 days at the latest. A building without an occupancy permit is not connected to electricity, water or sewerage.",
+  "tags": [
+    "occupancy permit",
+    "building use permit",
+    "handover",
+    "condominium ownership",
+    "subscription"
+  ],
+  "legal_basis": [
+    "Zoning Law Arts. 30, 31",
+    "Condominium Law Art. 3"
+  ],
+  "body": [
+    {
+      "type": "table",
+      "head": [
+        "Topic",
+        "Rule"
+      ],
+      "rows": [
+        [
+          "Who issues it?",
+          "The municipality or governorship that issued the building permit"
+        ],
+        [
+          "Condition",
+          "Determination that the building complies with the permit and its annexes and is technically safe to use"
+        ],
+        [
+          "Period",
+          "The application is concluded within 30 days at the latest; otherwise the permit is deemed granted"
+        ],
+        [
+          "Without an occupancy permit",
+          "The building is not connected to electricity, water or sewerage services"
+        ],
+        [
+          "Completion date of construction",
+          "The date the use permit is issued"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Why does the occupancy permit matter?"
+    },
+    {
+      "type": "list",
+      "items": [
+        "It is needed to open permanent subscriptions.",
+        "Condominium servitude is converted into **condominium ownership** on the basis of the building use permit.",
+        "The legal completion date of construction is the occupancy permit date; the delivery and delay clauses in the contract should be written accordingly."
+      ]
+    },
+    {
+      "type": "h",
+      "text": "What should be written in the contract?"
+    },
+    {
+      "type": "p",
+      "text": "The contract should state clearly whether the delivery date means \"turnkey delivery\" or \"delivery with the occupancy permit obtained\". It should also state who covers the occupancy permit costs and the remedy of any defects. Other headings: [what to check in the contractor agreement](/kentsel-donusum/bilgi-bankasi/muteahhit-sozlesmesinde-dikkat-edilecekler/)."
+    },
+    {
+      "type": "note",
+      "text": "In Kanca İnşaat projects the target delivery period is 12 months from the building permit."
+    }
+  ],
+  "faq": [
+    {
+      "q": "What does iskân mean?",
+      "a": "The building use (occupancy) permit. It is the document showing that the building has been completed in line with its permit and can be used."
+    },
+    {
+      "q": "How many days does the occupancy permit take?",
+      "a": "The authority must conclude the application within 30 days at the latest."
+    },
+    {
+      "q": "Can you move into a flat without an occupancy permit?",
+      "a": "A building without an occupancy permit is not connected to electricity, water or sewerage; tying delivery to the occupancy permit is in the owner's interest."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Zoning Law No. 3194 (in Turkish)",
+      "publisher": "Legislation Information System"
+    },
+    {
+      "title": "Condominium Law No. 634 (in Turkish)",
+      "publisher": "Legislation Information System"
+    }
+  ]
+}

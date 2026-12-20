@@ -1,0 +1,100 @@
+{
+  "slug": "urban-transformation-process-step-by-step",
+  "title": "The urban transformation process step by step",
+  "summary": "Urban transformation starts with the risky building assessment; owners decide by a majority of land shares, followed by the contract, vacating and demolition, permit, construction and occupancy permit. Below is who does what at each step and the legal deadlines.",
+  "tags": [
+    "process",
+    "6306",
+    "steps"
+  ],
+  "legal_basis": [
+    "Law No. 6306",
+    "Law No. 7471"
+  ],
+  "body": [
+    {
+      "type": "p",
+      "text": "The process is based on Law No. 6306. The total time varies from building to building with the number of owners, how quickly they agree, the zoning status and municipal procedures; that is why we can give a schedule specific to your building only after the preliminary assessment."
+    },
+    {
+      "type": "h",
+      "text": "The process in nine steps"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "**Preliminary review and document preparation.** Title deed records, the building permit, approved designs and the occupancy permit are gathered; the building's age, number of floors, zoning status and ownership structure are reviewed.",
+        "**Risky building assessment application.** An owner applies to an institution licensed by the Ministry. The institution takes cores, examines the reinforcement and submits its report to the administration for approval.",
+        "**The assessment becomes final and is annotated on the title deed.** The approved assessment is annotated on the title deed. Owners are informed by a report posted on the building, via e-Devlet and by a 15-day announcement at the headman's office.",
+        "**Right to object.** Owners can object within 15 days of notification; the deadline for an administrative court case is 30 days.",
+        "**Owners' meeting and decision.** The rebuilding decision is taken by an absolute majority of the co-owners in proportion to their shares.",
+        "**Choosing a contractor and the contract.** The allocation, scope of work, technical specification and delivery schedule are written into the contract; the contract is usually drawn up before a notary.",
+        "**Vacating and demolition.** Owners are given a period of no more than 90 days for demolition. Those who meet the conditions apply for rent assistance.",
+        "**Design, permit and construction.** Soil investigation and designs are prepared and a permit is obtained from the municipality; construction proceeds under the supervision of a building inspection firm.",
+        "**Occupancy permit and title deed.** The building occupancy permit is obtained, the flats are handed over and the title deeds are issued in the owners' names."
+      ]
+    },
+    {
+      "type": "table",
+      "head": [
+        "Stage",
+        "Legal period"
+      ],
+      "rows": [
+        [
+          "Announcement of the assessment",
+          "15 days"
+        ],
+        [
+          "Objection to the assessment",
+          "15 days from notification"
+        ],
+        [
+          "Administrative court case",
+          "30 days"
+        ],
+        [
+          "Offer to an owner who does not join the decision",
+          "15 days"
+        ],
+        [
+          "Period given for demolition",
+          "At most 90 days"
+        ]
+      ]
+    },
+    {
+      "type": "note",
+      "text": "The deadlines are short. We recommend getting a lawyer's support at the objection and court stages."
+    }
+  ],
+  "faq": [
+    {
+      "q": "How long does urban transformation take?",
+      "a": "There is no total period in the law; owner agreement and permit procedures determine it. For legal deadlines and the construction schedule, see [how long does urban transformation take?](/kentsel-donusum/bilgi-bankasi/kentsel-donusum-ne-kadar-surer/)."
+    },
+    {
+      "q": "What is the first step?",
+      "a": "The risky building assessment. A single owner can apply to a licensed institution; the approval of all owners is not needed."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Law No. 6306 on the Transformation of Areas under Disaster Risk (in Turkish)",
+      "publisher": "Legislation Information System"
+    },
+    {
+      "title": "Implementing Regulation of Law No. 6306 (last amended 4 February 2026, in Turkish)",
+      "publisher": "Legislation Information System"
+    },
+    {
+      "title": "Amendments made by Law No. 7471 (in Turkish)",
+      "publisher": "Official Gazette"
+    },
+    {
+      "title": "Istanbul Provincial Directorate of Environment, Urbanisation and Climate Change",
+      "publisher": "Ministry of Environment, Urbanisation and Climate Change"
+    }
+  ]
+}

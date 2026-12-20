@@ -1,0 +1,114 @@
+{
+  "slug": "how-much-government-support-is-there",
+  "title": "How much government support is there in urban transformation?",
+  "summary": "In Istanbul there are four main types of support for the owner of a risky home: 8,000 TL monthly rent assistance for 18 months; under Yarısı Bizden a 875,000 TL grant, 875,000 TL loan and 125,000 TL moving support; a loan of up to 3 million TL per independent unit; and fee and tax exemptions.",
+  "tags": [
+    "government support",
+    "grant",
+    "loan",
+    "rent assistance",
+    "how much"
+  ],
+  "legal_basis": [
+    "Law No. 6306 Art. 7",
+    "Implementing Regulation Art. 16"
+  ],
+  "body": [
+    {
+      "type": "table",
+      "head": [
+        "Support",
+        "Amount",
+        "Details"
+      ],
+      "rows": [
+        [
+          "Rent assistance",
+          "8,000 TL per month, 18 months (144,000 TL in total)",
+          "[Rent assistance](/kentsel-donusum/bilgi-bankasi/kira-yardimi/)"
+        ],
+        [
+          "Yarısı Bizden (home)",
+          "875,000 TL grant + 875,000 TL loan + 125,000 TL moving = 1,875,000 TL",
+          "[Yarısı Bizden](/kentsel-donusum/bilgi-bankasi/yarisi-bizden-hibe-ve-kredi/)"
+        ],
+        [
+          "Yarısı Bizden (workplace)",
+          "437,500 TL grant + 437,500 TL loan + 125,000 TL moving = 1,000,000 TL",
+          "[Yarısı Bizden](/kentsel-donusum/bilgi-bankasi/yarisi-bizden-hibe-ve-kredi/)"
+        ],
+        [
+          "Loan of up to 3 million TL",
+          "0.69% monthly interest, no payments for the first 12 months, maturity up to 180 months",
+          "[3 million TL loan](/kentsel-donusum/bilgi-bankasi/dunya-bankasi-destekli-3-milyon-tl-kredi/)"
+        ],
+        [
+          "Interest support",
+          "Part of the interest on a bank loan",
+          "[Rent assistance or interest support](/kentsel-donusum/bilgi-bankasi/kira-yardimi-mi-faiz-destegi-mi/)"
+        ],
+        [
+          "Fee and tax exemptions",
+          "Notary, title deed and municipal fees, stamp duty and others",
+          "[Fee and tax exemptions](/kentsel-donusum/bilgi-bankasi/harc-ve-vergi-muafiyetleri/)"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Which cannot be received together?"
+    },
+    {
+      "type": "list",
+      "items": [
+        "The same person cannot benefit from both **Yarısı Bizden** and the **3 million TL loan**.",
+        "The same person cannot benefit from both **rent assistance** and **interest support**.",
+        "Owners in the same building can choose different support."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "You can see the total and the loan instalment for your own situation in the [support calculator](/kentsel-donusum/#destek)."
+    },
+    {
+      "type": "note",
+      "text": "The amounts are the latest official figures announced as of 18 December 2026. Government support may not cover the whole construction cost; for the remainder, see [will I have to pay](/kentsel-donusum/bilgi-bankasi/kentsel-donusumde-para-oder-miyim/)."
+    }
+  ],
+  "faq": [
+    {
+      "q": "How much money does the state give in urban transformation?",
+      "a": "In Istanbul, for a risky home, under Yarısı Bizden a 875,000 TL grant, 875,000 TL loan and 125,000 TL moving support; plus 8,000 TL monthly rent assistance for 18 months."
+    },
+    {
+      "q": "Is the urban transformation grant repaid?",
+      "a": "No, the grant is not repaid. Only the loan part is repaid."
+    },
+    {
+      "q": "Can you get both the grant and the 3 million TL loan?",
+      "a": "No. The same person cannot benefit from both Yarısı Bizden and the 3 million TL loan."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Ministry: Yarısı Bizden support amounts increased (in Turkish)",
+      "publisher": "Ministry of Environment, Urbanisation and Climate Change"
+    },
+    {
+      "title": "Ministry: rent support in Istanbul 8,000 TL (in Turkish)",
+      "publisher": "Ministry of Environment, Urbanisation and Climate Change"
+    },
+    {
+      "title": "Guide for Owners of Risky Buildings (Climate and Disaster Resilient Cities Project, in Turkish)",
+      "publisher": "Ministry of Environment, Urbanisation and Climate Change"
+    },
+    {
+      "title": "Law No. 6306 on the Transformation of Areas under Disaster Risk (in Turkish)",
+      "publisher": "Legislation Information System"
+    },
+    {
+      "title": "Implementing Regulation of Law No. 6306 (last amended 4 February 2026, in Turkish)",
+      "publisher": "Legislation Information System"
+    }
+  ]
+}

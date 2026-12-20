@@ -1,0 +1,90 @@
+{
+  "slug": "how-to-obtain-a-demolition-permit",
+  "title": "How is a demolition permit obtained?",
+  "summary": "For a risky building, the demolition permit is issued within six working days on the application of one owner or their attorney, without requiring the other owners' approval. The application requires documents showing that the building has been evacuated and that electricity, water and natural gas services have been closed.",
+  "tags": [
+    "demolition permit",
+    "demolition",
+    "district municipality",
+    "6 working days",
+    "subscription"
+  ],
+  "legal_basis": [
+    "Implementing Regulation Art. 8/3-b"
+  ],
+  "body": [
+    {
+      "type": "table",
+      "head": [
+        "Topic",
+        "Rule"
+      ],
+      "rows": [
+        [
+          "Who applies?",
+          "One or more of the owners, or their attorneys"
+        ],
+        [
+          "Other owners' approval",
+          "Not required"
+        ],
+        [
+          "Where?",
+          "The authority competent to issue permits; in Istanbul, the district municipality"
+        ],
+        [
+          "Period",
+          "Issued within six working days"
+        ],
+        [
+          "Tall buildings",
+          "If the building is higher than 21.50 metres, a structural engineer of record is appointed as responsible for demolition"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Documents required"
+    },
+    {
+      "type": "list",
+      "items": [
+        "A document showing that the building **has been evacuated**.",
+        "Documents from the relevant institutions showing that **electricity, water and natural gas** services have been closed.",
+        "If these documents are not available, it is also sufficient for the authority to determine and record in a report that the building has been evacuated and the services actually closed."
+      ]
+    },
+    {
+      "type": "h",
+      "text": "After demolition"
+    },
+    {
+      "type": "p",
+      "text": "The authority enters the demolition into the electronic system. This record matters: [rent assistance payments](/kentsel-donusum/bilgi-bankasi/kira-yardimi-ne-zaman-baslar-ne-zaman-yatar/) do not start until the demolition is entered in the system. At the land registry, condominium ownership is cancelled and the property is registered as land in the owners' names."
+    },
+    {
+      "type": "note",
+      "text": "Who will arrange the demolition and who will cover its cost should be written into the contract with the contractor."
+    }
+  ],
+  "faq": [
+    {
+      "q": "How many days does a demolition permit take?",
+      "a": "If the documents are complete, it is issued within six working days."
+    },
+    {
+      "q": "Do all owners have to sign for the demolition permit?",
+      "a": "No. An application by one owner or their attorney is enough; the other owners' consent is not required."
+    },
+    {
+      "q": "Where is the demolition permit obtained?",
+      "a": "In Istanbul, from the district municipality where the building is located."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Implementing Regulation of Law No. 6306 (last amended 4 February 2026, in Turkish)",
+      "publisher": "Legislation Information System"
+    }
+  ]
+}

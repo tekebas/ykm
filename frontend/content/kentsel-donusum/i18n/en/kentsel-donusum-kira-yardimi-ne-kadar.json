@@ -1,0 +1,119 @@
+{
+  "slug": "how-much-is-urban-transformation-rent-assistance",
+  "title": "How much is urban transformation rent assistance?",
+  "summary": "Urban transformation rent assistance in Istanbul is 8,000 TL per month. An owner receives a total of 144,000 TL over 18 months; a tenant receives 16,000 TL in a single payment, and a building caretaker and a holder of a limited real right 40,000 TL in a single payment. The 2027 amount has not yet been announced.",
+  "tags": [
+    "rent assistance",
+    "how much",
+    "8,000 TL",
+    "Istanbul",
+    "2026"
+  ],
+  "legal_basis": [
+    "Implementing Regulation Art. 16"
+  ],
+  "body": [
+    {
+      "type": "table",
+      "head": [
+        "Who",
+        "Calculation",
+        "Amount in Istanbul"
+      ],
+      "rows": [
+        [
+          "Owner",
+          "Monthly amount x 18 months",
+          "8,000 TL x 18 = 144,000 TL"
+        ],
+        [
+          "Tenant (home or workplace)",
+          "2 times the monthly amount, in a single payment",
+          "16,000 TL"
+        ],
+        [
+          "Holder of a limited real right, caretaker living in the caretaker's flat",
+          "5 times the monthly amount, in a single payment",
+          "40,000 TL"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "text": "The monthly amount is set by the Urban Transformation Presidency and varies by province. The Ministry raised the amount for Istanbul from 5,500 TL to 8,000 TL on 22 December 2024; this is the latest official amount announced."
+    },
+    {
+      "type": "table",
+      "head": [
+        "Region",
+        "Monthly rent assistance"
+      ],
+      "rows": [
+        [
+          "Istanbul",
+          "8,000 TL"
+        ],
+        [
+          "Ankara, Antalya, Bursa, İzmir",
+          "6,500 TL"
+        ],
+        [
+          "Other metropolitan cities",
+          "5,500 TL"
+        ],
+        [
+          "Other provinces",
+          "4,500 TL"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "text": "How is the amount divided with a shared title deed?"
+    },
+    {
+      "type": "p",
+      "text": "If a flat has more than one owner, each owner receives rent assistance **in proportion to their share**. In a flat owned half and half by two owners, each receives 4,000 TL per month."
+    },
+    {
+      "type": "h",
+      "text": "Is the amount different in a risky area?"
+    },
+    {
+      "type": "p",
+      "text": "In risky areas and reserve building areas, the duration and amount of rent assistance are set by the implementing institution, up to 48 months. In the ordinary case where a single building is found risky, the duration is 18 months."
+    },
+    {
+      "type": "note",
+      "text": "The figures are the latest official amounts in force as of 18 December 2026. For who can receive it see [who can receive rent assistance](/kentsel-donusum/bilgi-bankasi/kira-yardimini-kimler-alabilir/), and for applying see the [application guide](/kentsel-donusum/bilgi-bankasi/kira-yardimi-basvurusu-nasil-yapilir/)."
+    }
+  ],
+  "faq": [
+    {
+      "q": "How much is urban transformation rent assistance in 2026?",
+      "a": "8,000 TL per month in Istanbul. It is paid to owners for 18 months; tenants receive twice the amount (16,000 TL) in a single payment."
+    },
+    {
+      "q": "How much does rent assistance add up to in total?",
+      "a": "In Istanbul, 144,000 TL in total over 18 months for a flat with a single owner."
+    },
+    {
+      "q": "How much will rent assistance be in 2027?",
+      "a": "As of 18 December 2026 the 2027 amount has not been announced. This page will be updated when it is."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Ministry: rent support in Istanbul 8,000 TL (in Turkish)",
+      "publisher": "Ministry of Environment, Urbanisation and Climate Change"
+    },
+    {
+      "title": "Implementing Regulation of Law No. 6306 (last amended 4 February 2026, in Turkish)",
+      "publisher": "Legislation Information System"
+    },
+    {
+      "title": "Ministry Istanbul page: rent assistance (in Turkish)",
+      "publisher": "Ministry of Environment, Urbanisation and Climate Change"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "slug": "what-to-check-in-the-contractor-agreement",
+  "title": "What to check in the contractor agreement",
+  "summary": "The agreement should clearly state the delivery period and delay penalty, the flat allocation list and floor plans, the technical specification, the rent contribution, the guarantees and the termination conditions. The agreement is usually drawn up before a notary.",
+  "tags": [
+    "agreement",
+    "guarantee",
+    "specification"
+  ],
+  "legal_basis": [
+    "Law No. 6306 Art. 7"
+  ],
+  "body": [
+    {
+      "type": "h",
+      "text": "What the agreement must include"
+    },
+    {
+      "type": "list",
+      "items": [
+        "**Delivery period and delay penalty:** the date from which the period starts (usually the building permit) and the amount payable for delays.",
+        "**Flat allocation list and floor plans:** which flat goes to which owner, with gross and net areas.",
+        "**Technical specification:** concrete class, insulation, joinery, installations and the brands to be used should be annexed to the agreement.",
+        "**Rent assistance and rent contribution:** whether the contractor will contribute in addition to the state's rent assistance.",
+        "**Guarantees:** safeguards provided against the risk of the work being left unfinished.",
+        "**Building inspection and occupancy permit responsibility:** who pays the fees and charges.",
+        "**Work schedule and termination conditions.**"
+      ]
+    },
+    {
+      "type": "h",
+      "text": "The contractor's authorisation"
+    },
+    {
+      "type": "p",
+      "text": "The contractor must hold a building contractor authorisation certificate registered in the Ministry's systems. Have the certificate number written into the agreement and visit its completed projects on site. If a state loan will be used, the contractor's certificate group must be eligible for the loan."
+    },
+    {
+      "type": "p",
+      "text": "We explain what we use when building our flats on the [Our apartment construction](/kentsel-donusum/daire-yapilari/) page."
+    },
+    {
+      "type": "note",
+      "text": "Have a lawyer review the agreement before you sign it."
+    },
+    {
+      "type": "p",
+      "text": "Related questions: [how many square metres will my flat be?](/kentsel-donusum/bilgi-bankasi/kentsel-donusumde-kac-metrekare-daire-alirim/), [will I have to pay?](/kentsel-donusum/bilgi-bankasi/kentsel-donusumde-para-oder-miyim/), [if the contractor does not start construction](/kentsel-donusum/bilgi-bankasi/muteahhit-insaata-baslamazsa-sozlesme-feshi/)."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Should the agreement be made before a notary?",
+      "a": "Agreements involving the transfer of land shares are subject to official form and in practice are drawn up before a notary."
+    },
+    {
+      "q": "Are fees payable on an agreement under Law 6306?",
+      "a": "The exemptions in Article 7 of the Law may apply; it must be documented that the agreement was made within the scope of Law 6306."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Law No. 6306 on the Transformation of Areas under Disaster Risk (in Turkish)",
+      "publisher": "Legislation Information System"
+    }
+  ]
+}

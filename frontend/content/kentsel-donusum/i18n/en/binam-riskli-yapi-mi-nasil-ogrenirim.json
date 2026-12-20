@@ -1,0 +1,93 @@
+{
+  "slug": "how-do-i-know-if-my-building-is-risky",
+  "title": "How do I find out whether my building is a risky building?",
+  "summary": "A building is officially considered risky only after an assessment made under Law No. 6306. If an assessment has been made, it appears in the declarations section of the land register, a report is posted on the building, owners are notified via e-Government (e-Devlet) and it is announced at the neighbourhood headman's office for 15 days.",
+  "tags": [
+    "risky building",
+    "enquiry",
+    "e-Devlet",
+    "title deed",
+    "declarations section"
+  ],
+  "legal_basis": [
+    "Law No. 6306 Art. 3",
+    "Implementing Regulation Art. 7"
+  ],
+  "body": [
+    {
+      "type": "h",
+      "text": "Has an assessment been made, and where can you tell?"
+    },
+    {
+      "type": "list",
+      "items": [
+        "**Title deed record.** A risky building is noted in the declarations section of the land register. You can see your current title deed record on e-Devlet or at the land registry office.",
+        "**e-Devlet notification.** The assessment is notified to owners through the e-Government Gateway.",
+        "**Report posted on the building.** The report on the assessment is posted on the building.",
+        "**Announcement at the headman's office.** The assessment is announced at the neighbourhood headman's office (muhtarlık) for 15 days; the last day of the announcement counts as the date of notification.",
+        "**The Presidency's website.** Risky buildings are also announced here for 15 days."
+      ]
+    },
+    {
+      "type": "h",
+      "text": "If no assessment has ever been made"
+    },
+    {
+      "type": "p",
+      "text": "The building's age, visible cracks or the municipality's rapid screening result do not on their own have legal consequences. For an official result, one of the owners must apply to an institution licensed by the Ministry. Steps: [how a risky building assessment is made](/kentsel-donusum/bilgi-bankasi/riskli-yapi-tespiti-nasil-yapilir/)."
+    },
+    {
+      "type": "h",
+      "text": "Deadlines if the building is found risky"
+    },
+    {
+      "type": "table",
+      "head": [
+        "Step",
+        "Period"
+      ],
+      "rows": [
+        [
+          "Notification of the assessment to the land registry office",
+          "Within 10 working days at the latest"
+        ],
+        [
+          "Objection to the assessment",
+          "15 days from the last day of the announcement"
+        ],
+        [
+          "Period given for demolition",
+          "No more than 90 days"
+        ]
+      ]
+    },
+    {
+      "type": "note",
+      "text": "Do the same check for a flat you are thinking of buying: the declarations section of the title deed record shows the risky building annotation."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can I check on e-Devlet whether my building is risky?",
+      "a": "If an assessment has been made, owners are notified via e-Devlet and it appears in the declarations section of the title deed record. If no assessment has ever been made, e-Devlet shows no result."
+    },
+    {
+      "q": "Is an old building automatically considered risky?",
+      "a": "No. A risky building is determined by a technical examination made according to the principles in the legislation and the approval of the administration."
+    },
+    {
+      "q": "Is the municipality's rapid screening result enough?",
+      "a": "No. The assessment with legal consequences is the one made and approved under Law No. 6306."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Implementing Regulation of Law No. 6306 (last amended 4 February 2026, in Turkish)",
+      "publisher": "Legislation Information System"
+    },
+    {
+      "title": "Law No. 6306 on the Transformation of Areas under Disaster Risk (in Turkish)",
+      "publisher": "Legislation Information System"
+    }
+  ]
+}

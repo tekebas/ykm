@@ -1,0 +1,76 @@
+{
+  "slug": "what-happens-to-the-title-deed",
+  "title": "What happens to the title deed in urban transformation?",
+  "summary": "The risky building assessment is entered in the declarations section of the title deed. When the building is demolished, condominium ownership ends automatically and the property is registered in the owners' names in proportion to their land shares. Condominium servitude is established for the new building and converted into condominium ownership when construction is finished.",
+  "tags": [
+    "title deed",
+    "condominium servitude",
+    "condominium ownership",
+    "land share",
+    "shared title deed",
+    "annotation"
+  ],
+  "legal_basis": [
+    "Law No. 6306 Art. 3, 6",
+    "Implementing Regulation Art. 7, 8"
+  ],
+  "body": [
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "**Assessment annotation.** The risky building is notified to the land registry office within 10 working days of the assessment at the latest and entered in the declarations section.",
+        "**After demolition.** Condominium servitude or ownership is deleted ex officio without the owners' consent; the property is registered as land in the owners' names in proportion to their shares.",
+        "**Removal of the annotation.** After demolition the risky building annotation is deleted; instead, a note is made that the parcel is within the scope of Law No. 6306. Procedures and exemptions continue on the basis of this note.",
+        "**New building.** Condominium servitude is established according to the design; after the occupancy permit it becomes condominium ownership."
+      ]
+    },
+    {
+      "type": "h",
+      "text": "If there is a land-share (shared) title deed"
+    },
+    {
+      "type": "p",
+      "text": "In buildings with land-share title deeds where condominium servitude or ownership has not been established, the risky building assessment is commissioned by the land share holder who owns the building. Decisions are still taken by a majority of land shares; the Law does not look at whether a co-owner has a flat in the building. So before the process starts, check whether your share on the title deed is proportionate to the flat you actually use."
+    },
+    {
+      "type": "h",
+      "text": "If there is more than one building on the same parcel"
+    },
+    {
+      "type": "list",
+      "items": [
+        "If all buildings are risky, the decision is taken by an absolute majority of all co-owners.",
+        "If only some are risky, the annotation is entered only for those buildings and the decision is taken by an absolute majority of the co-owners of the risky buildings."
+      ]
+    },
+    {
+      "type": "note",
+      "text": "Thanks to the fee exemption, no land registry and cadastre fees are charged for these title deed procedures."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is my title deed lost when the building is demolished?",
+      "a": "No. Condominium ownership ends, but your ownership remains registered in your name as a land share."
+    },
+    {
+      "q": "Does the risky building annotation prevent me from selling my flat?",
+      "a": "The Law provides that the share of an owner who does not join can be sold to a third party; in that case the buyer must notify the land registry of their electronic notification address."
+    },
+    {
+      "q": "What happens if the inheritance has not been transferred on the title deed?",
+      "a": "The transfer should be made early so that decisions and applications are not delayed; there is an inheritance and transfer tax exemption for transactions under Law No. 6306."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Law No. 6306 on the Transformation of Areas under Disaster Risk (in Turkish)",
+      "publisher": "Legislation Information System"
+    },
+    {
+      "title": "Implementing Regulation of Law No. 6306 (last amended 4 February 2026, in Turkish)",
+      "publisher": "Legislation Information System"
+    }
+  ]
+}

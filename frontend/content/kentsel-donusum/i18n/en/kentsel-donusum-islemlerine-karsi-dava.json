@@ -1,0 +1,87 @@
+{
+  "slug": "can-urban-transformation-procedures-be-challenged-in-court",
+  "title": "Can urban transformation procedures be challenged in court?",
+  "summary": "Yes. Administrative acts made under Law No. 6306 can be challenged in an administrative court within 30 days of notification. An objection to the risky building assessment can also be made within 15 days; an objection is not a precondition for filing a case.",
+  "tags": [
+    "lawsuit",
+    "annulment action",
+    "objection",
+    "30 days",
+    "administrative court"
+  ],
+  "legal_basis": [
+    "Law No. 6306 Art. 3, 6/9",
+    "Implementing Regulation Art. 7"
+  ],
+  "body": [
+    {
+      "type": "table",
+      "head": [
+        "Act",
+        "Remedy",
+        "Deadline"
+      ],
+      "rows": [
+        [
+          "Risky building assessment",
+          "Objection to the Directorate (examined by a technical committee)",
+          "15 days from the last day of the announcement"
+        ],
+        [
+          "Administrative acts made under the Law (such as assessment, vacating and demolition)",
+          "Case in the administrative court",
+          "30 days from notification"
+        ],
+        [
+          "Sale price of the share",
+          "Case claiming the price was set too low",
+          "If the court finds the price too low, the sale is not cancelled; the difference is paid"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "text": "How is the notification date calculated?"
+    },
+    {
+      "type": "p",
+      "text": "Risky building assessment and vacating notices are posted on the building, notified via e-Devlet and announced at the headman's office for 15 days. The act is deemed served on **the last day of the announcement**; the deadlines start from that date."
+    },
+    {
+      "type": "h",
+      "text": "Does a lawsuit stop the process?"
+    },
+    {
+      "type": "p",
+      "text": "Filing a case does not automatically stop the act; a stay of execution is decided by the court."
+    },
+    {
+      "type": "note",
+      "text": "This article gives general information. As the deadlines are short and strict, consult a lawyer as soon as you receive the notification."
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is the deadline for a lawsuit against a risky building decision?",
+      "a": "30 days from notification. The notification date is the last day of the 15-day announcement at the headman's office."
+    },
+    {
+      "q": "Is it mandatory to object first?",
+      "a": "No. A case can be filed directly without objecting."
+    },
+    {
+      "q": "Does demolition stop when a case is filed?",
+      "a": "Not automatically; the court must issue a stay of execution."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Law No. 6306 on the Transformation of Areas under Disaster Risk (in Turkish)",
+      "publisher": "Legislation Information System"
+    },
+    {
+      "title": "Implementing Regulation of Law No. 6306 (last amended 4 February 2026, in Turkish)",
+      "publisher": "Legislation Information System"
+    }
+  ]
+}

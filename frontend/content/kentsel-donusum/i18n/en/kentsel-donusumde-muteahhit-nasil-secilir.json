@@ -1,0 +1,85 @@
+{
+  "slug": "how-to-choose-a-contractor",
+  "title": "How do you choose a contractor for urban transformation?",
+  "summary": "The owners choose the contractor; the decision is taken by an absolute majority in proportion to shares. When choosing, compare the firm's contractor authorisation certificate, the buildings it has completed, and the delivery period and guarantee terms of its offer. For the Ministry's 3 million TL loan, the contractor's authorisation certificate must be at least group G.",
+  "tags": [
+    "choosing a contractor",
+    "firm",
+    "authorisation certificate",
+    "offer",
+    "urban transformation firms"
+  ],
+  "legal_basis": [
+    "Law No. 6306 Art. 6",
+    "Implementing Regulation Art. 15"
+  ],
+  "body": [
+    {
+      "type": "h",
+      "text": "Checklist"
+    },
+    {
+      "type": "list",
+      "items": [
+        "**Authorisation certificate.** Ask for the number and group of the firm's contractor authorisation certificate. If the owners will use the Ministry's 3 million TL loan, the certificate must be at least group G.",
+        "**Completed work.** See the buildings the firm has delivered on site; talk to the owners living there.",
+        "**Scope of the offer.** Compare offers on the same items: the floor, aspect, gross and net square metres of the flat you will receive, parking, rent contribution, delivery period.",
+        "**Technical content.** Ask for items such as concrete class, insulation, joinery and installations to be written in the annex to the offer.",
+        "**Guarantees.** Delay penalty, guarantee, and at which stage the contractor can sell the flats in its own share.",
+        "**Costs.** Who will bear the design, permit, demolition, title deed and occupancy permit costs."
+      ]
+    },
+    {
+      "type": "h",
+      "text": "How is the decision taken?"
+    },
+    {
+      "type": "p",
+      "text": "The owners discuss the offers at the meeting and decide by an absolute majority in proportion to their shares. The decision is recorded in minutes; the offer is notified to the owners who did not join. For the steps, see [how to hold the meeting](/kentsel-donusum/bilgi-bankasi/kentsel-donusum-toplantisi-nasil-yapilir/)."
+    },
+    {
+      "type": "h",
+      "text": "Protections provided by the Law"
+    },
+    {
+      "type": "list",
+      "items": [
+        "[The sale of flats in the contractor's share](/kentsel-donusum/bilgi-bankasi/muteahhit-kendi-payindaki-daireleri-ne-zaman-satabilir/) depends on construction progress.",
+        "[If the contractor does not start work within a year](/kentsel-donusum/bilgi-bankasi/muteahhit-insaata-baslamazsa-sozlesme-feshi/), the contract can be terminated by absolute majority.",
+        "There is time-limited protection from seizure [for the contractor's debts](/kentsel-donusum/bilgi-bankasi/muteahhidin-borcu-yuzunden-arsaya-haciz-gelir-mi/)."
+      ]
+    },
+    {
+      "type": "note",
+      "text": "At Kanca İnşaat we openly describe the materials and methods we use in the flats we build on our [Our Apartment Specifications](/kentsel-donusum/daire-yapilari/) page. You can request a [free preliminary assessment](/teklif-al/) for your building."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Who chooses the contractor?",
+      "a": "The owners, by an absolute majority in proportion to their shares."
+    },
+    {
+      "q": "Which certificate should the contractor have?",
+      "a": "A contractor authorisation certificate. For the Ministry's 3 million TL loan, at least a group G certificate is required."
+    },
+    {
+      "q": "Is it necessary to get offers from more than one firm?",
+      "a": "There is no legal requirement; however, comparing offers on the same items is in the owners' interest."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Law No. 6306 on the Transformation of Areas under Disaster Risk (in Turkish)",
+      "publisher": "Legislation Information System"
+    },
+    {
+      "title": "Implementing Regulation of Law No. 6306 (last amended 4 February 2026, in Turkish)",
+      "publisher": "Legislation Information System"
+    },
+    {
+      "title": "Guide for Owners of Risky Buildings (Climate and Disaster Resilient Cities Project, in Turkish)",
+      "publisher": "Ministry of Environment, Urbanisation and Climate Change"
+    }
+  ]
+}

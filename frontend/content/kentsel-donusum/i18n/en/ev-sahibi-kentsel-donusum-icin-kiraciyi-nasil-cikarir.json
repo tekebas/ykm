@@ -1,0 +1,76 @@
+{
+  "slug": "how-does-a-landlord-evict-a-tenant-for-urban-transformation",
+  "title": "How does a landlord get a tenant to leave for urban transformation?",
+  "summary": "Once the risky building assessment becomes final, the administration gives a period of no more than 90 days for the building to be vacated; this period also applies to the tenant. The landlord does not need to file a separate eviction case. The tenant can receive twice the monthly rent assistance in a single payment.",
+  "tags": [
+    "tenant",
+    "vacating",
+    "landlord",
+    "evicting a tenant",
+    "90 days"
+  ],
+  "legal_basis": [
+    "Law No. 6306 Art. 5",
+    "Implementing Regulation Art. 8, 16"
+  ],
+  "body": [
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "**The assessment becomes final.** If no objection is made or the objection is rejected, the Directorate asks the administration to have the building demolished.",
+        "**Notification is made.** The vacating and demolition notice is posted on the building and announced at the headman's office for 15 days. On the last day of the announcement it is deemed served on all holders of real and personal rights, including tenants.",
+        "**The period runs.** A period of no more than 90 days is given for the building to be vacated.",
+        "**The tenant moves out.** Within one year, the tenant applies to the district municipality and receives one-off rent assistance."
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Tips for landlords"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Tell your tenant in writing from the start that you have applied for an assessment, so the deadline does not come as a surprise.",
+        "Calculate the deposit and any rent received in advance according to the vacating date and settle them in writing.",
+        "Remind your tenant of their right to rent assistance and where to apply; this makes moving easier."
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Can a tenant be evicted without an assessment?"
+    },
+    {
+      "type": "p",
+      "text": "The vacating period in Law No. 6306 runs after the risky building assessment becomes final and the administration has made the notification. Without an assessment, eviction on the grounds that \"I will demolish the building\" is subject to general tenancy law (Turkish Code of Obligations) and different conditions; in that case consult a lawyer."
+    },
+    {
+      "type": "note",
+      "text": "For the tenant's side, see [tenants' rights](/kentsel-donusum/bilgi-bankasi/kentsel-donusumde-kiracinin-haklari/)."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Within how many days must a tenant leave in urban transformation?",
+      "a": "Within the period given by the administration; this period cannot exceed 90 days."
+    },
+    {
+      "q": "Is compensation paid to the tenant?",
+      "a": "Law No. 6306 provides one-off rent assistance for tenants (twice the monthly amount). Other claims arising from the lease are subject to general tenancy law."
+    },
+    {
+      "q": "Can a tenant object to the risky building decision?",
+      "a": "No. The right to object belongs to the owners and their legal representatives."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Law No. 6306 on the Transformation of Areas under Disaster Risk (in Turkish)",
+      "publisher": "Legislation Information System"
+    },
+    {
+      "title": "Implementing Regulation of Law No. 6306 (last amended 4 February 2026, in Turkish)",
+      "publisher": "Legislation Information System"
+    }
+  ]
+}

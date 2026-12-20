@@ -1,0 +1,117 @@
+{
+  "slug": "how-long-does-urban-transformation-take",
+  "title": "How long does urban transformation take?",
+  "summary": "There is no single duration for urban transformation written in law; the total time depends on how quickly the owners agree and on permit procedures. The legal deadlines are set: 15 days to object to the assessment, at most 90 days for demolition, 18 months of rent assistance. In Kanca İnşaat projects, handover is 12 months from the building permit.",
+  "tags": [
+    "duration",
+    "how many months",
+    "schedule",
+    "90 days",
+    "18 months"
+  ],
+  "legal_basis": [
+    "Law No. 6306 Art. 3, 5, 6",
+    "Implementing Regulation Art. 7, 8, 15, 16"
+  ],
+  "body": [
+    {
+      "type": "p",
+      "text": "Dividing the process into three periods makes the schedule easier to understand: the **decision period** (assessment, owners' meeting, contract), the **vacating and permit period** (vacating, demolition, design, building permit) and the **construction period**. The length of the first period depends entirely on the owners reaching agreement; the legislation fixes only the periods below."
+    },
+    {
+      "type": "table",
+      "head": [
+        "Stage",
+        "Period in the legislation"
+      ],
+      "rows": [
+        [
+          "Notification of the risky building assessment to the land registry",
+          "Within 10 working days of the assessment at the latest"
+        ],
+        [
+          "Announcement of the assessment at the headman's office",
+          "15 days (the last day counts as notification)"
+        ],
+        [
+          "Objection to the assessment",
+          "15 days from notification"
+        ],
+        [
+          "Period given to owners for demolition",
+          "At most 90 days"
+        ],
+        [
+          "Demolition permit",
+          "6 working days from application"
+        ],
+        [
+          "Announcement of the call to the owners' meeting",
+          "15 days"
+        ],
+        [
+          "Offer to an owner who does not join the decision",
+          "15-day announcement, then 15 days to accept"
+        ],
+        [
+          "Rent assistance (risky building)",
+          "18 months"
+        ],
+        [
+          "Rent assistance application",
+          "Within 1 year of vacating or demolition"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "text": "What lengthens the process most?"
+    },
+    {
+      "type": "list",
+      "items": [
+        "The owners not reaching an absolute majority or not agreeing on the allocation.",
+        "Inherited shares not yet transferred on the title deed, missing powers of attorney.",
+        "The sale process for the shares of owners who do not join the decision.",
+        "Zoning status, design approval and building permit procedures.",
+        "Objection and court proceedings against the assessment."
+      ]
+    },
+    {
+      "type": "h",
+      "text": "How long does construction take?"
+    },
+    {
+      "type": "p",
+      "text": "The construction period is written not in the legislation but in the contract with the contractor. Check from which date the period starts; in our projects the delivery period is 12 months from the building permit. If the contractor does not start or stops the work, see [if the contractor does not start construction](/kentsel-donusum/bilgi-bankasi/muteahhit-insaata-baslamazsa-sozlesme-feshi/) for the route owners can take."
+    },
+    {
+      "type": "note",
+      "text": "We give the schedule specific to your building in the preliminary assessment, after seeing the title deed and zoning status."
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is the minimum number of months for urban transformation?",
+      "a": "There is no minimum or maximum total period in the law. If the owners agree quickly, the decision period is shorter; the construction period is the one written in the contract."
+    },
+    {
+      "q": "How much time is given for demolition?",
+      "a": "The administration gives owners a period of no more than 90 days; a building not demolished within this period is demolished by the administration."
+    },
+    {
+      "q": "Does rent assistance last until construction ends?",
+      "a": "No. For risky buildings outside risky areas, rent assistance lasts 18 months; if construction takes longer, the assistance is not extended."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Law No. 6306 on the Transformation of Areas under Disaster Risk (in Turkish)",
+      "publisher": "Legislation Information System"
+    },
+    {
+      "title": "Implementing Regulation of Law No. 6306 (last amended 4 February 2026, in Turkish)",
+      "publisher": "Legislation Information System"
+    }
+  ]
+}

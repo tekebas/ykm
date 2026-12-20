@@ -1,0 +1,86 @@
+{
+  "slug": "more-than-one-building-on-the-same-parcel",
+  "title": "How is the urban transformation decision taken if there is more than one building on the same parcel?",
+  "summary": "If all buildings on the same parcel are risky, the decision is taken by an absolute majority of all co-owners on the parcel in proportion to their shares. If only some are risky, the decision is taken by an absolute majority of the co-owners of the risky buildings, and the risky building annotation is entered on the title deed only for those buildings.",
+  "tags": [
+    "housing complex",
+    "block",
+    "same parcel",
+    "more than one building",
+    "parcel merger",
+    "amalgamation"
+  ],
+  "legal_basis": [
+    "Implementing Regulation Art. 15/2, 15/6, 15/7"
+  ],
+  "body": [
+    {
+      "type": "table",
+      "head": [
+        "Situation",
+        "Majority for the decision",
+        "Title deed and permit"
+      ],
+      "rows": [
+        [
+          "All buildings on the parcel are risky",
+          "Absolute majority of all co-owners on the parcel in proportion to their shares, regardless of which building they own a share in",
+          "The procedure covers the whole parcel"
+        ],
+        [
+          "Some of the buildings are risky",
+          "Absolute majority of the co-owners of the risky buildings in proportion to their shares",
+          "The annotation is entered only for the risky buildings; the building permit is issued only at the request of the owners of the risky buildings, provided the rights of the other owners are not adversely affected"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Merging with a neighbouring parcel (amalgamation)"
+    },
+    {
+      "type": "p",
+      "text": "Owners can also decide by an absolute majority in proportion to their shares to merge parcels, or to carry out the project parcel by parcel, on merged parcels or on a zoning block basis. With the February 2026 amendment, the buildings do not need to have been demolished for this decision."
+    },
+    {
+      "type": "p",
+      "text": "If the parcel with the risky building is merged with empty parcels, the title deed fee and charge exemptions apply in proportion to the area of the risky parcel relative to the area of the new parcel."
+    },
+    {
+      "type": "h",
+      "text": "Practical consequence for housing complexes"
+    },
+    {
+      "type": "p",
+      "text": "In multi-block complexes, check the title deed first: are the blocks on the same parcel or on separate parcels? If they are on the same parcel and only one block is found risky, that block can be renewed by a majority of its own owners; however, since common areas and the sharing of zoning rights will affect the rights of the other blocks, the project must be prepared accordingly."
+    },
+    {
+      "type": "note",
+      "text": "Merging often gives a more efficient project, but each parcel's zoning status is different. Before deciding, see the zoning status and the allocation in writing."
+    }
+  ],
+  "faq": [
+    {
+      "q": "If one block in a complex is found risky, are the other blocks demolished too?",
+      "a": "No. The annotation is entered on the title deed only for the buildings found risky, and the decision is taken by a majority of the co-owners of those buildings."
+    },
+    {
+      "q": "Do all owners have to approve merging parcels?",
+      "a": "No. Under Law No. 6306, merging parcels can be decided by an absolute majority in proportion to shares."
+    },
+    {
+      "q": "Do the buildings have to be demolished for amalgamation?",
+      "a": "No. Demolition is not a condition."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Implementing Regulation of Law No. 6306 (last amended 4 February 2026, in Turkish)",
+      "publisher": "Legislation Information System"
+    },
+    {
+      "title": "Law No. 6306 on the Transformation of Areas under Disaster Risk (in Turkish)",
+      "publisher": "Legislation Information System"
+    }
+  ]
+}

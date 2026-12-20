@@ -1,0 +1,77 @@
+{
+  "slug": "how-is-a-dissenting-owners-share-sold",
+  "title": "How is the share of a dissenting owner sold? Public auction steps",
+  "summary": "The land share of an owner who does not join the absolute majority decision is sold by public auction, on application to the provincial directorate, at no less than the market value set by a valuation report. Only the agreeing co-owners take part in the first sale; the buyer pays the price within seven days.",
+  "tags": [
+    "share sale",
+    "public auction",
+    "dissenting owner",
+    "market value",
+    "sales committee"
+  ],
+  "legal_basis": [
+    "Law No. 6306 Art. 6/1",
+    "Implementing Regulation Art. 15, 15/A"
+  ],
+  "body": [
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "**Application.** The agreeing owners apply to the Directorate (or to the administration if authority has been delegated) with the meeting invitation, the meeting minutes, the absolute majority decision and documents showing that the offer was notified to the dissenting owner. The building does not need to have been demolished.",
+        "**Valuation.** The market value of the share to be sold is determined by the Valuation Committee based on the report of a licensed valuation firm.",
+        "**Title deed annotation.** It is recorded on the title deed that the share is subject to a sale procedure.",
+        "**Public auction.** A Sales Committee of at least three people carries out the sale. Only the agreeing co-owners can take part in the first sale. Even if there is a single participant, their bid is valid provided it is not below the market value.",
+        "**Repetition.** If no sale can be made to the co-owners, the process is repeated; for risky buildings, third parties who agree to comply with the agreement made can also take part in later sales.",
+        "**Payment and transfer.** The buyer pays the price within seven days and signs the contract signed by the agreeing owners; the share is registered in the buyer's name at the land registry."
+      ]
+    },
+    {
+      "type": "h",
+      "text": "If there is a mortgage or seizure on the share"
+    },
+    {
+      "type": "p",
+      "text": "Mortgages, seizures and similar records do not prevent the sale. These rights continue over the sale price; the price is blocked for the creditors."
+    },
+    {
+      "type": "h",
+      "text": "What can the owner whose share is sold do?"
+    },
+    {
+      "type": "list",
+      "items": [
+        "They can join the process by accepting the offer at any time until the sale is made.",
+        "If they think the price was set too low, they can file a lawsuit; if the court finds the price too low, the sale is not cancelled and the difference is collected from the buyer."
+      ]
+    },
+    {
+      "type": "note",
+      "text": "Since February 2026, before a building permit application based on an absolute majority decision, the offer must have been served on the dissenting owners and an application for the sale must have been made to the Directorate."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Who can buy a dissenting owner's share?",
+      "a": "First, the other agreeing co-owners. If no sale can be made to them, for risky buildings, third parties who agree to comply with the agreement made."
+    },
+    {
+      "q": "At what price is the share sold?",
+      "a": "By public auction, at no less than the market value determined on the basis of a licensed valuation report."
+    },
+    {
+      "q": "Does the building have to be demolished for the share to be sold?",
+      "a": "No. Demolition is not a condition for the sale application."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Law No. 6306 on the Transformation of Areas under Disaster Risk (in Turkish)",
+      "publisher": "Legislation Information System"
+    },
+    {
+      "title": "Implementing Regulation of Law No. 6306 (last amended 4 February 2026, in Turkish)",
+      "publisher": "Legislation Information System"
+    }
+  ]
+}

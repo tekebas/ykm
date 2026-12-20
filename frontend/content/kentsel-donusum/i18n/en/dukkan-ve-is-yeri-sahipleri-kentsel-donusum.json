@@ -1,0 +1,96 @@
+{
+  "slug": "shop-and-business-owners-in-urban-transformation",
+  "title": "What rights do shop and business owners get in urban transformation?",
+  "summary": "A workplace owner, like a home owner, takes part in the decision with their land share and receives rent assistance. Under Yarısı Bizden there is a 437,500 TL grant, a 437,500 TL loan and 125,000 TL moving support for a workplace. A workplace tenant receives twice the monthly rent assistance in a single payment.",
+  "tags": [
+    "shop",
+    "workplace",
+    "commercial",
+    "rent assistance",
+    "tradespeople"
+  ],
+  "legal_basis": [
+    "Implementing Regulation Art. 16",
+    "Rent Assistance Guide Art. 6, 11"
+  ],
+  "body": [
+    {
+      "type": "table",
+      "head": [
+        "Topic",
+        "Workplace owner",
+        "Workplace tenant"
+      ],
+      "rows": [
+        [
+          "Decision",
+          "Votes in proportion to land share",
+          "No vote"
+        ],
+        [
+          "Rent assistance",
+          "Monthly amount, 18 months",
+          "2 times the monthly amount, in a single payment"
+        ],
+        [
+          "Yarısı Bizden",
+          "437,500 TL grant + 437,500 TL loan + 125,000 TL moving",
+          "None"
+        ],
+        [
+          "Application documents",
+          "Petition, title deed, IBAN",
+          "Petition, chamber registration or tax office letter, IBAN"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Those with both a flat and a shop"
+    },
+    {
+      "type": "p",
+      "text": "Rent assistance is paid for only one independent unit of the same type. An owner with a home and a workplace in the same risky building can apply **separately for each**."
+    },
+    {
+      "type": "h",
+      "text": "Will there be a shop in the new building?"
+    },
+    {
+      "type": "p",
+      "text": "This depends on the parcel's zoning status and the owners' agreement with the contractor. The location, frontage and size of the shop in the new building should be clearly shown in the design attached to the contract and in the allocation list. The municipal fee exemption is also applied according to the ratio of residential and workplace areas in the new building."
+    },
+    {
+      "type": "note",
+      "text": "The Implementing Regulation of Law No. 6306 does not provide any separate payment, other than rent assistance, for the period the workplace is closed. This is an item that can be negotiated in the contract with the contractor."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does a shop owner receive rent assistance?",
+      "a": "Yes. A workplace owner receives monthly rent assistance for 18 months."
+    },
+    {
+      "q": "What is paid to a shop tenant?",
+      "a": "Twice the monthly rent assistance amount, in a single payment. A chamber registration record or tax office letter is required for the application."
+    },
+    {
+      "q": "How much is Yarısı Bizden support for a workplace?",
+      "a": "A 437,500 TL grant, a 437,500 TL loan and 125,000 TL moving support; 1,000,000 TL in total."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Implementing Regulation of Law No. 6306 (last amended 4 February 2026, in Turkish)",
+      "publisher": "Legislation Information System"
+    },
+    {
+      "title": "Rent Assistance Application Guide (2024, in Turkish)",
+      "publisher": "Ministry of Environment, Urbanisation and Climate Change, Urban Transformation Presidency"
+    },
+    {
+      "title": "Ministry: Yarısı Bizden support amounts increased (in Turkish)",
+      "publisher": "Ministry of Environment, Urbanisation and Climate Change"
+    }
+  ]
+}

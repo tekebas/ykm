@@ -1,0 +1,83 @@
+{
+  "slug": "when-is-condominium-servitude-established",
+  "title": "When is condominium servitude established in urban transformation?",
+  "summary": "When the old building is demolished, the existing condominium ownership or servitude is deleted from the title deed and the land is registered in the owners' names in proportion to their shares. For the new building, condominium servitude is established after its design is approved; it is converted into condominium ownership once the building is completed and the occupancy permit is obtained.",
+  "tags": [
+    "condominium servitude",
+    "condominium ownership",
+    "title deed",
+    "land share",
+    "occupancy permit"
+  ],
+  "legal_basis": [
+    "Law No. 6306 Art. 6/1, 6/10",
+    "Condominium Law Art. 1, 3"
+  ],
+  "body": [
+    {
+      "type": "table",
+      "head": [
+        "Stage",
+        "What happens on the title deed?"
+      ],
+      "rows": [
+        [
+          "The building is demolished",
+          "The old condominium ownership or servitude is deleted ex officio by the land registry office at the Presidency's request; the property is registered as land in the owners' names in proportion to their shares"
+        ],
+        [
+          "The new design is approved",
+          "Condominium servitude is established for the independent units of the building to be built; each unit is allocated a land share in the design"
+        ],
+        [
+          "The building is completed",
+          "Condominium servitude is converted into condominium ownership on the basis of the building occupancy permit"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Why does condominium servitude matter?"
+    },
+    {
+      "type": "p",
+      "text": "Once condominium servitude is established, which flat will belong to whom becomes visible on the title deed. That is why the Law also sets a deadline: if the property has been transferred to the contractor and condominium servitude is not established in the owners' names **within six months of the start of construction**, the protection against seizure for the contractor's debts ends. Details: [can the contractor's debts lead to a seizure](/kentsel-donusum/bilgi-bankasi/muteahhidin-borcu-yuzunden-arsaya-haciz-gelir-mi/)."
+    },
+    {
+      "type": "h",
+      "text": "Mortgages and annotations on the old title deed"
+    },
+    {
+      "type": "p",
+      "text": "Mortgages, seizures and similar records on the old title deed do not prevent condominium servitude and condominium ownership from being established. In the new building, these records continue, without consent being required, only over the independent units allocated to the owner liable under that right."
+    },
+    {
+      "type": "note",
+      "text": "Land shares should be allocated in proportion to the values of the independent units calculated according to their location and size. Before signing the contract, also see the land share of the flat you will receive."
+    }
+  ],
+  "faq": [
+    {
+      "q": "When is condominium servitude established?",
+      "a": "According to the approved design of the new building, before the building is completed. Where the property has been transferred to the contractor, the Law attaches consequences to a six-month period from the start of construction."
+    },
+    {
+      "q": "What is the difference between condominium servitude and condominium ownership?",
+      "a": "Condominium servitude is established for the independent units of a building to be built or under construction; it is converted into condominium ownership when the building is completed and the occupancy permit is obtained."
+    },
+    {
+      "q": "Is my title deed lost when the building is demolished?",
+      "a": "No. The condominium ownership is deleted, but your ownership remains registered in your name as a land share."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Law No. 6306 on the Transformation of Areas under Disaster Risk (in Turkish)",
+      "publisher": "Legislation Information System"
+    },
+    {
+      "title": "Condominium Law No. 634 (in Turkish)",
+      "publisher": "Legislation Information System"
+    }
+  ]
+}

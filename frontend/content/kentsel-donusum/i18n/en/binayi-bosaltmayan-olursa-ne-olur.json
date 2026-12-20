@@ -1,0 +1,74 @@
+{
+  "slug": "what-if-someone-does-not-vacate-the-building",
+  "title": "What happens if someone does not vacate the risky building?",
+  "summary": "Owners are given a period of no more than 90 days to vacate the risky building and have it demolished. If the building is not vacated by the end of the period, it is reported to the district governor; vacating and demolition are carried out by the administration with police support. A criminal complaint is filed against those who obstruct the eviction.",
+  "tags": [
+    "vacating",
+    "refusing to leave",
+    "police",
+    "90 days",
+    "forced eviction",
+    "tenant will not leave"
+  ],
+  "legal_basis": [
+    "Law No. 6306 Art. 5",
+    "Implementing Regulation Art. 8"
+  ],
+  "body": [
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "**Notification.** The vacating and demolition notice is posted on the building, notified to owners via e-Devlet and announced at the headman's office for 15 days. On the last day of the announcement it is deemed served on all owners, tenants and other right holders.",
+        "**Period.** Owners are given a period of no more than 90 days to vacate the building and have it demolished.",
+        "**If the period expires.** A building that has not been demolished is reported to the district governor; vacating and demolition are carried out, or commissioned, with police support.",
+        "**If there is obstruction.** If doors are locked, entry is refused or officials are threatened, the eviction is carried out by having the closed doors opened with the written permission of the district governor.",
+        "**Sanction.** A report is drawn up on those who obstruct vacating and demolition, and a criminal complaint is filed with the Chief Public Prosecutor's Office."
+      ]
+    },
+    {
+      "type": "h",
+      "text": "A tenant who will not leave"
+    },
+    {
+      "type": "p",
+      "text": "The vacating period applies to everyone in the building; there is no need to file a separate eviction case against the tenant. The tenant can apply for [one-off rent assistance](/kentsel-donusum/bilgi-bankasi/kentsel-donusumde-kiracinin-haklari/) by documenting that they lived in the building."
+    },
+    {
+      "type": "h",
+      "text": "An owner who will not leave"
+    },
+    {
+      "type": "p",
+      "text": "An owner who did not join the decision must also vacate the building. The process regarding their share runs separately: [how a dissenting owner's share is sold](/kentsel-donusum/bilgi-bankasi/anlasmayan-malikin-hissesi-nasil-satilir/)."
+    },
+    {
+      "type": "note",
+      "text": "For elderly, ill or neighbours who have difficulty moving, talk to the district municipality's social services unit without waiting for the deadline; eviction day should not come as a surprise."
+    }
+  ],
+  "faq": [
+    {
+      "q": "What happens if someone does not leave their home in urban transformation?",
+      "a": "At the end of the period, vacating and demolition are carried out by the administration with police support provided by the district governor."
+    },
+    {
+      "q": "Is a lawsuit needed to evict a tenant?",
+      "a": "No. The vacating period under Law No. 6306 applies to everyone in the building, including tenants."
+    },
+    {
+      "q": "How much time is given for vacating?",
+      "a": "No more than 90 days."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Implementing Regulation of Law No. 6306 (last amended 4 February 2026, in Turkish)",
+      "publisher": "Legislation Information System"
+    },
+    {
+      "title": "Law No. 6306 on the Transformation of Areas under Disaster Risk (in Turkish)",
+      "publisher": "Legislation Information System"
+    }
+  ]
+}

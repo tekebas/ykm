@@ -1,0 +1,90 @@
+{
+  "slug": "how-to-remove-the-risky-building-annotation",
+  "title": "How is the risky building annotation removed from the title deed?",
+  "summary": "The risky building annotation on the title deed is removed in three ways: an objection to the assessment is accepted, a court annuls the assessment, or the building is strengthened in accordance with the rules. After strengthening is completed, you apply to the Directorate to have the annotation removed.",
+  "tags": [
+    "risky building annotation",
+    "annotation",
+    "title deed",
+    "removal",
+    "strengthening",
+    "objection"
+  ],
+  "legal_basis": [
+    "Law No. 6306 Art. 3",
+    "Implementing Regulation Arts. 7, 8"
+  ],
+  "body": [
+    {
+      "type": "table",
+      "head": [
+        "Route",
+        "Condition",
+        "Deadline"
+      ],
+      "rows": [
+        [
+          "Objection",
+          "The owner or legal representative objects by petition to the Directorate; a technical committee reviews the objection",
+          "15 days from the last day of the notice"
+        ],
+        [
+          "Lawsuit",
+          "Action for annulment at the administrative court",
+          "30 days from notification"
+        ],
+        [
+          "Strengthening",
+          "Determination that it is technically possible, decision by four fifths of land shares, project and permit",
+          "Within the period given for demolition"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Removal through strengthening"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Within the period given to the owners for demolition, have it determined that strengthening is technically possible.",
+        "Take a strengthening decision with the majority in Article 19 of the Condominium Law (four fifths of land shares).",
+        "Have a strengthening project prepared and obtain a permit.",
+        "Once the work is completed within the period set by the authority that issued the permit, apply to the Directorate to remove the annotation from the title deed."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "For details see [strengthening or rebuilding](/kentsel-donusum/bilgi-bankasi/guclendirme-mi-yeniden-yapim-mi/)."
+    },
+    {
+      "type": "note",
+      "text": "These deadlines are strict and cannot be revived once missed. It is not possible to obtain a second report from another organisation to remove the annotation; only one report is issued per building."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is the risky building annotation removed automatically?",
+      "a": "No. An accepted objection, a court decision or completed strengthening is required."
+    },
+    {
+      "q": "What majority is needed for strengthening?",
+      "a": "Four fifths of the land shares."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Implementing Regulation of Law No. 6306 (last amended 4 February 2026, in Turkish)",
+      "publisher": "Legislation Information System"
+    },
+    {
+      "title": "Law No. 6306 on the Transformation of Areas under Disaster Risk (in Turkish)",
+      "publisher": "Legislation Information System"
+    },
+    {
+      "title": "Condominium Law No. 634 (in Turkish)",
+      "publisher": "Legislation Information System"
+    }
+  ]
+}

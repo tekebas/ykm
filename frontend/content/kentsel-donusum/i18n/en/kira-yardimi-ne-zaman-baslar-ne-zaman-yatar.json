@@ -1,0 +1,76 @@
+{
+  "slug": "when-does-rent-assistance-start-and-get-paid",
+  "title": "When does rent assistance start and when is it paid?",
+  "summary": "Rent assistance payments start after the building is demolished and your application is approved; no payment is made before demolition. Payments are made into your Ziraat Bank account. Owners are paid monthly for 18 months; tenants in a single payment.",
+  "tags": [
+    "rent assistance",
+    "when is it paid",
+    "when does it start",
+    "payment",
+    "demolition"
+  ],
+  "legal_basis": [
+    "Implementing Regulation Art. 16",
+    "Rent Assistance Guide Art. 9, 10"
+  ],
+  "body": [
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "**Vacating.** The building is vacated by agreement.",
+        "**Demolition.** For payments to start, the risky building must have been demolished.",
+        "**Application.** An application is made to the district municipality within one year of vacating or demolition.",
+        "**Approval and payment.** Once the application is found suitable and approved, payment is made to the Ziraat Bank account."
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Can it be paid in advance?"
+    },
+    {
+      "type": "p",
+      "text": "The Regulation provides that, if the Presidency sees fit, **up to one year of rent assistance may be paid in advance**. This is not a right but a power the administration may use depending on its financial situation."
+    },
+    {
+      "type": "h",
+      "text": "If payment is delayed"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Ask the district municipality, quoting your registration number, whether any document is missing from your application.",
+        "Confirm that the demolition has been entered in the electronic system; if not, payment does not start.",
+        "Check that the IBAN is at Ziraat Bank and in the applicant's own name."
+      ]
+    },
+    {
+      "type": "note",
+      "text": "The guide does not state within how many days the application is concluded. So do not plan your move on the assumption that the first payment will arrive immediately."
+    }
+  ],
+  "faq": [
+    {
+      "q": "When is rent assistance paid?",
+      "a": "After the building is demolished and the application approved, it is paid into a Ziraat Bank account. Payment does not start before demolition."
+    },
+    {
+      "q": "Does rent assistance start from vacating or from demolition?",
+      "a": "For risky buildings, demolition must have taken place for payments to start."
+    },
+    {
+      "q": "Is rent assistance paid as a lump sum?",
+      "a": "Tenants are paid in a single payment. For owners, up to one year may be paid in advance if the Presidency sees fit; otherwise it is paid monthly."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Rent Assistance Application Guide (2024, in Turkish)",
+      "publisher": "Ministry of Environment, Urbanisation and Climate Change, Urban Transformation Presidency"
+    },
+    {
+      "title": "Implementing Regulation of Law No. 6306 (last amended 4 February 2026, in Turkish)",
+      "publisher": "Legislation Information System"
+    }
+  ]
+}

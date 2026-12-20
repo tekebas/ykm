@@ -1,0 +1,96 @@
+{
+  "slug": "guide-to-right-holders",
+  "title": "Guide to right holders: owners, tenants and holders of limited real rights",
+  "summary": "In urban transformation there are three groups of right holders: owners, tenants and holders of limited real rights. Decision-making power lies with the owners; tenants and other right holders benefit from support such as rent assistance if they meet the conditions.",
+  "tags": [
+    "owner",
+    "tenant",
+    "right holder"
+  ],
+  "legal_basis": [
+    "Law No. 6306 Art. 5, 6"
+  ],
+  "body": [
+    {
+      "type": "table",
+      "head": [
+        "Right holder",
+        "Right to decide",
+        "Support available"
+      ],
+      "rows": [
+        [
+          "Owner",
+          "Yes (in proportion to land share)",
+          "Rent assistance, Yarısı Bizden or the Ministry loan, fee and tax exemptions"
+        ],
+        [
+          "Tenant",
+          "No",
+          "Rent assistance if they meet the conditions"
+        ],
+        [
+          "Holder of a limited real right (usufruct, etc.)",
+          "No",
+          "Rent assistance if they meet the conditions"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Owners"
+    },
+    {
+      "type": "p",
+      "text": "Owners take the decisions on rebuilding, the implementation model and allocation. Votes are counted by land share, not by number of people. In joint (undivided) ownership, for some support applications the ownership must first be converted into shared ownership."
+    },
+    {
+      "type": "h",
+      "text": "Tenants"
+    },
+    {
+      "type": "p",
+      "text": "A risky building decision may lead to the end of the lease. Tenants who meet the conditions can apply for rent assistance. For receivables such as a deposit and rent paid in advance, a written agreement with the landlord is recommended."
+    },
+    {
+      "type": "h",
+      "text": "Heirs and owners living abroad"
+    },
+    {
+      "type": "p",
+      "text": "Owners abroad can carry out the procedures with a specific power of attorney. For shares where inheritance procedures are not complete, the transfer to heirs should be made early so that decisions and applications are not delayed."
+    },
+    {
+      "type": "p",
+      "text": "Details: [tenants' rights](/kentsel-donusum/bilgi-bankasi/kentsel-donusumde-kiracinin-haklari/), [a dissenting owner](/kentsel-donusum/bilgi-bankasi/kentsel-donusumu-istemeyen-malik-olursa/), [title deed procedures](/kentsel-donusum/bilgi-bankasi/kentsel-donusumde-tapu-islemleri/)."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can a tenant object to urban transformation?",
+      "a": "The right to object to the risky building assessment is given to owners and their legal representatives."
+    },
+    {
+      "q": "If my land share is small, does my voice count?",
+      "a": "The decision is taken by a majority of land shares; you vote in proportion to your share. Even if you do not join the decision, an offer must be notified to you."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Law No. 6306 on the Transformation of Areas under Disaster Risk (in Turkish)",
+      "publisher": "Legislation Information System"
+    },
+    {
+      "title": "Implementing Regulation of Law No. 6306 (last amended 4 February 2026, in Turkish)",
+      "publisher": "Legislation Information System"
+    },
+    {
+      "title": "Amendments made by Law No. 7471 (in Turkish)",
+      "publisher": "Official Gazette"
+    },
+    {
+      "title": "Ministry Istanbul page: rent assistance (in Turkish)",
+      "publisher": "Ministry of Environment, Urbanisation and Climate Change"
+    }
+  ]
+}

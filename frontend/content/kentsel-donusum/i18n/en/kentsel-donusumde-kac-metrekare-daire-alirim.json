@@ -1,0 +1,90 @@
+{
+  "slug": "how-many-square-metres-will-my-new-flat-be",
+  "title": "How many square metres will my flat be after urban transformation?",
+  "summary": "Three things determine the size of your new flat: your land share, the parcel's zoning rights (floor area ratio) and, in flat-for-land, the allocation agreed with the contractor. The legislation has no fixed ratio such as \"you get this much of the old flat\"; the figure is written in the allocation list in the contract.",
+  "tags": [
+    "square metres",
+    "flat size",
+    "floor area ratio",
+    "land share",
+    "allocation"
+  ],
+  "legal_basis": [
+    "Law No. 6306 Art. 6",
+    "Planned Areas Zoning Regulation Art. 4"
+  ],
+  "body": [
+    {
+      "type": "h",
+      "text": "1. Your land share"
+    },
+    {
+      "type": "p",
+      "text": "The basis of the allocation is the land share on the title deed. When the building is demolished, condominium ownership ends and the property is registered in the owners' names **in proportion to their land shares**. Decisions are also taken according to these shares, not the number of people or flats."
+    },
+    {
+      "type": "h",
+      "text": "2. The parcel's zoning rights (floor area ratio)"
+    },
+    {
+      "type": "p",
+      "text": "The floor area ratio (KAKS) is the ratio of the total floor area built to the area of the zoning parcel. For example, if the ratio is 2.00 on a 500 m² parcel, at most 1,000 m² of construction counted in the ratio can be built. If your old building was built larger than today's zoning rights, the total area in the new building may fall; if smaller, it may increase. The current zoning status is obtained from the district municipality."
+    },
+    {
+      "type": "h",
+      "text": "3. Allocation with the contractor"
+    },
+    {
+      "type": "p",
+      "text": "In the flat-for-land model the contractor receives a share of the new building in return for the construction cost. The ratio is negotiated for each building according to the area's value, the construction cost and the zoning rights. If the owners have the building built with their own money, all independent units remain with the owners."
+    },
+    {
+      "type": "h",
+      "text": "What to check in the contract"
+    },
+    {
+      "type": "list",
+      "items": [
+        "The **floor, aspect, gross and net area** of the flat you will receive must be clearly written.",
+        "The floor plan must be an annex to the contract.",
+        "If you want a larger flat, how the difference to be paid will be calculated must be stated."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "With your parcel area and floor area ratio you can calculate the approximate total construction area and number of flats in the [flat capacity tool](/kentsel-donusum/#hesaplama). The result is not definitive."
+    },
+    {
+      "type": "note",
+      "text": "The \"1.5 times the existing construction area\" limit mentioned in the municipal fee exemption is a measure for the fee exemption; it does not mean that 1.5 times the construction rights are granted."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Will my flat get smaller in urban transformation?",
+      "a": "It may get smaller or larger. What decides it is the parcel's current zoning rights, your land share and the allocation with the contractor."
+    },
+    {
+      "q": "Is the allocation based on the flat's square metres or on land share?",
+      "a": "The Law takes land share as the basis: after demolition the property is registered in the owners' names in proportion to their shares and decisions are taken by share."
+    },
+    {
+      "q": "What is the floor area ratio?",
+      "a": "The ratio of the total floor area built to the area of the zoning parcel (KAKS)."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Law No. 6306 on the Transformation of Areas under Disaster Risk (in Turkish)",
+      "publisher": "Legislation Information System"
+    },
+    {
+      "title": "Planned Areas Zoning Regulation (in Turkish)",
+      "publisher": "Legislation Information System"
+    },
+    {
+      "title": "Implementing Regulation of Law No. 6306 (last amended 4 February 2026, in Turkish)",
+      "publisher": "Legislation Information System"
+    }
+  ]
+}
