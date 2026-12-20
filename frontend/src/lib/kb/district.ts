@@ -1,3 +1,6 @@
+import type { Lang } from "@/i18n/config";
+import { MESSAGES } from "@/i18n/translate";
+
 import { kbPath } from "./index";
 
 export type DistrictQuestion = { q: string; a: string; more: { label: string; path: string } };
@@ -7,7 +10,10 @@ export type DistrictQuestion = { q: string; a: string; more: { label: string; pa
  * ilçeye göre değişen yalnız başvurulacak belediye ve parselin imar durumudur. Bu yüzden cevaplar
  * rakam içermez (tutarlar tek yerde, ilgili bilgi bankası maddesinde durur) ve o maddeye bağlanır.
  */
-export function districtQuestions(d: string): DistrictQuestion[] {
+export function districtQuestions(district: string, lang: Lang = "tr"): DistrictQuestion[] {
+  if (lang === "en") return districtQuestionsEn(district);
+  if (lang === "ar") return districtQuestionsAr(MESSAGES.ar[district] ?? district);
+  const d = district;
   const b = `${d} Belediyesi`;
   return [
     {
@@ -42,3 +48,76 @@ export function districtQuestions(d: string): DistrictQuestion[] {
     },
   ];
 }
+
+function districtQuestionsEn(d: string): DistrictQuestion[] {
+  const b = `${d} Municipality`;
+  return [
+    {
+      q: `How does urban transformation work in ${d}?`,
+      a: `The process follows the same order in every district of Istanbul: one of the owners has a Ministry-licensed firm carry out a risky building assessment, the owners decide by a simple majority of their shares, a contract is signed with the contractor, the building is vacated and demolished, and the new building is built under a building permit issued by ${b}.`,
+      more: { label: "The process step by step", path: kbPath("kentsel-donusum-sureci-adim-adim") },
+    },
+    {
+      q: `Where do you apply for urban transformation in ${d}?`,
+      a: `For the risky building assessment, apply to a firm licensed by the Ministry; for the demolition permit, building permit and rent assistance, apply to ${b}; to object to the assessment, apply to the Ministry's Urban Transformation Directorate in Istanbul.`,
+      more: { label: "Which office handles what", path: kbPath("kentsel-donusum-baskanligi-ve-il-mudurlugu-ne-yapar") },
+    },
+    {
+      q: `Where do you apply for rent assistance in ${d}?`,
+      a: `In Istanbul, rent assistance has been handed over to the district municipalities. If your building is within ${d}, you apply to ${b} within one year of the eviction or demolition.`,
+      more: { label: "Application steps and required documents", path: kbPath("kira-yardimi-basvurusu-nasil-yapilir") },
+    },
+    {
+      q: `How do I find out how many square metres I will get in ${d}?`,
+      a: `The area you receive in the new building depends on the zoning status of the parcel and the sharing agreed with the contractor; the law sets no fixed ratio. Zoning status is specific to each parcel: you can obtain it from ${b} with your block (ada) and parcel numbers.`,
+      more: { label: "How many square metres will I get?", path: kbPath("kentsel-donusumde-kac-metrekare-daire-alirim") },
+    },
+    {
+      q: `How do you choose an urban transformation company in ${d}?`,
+      a: "The owners choose the contractor by a simple majority of their shares. Check the company's contractor licence, the buildings it has completed, the delivery period in the offer and the guarantee clauses; compare offers item by item.",
+      more: { label: "Checklist for choosing a contractor", path: kbPath("kentsel-donusumde-muteahhit-nasil-secilir") },
+    },
+    {
+      q: `What rights do tenants have in urban transformation in ${d}?`,
+      a: `Tenants do not take part in the decision and must comply with the eviction period; in return, they can receive a one-off payment equal to twice the monthly rent assistance. The application is made to ${b}.`,
+      more: { label: "Tenants' rights", path: kbPath("kentsel-donusumde-kiracinin-haklari") },
+    },
+  ];
+}
+
+function districtQuestionsAr(d: string): DistrictQuestion[] {
+  const b = `بلدية ${d}`;
+  return [
+    {
+      q: `كيف يتم التحول الحضري في ${d}؟`,
+      a: `تسير العملية بالترتيب نفسه في كل مناطق إسطنبول: يكلّف أحد الملاك مؤسسة مرخّصة من الوزارة بإجراء تقييم المبنى الخطِر، ثم يتخذ الملاك القرار بالأغلبية البسيطة حسب حصصهم، ويُوقَّع العقد مع المقاول، ثم يُخلى المبنى ويُهدم، ويُشيَّد المبنى الجديد بموجب رخصة بناء صادرة عن ${b}.`,
+      more: { label: "العملية خطوة بخطوة", path: kbPath("kentsel-donusum-sureci-adim-adim") },
+    },
+    {
+      q: `أين يُقدَّم طلب التحول الحضري في ${d}؟`,
+      a: `لتقييم المبنى الخطِر يُتوجَّه إلى مؤسسة مرخّصة من الوزارة؛ ولرخصة الهدم ورخصة البناء ومساعدة الإيجار إلى ${b}؛ وللاعتراض على التقييم إلى مديرية التحول الحضري التابعة للوزارة في إسطنبول.`,
+      more: { label: "أي جهة لأي إجراء", path: kbPath("kentsel-donusum-baskanligi-ve-il-mudurlugu-ne-yapar") },
+    },
+    {
+      q: `أين يُقدَّم طلب مساعدة الإيجار في ${d}؟`,
+      a: `في إسطنبول نُقلت إجراءات مساعدة الإيجار إلى بلديات المناطق. إذا كان مبناك ضمن حدود ${d} فتقدّم بالطلب إلى ${b} خلال سنة من تاريخ الإخلاء أو الهدم.`,
+      more: { label: "خطوات التقديم والوثائق المطلوبة", path: kbPath("kira-yardimi-basvurusu-nasil-yapilir") },
+    },
+    {
+      q: `كيف أعرف مساحة الشقة التي سأحصل عليها في ${d}؟`,
+      a: `تتوقف المساحة التي ستحصل عليها في المبنى الجديد على الوضع التنظيمي (الإمار) للقطعة وعلى نسبة التقاسم المتفق عليها مع المقاول؛ ولا يحدد القانون نسبة ثابتة. الوضع التنظيمي خاص بكل قطعة، ويمكنك معرفته من ${b} برقمي الجزيرة (آدا) والقطعة (بارسل).`,
+      more: { label: "كم مترًا مربعًا سأحصل؟", path: kbPath("kentsel-donusumde-kac-metrekare-daire-alirim") },
+    },
+    {
+      q: `كيف تُختار شركة التحول الحضري في ${d}؟`,
+      a: "يختار الملاك المقاول بالأغلبية البسيطة حسب حصصهم. تحقّق من رخصة المقاولة لدى الشركة، والمباني التي أنجزتها، ومدة التسليم في العرض، وبنود الضمان؛ وقارن العروض بند ببند.",
+      more: { label: "قائمة التحقق عند اختيار المقاول", path: kbPath("kentsel-donusumde-muteahhit-nasil-secilir") },
+    },
+    {
+      q: `ما حقوق المستأجرين في التحول الحضري في ${d}؟`,
+      a: `لا يشارك المستأجر في القرار ويلتزم بمدة الإخلاء؛ وفي المقابل يمكنه الحصول دفعة واحدة على ضعف مبلغ مساعدة الإيجار الشهرية. ويُقدَّم الطلب إلى ${b}.`,
+      more: { label: "حقوق المستأجر", path: kbPath("kentsel-donusumde-kiracinin-haklari") },
+    },
+  ];
+}
+
