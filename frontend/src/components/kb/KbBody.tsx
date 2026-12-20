@@ -1,5 +1,6 @@
-import Link from "next/link";
 import { Fragment } from "react";
+
+import { LocalLink } from "@/components/LocalLink";
 
 import type { KbBlock } from "@/lib/kb";
 
@@ -15,7 +16,7 @@ export function Inline({ text }: { text: string }) {
         if (link) {
           const cls = "text-accent underline decoration-gilt/50 underline-offset-4 hover:text-accent-strong";
           return link[2].startsWith("/") ? (
-            <Link key={i} href={link[2]} className={cls}>{link[1]}</Link>
+            <LocalLink key={i} href={link[2]} className={cls}>{link[1]}</LocalLink>
           ) : (
             <a key={i} href={link[2]} rel="noopener" className={cls}>{link[1]}</a>
           );
@@ -30,11 +31,11 @@ export function Inline({ text }: { text: string }) {
 export function KbTable({ head, rows }: { head: string[]; rows: string[][] }) {
   return (
     <div className="my-7">
-      <table className="hidden w-full border-collapse text-left text-[17px] md:table">
+      <table className="hidden w-full border-collapse text-start text-[17px] md:table">
         <thead>
           <tr>
             {head.map((h, i) => (
-              <th key={i} scope="col" className="border-b border-gilt/50 py-3 pr-6 text-[15px] font-medium uppercase tracking-[0.12em] text-gilt">
+              <th key={i} scope="col" className="border-b border-gilt/50 py-3 pe-6 text-[15px] font-medium uppercase tracking-[0.12em] text-gilt">
                 {h}
               </th>
             ))}
@@ -45,9 +46,9 @@ export function KbTable({ head, rows }: { head: string[]; rows: string[][] }) {
             <tr key={ri} className="border-b hairline">
               {r.map((c, ci) =>
                 ci === 0 ? (
-                  <th key={ci} scope="row" className="py-3.5 pr-6 align-top font-medium text-fg"><Inline text={c} /></th>
+                  <th key={ci} scope="row" className="py-3.5 pe-6 align-top font-medium text-fg"><Inline text={c} /></th>
                 ) : (
-                  <td key={ci} className="py-3.5 pr-6 align-top text-stone-700"><Inline text={c} /></td>
+                  <td key={ci} className="py-3.5 pe-6 align-top text-stone-700"><Inline text={c} /></td>
                 ),
               )}
             </tr>
@@ -72,7 +73,7 @@ export function KbTable({ head, rows }: { head: string[]; rows: string[][] }) {
               {r.slice(1).map((c, ci) => (
                 <div key={ci} className="mt-2 flex items-baseline justify-between gap-x-4">
                   <dt className="shrink-0 text-[15px] text-stone-500">{head[ci + 1]}</dt>
-                  <dd className="text-right text-[17px] text-stone-700"><Inline text={c} /></dd>
+                  <dd className="text-end text-[17px] text-stone-700"><Inline text={c} /></dd>
                 </div>
               ))}
             </dl>
@@ -94,7 +95,7 @@ export function KbBody({ blocks }: { blocks: KbBlock[] }) {
             return <h2 key={i} className="display mb-3 mt-12 text-[1.9rem] leading-tight text-fg md:text-[2.4rem]">{b.text}</h2>;
           case "note":
             return (
-              <p key={i} role="note" className="my-7 border-l-2 border-gilt bg-raised px-5 py-4 text-[17px] text-fg">
+              <p key={i} role="note" className="my-7 border-s-2 border-gilt bg-raised px-5 py-4 text-[17px] text-fg">
                 <Inline text={b.text} />
               </p>
             );
@@ -111,8 +112,8 @@ export function KbBody({ blocks }: { blocks: KbBlock[] }) {
             ) : (
               <ul key={i} className="my-6 grid gap-2.5">
                 {b.items.map((it, n) => (
-                  <li key={n} className="relative pl-6">
-                    <span className="absolute left-0 top-[0.85em] h-px w-3.5 bg-gilt" aria-hidden="true" />
+                  <li key={n} className="relative ps-6">
+                    <span className="absolute start-0 top-[0.85em] h-px w-3.5 bg-gilt" aria-hidden="true" />
                     <Inline text={it} />
                   </li>
                 ))}

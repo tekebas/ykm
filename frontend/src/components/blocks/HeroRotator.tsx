@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
+import { useT } from "@/i18n/client";
 import { withBase } from "@/lib/site";
 
 type Slide = { id: number; title: string; path: string; district: string | null; url: string };
@@ -18,6 +19,7 @@ const INTERVAL = 6500;
  * Sağ altta o anki proje adı + bağlantı, sayaç ve önceki/sonraki düğmeleri.
  */
 export function HeroRotator({ slides, children }: { slides: Slide[]; children: React.ReactNode }) {
+  const t = useT();
   const [idx, setIdx] = useState(0);
   const [paused, setPaused] = useState(false);
   // Diğer kareler ilk kare (LCP) ve sayfa yüklendikten sonra indirilir: mobilde açılışı yavaşlatmasın
@@ -53,7 +55,7 @@ export function HeroRotator({ slides, children }: { slides: Slide[]; children: R
   return (
     <section
       aria-roledescription="vitrin"
-      aria-label="Projelerimiz"
+      aria-label={t("Projelerimiz")}
       className="relative isolate overflow-hidden bg-night text-fg"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
@@ -79,7 +81,7 @@ export function HeroRotator({ slides, children }: { slides: Slide[]; children: R
           ) : null}
         </div>
       ))}
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-night/85 via-night/40 to-transparent" aria-hidden="true" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r rtl:bg-gradient-to-l from-night/85 via-night/40 to-transparent" aria-hidden="true" />
       <div className="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-gradient-to-t from-night/85 to-transparent" aria-hidden="true" />
 
       <div className="container-x flex min-h-[calc(100svh-5rem)] flex-col justify-end pb-24 pt-24 md:min-h-[46rem] md:pb-28">
@@ -87,27 +89,27 @@ export function HeroRotator({ slides, children }: { slides: Slide[]; children: R
 
         <div className="mt-16 flex flex-col gap-6 border-t border-white/15 pt-6 md:mt-20 md:flex-row md:items-end md:justify-between">
           <Link href={cur.path} className="group block" aria-live="polite">
-            <span className="eyebrow text-gilt">Proje {pad(idx + 1)}</span>
+            <span className="eyebrow text-gilt">{t("Proje {n}", { n: pad(idx + 1) })}</span>
             <span className="display mt-2 block text-3xl leading-tight transition-colors group-hover:text-gilt md:text-4xl">
-              {cur.title} <span aria-hidden="true" className="text-2xl">→</span>
+              {cur.title} <span aria-hidden="true" className="dir-arrow text-2xl">→</span>
             </span>
-            {cur.district ? <span className="eyebrow mt-2 block !text-xs text-stone-500">{cur.district}, İstanbul</span> : null}
+            {cur.district ? <span className="eyebrow mt-2 block !text-xs text-stone-500">{t(cur.district)}, {t("İstanbul")}</span> : null}
           </Link>
           {count > 1 ? (
             <div className="flex items-center gap-6">
-              <ol className="flex gap-2" aria-label="Vitrin projeleri">
+              <ol className="flex gap-2" aria-label={t("Vitrin projeleri")}>
                 {slides.map((s, i) => (
                   <li key={s.id}>
                     <button
                       type="button"
                       onClick={() => setIdx(i)}
-                      aria-label={`${s.title} göster`}
+                      aria-label={t("{title} göster", { title: s.title })}
                       aria-current={i === idx}
                       className="block py-3"
                     >
                       <span className="relative block h-[2px] w-12 overflow-hidden bg-white/20">
                         <span
-                          className={`absolute inset-y-0 left-0 bg-gilt ${i === idx ? (paused ? "w-full" : "hero-progress") : i < idx ? "w-full" : "w-0"}`}
+                          className={`absolute inset-y-0 start-0 bg-gilt ${i === idx ? (paused ? "w-full" : "hero-progress") : i < idx ? "w-full" : "w-0"}`}
                           style={{ animationDuration: `${INTERVAL}ms` }}
                         />
                       </span>
@@ -122,18 +124,18 @@ export function HeroRotator({ slides, children }: { slides: Slide[]; children: R
                 <button
                   type="button"
                   onClick={() => go(-1)}
-                  aria-label="Önceki proje"
+                  aria-label={t("Önceki proje")}
                   className="flex h-12 w-12 items-center justify-center border border-white/25 transition-colors hover:border-gilt hover:text-gilt"
                 >
-                  <span aria-hidden="true">←</span>
+                  <span className="dir-arrow" aria-hidden="true">←</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => go(1)}
-                  aria-label="Sonraki proje"
+                  aria-label={t("Sonraki proje")}
                   className="flex h-12 w-12 items-center justify-center border border-white/25 transition-colors hover:border-gilt hover:text-gilt"
                 >
-                  <span aria-hidden="true">→</span>
+                  <span className="dir-arrow" aria-hidden="true">→</span>
                 </button>
               </div>
             </div>

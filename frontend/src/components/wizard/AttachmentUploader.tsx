@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 
+import { useT } from "@/i18n/client";
 import { track } from "@/lib/analytics";
 import { withBase } from "@/lib/site";
 
@@ -67,6 +68,7 @@ function postToStorage(url: string, fields: Record<string, string>, file: File, 
 
 
 export function AttachmentUploader({ publicRef, uploadToken }: { publicRef: string; uploadToken: string | null }) {
+  const t = useT();
   const [kind, setKind] = useState("photo");
   const [items, setItems] = useState<Item[]>([]);
   const [notice, setNotice] = useState("");
@@ -77,7 +79,7 @@ export function AttachmentUploader({ publicRef, uploadToken }: { publicRef: stri
   if (!uploadToken) {
     return (
       <p className="mt-4 text-[15px] text-stone-600">
-        Belge yükleme bağlantısının süresi doldu. Belgelerinizi ekibimiz sizinle iletişime geçtiğinde iletebilirsiniz.
+        {t("Belge yükleme bağlantısının süresi doldu. Belgelerinizi ekibimiz sizinle iletişime geçtiğinde iletebilirsiniz.")}
       </p>
     );
   }
@@ -100,7 +102,7 @@ export function AttachmentUploader({ publicRef, uploadToken }: { publicRef: stri
       patch(item.id, { state: "done", progress: 100 });
       track("attachment_upload", { kind: item.kind });
     } catch (e) {
-      patch(item.id, { state: "error", error: e instanceof Error ? e.message : "Yükleme başarısız." });
+      patch(item.id, { state: "error", error: t(e instanceof Error ? e.message : "Yükleme başarısız.") });
     }
   }
 
@@ -120,10 +122,10 @@ export function AttachmentUploader({ publicRef, uploadToken }: { publicRef: stri
     const problems: string[] = [];
     for (const file of Array.from(list)) {
       const mime = mimeOf(file);
-      if (!mime) problems.push(`${file.name}: yalnız PDF, JPG, PNG, WEBP veya HEIC`);
-      else if (file.size > MAX_BYTES) problems.push(`${file.name}: 15 MB'tan büyük`);
-      else if (file.size === 0) problems.push(`${file.name}: dosya boş`);
-      else if (accepted.length >= room) problems.push(`${file.name}: en fazla ${MAX_FILES} dosya`);
+      if (!mime) problems.push(`${file.name}: ${t("yalnız PDF, JPG, PNG, WEBP veya HEIC")}`);
+      else if (file.size > MAX_BYTES) problems.push(`${file.name}: ${t("15 MB'tan büyük")}`);
+      else if (file.size === 0) problems.push(`${file.name}: ${t("dosya boş")}`);
+      else if (accepted.length >= room) problems.push(`${file.name}: ${t("en fazla {n} dosya", { n: MAX_FILES })}`);
       else accepted.push({ id: uuid(), file, kind, mime, state: "queued", progress: 0 });
     }
     if (problems.length) setNotice(problems.join(" · "));
@@ -143,27 +145,26 @@ export function AttachmentUploader({ publicRef, uploadToken }: { publicRef: stri
 
   return (
     <section className="mt-8 border-t border-stone-200 pt-8" aria-labelledby="belge-baslik">
-      <h3 id="belge-baslik" className="display text-2xl">Belge veya fotoğraf ekleyin (isteğe bağlı)</h3>
+      <h3 id="belge-baslik" className="display text-2xl">{t("Belge veya fotoğraf ekleyin (isteğe bağlı)")}</h3>
       <p className="mt-1 text-[15px] text-stone-600">
-        Tapu, riskli yapı raporu, ruhsat veya bina fotoğrafları ön analizi hızlandırır. PDF, JPG, PNG, WEBP, HEIC · en fazla 15 MB · 10
-        dosya. Bu bağlantı 24 saat geçerlidir.
+        {t("Tapu, riskli yapı raporu, ruhsat veya bina fotoğrafları ön analizi hızlandırır. PDF, JPG, PNG, WEBP, HEIC · en fazla 15 MB · 10 dosya. Bu bağlantı 24 saat geçerlidir.")}
       </p>
 
       <fieldset className="mt-3">
-        <legend className="mb-2 text-[15px] font-medium">Ne yüklüyorsunuz?</legend>
+        <legend className="mb-2 text-[15px] font-medium">{t("Ne yüklüyorsunuz?")}</legend>
         <div className="flex flex-wrap gap-2">
           {ATTACHMENT_KINDS.map(([v, label]) => (
             <label key={v} className={`cursor-pointer rounded-full border px-3 py-1 text-[15px] ${kind === v ? "border-accent bg-accent/10" : "border-stone-300 bg-surface"}`}>
               <input type="radio" name="attachment_kind" value={v} checked={kind === v} onChange={() => setKind(v)} className="sr-only" />
-              {label}
+              {t(label)}
             </label>
           ))}
         </div>
       </fieldset>
 
       <label className="mt-4 flex cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed border-stone-300 bg-surface p-6 text-center hover:border-accent focus-within:border-accent">
-        <span className="font-medium text-accent">Dosya seçin</span>
-        <span className="text-[15px] text-stone-500">veya telefonunuzla fotoğraf çekin</span>
+        <span className="font-medium text-accent">{t("Dosya seçin")}</span>
+        <span className="text-[15px] text-stone-500">{t("veya telefonunuzla fotoğraf çekin")}</span>
         <input ref={inputRef} type="file" multiple accept={ACCEPT} onChange={(e) => addFiles(e.target.files)} className="sr-only" />
       </label>
 
@@ -176,19 +177,19 @@ export function AttachmentUploader({ publicRef, uploadToken }: { publicRef: stri
               <div className="flex items-center justify-between gap-3">
                 <span className="truncate">
                   <span className="font-medium">{it.file.name}</span>{" "}
-                  <span className="text-stone-500">· {kindLabel[it.kind]} · {fmtSize(it.file.size)}</span>
+                  <span className="text-stone-500">· {t(kindLabel[it.kind] ?? "")} · {fmtSize(it.file.size)}</span>
                 </span>
                 <span className="shrink-0">
-                  {it.state === "queued" && <span className="text-stone-500">Sırada</span>}
+                  {it.state === "queued" && <span className="text-stone-500">{t("Sırada")}</span>}
                   {it.state === "uploading" && <span className="text-stone-700">%{it.progress}</span>}
-                  {it.state === "done" && <span className="text-green-700">Yüklendi ✓</span>}
+                  {it.state === "done" && <span className="text-green-700">{t("Yüklendi")} ✓</span>}
                   {it.state === "error" && (
-                    <button type="button" onClick={() => retry(it)} className="text-accent underline">Tekrar dene</button>
+                    <button type="button" onClick={() => retry(it)} className="text-accent underline">{t("Tekrar dene")}</button>
                   )}
                 </span>
               </div>
               {it.state === "uploading" && (
-                <div className="mt-2 h-1.5 overflow-hidden rounded bg-stone-200" role="progressbar" aria-valuenow={it.progress} aria-valuemin={0} aria-valuemax={100} aria-label={`${it.file.name} yükleniyor`}>
+                <div className="mt-2 h-1.5 overflow-hidden rounded bg-stone-200" role="progressbar" aria-valuenow={it.progress} aria-valuemin={0} aria-valuemax={100} aria-label={t("{name} yükleniyor", { name: it.file.name })}>
                   <div className="h-full bg-accent transition-[width]" style={{ width: `${it.progress}%` }} />
                 </div>
               )}
@@ -199,7 +200,7 @@ export function AttachmentUploader({ publicRef, uploadToken }: { publicRef: stri
       )}
       {items.some((i) => i.state === "done") && (
         <p className="mt-3 text-[15px] text-stone-600">
-          Dosyalarınız güvenlik taramasından geçtikten sonra yalnız yetkili ekibimiz tarafından görüntülenir.
+          {t("Dosyalarınız güvenlik taramasından geçtikten sonra yalnız yetkili ekibimiz tarafından görüntülenir.")}
         </p>
       )}
     </section>

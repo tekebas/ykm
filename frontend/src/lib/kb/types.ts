@@ -51,6 +51,26 @@ export type KbEntry = {
   faq: { q: string; a: string }[];
   sources: KbSource[];
   review: KbReview;
+  /** Çeviride: maddenin Türkçe slug'ı (hreflang, site içi bağlantılar); Türkçede yok */
+  source_slug?: string;
+  /** Maddenin dili (çeviride en/ar) */
+  lang?: "tr" | "en" | "ar";
+};
+
+/**
+ * Bilgi bankası çevirisi: content/kentsel-donusum/i18n/<dil>/<türkçe-slug>.json. Metin alanları çevrilir;
+ * tarih, kategori, kaynak adresi ve editör onayı Türkçe maddeden gelir (onaylı metnin çevirisi).
+ */
+export type KbTranslation = {
+  slug: string;
+  title: string;
+  summary: string;
+  tags?: string[];
+  legal_basis?: string[];
+  body: KbBlock[];
+  faq: { q: string; a: string }[];
+  /** Kaynak başlıklarının çevirisi (aynı sıra); adres ve tür Türkçe maddeden */
+  sources?: { title: string; publisher?: string }[];
 };
 
 /** Dış kaynaktan (ör. bir avukatın Instagram anlatımı) derlenen tek paylaşımın özeti. Metin kopyalanmaz, özetlenir. */

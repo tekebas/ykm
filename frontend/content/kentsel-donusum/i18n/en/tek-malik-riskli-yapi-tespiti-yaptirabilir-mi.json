@@ -1,0 +1,71 @@
+{
+  "slug": "can-a-single-owner-order-a-risky-building-assessment",
+  "title": "Can a single owner order a risky building assessment? Can neighbours prevent it?",
+  "summary": "Yes. Any one owner can have a risky building assessment carried out without the others' consent. If the assessment is obstructed by refusing access to the flats, the authority carries it out with the district governor's written permission and police support.",
+  "tags": [
+    "risky building assessment",
+    "single owner",
+    "neighbour",
+    "obstruction",
+    "police"
+  ],
+  "legal_basis": [
+    "Law No. 6306 Art. 3",
+    "Implementing Regulation Art. 7"
+  ],
+  "body": [
+    {
+      "type": "list",
+      "items": [
+        "The request is opened through the **electronic software system** via a licensed organisation.",
+        "The application does not require permission from other owners, the building manager or tenants.",
+        "Where condominium ownership has not been established and the title deed shows land shares, the assessment is ordered by the land shareholder who owns the building on the land.",
+        "Once a building record is opened in the system, if the assessment is not made within two months the record is deleted at the request of an owner, and if not within six months it is deleted ex officio by the Presidency."
+      ]
+    },
+    {
+      "type": "h",
+      "text": "If neighbours do not allow samples to be taken"
+    },
+    {
+      "type": "p",
+      "text": "Where access to the building or an independent unit is refused, doors are locked or officials are threatened, the authority asks the district governor for written permission and police support. If necessary the assessment is carried out with the police, having locked doors opened. A report is drawn up about those obstructing the assessment and a criminal complaint is filed with the public prosecutor."
+    },
+    {
+      "type": "h",
+      "text": "Which buildings are not subject to assessment?"
+    },
+    {
+      "type": "p",
+      "text": "Buildings under construction and not occupied, and buildings that are derelict or whose structural integrity has been compromised for another reason, are not subject to a risky building assessment."
+    },
+    {
+      "type": "note",
+      "text": "Applying alone is legally possible; however, since an absolute majority will be needed later in the process, informing your neighbours from the start makes things easier."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is a majority of owners needed for a risky building assessment?",
+      "a": "No. A single owner can apply. A majority is required after the assessment, when deciding how the building will be renewed."
+    },
+    {
+      "q": "My neighbour will not allow core samples to be taken. What happens?",
+      "a": "The authority can carry out the assessment with the district governor's written permission and police support."
+    },
+    {
+      "q": "Can a tenant order an assessment?",
+      "a": "No. The right to apply belongs to owners and their legal representatives."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Implementing Regulation of Law No. 6306 (last amended 4 February 2026, in Turkish)",
+      "publisher": "Legislation Information System"
+    },
+    {
+      "title": "Law No. 6306 on the Transformation of Areas under Disaster Risk (in Turkish)",
+      "publisher": "Legislation Information System"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "slug": "rent-assistance-or-interest-support",
+  "title": "Rent assistance or interest support? Can you get both?",
+  "summary": "The same person cannot benefit from both rent assistance and housing loan interest support; they choose one. For interest support, a loan application must have been made to a bank with a protocol with the Presidency within three years of vacating or demolition at the latest.",
+  "tags": [
+    "interest support",
+    "rent assistance",
+    "loan",
+    "partner bank"
+  ],
+  "legal_basis": [
+    "Implementing Regulation Art. 16/6, 16/7",
+    "Rent Assistance Guide Art. 11"
+  ],
+  "body": [
+    {
+      "type": "table",
+      "head": [
+        "",
+        "Rent assistance",
+        "Interest support"
+      ],
+      "rows": [
+        [
+          "What it provides",
+          "Monthly payment for 18 months (8,000 TL in Istanbul)",
+          "Part of the interest on a bank loan is covered by the Transformation Projects Special Account"
+        ],
+        [
+          "Where to apply",
+          "District municipality in Istanbul",
+          "A bank that has signed a protocol with the Presidency"
+        ],
+        [
+          "Application period",
+          "1 year from vacating or demolition",
+          "At most 3 years from vacating or demolition"
+        ],
+        [
+          "Rate or amount",
+          "Set by the Presidency",
+          "Rates set by the President"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "text": "The rule is clear: those who benefit from rent assistance cannot benefit from interest support, and those who benefit from interest support cannot benefit from rent assistance."
+    },
+    {
+      "type": "h",
+      "text": "Do not confuse with other support"
+    },
+    {
+      "type": "p",
+      "text": "This rule applies between rent assistance and interest support paid from the Transformation Projects Special Account. The [Yarısı Bizden](/kentsel-donusum/bilgi-bankasi/yarisi-bizden-hibe-ve-kredi/) campaign and the [3 million TL loan](/kentsel-donusum/bilgi-bankasi/dunya-bankasi-destekli-3-milyon-tl-kredi/) are separate programmes with their own conditions."
+    },
+    {
+      "type": "note",
+      "text": "Ask a partner bank for the current interest support rates; rates may change by Presidential decision."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can rent assistance and interest support be received together?",
+      "a": "No. Both are not paid to the same person."
+    },
+    {
+      "q": "Until when can you apply for interest support?",
+      "a": "A loan application must have been made to a partner bank within three years of the vacating or demolition date at the latest."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Implementing Regulation of Law No. 6306 (last amended 4 February 2026, in Turkish)",
+      "publisher": "Legislation Information System"
+    },
+    {
+      "title": "Rent Assistance Application Guide (2024, in Turkish)",
+      "publisher": "Ministry of Environment, Urbanisation and Climate Change, Urban Transformation Presidency"
+    }
+  ]
+}

@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 
+import { useIntlLocale, useLang, useLocalize, useT } from "@/i18n/client";
+import type { Lang } from "@/i18n/config";
 import { track } from "@/lib/analytics";
 import { WB_LOAN, wbLoan } from "@/lib/support-loan";
 import { activeUnitPrices, UNIT_PRICES } from "@/lib/unit-prices";
@@ -27,12 +29,25 @@ const MIN_UNIT_COST = UNIT_PRICES.min_unit_cost;
 const RENT_ISTANBUL = 8000;
 const YB = { homeGrant: 875000, homeLoan: 875000, move: 125000, extraHomeLoan: 1750000, shopGrant: 437500, shopLoan: 437500, extraShopLoan: 875000 };
 
-const tl = (n: number) => `${Math.round(n).toLocaleString("tr-TR")} TL`;
-const m2 = (n: number) => `${Math.round(n).toLocaleString("tr-TR")} m²`;
-const num = (s: string) => {
-  const v = Number(s.replace(/\./g, "").replace(",", "."));
-  return Number.isFinite(v) && v > 0 ? v : 0;
-};
+/**
+ * Sayı biçimi dile göre: Türkçede binlik ayırıcı nokta, ondalık virgül (2,07); İngilizce/Arapçada binlik virgül,
+ * ondalık nokta (2.07). Ziyaretçinin yazdığı değer de aynı kurala göre okunur.
+ */
+function numberFormat(lang: Lang, intl: string) {
+  const fmt = (n: number, opts?: Intl.NumberFormatOptions) => n.toLocaleString(intl, opts);
+  const num = (s: string) => {
+    const clean = lang === "tr" ? s.replace(/\./g, "").replace(",", ".") : s.replace(/,/g, "");
+    const v = Number(clean.trim());
+    return Number.isFinite(v) && v > 0 ? v : 0;
+  };
+  return {
+    fmt,
+    num,
+    tl: (n: number) => `${fmt(Math.round(n))} TL`,
+    m2: (n: number) => `${fmt(Math.round(n))} m²`,
+    dec: (n: number) => fmt(n, { maximumFractionDigits: 2 }),
+  };
+}
 
 function Field({ label, hint, value, onChange, suffix }: { label: string; hint?: string; value: string; onChange: (v: string) => void; suffix?: string }) {
   return (
@@ -53,14 +68,16 @@ function Field({ label, hint, value, onChange, suffix }: { label: string; hint?:
 }
 
 function Results({ rows, note }: { rows: [string, string, boolean?][]; note?: string }) {
+  const t = useT();
+  const L = useLocalize();
   return (
     <div className="bg-night p-6 text-fg md:p-8 print:border print:border-black print:bg-white print:text-black">
-      <p className="eyebrow text-gilt print:text-black">Tahmini sonuç</p>
+      <p className="eyebrow text-gilt print:text-black">{t("Tahmini sonuç")}</p>
       <dl className="mt-4 divide-y divide-white/10 print:divide-black/20">
         {rows.map(([k, v, strong]) => (
           <div key={k} className="flex items-baseline justify-between gap-4 py-3">
             <dt className="text-[17px] text-stone-700 print:text-black">{k}</dt>
-            <dd className={`phone shrink-0 text-right ${strong ? "text-2xl text-gilt print:text-black" : "text-lg"}`}>{v}</dd>
+            <dd className={`phone shrink-0 text-end ${strong ? "text-2xl text-gilt print:text-black" : "text-lg"}`}>{v}</dd>
           </div>
         ))}
       </dl>
@@ -68,11 +85,11 @@ function Results({ rows, note }: { rows: [string, string, boolean?][]; note?: st
       {/* Her sonuçta: kesin veri değildir, kesin hesap için iletişim */}
       <div className="mt-6 flex flex-col gap-3 border-t border-white/15 pt-5 sm:flex-row sm:items-center sm:justify-between print:border-black/30">
         <p className="text-[15px] leading-relaxed text-fg print:text-black">
-          <b className="font-medium text-gilt print:text-black">Bu sonuç kesin değildir.</b> Yalnızca ön fikir vermek içindir;
-          binanıza özel kesin değerler için bizimle iletişime geçin.
+          <b className="font-medium text-gilt print:text-black">{t("Bu sonuç kesin değildir.")}</b>{" "}
+          {t("Yalnızca ön fikir vermek içindir; binanıza özel kesin değerler için bizimle iletişime geçin.")}
         </p>
-        <Link href="/iletisim/" className="btn btn-gilt shrink-0 !px-5 !py-3 print:hidden">
-          İletişime geç <span aria-hidden="true">→</span>
+        <Link href={L("/iletisim/")} className="btn btn-gilt shrink-0 !px-5 !py-3 print:hidden">
+          {t("İletişime geç")} <span className="dir-arrow inline-block" aria-hidden="true">→</span>
         </Link>
       </div>
     </div>
@@ -98,9 +115,14 @@ function Tool({ id, n, title, intro, children, result }: { id: string; n: string
 }
 
 export function Calculators() {
+  const t = useT();
+  const L = useLocalize();
+  const lang = useLang();
+  const intl = useIntlLocale();
+  const { fmt, num, tl, m2, dec } = useMemo(() => numberFormat(lang, intl), [lang, intl]);
   // 1) Emsal ve daire kapasitesi
   const [plot, setPlot] = useState("600");
-  const [far, setFar] = useState("2,07");
+  const [far, setFar] = useState(() => dec(2.07));
   const [dop, setDop] = useState("0");
   const [unit, setUnit] = useState("110");
   const [extra, setExtra] = useState("30");
@@ -109,11 +131,11 @@ export function Calculators() {
     const emsal = net * num(far);
     const units = num(unit) ? Math.floor(emsal / num(unit)) : 0;
     return { net, emsal, gross: emsal * (1 + num(extra) / 100), units };
-  }, [plot, far, dop, unit, extra]);
+  }, [plot, far, dop, unit, extra, num]);
 
   // 2) İnşaat maliyeti
   const [area, setArea] = useState("");
-  const [unitInput, setUnitInput] = useState(MIN_UNIT_COST.toLocaleString("tr-TR"));
+  const [unitInput, setUnitInput] = useState(() => fmt(MIN_UNIT_COST));
   const [soft, setSoft] = useState("10");
   const cost = useMemo(() => {
     const a = num(area) || cap.gross;
@@ -121,7 +143,7 @@ export function Calculators() {
     const build = a * unitCost;
     const softCost = (build * num(soft)) / 100;
     return { a, unitCost, build, softCost, total: build + softCost };
-  }, [area, unitInput, soft, cap.gross]);
+  }, [area, unitInput, soft, cap.gross, num]);
 
   // 3) Devlet destekleri: Yarısı Bizden VEYA Dünya Bankası destekli ÇŞB kredisi (aynı kişi ikisinden birden yararlanamaz) + kira yardımı
   const [plan, setPlan] = useState<"yb" | "wb">("yb");
@@ -129,7 +151,7 @@ export function Calculators() {
   const [shops, setShops] = useState("0");
   const [months, setMonths] = useState("18");
   const [ibb, setIbb] = useState(false);
-  const [loanInput, setLoanInput] = useState(WB_LOAN.limit.toLocaleString("tr-TR"));
+  const [loanInput, setLoanInput] = useState(() => fmt(WB_LOAN.limit));
   const [titleShare, setTitleShare] = useState("100");
   const [term, setTerm] = useState(String(WB_LOAN.maxTermMonths));
   const [income, setIncome] = useState("");
@@ -150,7 +172,7 @@ export function Calculators() {
     const loanYb = (h ? YB.homeLoan + (h - 1) * YB.extraHomeLoan : 0) + (s ? YB.shopLoan + (s - 1) * YB.extraShopLoan : 0);
     const move = (h ? YB.move : 0) + (s ? YB.move : 0);
     return { plan, grant, loanYb, move, rent, ibbRent, total: grant + loanYb + move + rent + ibbRent };
-  }, [plan, homes, shops, months, ibb, loanInput, titleShare, term, income, discounts, epc]);
+  }, [plan, homes, shops, months, ibb, loanInput, titleShare, term, income, discounts, epc, num]);
   const toggleDiscount = (key: string) => setDiscounts((d) => (d.includes(key) ? d.filter((k) => k !== key) : [...d, key]));
 
   // Yazdırırken yalnız araçlar basılır (sayfanın geri kalanı globals.css'te gizlenir)
@@ -164,123 +186,122 @@ export function Calculators() {
   return (
     <div data-calc>
       {/* Araç listesi: sayfa içi çapalar (parametre yok) */}
-      <nav aria-label="Hesaplama araçları" className="flex flex-wrap gap-2 pb-8 print:hidden">
+      <nav aria-label={t("Hesaplama araçları")} className="flex flex-wrap gap-2 pb-8 print:hidden">
         {[
           ["#kapasite", "Daire kapasitesi"],
           ["#maliyet", "İnşaat maliyeti"],
           ["#destek", "Devlet destekleri"],
         ].map(([href, label]) => (
           <a key={href} href={href} className="eyebrow border border-fg/20 inline-flex min-h-11 items-center px-4 text-fg transition-colors hover:border-accent hover:text-accent">
-            {label}
+            {t(label)}
           </a>
         ))}
-        <button type="button" onClick={print} className="eyebrow ml-auto bg-night inline-flex min-h-11 items-center px-4 text-fg hover:bg-accent">
-          Yazdır / PDF kaydet
+        <button type="button" onClick={print} className="eyebrow ms-auto bg-night inline-flex min-h-11 items-center px-4 text-fg hover:bg-accent">
+          {t("Yazdır / PDF kaydet")}
         </button>
       </nav>
 
-      <div role="note" className="mb-4 border-l-2 border-gilt bg-raised px-5 py-4 text-base leading-relaxed text-fg print:border-black print:bg-white">
-        <b className="font-medium">Önemli:</b> Bu hesaplama araçları genel varsayımlarla çalışır ve <b className="font-medium">kesin veri
-        sunmaz</b>; sonuçlar teklif veya taahhüt yerine geçmez. İmar durumu, arsa payları, zemin ve güncel maliyetlere göre
-        gerçek değerler farklı olabilir. Kesin bilgi için{" "}
-        <Link href="/iletisim/" className="text-accent underline underline-offset-4 print:text-black">bizimle iletişime geçiniz</Link>.
+      <div role="note" className="mb-4 border-s-2 border-gilt bg-raised px-5 py-4 text-base leading-relaxed text-fg print:border-black print:bg-white">
+        <b className="font-medium">{t("Önemli:")}</b>{" "}
+        {t("Bu hesaplama araçları genel varsayımlarla çalışır ve kesin veri sunmaz; sonuçlar teklif veya taahhüt yerine geçmez. İmar durumu, arsa payları, zemin ve güncel maliyetlere göre gerçek değerler farklı olabilir.")}{" "}
+        <Link href={L("/iletisim/")} className="text-accent underline underline-offset-4 print:text-black">{t("Kesin bilgi için bizimle iletişime geçiniz.")}</Link>
       </div>
 
       <Tool
         id="kapasite"
         n="01"
-        title="Emsal ve daire kapasitesi"
-        intro="Arsanızın imar durumundaki emsal (KAKS) değeriyle yaklaşık yapılaşma alanını ve kaç daire çıkabileceğini görün. Emsal değerini belediyenin imar durumu belgesinden öğrenebilirsiniz."
+        title={t("Emsal ve daire kapasitesi")}
+        intro={t("Arsanızın imar durumundaki emsal (KAKS) değeriyle yaklaşık yapılaşma alanını ve kaç daire çıkabileceğini görün. Emsal değerini belediyenin imar durumu belgesinden öğrenebilirsiniz.")}
         result={
           <Results
             rows={[
-              ["Net parsel alanı", m2(cap.net)],
-              ["Emsale esas inşaat alanı", m2(cap.emsal)],
-              ["Tahmini toplam brüt alan (emsal dışı dahil)", m2(cap.gross)],
-              ["Tahmini daire sayısı", `${cap.units} daire`, true],
+              [t("Net parsel alanı"), m2(cap.net)],
+              [t("Emsale esas inşaat alanı"), m2(cap.emsal)],
+              [t("Tahmini toplam brüt alan (emsal dışı dahil)"), m2(cap.gross)],
+              [t("Tahmini daire sayısı"), t("{n} daire", { n: cap.units }), true],
             ]}
-            note="Emsal dışı alanlar (merdiven, asansör, otopark, balkon vb.) plan notlarına göre değişir. Kesin sonuç için imar durumu ve mimari proje gerekir."
+            note={t("Emsal dışı alanlar (merdiven, asansör, otopark, balkon vb.) plan notlarına göre değişir. Kesin sonuç için imar durumu ve mimari proje gerekir.")}
           />
         }
       >
-        <Field label="Arsa (parsel) alanı" value={plot} onChange={setPlot} suffix="m²" />
-        <Field label="Emsal (KAKS)" value={far} onChange={setFar} hint="Ör. 2,07" />
-        <Field label="İfraz / DOP kesintisi" value={dop} onChange={setDop} suffix="%" hint="Yoksa 0 bırakın" />
-        <Field label="Ortalama daire büyüklüğü" value={unit} onChange={setUnit} suffix="m²" hint="Emsale giren alan" />
-        <Field label="Emsal dışı ek alan" value={extra} onChange={setExtra} suffix="%" hint="Genelde %25–40" />
+        <Field label={t("Arsa (parsel) alanı")} value={plot} onChange={setPlot} suffix="m²" />
+        <Field label={t("Emsal (KAKS)")} value={far} onChange={setFar} hint={t("Ör. {n}", { n: dec(2.07) })} />
+        <Field label={t("İfraz / DOP kesintisi")} value={dop} onChange={setDop} suffix="%" hint={t("Yoksa 0 bırakın")} />
+        <Field label={t("Ortalama daire büyüklüğü")} value={unit} onChange={setUnit} suffix="m²" hint={t("Emsale giren alan")} />
+        <Field label={t("Emsal dışı ek alan")} value={extra} onChange={setExtra} suffix="%" hint={t("Genelde %25–40")} />
       </Tool>
 
       <Tool
         id="maliyet"
         n="02"
-        title="İnşaat maliyeti"
-        intro="Brüt inşaat alanı ve birim maliyetle yaklaşık yapım bütçesini görün. İstanbul'da bugünkü piyasa koşullarında birim maliyet en az 34.000 TL/m²'den başlar; malzeme ve donatı kalitesi arttıkça yükselir."
+        title={t("İnşaat maliyeti")}
+        intro={t("Brüt inşaat alanı ve birim maliyetle yaklaşık yapım bütçesini görün. İstanbul'da bugünkü piyasa koşullarında birim maliyet en az {min} TL/m²'den başlar; malzeme ve donatı kalitesi arttıkça yükselir.", { min: fmt(MIN_UNIT_COST) })}
         result={
           <Results
             rows={[
-              ["Brüt inşaat alanı", m2(cost.a)],
-              ["Birim maliyet", `${cost.unitCost.toLocaleString("tr-TR")} TL/m²`],
-              ["Yapım maliyeti", tl(cost.build)],
-              ["Ek giderler", tl(cost.softCost)],
-              ["Tahmini toplam (KDV hariç)", tl(cost.total), true],
+              [t("Brüt inşaat alanı"), m2(cost.a)],
+              [t("Birim maliyet"), `${fmt(cost.unitCost)} TL/m²`],
+              [t("Yapım maliyeti"), tl(cost.build)],
+              [t("Ek giderler"), tl(cost.softCost)],
+              [t("Tahmini toplam (KDV hariç)"), tl(cost.total), true],
             ]}
-            note="34.000 TL/m² altındaki değerler hesaba 34.000 TL/m² olarak girer. Bakanlığın 2026 resmî birim maliyetleri (21.050–26.450 TL/m²) harç ve denetim ücretleri içindir, gerçek yapım maliyetini göstermez. Arsa, peyzaj ve KDV dahil değildir."
+            note={t("{min} TL/m² altındaki değerler hesaba {min} TL/m² olarak girer. Bakanlığın 2026 resmî birim maliyetleri ({a}–{b} TL/m²) harç ve denetim ücretleri içindir, gerçek yapım maliyetini göstermez. Arsa, peyzaj ve KDV dahil değildir.", { min: fmt(MIN_UNIT_COST), a: fmt(21050), b: fmt(26450) })}
           />
         }
       >
-        <Field label="Brüt inşaat alanı" value={area} onChange={setArea} suffix="m²" hint={`Boşsa ${m2(cap.gross)} (kapasite sonucu)`} />
-        <Field label="Birim maliyet" value={unitInput} onChange={setUnitInput} suffix="TL/m²" hint={`En az ${MIN_UNIT_COST.toLocaleString("tr-TR")} TL/m²`} />
+        <Field label={t("Brüt inşaat alanı")} value={area} onChange={setArea} suffix="m²" hint={t("Boşsa {area} (kapasite sonucu)", { area: m2(cap.gross) })} />
+        <Field label={t("Birim maliyet")} value={unitInput} onChange={setUnitInput} suffix="TL/m²" hint={t("En az {min} TL/m²", { min: fmt(MIN_UNIT_COST) })} />
         {/* Güncel birim fiyat tablosu bağlandığında (lib/unit-prices.ts) kalemler hızlı seçim olarak görünür */}
         {activeUnitPrices().length ? (
           <div className="flex flex-wrap gap-2 sm:col-span-2 lg:col-span-1 xl:col-span-2">
             {activeUnitPrices().map((it) => (
-              <button key={it.key} type="button" onClick={() => setUnitInput(it.unit_price!.toLocaleString("tr-TR"))} className="min-h-11 border border-fg/20 px-4 text-base text-stone-700 hover:border-gilt hover:text-gilt">
-                {it.label}: {it.unit_price!.toLocaleString("tr-TR")}
+              <button key={it.key} type="button" onClick={() => setUnitInput(fmt(it.unit_price!))} className="min-h-11 border border-fg/20 px-4 text-base text-stone-700 hover:border-gilt hover:text-gilt">
+                {t(it.label)}: {fmt(it.unit_price!)}
               </button>
             ))}
           </div>
         ) : null}
-        <Field label="Ek giderler" value={soft} onChange={setSoft} suffix="%" hint="Proje, ruhsat, yıkım, zemin etüdü, yapı denetim" />
+        <Field label={t("Ek giderler")} value={soft} onChange={setSoft} suffix="%" hint={t("Proje, ruhsat, yıkım, zemin etüdü, yapı denetim")} />
       </Tool>
 
       <Tool
         id="destek"
         n="03"
-        title="Devlet destekleri ve kredi"
-        intro="İstanbul'da riskli yapınızı yenilerken iki ana finansman yolu var: Yarısı Bizden (hibe + kredi) ya da Dünya Bankası iş birliğiyle Bakanlığın sağladığı 3 milyon TL'ye kadar kredi. Aynı kişi ikisinden birden yararlanamaz; hangisinin size uygun olduğunu karşılaştırın."
+        title={t("Devlet destekleri ve kredi")}
+        intro={t("İstanbul'da riskli yapınızı yenilerken iki ana finansman yolu var: Yarısı Bizden (hibe + kredi) ya da Dünya Bankası iş birliğiyle Bakanlığın sağladığı 3 milyon TL'ye kadar kredi. Aynı kişi ikisinden birden yararlanamaz; hangisinin size uygun olduğunu karşılaştırın.")}
         result={
           sup.plan === "wb" ? (
             <Results
               rows={[
-                ["Kullanılabilecek kredi (tapu hissesine göre)", tl(sup.loan.amount)],
-                ["Aylık faiz oranı", `%${sup.loan.monthlyRatePct.toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 3 })}`],
-                ...(sup.loan.discountPoints ? ([["Uygulanan faiz indirimi (yıllık)", `${sup.loan.discountPoints.toLocaleString("tr-TR")} puan`]] as [string, string][]) : []),
-                [`İlk ${WB_LOAN.graceMonths} ay`, "Ödemesiz"],
-                [`Aylık taksit (${sup.loan.termMonths} ay)`, tl(sup.loan.installment), true],
-                ["Toplam geri ödeme", tl(sup.loan.totalRepayment)],
-                ["Gereken en az belgeli hane geliri", `${tl(sup.minIncome)} / ay`],
-                ...(sup.incomeOk === null ? [] : ([["Gelir koşulu", sup.incomeOk ? "Karşılanıyor" : "Karşılanmıyor"]] as [string, string][])),
-                [`Bakanlık kira yardımı (${Math.floor(num(months))} ay × ${tl(RENT_ISTANBUL)})`, tl(sup.rent)],
+                [t("Kullanılabilecek kredi (tapu hissesine göre)"), tl(sup.loan.amount)],
+                [t("Aylık faiz oranı"), `%${fmt(sup.loan.monthlyRatePct, { minimumFractionDigits: 2, maximumFractionDigits: 3 })}`],
+                ...(sup.loan.discountPoints ? ([[t("Uygulanan faiz indirimi (yıllık)"), t("{n} puan", { n: fmt(sup.loan.discountPoints) })]] as [string, string][]) : []),
+                [t("İlk {n} ay", { n: WB_LOAN.graceMonths }), t("Ödemesiz")],
+                [t("Aylık taksit ({n} ay)", { n: sup.loan.termMonths }), tl(sup.loan.installment), true],
+                [t("Toplam geri ödeme"), tl(sup.loan.totalRepayment)],
+                [t("Gereken en az belgeli hane geliri"), t("{amount} / ay", { amount: tl(sup.minIncome) })],
+                ...(sup.incomeOk === null ? [] : ([[t("Gelir koşulu"), sup.incomeOk ? t("Karşılanıyor") : t("Karşılanmıyor")]] as [string, string][])),
+                [t("Bakanlık kira yardımı ({n} ay × {amount})", { n: Math.floor(num(months)), amount: tl(RENT_ISTANBUL) }), tl(sup.rent)],
               ]}
-              note={`Koşullar Bakanlığın "Riskli Yapı Malikleri İçin Uygulama Kılavuzu"ndan (İklim ve Afetlere Dayanıklı Şehirler Projesi): bağımsız bölüm başına en çok 3.000.000 TL, aylık %0,69 faiz, ilk 12 ay ödemesiz, en çok 180 ay eşit taksit, taksit belgeli hane gelirinin %70'ini aşamaz, kredi tutarının en az iki katı ipotek. Her hak sahibi yalnız bir bağımsız bölüm için başvurabilir. İndirimli oran hesabı yaklaşıktır; kesin taksiti protokollü banka belirler.`}
+              note={t("Koşullar Bakanlığın \"Riskli Yapı Malikleri İçin Uygulama Kılavuzu\"ndan (İklim ve Afetlere Dayanıklı Şehirler Projesi): bağımsız bölüm başına en çok 3.000.000 TL, aylık %0,69 faiz, ilk 12 ay ödemesiz, en çok 180 ay eşit taksit, taksit belgeli hane gelirinin %70'ini aşamaz, kredi tutarının en az iki katı ipotek. Her hak sahibi yalnız bir bağımsız bölüm için başvurabilir. İndirimli oran hesabı yaklaşıktır; kesin taksiti protokollü banka belirler.")}
             />
           ) : (
             <Results
               rows={[
-                ["Hibe (geri ödemesiz)", tl(sup.grant ?? 0)],
-                ["Kredi (geri ödemeli)", tl(sup.loanYb ?? 0)],
-                ["Taşınma desteği", tl(sup.move ?? 0)],
-                [`Bakanlık kira yardımı (${Math.floor(num(months))} ay × ${tl(RENT_ISTANBUL)})`, tl(sup.rent)],
-                ...(ibb ? ([["İBB ek kira desteği (aynı tutar)", tl(sup.ibbRent)]] as [string, string][]) : []),
-                ["Toplam destek", tl(sup.total), true],
+                [t("Hibe (geri ödemesiz)"), tl(sup.grant ?? 0)],
+                [t("Kredi (geri ödemeli)"), tl(sup.loanYb ?? 0)],
+                [t("Taşınma desteği"), tl(sup.move ?? 0)],
+                [t("Bakanlık kira yardımı ({n} ay × {amount})", { n: Math.floor(num(months)), amount: tl(RENT_ISTANBUL) }), tl(sup.rent)],
+                ...(ibb ? ([[t("İBB ek kira desteği (aynı tutar)"), tl(sup.ibbRent)]] as [string, string][]) : []),
+                [t("Toplam destek"), tl(sup.total), true],
               ]}
-              note="Yarısı Bizden 31 Aralık 2027'ye kadar geçerli. Hibe yalnız ilk konut ve ilk iş yeri için verilir; diğer konutlara 1.750.000 TL, diğer iş yerlerine 875.000 TL kredi. Kira yardımı 2026'daki son resmî tutarla (aylık 8.000 TL) hesaplanır; 2027 tablosu henüz açıklanmadı. İBB ek desteği duyuruldu, meclis kararı bekleniyor."
+              note={t("Yarısı Bizden 31 Aralık 2027'ye kadar geçerli. Hibe yalnız ilk konut ve ilk iş yeri için verilir; diğer konutlara 1.750.000 TL, diğer iş yerlerine 875.000 TL kredi. Kira yardımı 2026'daki son resmî tutarla (aylık 8.000 TL) hesaplanır; 2027 tablosu henüz açıklanmadı. İBB ek desteği duyuruldu, meclis kararı bekleniyor.")}
             />
           )
         }
       >
         <fieldset className="sm:col-span-2 lg:col-span-1 xl:col-span-2">
-          <legend className="text-base font-medium text-fg">Destek seçeneği</legend>
+          <legend className="text-base font-medium text-fg">{t("Destek seçeneği")}</legend>
           <div className="mt-2 grid gap-2">
             {(
               [
@@ -291,8 +312,8 @@ export function Calculators() {
               <label key={key} className={`flex cursor-pointer items-start gap-3 border px-4 py-3.5 transition-colors ${plan === key ? "border-gilt bg-surface" : "border-fg/20 hover:border-fg/40"}`}>
                 <input type="radio" name="destek-plani" checked={plan === key} onChange={() => setPlan(key)} className="mt-1 size-5 accent-[var(--color-accent)]" />
                 <span>
-                  <span className="block text-base font-medium text-fg">{label}</span>
-                  <span className="block text-[15px] leading-snug text-stone-600">{desc}</span>
+                  <span className="block text-base font-medium text-fg">{t(label)}</span>
+                  <span className="block text-[15px] leading-snug text-stone-600">{t(desc)}</span>
                 </span>
               </label>
             ))}
@@ -300,47 +321,48 @@ export function Calculators() {
         </fieldset>
         {plan === "yb" ? (
           <>
-            <Field label="Riskli yapıdaki konut sayınız" value={homes} onChange={setHomes} />
-            <Field label="Riskli yapıdaki iş yeri sayınız" value={shops} onChange={setShops} />
+            <Field label={t("Riskli yapıdaki konut sayınız")} value={homes} onChange={setHomes} />
+            <Field label={t("Riskli yapıdaki iş yeri sayınız")} value={shops} onChange={setShops} />
           </>
         ) : (
           <>
-            <Field label="Talep edilen kredi" value={loanInput} onChange={setLoanInput} suffix="TL" hint="Bağımsız bölüm başına en çok 3.000.000 TL" />
-            <Field label="Tapudaki hisseniz" value={titleShare} onChange={setTitleShare} suffix="%" hint="Kredi hisse oranında kullandırılır" />
-            <Field label="Vade" value={term} onChange={setTerm} suffix="ay" hint="En çok 180 ay" />
-            <Field label="Belgeli aylık hane geliri" value={income} onChange={setIncome} suffix="TL" hint="İsteğe bağlı; gelir koşulunu kontrol eder" />
+            <Field label={t("Talep edilen kredi")} value={loanInput} onChange={setLoanInput} suffix="TL" hint={t("Bağımsız bölüm başına en çok {n} TL", { n: fmt(WB_LOAN.limit) })} />
+            <Field label={t("Tapudaki hisseniz")} value={titleShare} onChange={setTitleShare} suffix="%" hint={t("Kredi hisse oranında kullandırılır")} />
+            <Field label={t("Vade")} value={term} onChange={setTerm} suffix={t("ay")} hint={t("En çok {n} ay", { n: WB_LOAN.maxTermMonths })} />
+            <Field label={t("Belgeli aylık hane geliri")} value={income} onChange={setIncome} suffix="TL" hint={t("İsteğe bağlı; gelir koşulunu kontrol eder")} />
             <fieldset className="sm:col-span-2 lg:col-span-1 xl:col-span-2">
-              <legend className="text-base font-medium text-fg">Faiz indirimi koşulları</legend>
+              <legend className="text-base font-medium text-fg">{t("Faiz indirimi koşulları")}</legend>
               <div className="mt-2 grid gap-1">
                 {WB_LOAN.discounts.map((d) => (
                   <label key={d.key} className="flex min-h-11 cursor-pointer items-start gap-3 py-1.5 text-base leading-snug text-stone-700">
                     <input type="checkbox" checked={discounts.includes(d.key)} onChange={() => toggleDiscount(d.key)} className="mt-0.5 size-5 shrink-0 accent-[var(--color-accent)]" />
-                    <span>{d.label} <span className="text-stone-500">(yıllık {d.points.toLocaleString("tr-TR")} puan)</span></span>
+                    <span>{t(d.label)} <span className="text-stone-500">({t("yıllık {n} puan", { n: fmt(d.points) })})</span></span>
                   </label>
                 ))}
                 <label className="mt-2 block text-base text-stone-700">
-                  Yeni binanın Enerji Kimlik Belgesi
+                  {t("Yeni binanın Enerji Kimlik Belgesi")}
                   <select value={epc} onChange={(e) => setEpc(e.target.value as "" | "A" | "B")} className="mt-2 block w-full border border-fg/20 bg-surface px-4 py-3 text-base text-fg outline-none focus:border-accent">
-                    <option value="">Bilmiyorum / C ve altı</option>
-                    <option value="A">A sınıfı (yıllık 0,50 puan)</option>
-                    <option value="B">B sınıfı (yıllık 0,25 puan)</option>
+                    <option value="">{t("Bilmiyorum / C ve altı")}</option>
+                    <option value="A">{t("A sınıfı (yıllık {n} puan)", { n: dec(0.5) })}</option>
+                    <option value="B">{t("B sınıfı (yıllık {n} puan)", { n: dec(0.25) })}</option>
                   </select>
                 </label>
               </div>
             </fieldset>
           </>
         )}
-        <Field label="Tahmini inşaat süresi" value={months} onChange={setMonths} suffix="ay" hint="Kira yardımı hesabı için" />
+        <Field label={t("Tahmini inşaat süresi")} value={months} onChange={setMonths} suffix={t("ay")} hint={t("Kira yardımı hesabı için")} />
         {plan === "yb" ? (
           <label className="flex min-h-11 items-start gap-3 text-base leading-snug text-fg sm:col-span-2 lg:col-span-1 xl:col-span-2">
             <input type="checkbox" checked={ibb} onChange={(e) => setIbb(e.target.checked)} className="mt-0.5 size-5 shrink-0 accent-[var(--color-accent)]" />
-            <span>İBB ek kira desteğini de ekle (Bakanlık tutarı kadar; 29.11.2026&apos;da duyuruldu)</span>
+            <span>{t("İBB ek kira desteğini de ekle (Bakanlık tutarı kadar; 29.11.2026'da duyuruldu)")}</span>
           </label>
         ) : null}
         <p className="self-end text-[15px] text-stone-500 sm:col-span-2 lg:col-span-1 xl:col-span-2">
-          Ayrıntılar: <Link href="/devlet-destekleri/" className="text-accent underline underline-offset-4">Devlet destekleri</Link>
+          {t("Ayrıntılar:")}{" "}
+          <Link href={L("/devlet-destekleri/")} className="text-accent underline underline-offset-4">{t("Devlet destekleri")}</Link>
           {" · "}
-          <Link href="/kentsel-donusum/bilgi-bankasi/dunya-bankasi-destekli-3-milyon-tl-kredi/" className="text-accent underline underline-offset-4">3 milyon TL kredi koşulları</Link>
+          <Link href={L("/kentsel-donusum/bilgi-bankasi/dunya-bankasi-destekli-3-milyon-tl-kredi/")} className="text-accent underline underline-offset-4">{t("3 milyon TL kredi koşulları")}</Link>
         </p>
       </Tool>
     </div>

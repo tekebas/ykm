@@ -1,0 +1,83 @@
+{
+  "slug": "who-pays-for-the-risky-building-assessment",
+  "title": "Who pays for the risky building assessment?",
+  "summary": "Owners have the risky building assessment carried out at their own expense. If the Presidency or the authority carries out the assessment because the owners did not, the owners are liable for the cost in proportion to their shares and pay it within one month of notification.",
+  "tags": [
+    "risky building assessment",
+    "fee",
+    "cost",
+    "core sample",
+    "who pays"
+  ],
+  "legal_basis": [
+    "Law No. 6306 Art. 3",
+    "Implementing Regulation Art. 7"
+  ],
+  "body": [
+    {
+      "type": "table",
+      "head": [
+        "Who ordered the assessment?",
+        "Cost"
+      ],
+      "rows": [
+        [
+          "The owner or legal representative",
+          "Borne by the applying owner; the fee is agreed with the licensed organisation"
+        ],
+        [
+          "The Presidency or the authority (because the owners did not within the given period)",
+          "The owners are liable in proportion to their shares; payable within one month of notification"
+        ],
+        [
+          "If not paid on time",
+          "Pursued and collected as a public receivable under Law No. 6183"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "text": "How is the cost shared among owners?"
+    },
+    {
+      "type": "p",
+      "text": "A single owner can order the assessment in their own name; other owners do not have to take part. In practice owners often split the cost in proportion to land shares, or the agreed contractor covers it. This is not a legal rule but an agreement between the parties; if the contractor covers it, this should be written into the contract."
+    },
+    {
+      "type": "h",
+      "text": "Can a second report be obtained?"
+    },
+    {
+      "type": "p",
+      "text": "No. Apart from limited cases such as renewal after an objection or a court decision, only **one** risky building assessment report can be issued per building. When a request comes in, the licensed organisation checks the electronic system to see whether a report has already been issued for that building."
+    },
+    {
+      "type": "note",
+      "text": "Assessment fees vary by organisation and building size; the legislation sets no fixed amount. Get quotes from several licensed organisations."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is a risky building assessment paid?",
+      "a": "Yes. The cost of an assessment made on an owner's application is borne by the applying owner."
+    },
+    {
+      "q": "If the state carries out the assessment itself, do I pay?",
+      "a": "Yes. The owners are liable, in proportion to their shares, for the cost of an assessment the authority carried out because the owners did not."
+    },
+    {
+      "q": "Can I get a report from another organisation if I do not like the first one?",
+      "a": "No. Apart from limited exceptions only one report is issued per building; the remedy against the report is an objection."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Implementing Regulation of Law No. 6306 (last amended 4 February 2026, in Turkish)",
+      "publisher": "Legislation Information System"
+    },
+    {
+      "title": "Law No. 6306 on the Transformation of Areas under Disaster Risk (in Turkish)",
+      "publisher": "Legislation Information System"
+    }
+  ]
+}

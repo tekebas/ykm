@@ -8,6 +8,7 @@ python manage.py seed_support_page --refresh  # içerik dosyasındaki güncel me
 from django.core.management.base import BaseCommand
 from django.db import transaction
 
+from apps.core.i18n import default_locale_id
 from apps.pages.content.support import SUPPORT
 from apps.pages.models import FlexPage, HomePage
 
@@ -22,7 +23,7 @@ class Command(BaseCommand):
 
     @transaction.atomic
     def handle(self, *args, refresh=False, **opts):
-        home = HomePage.objects.first()
+        home = HomePage.objects.filter(locale_id=default_locale_id()).first()
         if home is None:
             self.stderr.write("Önce bootstrap_site çalıştırın.")
             return

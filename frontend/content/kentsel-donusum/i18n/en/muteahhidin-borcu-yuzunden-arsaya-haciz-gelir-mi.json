@@ -1,0 +1,70 @@
+{
+  "slug": "can-the-contractors-debts-lead-to-seizure-of-our-land",
+  "title": "Can the contractor's debts lead to a seizure of our land?",
+  "summary": "Under Law No. 6306, if the property has been transferred to the contractor by a promise of sale or a flat-for-land construction contract, no seizure or injunction can be applied to the property for the contractor's debts to third parties until condominium servitude is established in the owners' names. The protection ends if condominium servitude is not established within six months of the start of construction.",
+  "tags": [
+    "seizure",
+    "contractor's debt",
+    "injunction",
+    "condominium servitude",
+    "land transfer"
+  ],
+  "legal_basis": [
+    "Law No. 6306 Art. 6/10"
+  ],
+  "body": [
+    {
+      "type": "table",
+      "head": [
+        "Situation",
+        "Result"
+      ],
+      "rows": [
+        [
+          "The property has been transferred to the contractor; condominium servitude not yet established",
+          "No seizure or injunction can be applied for the contractor's debts to third parties"
+        ],
+        [
+          "The claim arises from materials or labour supplied for that construction",
+          "The protection does not cover these claims"
+        ],
+        [
+          "6 months have passed since the start of construction and condominium servitude has not been established",
+          "The protection ends; seizure can be applied"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "text": "What should owners do?"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Instead of transferring the land to the contractor, if possible discuss establishing condominium servitude while ownership stays with the owners and transferring the contractor's share as construction progresses.",
+        "If a transfer will be made, write the date by which condominium servitude will be established into the contract and track the six-month period.",
+        "Check the title deed record at regular intervals throughout construction."
+      ]
+    },
+    {
+      "type": "note",
+      "text": "This article applies only to projects under Law No. 6306. Have the transfer and guarantee provisions of the contract reviewed by a lawyer before signing; also see [what to look out for in the contract](/kentsel-donusum/bilgi-bankasi/muteahhit-sozlesmesinde-dikkat-edilecekler/)."
+    }
+  ],
+  "faq": [
+    {
+      "q": "If the contractor goes bankrupt, will we lose our land?",
+      "a": "The Law prevents seizure and injunctions on the property for the contractor's debts to third parties until condominium servitude is established. This protection ends if condominium servitude is not established within six months of the start of construction."
+    },
+    {
+      "q": "Which claims are outside the protection?",
+      "a": "Claims arising from materials and labour supplied for that construction."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Law No. 6306 on the Transformation of Areas under Disaster Risk (in Turkish)",
+      "publisher": "Legislation Information System"
+    }
+  ]
+}

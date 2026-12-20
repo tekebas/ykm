@@ -3,6 +3,8 @@ import "server-only";
 import { unstable_rethrow } from "next/navigation";
 import { connection } from "next/server";
 
+import { DEFAULT_LANG, type Lang } from "@/i18n/config";
+
 import type { AnyPage, LegalVersions, SiteInfo } from "./types";
 
 const IS_BUILD = process.env.NEXT_PHASE === "phase-production-build";
@@ -77,8 +79,9 @@ export type PageListItem = {
   [k: string]: unknown;
 };
 
-export async function listPages(params: Record<string, string>, tags: string[] = []) {
-  const qs = new URLSearchParams({ limit: "100", ...params });
+/** Wagtail v2 listesi. `locale` verilmezse yalnız Türkçe sayfalar (çeviriler ayrı ağaçtadır). */
+export async function listPages(params: Record<string, string>, tags: string[] = [], lang: Lang = DEFAULT_LANG) {
+  const qs = new URLSearchParams({ limit: "100", locale: lang, ...params });
   return cmsFetch<ListResponse<PageListItem>>(`/api/v2/pages/?${qs}`, { tags });
 }
 
@@ -92,13 +95,21 @@ export type IndexedPage = {
   lastmod: string | null;
   /** Image sitemap için içerik görselleri (site köküne göre yol); yalnız projelerde dolu */
   images?: string[];
+  /** Sayfanın dili (tr/en/ar) ve çevirileri birbirine bağlayan anahtar (hreflang) */
+  locale?: Lang;
+  translation_key?: string;
   /** Yalnız proje sayfalarında: llms.txt künyesi */
   project?: { district: string | null; status: string | null; unit_count: number | null; plan_count: number } | null;
 };
 
-/** Tüm yayındaki sayfalar (sitemap, llms.txt, generateStaticParams) — tek çağrı. */
-export async function listAllPages(): Promise<IndexedPage[]> {
+/** Tüm dillerdeki yayındaki sayfalar (sitemap, hreflang, generateStaticParams) — tek çağrı. */
+export async function listAllPagesAnyLang(): Promise<IndexedPage[]> {
   return (await cmsFetch<IndexedPage[]>("/api/v1/pages/index/", { tags: ["sitemap"] })) ?? [];
+}
+
+/** Bir dildeki yayındaki sayfalar (varsayılan Türkçe). */
+export async function listAllPages(lang: Lang = DEFAULT_LANG): Promise<IndexedPage[]> {
+  return (await listAllPagesAnyLang()).filter((p) => (p.locale ?? DEFAULT_LANG) === lang);
 }
 
 export type LlmsFullPage = {
@@ -111,11 +122,12 @@ export type LlmsFullPage = {
 };
 
 /** /llms-full.txt: indekslenebilir sayfaların görünen içeriği (temsili projeler ve noindex hariç). */
-export async function listLlmsFull(): Promise<LlmsFullPage[]> {
-  return (await cmsFetch<LlmsFullPage[]>("/api/v1/pages/llms-full/", { tags: ["sitemap"] })) ?? [];
+export async function listLlmsFull(lang: Lang = DEFAULT_LANG): Promise<LlmsFullPage[]> {
+  return (await cmsFetch<LlmsFullPage[]>(`/api/v1/pages/llms-full/?locale=${lang}`, { tags: ["sitemap"] })) ?? [];
 }
 
-export async function getSiteInfo(): Promise<SiteInfo> {
+/** Kurum bilgisi + hizmet ilçeleri; `lang` ilçe rehberi yollarını o dildeki rehbere çevirir. */
+export async function getSiteInfo(lang: Lang = DEFAULT_LANG): Promise<SiteInfo> {
   const fallback: SiteInfo = {
     organization: {
       legal_name: "Kanca İnşaat",
@@ -133,7 +145,7 @@ export async function getSiteInfo(): Promise<SiteInfo> {
     served_districts: [],
   };
   try {
-    return (await cmsFetch<SiteInfo>("/api/v1/site/", { tags: ["site"], revalidate: 600 })) ?? fallback;
+    return (await cmsFetch<SiteInfo>(`/api/v1/site/?locale=${lang}`, { tags: ["site"], revalidate: 600 })) ?? fallback;
   } catch (err) {
     unstable_rethrow(err); // derlemede "dinamik render" işareti yutulmasın
     return fallback; // CMS kısa süre erişilemezse site yine render edilir
@@ -170,12 +182,10 @@ export function toPath(htmlUrl: string | null | undefined): string | null {
 
 export const pageType = (p: { meta: { type: string } }) => p.meta.type.replace(/^pages\./, "");
 
-/** Breadcrumb için atalar (kök hariç), kökten yaprağa sıralı. */
-export async function getAncestors(pageId: number) {
-  const res = await listPages({ ancestor_of: String(pageId), fields: "_,title,html_url" }, [
-    `page:${pageId}`,
-  ]).catch(() => null);
+/** Breadcrumb için atalar (dil kökü hariç), kökten yaprağa sıralı. */
+export async function getAncestors(pageId: number, lang: Lang = DEFAULT_LANG) {
+  const res = await listPages({ ancestor_of: String(pageId), fields: "_,title,html_url" }, [`page:${pageId}`], lang).catch(() => null);
   return (res?.items ?? [])
     .map((p) => ({ name: p.title, path: toPath(p.meta.html_url) ?? "/" }))
-    .filter((p) => p.path !== "/");
+    .filter((p) => p.path !== "/" && !/^\/(en|ar)\/$/.test(p.path));
 }

@@ -153,6 +153,27 @@ Ardından sayfa önbelleğini yenileyin (`/api/revalidate/`) ve `sh deploy/warm-
 `apply_site_revision` tekrar çalıştırılabilir; editörün panelden değiştirdiği metne dokunmaz ve yaptığı her değişikliği satır satır yazar.
 Bilgi bankası, Daire Yapılarımız ve imar durumu sayfaları CMS'te değil repodadır (`frontend/content/kentsel-donusum/`); derlemeyle yayına girer.
 
+## Çok dilli site (İngilizce `/en/`, Arapça `/ar/`)
+
+Türkçe adresler değişmez. Çeviri sayfaları Wagtail'de her dilin kendi ağacındadır (`home-en`, `home-ar`) ve
+`content/i18n/` sözlüklerinden üretilir. Sıra önemlidir: frontend derlemesi sayfaları CMS'ten okuduğu için
+çeviriler **frontend derlemesinden önce** oluşturulur.
+
+```
+exec backend python manage.py migrate --noinput            # en/ar dilleri (core 0005) ve çevrilebilir sayfalar (pages 0012)
+exec backend python manage.py sync_translations --dry-run  # kaç sayfa oluşacak, sözlükte eksik metin var mı
+exec backend python manage.py sync_translations --export-missing /tmp/i18n-missing.json
+# ardından frontend derlemesi, /api/revalidate/, warm-image-cache, indexnow_submit
+```
+
+- Sözlükte karşılığı olmayan metni olan sayfa **taslak** kalır (yarım çeviri yayına girmez); eksikler
+  `--export-missing` dosyasındadır, çevrilip `backend/apps/pages/content/i18n/<dil>/*.json` içine eklenir.
+- Komut tekrar çalıştırılabilir. Türkçe sayfada metin değişince yeniden çalıştırılır; panelde çeviri sayfasında
+  yapılan elle düzeltme sözlükteki metinle değişir, kalıcı düzeltme sözlüğe yazılır.
+- İngilizce/Arapça adres parçaları `backend/apps/pages/content/i18n/slugs.json` içindedir (iki dilde aynı, İngilizce).
+- Bilgi bankası çevirileri repodadır: `frontend/content/kentsel-donusum/i18n/<dil>/`.
+- Geri dönüş: çeviri sayfaları panelde yayından kaldırılabilir; Türkçe site bundan etkilenmez.
+
 ## IndexNow (Bing, Yandex: ChatGPT arama ve Copilot'un dizini)
 
 Panelden yayınlanan her sayfa kendiliğinden bildirilir (worker kuyruğu). Koddaki içerik (bilgi bankası, imar sorgusu,

@@ -16,6 +16,7 @@ import datetime
 from django.core.management.base import BaseCommand
 from django.db import transaction
 
+from apps.core.i18n import default_locale_id
 from apps.pages.models import DistrictGuidePage, DistrictIndexPage, FlexPage, LegalPage
 
 GUIDE_FLEX_SLUGS = ("kentsel-donusum", "sss")
@@ -43,7 +44,7 @@ class Command(BaseCommand):
 
     def _legal(self, day):
         done = 0
-        for page in LegalPage.objects.all().order_by("path"):
+        for page in LegalPage.objects.filter(locale_id=default_locale_id()).all().order_by("path"):
             if page.has_unpublished_changes and page.live:
                 self.stderr.write(f"  {page.url_path}: yayınlanmamış taslak var, atlandı (önce taslağı kontrol edin).")
                 continue
@@ -56,9 +57,9 @@ class Command(BaseCommand):
 
     def _guides(self, day):
         pages = [
-            *FlexPage.objects.filter(slug__in=GUIDE_FLEX_SLUGS, depth=3),
-            *DistrictIndexPage.objects.all(),
-            *DistrictGuidePage.objects.all().order_by("path"),
+            *FlexPage.objects.filter(locale_id=default_locale_id()).filter(slug__in=GUIDE_FLEX_SLUGS, depth=3),
+            *DistrictIndexPage.objects.filter(locale_id=default_locale_id()).all(),
+            *DistrictGuidePage.objects.filter(locale_id=default_locale_id()).all().order_by("path"),
         ]
         done = 0
         for page in pages:

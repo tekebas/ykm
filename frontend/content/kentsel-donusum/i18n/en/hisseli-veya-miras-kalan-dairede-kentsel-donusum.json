@@ -1,0 +1,100 @@
+{
+  "slug": "urban-transformation-in-a-shared-or-inherited-flat",
+  "title": "How does urban transformation work for a shared or inherited flat?",
+  "summary": "In a flat with shared title, each co-owner takes part in the decision in proportion to their share and receives rent assistance in proportion to their share. A partition lawsuit filed among heirs does not prevent the owners from deciding by absolute majority.",
+  "tags": [
+    "shared title deed",
+    "inheritance",
+    "heir",
+    "succession",
+    "partition lawsuit",
+    "dissolution of co-ownership"
+  ],
+  "legal_basis": [
+    "Law No. 6306 Art. 6, 7",
+    "Implementing Regulation Art. 15, 16"
+  ],
+  "body": [
+    {
+      "type": "table",
+      "head": [
+        "Topic",
+        "In a shared or inherited flat"
+      ],
+      "rows": [
+        [
+          "Decision",
+          "Each co-owner counts in proportion to their share; the majority is calculated by share, not by number of people"
+        ],
+        [
+          "Rent assistance",
+          "Each co-owner receives it in proportion to their share and applies with a separate petition"
+        ],
+        [
+          "Death",
+          "If the right holder dies while payments are ongoing, the remaining instalments are paid to the heirs"
+        ],
+        [
+          "Tax",
+          "There is an inheritance and transfer tax exemption for transactions under Law No. 6306"
+        ],
+        [
+          "Partition lawsuit",
+          "A pending lawsuit does not prevent a decision by absolute majority"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "text": "If the inheritance has not yet been registered on the title deed"
+    },
+    {
+      "type": "p",
+      "text": "If the deceased person still appears as the owner on the title deed, the heirs must first have the transfer made with a certificate of inheritance so that they can sign the contract and apply for support. Starting this step at the assessment stage shortens the process."
+    },
+    {
+      "type": "h",
+      "text": "For the 3 million TL loan"
+    },
+    {
+      "type": "p",
+      "text": "According to the Ministry's guide, joint (undivided) ownership must be converted into **shared ownership** before the loan application; the loan is granted in proportion to the share on the title deed."
+    },
+    {
+      "type": "note",
+      "text": "If a co-owner cannot be reached or the co-owners cannot agree, the process does not stop: for the share of a co-owner who does not join the decision, the route in the [dissenting owner](/kentsel-donusum/bilgi-bankasi/kentsel-donusumu-istemeyen-malik-olursa/) article applies."
+    }
+  ],
+  "faq": [
+    {
+      "q": "How is the urban transformation decision taken with a shared title deed?",
+      "a": "By an absolute majority of the co-owners in proportion to their shares. The co-owners of a flat represent that flat's land share in proportion to their own shares."
+    },
+    {
+      "q": "What happens if one of the heirs does not sign?",
+      "a": "If an absolute majority of the total land share in the building is reached, the decision is taken; the share of the co-owner who does not join can be sold under the procedure in the Law."
+    },
+    {
+      "q": "In a shared flat, to whom is rent assistance paid?",
+      "a": "To each co-owner in proportion to their share; each applies with a separate petition."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Law No. 6306 on the Transformation of Areas under Disaster Risk (in Turkish)",
+      "publisher": "Legislation Information System"
+    },
+    {
+      "title": "Implementing Regulation of Law No. 6306 (last amended 4 February 2026, in Turkish)",
+      "publisher": "Legislation Information System"
+    },
+    {
+      "title": "Rent Assistance Application Guide (2024, in Turkish)",
+      "publisher": "Ministry of Environment, Urbanisation and Climate Change, Urban Transformation Presidency"
+    },
+    {
+      "title": "Guide for Owners of Risky Buildings (Climate and Disaster Resilient Cities Project, in Turkish)",
+      "publisher": "Ministry of Environment, Urbanisation and Climate Change"
+    }
+  ]
+}

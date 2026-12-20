@@ -11,6 +11,8 @@ ignore = ["S101", "S308", "DJ001", "DJ008", "DJ012"]
 "**/tests/*" = ["S105", "S106"]
 # Uzun Türkçe örnek metinler; rastgelelik yalnız görsel üretimi için (kriptografik değil)
 "apps/pages/management/commands/seed_demo_content.py" = ["E501", "S311"]
+# Çeviri metinleri (uzun cümleler)
+"apps/pages/content/i18n/*.py" = ["E501"]
 
 [tool.ruff.lint.isort]
 known-first-party = ["apps", "config"]

@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useEffect, useReducer, useRef, useState } from "react";
 
+import { useLocalize, useT } from "@/i18n/client";
+import type { TFunction } from "@/i18n/translate";
 import { track } from "@/lib/analytics";
 import { withBase } from "@/lib/site";
 import type { LegalVersions } from "@/lib/types";
@@ -88,21 +90,21 @@ function reducer(s: State, a: Action): State {
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 /** hasNeighbourhoods: seçilen ilçenin mahalle listesi geldiyse mahalle zorunlu (liste yoksa kilitlemeyiz) */
-function stepErrors(step: number, f: Form, hasNeighbourhoods = true): Partial<Record<keyof Form, string>> {
+function stepErrors(step: number, f: Form, t: TFunction, hasNeighbourhoods = true): Partial<Record<keyof Form, string>> {
   const e: Partial<Record<keyof Form, string>> = {};
-  const req = (k: keyof Form, msg = "Lütfen seçin.") => { if (!f[k]) e[k] = msg; };
+  const req = (k: keyof Form, msg = t("Lütfen seçin.")) => { if (!f[k]) e[k] = msg; };
   if (step === 0) {
-    req("primary_type", "Talep türünü seçin.");
-    req("district", "İlçe seçin.");
-    if (f.district && hasNeighbourhoods) req("neighbourhood", "Mahalle seçin.");
-    if (!f.ada.trim()) e.ada = "Ada no girin.";
-    if (!f.parsel.trim()) e.parsel = "Parsel no girin.";
+    req("primary_type", t("Talep türünü seçin."));
+    req("district", t("İlçe seçin."));
+    if (f.district && hasNeighbourhoods) req("neighbourhood", t("Mahalle seçin."));
+    if (!f.ada.trim()) e.ada = t("Ada no girin.");
+    if (!f.parsel.trim()) e.parsel = t("Parsel no girin.");
   }
   if (step === LAST) {
-    if (f.full_name.trim().length < 2) e.full_name = "Adınızı girin.";
-    if (f.phone.replace(/\D/g, "").length < 10) e.phone = "Geçerli bir telefon girin.";
-    if (!EMAIL_RE.test(f.email.trim())) e.email = "Geçerli bir e-posta girin.";
-    if (!f.kvkk_notice_ack) e.kvkk_notice_ack = "Devam etmek için onaylayın.";
+    if (f.full_name.trim().length < 2) e.full_name = t("Adınızı girin.");
+    if (f.phone.replace(/\D/g, "").length < 10) e.phone = t("Geçerli bir telefon girin.");
+    if (!EMAIL_RE.test(f.email.trim())) e.email = t("Geçerli bir e-posta girin.");
+    if (!f.kvkk_notice_ack) e.kvkk_notice_ack = t("Devam etmek için onaylayın.");
   }
   return e;
 }
@@ -110,6 +112,7 @@ function stepErrors(step: number, f: Form, hasNeighbourhoods = true): Partial<Re
 function Choice({ name, options, value, onChange, error }: {
   name: string; options: readonly (readonly [string, string])[]; value: string; onChange: (v: string) => void; error?: string;
 }) {
+  const t = useT();
   return (
     <div role="radiogroup" aria-invalid={Boolean(error)} className="flex flex-wrap gap-2">
       {options.map(([v, label]) => (
@@ -118,24 +121,30 @@ function Choice({ name, options, value, onChange, error }: {
           className={`flex min-h-12 cursor-pointer items-center border px-5 py-3 text-[17px] transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent ${value === v ? "border-fg bg-fg font-medium text-ground" : "border-stone-300 bg-ground hover:border-fg"}`}
         >
           <input type="radio" name={name} value={v} checked={value === v} onChange={() => onChange(v)} className="sr-only" />
-          {label}
+          {t(label)}
         </label>
       ))}
-      {error ? <p className="w-full text-[15px] text-red-700">{error}</p> : null}
+      {error ? <p className="w-full text-[15px] text-red-700">{t(error)}</p> : null}
     </div>
   );
 }
 
-const Field = ({ label, error, children }: { label: string; error?: string; children: React.ReactNode }) => (
-  <label className="block">
-    <span className="mb-2 block text-[15px] font-medium text-stone-700">{label}</span>
-    {children}
-    {error ? <span className="mt-1 block text-[15px] text-red-700">{error}</span> : null}
-  </label>
-);
+function Field({ label, error, children }: { label: string; error?: string; children: React.ReactNode }) {
+  const t = useT();
+  return (
+    <label className="block">
+      <span className="mb-2 block text-[15px] font-medium text-stone-700">{label}</span>
+      {children}
+      {/* Sunucu iletileri Türkçe gelir; sözlükte varsa çevrilir */}
+      {error ? <span className="mt-1 block text-[15px] text-red-700">{t(error)}</span> : null}
+    </label>
+  );
+}
 const inputCls = "min-h-[3.25rem] w-full border border-stone-300 bg-ground px-4 py-3 text-lg text-fg transition-colors focus:border-fg focus:outline-none focus:ring-0 disabled:text-stone-500";
 
 export function QuoteWizard({ districts, legal: initialLegal }: { districts: District[]; legal: LegalVersions }) {
+  const t = useT();
+  const L = useLocalize();
   const [s, dispatch] = useReducer(reducer, { step: 0, form: EMPTY, idempotencyKey: "" });
   const [errors, setErrors] = useState<Partial<Record<keyof Form, string>>>({});
   const [nb, setNb] = useState<{ district: string; items: District[] }>({ district: "", items: [] });
@@ -223,7 +232,7 @@ export function QuoteWizard({ districts, legal: initialLegal }: { districts: Dis
   }
 
   function next() {
-    const e = stepErrors(s.step, f, neighbourhoods.length > 0);
+    const e = stepErrors(s.step, f, t, neighbourhoods.length > 0);
     setErrors(e);
     if (Object.keys(e).length) return;
     if (!started.current) { started.current = true; track("wizard_start", { primary_type: f.primary_type }); }
@@ -232,11 +241,11 @@ export function QuoteWizard({ districts, legal: initialLegal }: { districts: Dis
   }
 
   async function submit() {
-    const e = stepErrors(LAST, f, neighbourhoods.length > 0);
+    const e = stepErrors(LAST, f, t, neighbourhoods.length > 0);
     setErrors(e);
     if (Object.keys(e).length) return;
     if (!legal.aydinlatma) {
-      setServerError("Form şu an kullanılamıyor. Lütfen bizi telefonla arayın.");
+      setServerError(t("Form şu an kullanılamıyor. Lütfen bizi telefonla arayın."));
       return;
     }
     setSubmitting(true);
@@ -244,7 +253,7 @@ export function QuoteWizard({ districts, legal: initialLegal }: { districts: Dis
     // Belirteç henüz yoksa (ilk doğrulama sürüyor ya da önceki denemede kullanıldı) gelmesini bekle
     const turnstileToken = TURNSTILE_SITE_KEY ? await turnstileRef.current?.getToken() : null;
     if (TURNSTILE_SITE_KEY && !turnstileToken) {
-      setServerError("Güvenlik doğrulaması tamamlanamadı. Aşağıdaki güvenlik kutusu göründüyse işaretleyin, görünmediyse sayfayı yenileyip tekrar deneyin.");
+      setServerError(t("Güvenlik doğrulaması tamamlanamadı. Aşağıdaki güvenlik kutusu göründüyse işaretleyin, görünmediyse sayfayı yenileyip tekrar deneyin."));
       setSubmitting(false);
       return;
     }
@@ -279,14 +288,14 @@ export function QuoteWizard({ districts, legal: initialLegal }: { districts: Dis
           setLegal(fresh);
           set("kvkk_notice_ack", false);
           set("marketing_consent", false);
-          setErrors({ kvkk_notice_ack: `Metin güncellendi (sürüm ${fresh.aydinlatma?.version ?? "?"}). Lütfen okuyup yeniden onaylayın.` });
-          setServerError(String(data.detail));
+          setErrors({ kvkk_notice_ack: t("Metin güncellendi (sürüm {v}). Lütfen okuyup yeniden onaylayın.", { v: fresh.aydinlatma?.version ?? "?" }) });
+          setServerError(t(String(data.detail)));
           return;
         }
         const fieldErrors: Partial<Record<keyof Form, string>> = {};
         for (const [k, v] of Object.entries(data)) if (k in EMPTY) fieldErrors[k as keyof Form] = String(Array.isArray(v) ? v[0] : v);
         setErrors(fieldErrors);
-        setServerError(typeof data.detail === "string" ? data.detail : "Lütfen işaretli alanları kontrol edin.");
+        setServerError(typeof data.detail === "string" ? t(data.detail) : t("Lütfen işaretli alanları kontrol edin."));
         return;
       }
       sessionStorage.removeItem(STORAGE_KEY);
@@ -296,7 +305,7 @@ export function QuoteWizard({ districts, legal: initialLegal }: { districts: Dis
       dispatch({ type: "done", done: d });
     } catch {
       setTurnstileReset((n) => n + 1);
-      setServerError("Bağlantı hatası. Bilgileriniz kaybolmadı, lütfen tekrar deneyin.");
+      setServerError(t("Bağlantı hatası. Bilgileriniz kaybolmadı, lütfen tekrar deneyin."));
     } finally {
       setSubmitting(false);
     }
@@ -305,11 +314,12 @@ export function QuoteWizard({ districts, legal: initialLegal }: { districts: Dis
   if (done) {
     return (
       <div role="status" className="border-t-4 border-gilt bg-surface p-8 shadow-[0_40px_80px_-50px_rgb(15_22_64/0.55)] md:p-12">
-        <h2 className="display text-4xl">Talebiniz alındı</h2>
-        <p className="mt-2">Talep numaranız: <strong>{done.public_ref}</strong>. Ekibimiz en kısa sürede sizinle iletişime geçecek.</p>
+        <h2 className="display text-4xl">{t("Talebiniz alındı")}</h2>
+        <p className="mt-2">
+          {t("Talep numaranız:")} <strong className="phone">{done.public_ref}</strong>. {t("Ekibimiz en kısa sürede sizinle iletişime geçecek.")}
+        </p>
         <p className="mt-2 text-[17px] text-stone-600">
-          Bilgilerinizi inceleyip ön teklifinizi hazırlayacağız; hazır olduğunda size kişisel bir bağlantı göndereceğiz.
-          Bağlantıdan teklifi görüntüleyebilir, PDF indirebilir ve yanıtınızı iletebilirsiniz.
+          {t("Bilgilerinizi inceleyip ön teklifinizi hazırlayacağız; hazır olduğunda size kişisel bir bağlantı göndereceğiz. Bağlantıdan teklifi görüntüleyebilir, PDF indirebilir ve yanıtınızı iletebilirsiniz.")}
         </p>
         <AttachmentUploader publicRef={done.public_ref} uploadToken={done.upload_token} />
         <button
@@ -317,7 +327,7 @@ export function QuoteWizard({ districts, legal: initialLegal }: { districts: Dis
           onClick={() => { sessionStorage.removeItem(DONE_KEY); window.location.reload(); }}
           className="mt-6 text-[15px] text-stone-600 underline"
         >
-          Başka bir bina için yeni talep oluştur
+          {t("Başka bir bina için yeni talep oluştur")}
         </button>
       </div>
     );
@@ -325,74 +335,74 @@ export function QuoteWizard({ districts, legal: initialLegal }: { districts: Dis
 
   return (
     <form noValidate onSubmit={(e) => { e.preventDefault(); if (s.step === LAST) submit(); else next(); }} className="border-t-4 border-gilt bg-surface p-6 shadow-[0_40px_80px_-50px_rgb(15_22_64/0.55)] md:p-12">
-      <ol className="mb-8 flex gap-3" aria-label="Adımlar">
+      <ol className="mb-8 flex gap-3" aria-label={t("Adımlar")}>
         {STEPS.map((label, i) => (
           <li key={label} className={`flex flex-1 items-center gap-3 border-t-2 pt-3 text-[15px] font-medium ${i <= s.step ? "border-fg text-fg" : "border-stone-200 text-stone-500"}`} aria-current={i === s.step ? "step" : undefined}>
             <span className="display text-2xl leading-none text-accent">{i + 1}</span>
-            {label}
+            {t(label)}
           </li>
         ))}
       </ol>
       <h2 ref={headingRef} tabIndex={-1} className="display mb-7 text-4xl font-semibold outline-none md:text-5xl">
-        {s.step === 0 ? "Binanız nerede?" : "Size nasıl ulaşalım?"}
+        {s.step === 0 ? t("Binanız nerede?") : t("Size nasıl ulaşalım?")}
       </h2>
 
       {/* Honeypot: ekran okuyuculardan ve kullanıcıdan gizli */}
-      <input type="text" name="website" value={f.website} onChange={(e) => set("website", e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute left-[-9999px]" />
+      <input type="text" name="website" value={f.website} onChange={(e) => set("website", e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute start-[-9999px]" />
 
       {s.step === 0 && (
         <div className="space-y-6">
           <div>
-            <p className="mb-2 text-[15px] font-medium text-stone-700">Ne için arıyorsunuz? *</p>
+            <p className="mb-2 text-[15px] font-medium text-stone-700">{t("Ne için arıyorsunuz?")} *</p>
             <Choice name="primary_type" options={O.REQUEST_TYPES} value={f.primary_type} onChange={(v) => set("primary_type", v)} error={errors.primary_type} />
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="İlçe (İstanbul) *" error={errors.district}>
+            <Field label={`${t("İlçe (İstanbul)")} *`} error={errors.district}>
               <select className={inputCls} value={f.district} onChange={(e) => { set("district", e.target.value); set("neighbourhood", ""); }}>
-                <option value="">Seçin</option>
-                {districts.map((d) => <option key={d.slug} value={d.slug}>{d.name}</option>)}
+                <option value="">{t("Seçin")}</option>
+                {districts.map((d) => <option key={d.slug} value={d.slug}>{t(d.name)}</option>)}
               </select>
             </Field>
-            <Field label="Mahalle *" error={errors.neighbourhood}>
+            <Field label={`${t("Mahalle")} *`} error={errors.neighbourhood}>
               <select className={inputCls} value={f.neighbourhood} onChange={(e) => set("neighbourhood", e.target.value)} disabled={!neighbourhoods.length}>
-                <option value="">{neighbourhoods.length ? "Seçin" : "Önce ilçe seçin"}</option>
+                <option value="">{neighbourhoods.length ? t("Seçin") : t("Önce ilçe seçin")}</option>
                 {neighbourhoods.map((n) => <option key={n.slug} value={n.slug}>{n.name}</option>)}
               </select>
             </Field>
-            <Field label="Ada *" error={errors.ada}><input className={inputCls} inputMode="numeric" maxLength={10} value={f.ada} onChange={(e) => set("ada", e.target.value)} /></Field>
-            <Field label="Parsel *" error={errors.parsel}><input className={inputCls} maxLength={10} value={f.parsel} onChange={(e) => set("parsel", e.target.value)} /></Field>
+            <Field label={`${t("Ada")} *`} error={errors.ada}><input className={inputCls} inputMode="numeric" maxLength={10} value={f.ada} onChange={(e) => set("ada", e.target.value)} /></Field>
+            <Field label={`${t("Parsel")} *`} error={errors.parsel}><input className={inputCls} maxLength={10} value={f.parsel} onChange={(e) => set("parsel", e.target.value)} /></Field>
           </div>
           <p className="text-[15px] leading-relaxed text-stone-600">
-            Ada ve parsel numarası tapunuzda yazar. Elinizde yoksa{" "}
-            <a href="https://parselsorgu.tkgm.gov.tr/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">TKGM Parsel Sorgu</a>{" "}
-            veya e-Devlet&apos;ten öğrenebilirsiniz.
+            {t("Ada ve parsel numarası tapunuzda yazar. Elinizde yoksa")}{" "}
+            <a href="https://parselsorgu.tkgm.gov.tr/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{t("TKGM Parsel Sorgu")}</a>{" "}
+            {t("veya e-Devlet'ten öğrenebilirsiniz.")}
           </p>
         </div>
       )}
 
       {s.step === LAST && (
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Ad soyad *" error={errors.full_name}><input className={inputCls} autoComplete="name" maxLength={80} value={f.full_name} onChange={(e) => set("full_name", e.target.value)} /></Field>
-          <Field label="Telefon *" error={errors.phone}><input className={inputCls} type="tel" autoComplete="tel" inputMode="tel" placeholder="05xx xxx xx xx" value={f.phone} onChange={(e) => set("phone", e.target.value)} /></Field>
-          <div className="sm:col-span-2"><Field label="E-posta * (talep özetiniz gönderilir)" error={errors.email}><input className={inputCls} type="email" autoComplete="email" value={f.email} onChange={(e) => set("email", e.target.value)} /></Field></div>
+          <Field label={`${t("Ad soyad")} *`} error={errors.full_name}><input className={inputCls} autoComplete="name" maxLength={80} value={f.full_name} onChange={(e) => set("full_name", e.target.value)} /></Field>
+          <Field label={`${t("Telefon")} *`} error={errors.phone}><input className={inputCls} type="tel" autoComplete="tel" inputMode="tel" placeholder="05xx xxx xx xx" value={f.phone} onChange={(e) => set("phone", e.target.value)} /></Field>
+          <div className="sm:col-span-2"><Field label={t("E-posta * (talep özetiniz gönderilir)")} error={errors.email}><input className={inputCls} type="email" autoComplete="email" value={f.email} onChange={(e) => set("email", e.target.value)} /></Field></div>
           <div className="sm:col-span-2">
-            <Field label="Eklemek istedikleriniz (isteğe bağlı)"><textarea className={inputCls} rows={3} placeholder="Kat ve daire sayısı, binanın yaşı gibi bilgileri buraya yazabilirsiniz." maxLength={1000} value={f.message} onChange={(e) => set("message", e.target.value)} /></Field>
+            <Field label={t("Eklemek istedikleriniz (isteğe bağlı)")}><textarea className={inputCls} rows={3} placeholder={t("Kat ve daire sayısı, binanın yaşı gibi bilgileri buraya yazabilirsiniz.")} maxLength={1000} value={f.message} onChange={(e) => set("message", e.target.value)} /></Field>
           </div>
           <label className="flex items-start gap-2 text-[15px] sm:col-span-2">
             <input type="checkbox" checked={f.kvkk_notice_ack} onChange={(e) => set("kvkk_notice_ack", e.target.checked)} className="mt-1 accent-accent" />
             <span>
-              <Link href={legal.aydinlatma?.path ?? "/kvkk/"} target="_blank" className="underline">KVKK Aydınlatma Metni</Link>’ni
-              {legal.aydinlatma ? ` (sürüm ${legal.aydinlatma.version})` : ""} okudum. *
-              {errors.kvkk_notice_ack ? <span className="block text-red-700">{errors.kvkk_notice_ack}</span> : null}
+              <Link href={L(legal.aydinlatma?.path ?? "/kvkk/")} target="_blank" className="underline">{t("KVKK Aydınlatma Metni’ni")}</Link>
+              {legal.aydinlatma ? ` (${t("sürüm {v}", { v: legal.aydinlatma.version })})` : ""} {t("okudum.")} *
+              {errors.kvkk_notice_ack ? <span className="block text-red-700">{t(errors.kvkk_notice_ack)}</span> : null}
             </span>
           </label>
           {legal.acik_riza_pazarlama ? (
             <label className="flex items-start gap-2 text-[15px] sm:col-span-2">
               <input type="checkbox" checked={f.marketing_consent} onChange={(e) => set("marketing_consent", e.target.checked)} className="mt-1 accent-accent" />
               <span>
-                Kampanya ve bilgilendirme iletileri almak için{" "}
-                <Link href={legal.acik_riza_pazarlama.path ?? "/ticari-ileti-onayi/"} target="_blank" className="underline">açık rıza metnini</Link>{" "}
-                onaylıyorum (isteğe bağlı; talebinizi etkilemez).
+                {t("Kampanya ve bilgilendirme iletileri almak için")}{" "}
+                <Link href={L(legal.acik_riza_pazarlama.path ?? "/ticari-ileti-onayi/")} target="_blank" className="underline">{t("açık rıza metnini")}</Link>{" "}
+                {t("onaylıyorum (isteğe bağlı; talebinizi etkilemez).")}
               </span>
             </label>
           ) : null}
@@ -404,10 +414,16 @@ export function QuoteWizard({ districts, legal: initialLegal }: { districts: Dis
 
       <div className="mt-8 flex justify-between">
         <button type="button" onClick={() => goTo(s.step - 1)} disabled={s.step === 0} className="link-line text-stone-700 disabled:invisible">
-          ← Geri
+          <span className="dir-arrow inline-block">←</span> {t("Geri")}
         </button>
         <button type="submit" disabled={submitting} className="btn btn-gilt disabled:opacity-60">
-          {s.step === LAST ? (submitting ? "Gönderiliyor…" : "Ücretsiz ön analiz iste") : "Devam →"}
+          {s.step === LAST ? (
+            submitting ? t("Gönderiliyor…") : t("Ücretsiz ön analiz iste")
+          ) : (
+            <>
+              {t("Devam")} <span className="dir-arrow inline-block">→</span>
+            </>
+          )}
         </button>
       </div>
     </form>

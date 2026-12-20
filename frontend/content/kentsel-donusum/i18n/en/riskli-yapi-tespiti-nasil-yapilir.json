@@ -1,0 +1,75 @@
+{
+  "slug": "how-is-a-risky-building-assessment-done",
+  "title": "How is a risky building assessment carried out?",
+  "summary": "Risky building assessments are carried out by organisations licensed by the Ministry. A single owner can apply; the organisation takes core samples from the building, examines the reinforcement and submits the report to the authority. An approved assessment is annotated on the title deed.",
+  "tags": [
+    "risky building",
+    "core sample",
+    "title deed annotation"
+  ],
+  "legal_basis": [
+    "Law No. 6306 Art. 3"
+  ],
+  "body": [
+    {
+      "type": "h",
+      "text": "Who can apply?"
+    },
+    {
+      "type": "p",
+      "text": "The owner or legal representative applies directly to a licensed organisation with title deed and identity details. Permission from other owners or tenants is not needed. The assessment can also be ordered ex officio by the authority or the Urban Transformation Presidency."
+    },
+    {
+      "type": "h",
+      "text": "How is the inspection done?"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Concrete samples (cores) are taken from the building's load-bearing system.",
+        "The reinforcement layout and corrosion are examined.",
+        "The report is prepared according to the Principles for Identifying Risky Buildings and submitted to the authority for approval."
+      ]
+    },
+    {
+      "type": "h",
+      "text": "What happens once the assessment is approved?"
+    },
+    {
+      "type": "p",
+      "text": "The assessment is reported to the land registry office and a risky building annotation is placed on the title deed. Owners are informed by a report posted on the building and by a notice published for 15 days on e-Government and at the neighbourhood headman's office; the last day of the notice counts as the date of notification."
+    },
+    {
+      "type": "note",
+      "text": "Municipal rapid screening results do not replace a risky building assessment. The assessment with legal effect is the one made under Law No. 6306 and approved by the authority."
+    }
+  ],
+  "faq": [
+    {
+      "q": "How do I find out whether my building is risky?",
+      "a": "If an annotation has been placed on the title deed, you can query it through the Ministry services on e-Government. If no assessment has been made, the status can only be determined officially through an inspection by a licensed organisation."
+    },
+    {
+      "q": "Is a risky building assessment paid?",
+      "a": "For assessments made on an owner's application, the fee is paid to the licensed organisation and varies by organisation. Some municipal programmes may offer fee support."
+    },
+    {
+      "q": "Is the tenant's permission needed?",
+      "a": "No. However, since access to the flats may be needed during the inspection, informing tenants in advance makes the process easier."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Law No. 6306 on the Transformation of Areas under Disaster Risk (in Turkish)",
+      "publisher": "Legislation Information System"
+    },
+    {
+      "title": "e-Government: Ministry services (risky building query)",
+      "publisher": "e-Government (e-Devlet)"
+    },
+    {
+      "title": "Istanbul Provincial Directorate of Environment, Urbanisation and Climate Change",
+      "publisher": "Ministry of Environment, Urbanisation and Climate Change"
+    }
+  ]
+}

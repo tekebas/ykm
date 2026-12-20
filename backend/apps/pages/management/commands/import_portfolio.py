@@ -23,6 +23,7 @@ from wagtail.images import get_image_model
 from wagtail.models import Collection
 from wagtail.utils.file import hash_filelike
 
+from apps.core.i18n import default_locale_id
 from apps.locations.models import District, Neighbourhood
 from apps.pages.content import portfolio
 from apps.pages.content.core_pages import ABOUT
@@ -72,7 +73,7 @@ class Command(BaseCommand):
         parser.add_argument("--keep-demo", action="store_true", help="Temsili projeleri yayında bırak")
 
     def handle(self, *args, keep_demo=False, **opts):
-        index = ProjectIndexPage.objects.first()
+        index = ProjectIndexPage.objects.filter(locale_id=default_locale_id()).first()
         if index is None:
             raise CommandError("Projeler sayfası yok: önce bootstrap_site çalıştırın.")
         files = [
@@ -117,7 +118,7 @@ class Command(BaseCommand):
         return img
 
     def _project(self, index, spec):
-        existing = ProjectPage.objects.filter(slug=spec["slug"]).first()
+        existing = ProjectPage.objects.filter(locale_id=default_locale_id()).filter(slug=spec["slug"]).first()
         if existing:
             self._refresh(existing, spec)
             return existing
@@ -323,7 +324,10 @@ class Command(BaseCommand):
         first = index.get_children().first()
         if first and first.pk != page.pk:
             page.move(first, pos="left")
-        targets = [HomePage.objects.first(), FlexPage.objects.filter(slug="kentsel-donusum").first()]
+        targets = [
+            HomePage.objects.filter(locale_id=default_locale_id()).first(),
+            FlexPage.objects.filter(locale_id=default_locale_id()).filter(slug="kentsel-donusum").first(),
+        ]
         for target in filter(None, targets):
             changed = False
             for block in target.body:
@@ -339,7 +343,7 @@ class Command(BaseCommand):
                 target.save_revision().publish()
 
     def _hide_demo(self):
-        demo = list(ProjectPage.objects.live().filter(is_demo=True))
+        demo = list(ProjectPage.objects.filter(locale_id=default_locale_id()).live().filter(is_demo=True))
         for p in demo:
             p.unpublish()
         return len(demo)
@@ -357,7 +361,7 @@ class Command(BaseCommand):
 
     def _home_lists(self):
         """HOME_LISTS: ana sayfadaki proje listesi birebir eski seçimse yeni sıraya/listeye geçer."""
-        home = HomePage.objects.first()
+        home = HomePage.objects.filter(locale_id=default_locale_id()).first()
         if home is None:
             return
         changed = False
@@ -368,7 +372,9 @@ class Command(BaseCommand):
             old, new = lists
             if [p.slug if p else None for p in block.value["projects"]] != old:
                 continue
-            by_slug = {p.slug: p for p in ProjectPage.objects.live().filter(slug__in=new)}
+            by_slug = {
+                p.slug: p for p in ProjectPage.objects.filter(locale_id=default_locale_id()).live().filter(slug__in=new)
+            }
             if len(by_slug) != len(new):
                 continue
             block.value["projects"] = [by_slug[s] for s in new]
@@ -377,7 +383,7 @@ class Command(BaseCommand):
             home.save_revision().publish()
 
     def _home(self, projects):
-        home = HomePage.objects.first()
+        home = HomePage.objects.filter(locale_id=default_locale_id()).first()
         if home is None:
             return
         changed = False
@@ -393,7 +399,7 @@ class Command(BaseCommand):
             home.save_revision().publish()
 
     def _about(self):
-        page = FlexPage.objects.filter(slug="hakkimizda").first()
+        page = FlexPage.objects.filter(locale_id=default_locale_id()).filter(slug="hakkimizda").first()
         if page is None:
             return
         fresh = {b[1]["anchor"]: b for b in ABOUT["body"] if b[1].get("anchor")}

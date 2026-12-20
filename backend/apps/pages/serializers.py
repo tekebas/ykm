@@ -8,7 +8,11 @@ class ActiveStreamField(serializers.Field):
     """StreamField'ı API'ye verirken editörün pasife aldığı blokları çıkarır."""
 
     def to_representation(self, value):
-        rep = value.stream_block.get_api_representation(value, self.context)
+        # Bloklar sayfanın dilini bilsin (proje seçici ve ilçe listesi o dildeki sayfaları versin)
+        page = getattr(self.parent, "instance", None)
+        locale_id = getattr(page, "locale_id", None) if page is not None and not isinstance(page, list) else None
+        context = {**self.context, "locale_id": locale_id}
+        rep = value.stream_block.get_api_representation(value, context)
         return [b for b in rep if not (isinstance(b.get("value"), dict) and b["value"].get("is_active") is False)]
 
 
@@ -29,7 +33,11 @@ class DistrictRefField(serializers.Field):
     def to_representation(self, d):
         if not d:
             return None
-        guide = getattr(d, "guide_page", None)  # RelatedObjectDoesNotExist bir AttributeError
+        from .models import localized_guide
+
+        page = getattr(self.parent, "instance", None)
+        locale_id = getattr(page, "locale_id", None) if page is not None and not isinstance(page, list) else None
+        guide = localized_guide(d, locale_id)  # sayfanın dilindeki rehber
         parts = guide.get_url_parts() if guide is not None and guide.live else None
         return {"name": d.name, "slug": d.slug, "guide_path": parts[2] if parts else None}
 

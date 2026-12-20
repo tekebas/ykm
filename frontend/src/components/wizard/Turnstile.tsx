@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useRef, type RefObject } from "react";
 
+import { useLang, useT } from "@/i18n/client";
+
 type TurnstileApi = {
   render: (el: HTMLElement, opts: Record<string, unknown>) => string;
   reset: (id: string) => void;
@@ -62,6 +64,8 @@ export function Turnstile({
   resetSignal: number;
   handleRef?: RefObject<TurnstileHandle | null>;
 }) {
+  const t = useT();
+  const lang = useLang();
   const box = useRef<HTMLDivElement>(null);
   const widgetId = useRef<string | null>(null);
   const waiters = useRef<((token: string | null) => void)[]>([]);
@@ -71,9 +75,9 @@ export function Turnstile({
     waiters.current = [];
     for (const w of list) w(token);
   }, []);
-  const cb = useRef({ onToken, onError });
+  const cb = useRef({ onToken, onError, t });
   useEffect(() => {
-    cb.current = { onToken, onError };
+    cb.current = { onToken, onError, t };
   });
 
   useEffect(() => {
@@ -116,7 +120,7 @@ export function Turnstile({
         widgetId.current = ts.render(box.current, {
           sitekey: TURNSTILE_SITE_KEY,
           action,
-          language: "tr",
+          language: lang,
           theme: "light",
           size: "flexible",
           appearance: "interaction-only",
@@ -131,18 +135,18 @@ export function Turnstile({
           "error-callback": () => {
             cb.current.onToken(null);
             settle(null);
-            cb.current.onError("Güvenlik doğrulaması yüklenemedi. Sayfayı yenileyip tekrar deneyin.");
+            cb.current.onError(cb.current.t("Güvenlik doğrulaması yüklenemedi. Sayfayı yenileyip tekrar deneyin."));
             return true; // hatayı konsola atma, biz gösteriyoruz
           },
         });
       })
-      .catch(() => cb.current.onError("Güvenlik doğrulaması yüklenemedi. Reklam engelleyiciyi kapatıp tekrar deneyin."));
+      .catch(() => cb.current.onError(cb.current.t("Güvenlik doğrulaması yüklenemedi. Reklam engelleyiciyi kapatıp tekrar deneyin.")));
     return () => {
       cancelled = true;
       if (widgetId.current && window.turnstile) window.turnstile.remove(widgetId.current);
       widgetId.current = null;
     };
-  }, [action, settle]);
+  }, [action, settle, lang]);
 
   useEffect(() => {
     if (resetSignal && widgetId.current && window.turnstile) {

@@ -1,0 +1,84 @@
+{
+  "slug": "can-an-owner-who-does-not-live-there-get-rent-assistance",
+  "title": "Can an owner who does not live in the flat receive rent assistance?",
+  "summary": "Yes. According to the Ministry's Rent Assistance Guide, owners do not have to be resident; an owner who has let their flat or keeps it empty also receives rent assistance. The limit is that each owner can receive assistance for at most one independent unit of the same type.",
+  "tags": [
+    "rent assistance",
+    "not living there",
+    "landlord",
+    "let flat",
+    "residence requirement"
+  ],
+  "legal_basis": [
+    "Rent Assistance Guide Art. 11",
+    "Implementing Regulation Art. 16"
+  ],
+  "body": [
+    {
+      "type": "table",
+      "head": [
+        "Situation",
+        "Owner",
+        "Occupant of the flat"
+      ],
+      "rows": [
+        [
+          "The owner lives in their own flat",
+          "Monthly assistance, 18 months",
+          "Same person"
+        ],
+        [
+          "The flat is let",
+          "Monthly assistance, 18 months",
+          "Tenant receives 2 times the monthly amount, in a single payment"
+        ],
+        [
+          "The flat is empty",
+          "Monthly assistance, 18 months",
+          "None"
+        ],
+        [
+          "A relative of the owner lives in the flat",
+          "Monthly assistance, 18 months",
+          "Relatives up to the third degree cannot both benefit for the same flat as owner and tenant"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "text": "According to the guide, if the owner does not live in that building, a relative living in the flat can benefit as a tenant. In that case, confirm with the district municipality before applying whether the owner can also receive assistance."
+    },
+    {
+      "type": "h",
+      "text": "Owners with more than one flat"
+    },
+    {
+      "type": "p",
+      "text": "An owner with more than one home in the same building or in different risky buildings receives rent assistance for only **one home**. If they have one home and one workplace, they can apply separately for each."
+    },
+    {
+      "type": "note",
+      "text": "Rent assistance and housing loan interest support cannot be received together. To see which is more suitable, see [rent assistance or interest support](/kentsel-donusum/bilgi-bankasi/kira-yardimi-mi-faiz-destegi-mi/)."
+    }
+  ],
+  "faq": [
+    {
+      "q": "My let flat is in urban transformation; can I receive rent assistance?",
+      "a": "Yes. Owners do not have to live there. Your tenant can also receive one-off assistance separately."
+    },
+    {
+      "q": "Can I receive rent assistance for my empty flat?",
+      "a": "The guide does not require owners to be resident; assistance is paid for at most one independent unit of the same type."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Rent Assistance Application Guide (2024, in Turkish)",
+      "publisher": "Ministry of Environment, Urbanisation and Climate Change, Urban Transformation Presidency"
+    },
+    {
+      "title": "Implementing Regulation of Law No. 6306 (last amended 4 February 2026, in Turkish)",
+      "publisher": "Legislation Information System"
+    }
+  ]
+}

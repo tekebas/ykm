@@ -1,0 +1,74 @@
+{
+  "slug": "how-to-hold-an-owners-meeting-for-urban-transformation",
+  "title": "How is an owners' meeting held for urban transformation?",
+  "summary": "At the request of one of the owners, all owners are called to the meeting; the place and time are announced for 15 days at the headman's office or on the building door, or notified through a notary. The meeting and decision require at least an absolute majority of the co-owners in proportion to their shares; the decision is recorded in signed minutes.",
+  "tags": [
+    "meeting",
+    "decision minutes",
+    "call",
+    "absolute majority",
+    "announcement"
+  ],
+  "legal_basis": [
+    "Law No. 6306 Art. 6/1",
+    "Implementing Regulation Art. 15"
+  ],
+  "body": [
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "**Call.** Any owner can request a meeting. The place and time of the meeting are announced with the form annexed to the Regulation for **15 days** at the headman's office, on the building door or notice board if the building has not yet been demolished, or notified through a notary.",
+        "**Notification.** In a call made by announcement, the meeting place and time are deemed served on all co-owners on the last day of the announcement.",
+        "**Quorum.** The meeting is held with at least an absolute majority of the co-owners in proportion to their shares.",
+        "**Decision.** The decision, again taken by at least an absolute majority, is signed by the parties and recorded in minutes.",
+        "**Notification to those who did not attend.** The offer containing the decision and the terms of the agreement is notified to the owners who did not join by electronic notification, through a notary or by a 15-day announcement at the headman's office.",
+        "**15 days.** For the shares of those who do not accept the offer within 15 days of notification, the sale route opens."
+      ]
+    },
+    {
+      "type": "h",
+      "text": "What is decided at the meeting?"
+    },
+    {
+      "type": "p",
+      "text": "Rebuilding, merging parcels, the sale of shares, and which method to proceed with, such as flat-for-land or revenue sharing. The permits and licences needed for demolition and construction are also obtained on the basis of this decision; separate signatures of all owners are not required."
+    },
+    {
+      "type": "h",
+      "text": "Can a contract be signed without a meeting?"
+    },
+    {
+      "type": "p",
+      "text": "To show the administration the decision taken by absolute majority, signed decision minutes can be submitted, as can copies of the contracts or powers of attorney of the agreeing owners. However, if the sale of the shares of owners who do not join is to be requested, the meeting invitation and minutes are required in the application file; that is why holding the meeting properly is the safest route."
+    },
+    {
+      "type": "note",
+      "text": "For how the majority is calculated, see [absolute majority](/kentsel-donusum/bilgi-bankasi/malik-karari-salt-cogunluk/)."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Who is called to the urban transformation meeting?",
+      "a": "All owners of the parcel where the risky building is located. Any owner can initiate the call."
+    },
+    {
+      "q": "How is the meeting call made?",
+      "a": "By a 15-day announcement at the headman's office or on the building door, or through a notary."
+    },
+    {
+      "q": "How does an owner who did not attend learn of the decision?",
+      "a": "The decision and offer are notified to them by electronic notification, through a notary or by a 15-day announcement at the headman's office."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Law No. 6306 on the Transformation of Areas under Disaster Risk (in Turkish)",
+      "publisher": "Legislation Information System"
+    },
+    {
+      "title": "Implementing Regulation of Law No. 6306 (last amended 4 February 2026, in Turkish)",
+      "publisher": "Legislation Information System"
+    }
+  ]
+}

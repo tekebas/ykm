@@ -1,0 +1,88 @@
+{
+  "slug": "risky-building-risky-area-and-reserve-building-area",
+  "title": "What is the difference between a risky building, a risky area and a reserve building area?",
+  "summary": "A risky building is a single building and is determined on the owners' application. A risky area is a zone declared by Presidential decision. A reserve building area is an area designated by the Ministry for use in projects under the Law.",
+  "tags": [
+    "risky area",
+    "reserve building area",
+    "risky building",
+    "definition"
+  ],
+  "legal_basis": [
+    "Law No. 6306 Arts. 2, 3, 4",
+    "Implementing Regulation Art. 16"
+  ],
+  "body": [
+    {
+      "type": "table",
+      "head": [
+        "",
+        "Risky building",
+        "Risky area",
+        "Reserve building area"
+      ],
+      "rows": [
+        [
+          "What is it?",
+          "A building that has completed its economic life or is at risk of collapse or heavy damage",
+          "An area at risk of loss of life and property because of its ground conditions or the buildings on it",
+          "An area designated for use in projects under the Law"
+        ],
+        [
+          "Who decides?",
+          "Assessment by a licensed organisation, approval by the authority",
+          "Presidential decision",
+          "The Ministry (at the request of TOKİ or the authority, or on its own initiative)"
+        ],
+        [
+          "Who carries it out?",
+          "Primarily the owners",
+          "Primarily the owners; the Presidency, TOKİ or the authority may also do so",
+          "Primarily the owners; the Presidency, TOKİ or the authority may also do so"
+        ],
+        [
+          "Rent assistance period",
+          "18 months",
+          "Set by the relevant institution, not exceeding 48 months",
+          "Set by the relevant institution, not exceeding 48 months"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "text": "What you should know"
+    },
+    {
+      "type": "list",
+      "items": [
+        "In risky areas and reserve building areas, zoning and construction procedures may be suspended temporarily for two years; this period can be extended by one year.",
+        "For individuals to request a reserve building area for their own property, they must consent to transferring thirty percent of the buildable land area or paying its value.",
+        "In all three cases the priority is agreement with the owners, and decisions are taken by an absolute majority in proportion to shares."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "You can find out whether your building is in a risky area from the district municipality and the Ministry's Istanbul directorate."
+    }
+  ],
+  "faq": [
+    {
+      "q": "My building is not in a risky area. Can it still be transformed?",
+      "a": "Yes. A risky building assessment can be made both inside and outside a risky area."
+    },
+    {
+      "q": "How many months of rent assistance are paid in a risky area?",
+      "a": "In risky areas and reserve building areas the period is set by the relevant institution, not exceeding 48 months; for risky buildings outside risky areas it is 18 months."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Law No. 6306 on the Transformation of Areas under Disaster Risk (in Turkish)",
+      "publisher": "Legislation Information System"
+    },
+    {
+      "title": "Implementing Regulation of Law No. 6306 (last amended 4 February 2026, in Turkish)",
+      "publisher": "Legislation Information System"
+    }
+  ]
+}

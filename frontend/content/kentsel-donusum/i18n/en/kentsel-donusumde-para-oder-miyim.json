@@ -1,0 +1,104 @@
+{
+  "slug": "will-i-have-to-pay-in-urban-transformation",
+  "title": "Will I have to pay money in urban transformation?",
+  "summary": "Whether you pay depends on the chosen model. In the flat-for-land model the contractor bears the construction cost and receives a share of the new building in return; if the owners have the building built themselves, they pay the construction cost in proportion to their land shares. In both cases, notary, title deed and municipal fees and stamp duty are not charged for transactions under Law No. 6306.",
+  "tags": [
+    "cost",
+    "money",
+    "flat-for-land",
+    "turnkey",
+    "expenses"
+  ],
+  "legal_basis": [
+    "Law No. 6306 Art. 3, 5, 6, 7",
+    "Implementing Regulation Art. 16"
+  ],
+  "body": [
+    {
+      "type": "p",
+      "text": "The Law leaves it to the owners how the new building will be built: by a majority of land shares, owners can decide to have a new building built, to sell shares, or to use methods such as flat-for-land or revenue sharing."
+    },
+    {
+      "type": "table",
+      "head": [
+        "Model",
+        "Who pays the construction cost?",
+        "What remains with the owners?"
+      ],
+      "rows": [
+        [
+          "Flat-for-land",
+          "The contractor",
+          "The flats written in the contract; the remaining independent units go to the contractor"
+        ],
+        [
+          "Owners build themselves (turnkey)",
+          "The owners, in proportion to their land shares",
+          "All independent units"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Items you may still pay for in flat-for-land"
+    },
+    {
+      "type": "list",
+      "items": [
+        "The difference if you want a larger flat than your current one (according to the contract).",
+        "The fee for the risky building assessment: owners have the assessment done at their own expense.",
+        "If the administration carries out the assessment, vacating or demolition on your behalf, the cost is collected from the owners in proportion to their shares.",
+        "Moving and rent during construction (rent assistance and the contractor's rent contribution reduce this).",
+        "Fees, service charges and utility costs not assigned to the contractor in the contract."
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Items you will not pay"
+    },
+    {
+      "type": "p",
+      "text": "For transactions under Law No. 6306, notary fees, land registry and cadastre fees, municipal fees, stamp duty, inheritance and transfer tax and, on loans, banking and insurance transaction tax are not charged. Details: [fee and tax exemptions](/kentsel-donusum/bilgi-bankasi/harc-ve-vergi-muafiyetleri/)."
+    },
+    {
+      "type": "h",
+      "text": "Support that reduces the cost"
+    },
+    {
+      "type": "list",
+      "items": [
+        "[Rent assistance](/kentsel-donusum/bilgi-bankasi/kira-yardimi/): 8,000 TL per month in Istanbul, 18 months.",
+        "[Yarısı Bizden](/kentsel-donusum/bilgi-bankasi/yarisi-bizden-hibe-ve-kredi/): grant and loan.",
+        "[Ministry loan of up to 3 million TL](/kentsel-donusum/bilgi-bankasi/dunya-bankasi-destekli-3-milyon-tl-kredi/)."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "You can see the approximate construction cost and total support for your own building in the [calculators](/kentsel-donusum/#hesaplama). The results are not definitive; contact us for an exact figure."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does an owner pay money in flat-for-land?",
+      "a": "The contractor bears the construction cost. The difference for a larger flat, the assessment fee and costs not assigned to the contractor in the contract may remain with the owner."
+    },
+    {
+      "q": "Who pays for the risky building assessment?",
+      "a": "Owners have the assessment done at their own expense. If the administration commissions it, the cost is collected from the owners in proportion to their shares."
+    },
+    {
+      "q": "Are there title deed fees and notary costs in urban transformation?",
+      "a": "Notary fees and land registry and cadastre fees are not charged for transactions under Law No. 6306."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Law No. 6306 on the Transformation of Areas under Disaster Risk (in Turkish)",
+      "publisher": "Legislation Information System"
+    },
+    {
+      "title": "Implementing Regulation of Law No. 6306 (last amended 4 February 2026, in Turkish)",
+      "publisher": "Legislation Information System"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "slug": "owners-decision-absolute-majority",
+  "title": "Owners' decision: how is the absolute majority calculated?",
+  "summary": "For risky buildings, the rebuilding decision is taken by an absolute majority of the co-owners in proportion to their shares. Before the November 2023 amendment, a two-thirds majority was required. The calculation is based on land share, not number of people.",
+  "tags": [
+    "absolute majority",
+    "decision",
+    "land share"
+  ],
+  "legal_basis": [
+    "Law No. 6306 Art. 6",
+    "Implementing Regulation Art. 15"
+  ],
+  "body": [
+    {
+      "type": "p",
+      "text": "With Law No. 7471 (Official Gazette, 9 November 2023), the quorum for the decision was reduced from two-thirds to an absolute majority. For example, if the land shares total 100, owners holding more than 50 shares can take the decision."
+    },
+    {
+      "type": "h",
+      "text": "How are the meeting and decision held?"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "At the request of one of the owners, all owners are called to a meeting.",
+        "The place and time of the meeting are announced for 15 days at the headman's office or on the building door, or notified through a notary.",
+        "The meeting is held with at least an absolute majority of the co-owners in proportion to their shares.",
+        "The decision is signed and recorded in minutes. Signed decision minutes, or copies of the powers of attorney or contracts of the agreeing owners, can be submitted to the administration."
+      ]
+    },
+    {
+      "type": "h",
+      "text": "What happens to an owner who does not join the decision?"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "The decision and offer are notified to the owners who did not join.",
+        "The owners are given 15 days.",
+        "The shares of those who do not accept the offer can be sold by public auction at no less than the market value set by the Presidency. The agreeing owners have priority in the sale."
+      ]
+    },
+    {
+      "type": "note",
+      "text": "Making the meeting call, minutes and notification of the offer properly is important for the validity of the decision."
+    },
+    {
+      "type": "p",
+      "text": "The whole sale process: [what happens if an owner does not want urban transformation?](/kentsel-donusum/bilgi-bankasi/kentsel-donusumu-istemeyen-malik-olursa/)"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is the approval of all owners required?",
+      "a": "No. A majority of land shares is enough."
+    },
+    {
+      "q": "Are votes counted by number of flats?",
+      "a": "No, by the land shares on the title deed."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Law No. 6306 on the Transformation of Areas under Disaster Risk (in Turkish)",
+      "publisher": "Legislation Information System"
+    },
+    {
+      "title": "Implementing Regulation of Law No. 6306 (last amended 4 February 2026, in Turkish)",
+      "publisher": "Legislation Information System"
+    },
+    {
+      "title": "Amendments made by Law No. 7471 (in Turkish)",
+      "publisher": "Official Gazette"
+    }
+  ]
+}

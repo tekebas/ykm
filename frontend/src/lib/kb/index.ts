@@ -1,4 +1,6 @@
-import { ALL_ENTRIES, ALL_EXPERT_SOURCES } from "./registry.generated";
+import type { Lang } from "@/i18n/config";
+
+import { ALL_ENTRIES, ALL_EXPERT_SOURCES, KB_TRANSLATIONS } from "./registry.generated";
 import { KB_CATEGORIES, type ExpertNote, type ExpertSource, type KbCategory, type KbEntry } from "./types";
 
 export * from "./types";
@@ -12,10 +14,45 @@ const visible = (r: { status: string }) => r.status === "yayinda" || SHOW_DRAFTS
 
 const catIndex = (c: KbCategory) => KB_CATEGORIES.findIndex((k) => k.key === c);
 
-export function kbEntries(): KbEntry[] {
-  return ALL_ENTRIES.filter((e) => visible(e.review)).sort(
-    (a, b) => catIndex(a.category) - catIndex(b.category) || (a.order ?? 50) - (b.order ?? 50) || a.title.localeCompare(b.title, "tr"),
+/**
+ * Bir dildeki maddeler. Çeviride `slug` Türkçe slug olarak kalır (site içi yollar Türkçe yazılır ve
+ * sayfada dile çevrilir); adresteki slug `local_slug`. Çevirisi olmayan madde o dilde listelenmez.
+ */
+export type LocalKbEntry = KbEntry & { local_slug: string };
+
+export function kbEntries(lang: Lang = "tr"): LocalKbEntry[] {
+  const base = ALL_ENTRIES.filter((e) => visible(e.review));
+  const list =
+    lang === "tr"
+      ? base.map((e) => ({ ...e, lang: "tr" as const, local_slug: e.slug }))
+      : base.flatMap((e) => {
+          const t = KB_TRANSLATIONS[lang]?.[e.slug];
+          if (!t) return [];
+          return [
+            {
+              ...e,
+              ...t,
+              slug: e.slug,
+              local_slug: t.slug,
+              source_slug: e.slug,
+              lang,
+              tags: t.tags ?? e.tags,
+              legal_basis: t.legal_basis ?? e.legal_basis,
+              sources: e.sources.map((s, i) => ({ ...s, ...(t.sources?.[i] ?? {}) })),
+            },
+          ];
+        });
+  return list.sort(
+    (a, b) => catIndex(a.category) - catIndex(b.category) || (a.order ?? 50) - (b.order ?? 50) || a.title.localeCompare(b.title, lang),
   );
+}
+
+/** Maddenin çevirileri: [{ lang, slug }] */
+export function kbTranslationsOf(trSlug: string): { lang: "en" | "ar"; slug: string }[] {
+  return (["en", "ar"] as const).flatMap((lang) => {
+    const t = KB_TRANSLATIONS[lang]?.[trSlug];
+    return t ? [{ lang, slug: t.slug }] : [];
+  });
 }
 
 /** Öne çıkarılan sorular (alt bilgi, ana sayfa, ilçe rehberleri): insanların en çok aradığı sırayla. */
@@ -42,20 +79,20 @@ export const SUPPORT_QUESTIONS = [
   "kira-yardimi-mi-faiz-destegi-mi",
 ];
 
-export function kbFeatured(limit = FEATURED.length): KbEntry[] {
-  const all = kbEntries();
-  return FEATURED.map((s) => all.find((e) => e.slug === s)).filter((e): e is KbEntry => Boolean(e)).slice(0, limit);
+export function kbFeatured(limit = FEATURED.length, lang: Lang = "tr"): LocalKbEntry[] {
+  const all = kbEntries(lang);
+  return FEATURED.map((s) => all.find((e) => e.slug === s)).filter((e): e is LocalKbEntry => Boolean(e)).slice(0, limit);
 }
 
 /** Verilen sırayla, yalnız yayındaki maddeler. */
-export function kbBySlugs(slugs: string[]): KbEntry[] {
-  const all = kbEntries();
-  return slugs.map((s) => all.find((e) => e.slug === s)).filter((e): e is KbEntry => Boolean(e));
+export function kbBySlugs(slugs: string[], lang: Lang = "tr"): LocalKbEntry[] {
+  const all = kbEntries(lang);
+  return slugs.map((s) => all.find((e) => e.slug === s)).filter((e): e is LocalKbEntry => Boolean(e));
 }
 
 /** Kategori sırasıyla gruplanmış tüm maddeler (SSS dizini, site içi bağlantılar). */
-export function kbByCategory(): { key: KbCategory; label: string; entries: KbEntry[] }[] {
-  const all = kbEntries();
+export function kbByCategory(lang: Lang = "tr"): { key: KbCategory; label: string; entries: KbEntry[] }[] {
+  const all = kbEntries(lang);
   return KB_CATEGORIES.map((c) => ({ key: c.key, label: c.label, entries: all.filter((e) => e.category === c.key) })).filter((g) => g.entries.length);
 }
 
@@ -63,10 +100,10 @@ export function kbByCategory(): { key: KbCategory; label: string; entries: KbEnt
  * İlgili maddeler: metninde bağlantı verilenler önce, sonra ortak etiket ve aynı kategori.
  * Site içi bağlantı ağı her maddeden en yakın konulara gider.
  */
-export function kbRelated(e: KbEntry, limit = 4): KbEntry[] {
+export function kbRelated(e: KbEntry, limit = 4, lang: Lang = "tr"): KbEntry[] {
   const text = JSON.stringify(e.body) + JSON.stringify(e.faq);
   const tags = new Set(e.tags.map((t) => t.toLocaleLowerCase("tr")));
-  return kbEntries()
+  return kbEntries(lang)
     .filter((x) => x.slug !== e.slug)
     .map((x, i) => ({
       x,
@@ -82,7 +119,8 @@ export function kbRelated(e: KbEntry, limit = 4): KbEntry[] {
     .map((r) => r.x);
 }
 
-export const kbEntry = (slug: string) => kbEntries().find((e) => e.slug === slug) ?? null;
+/** Adresteki slug ile madde (çeviride o dilin slug'ı). */
+export const kbEntry = (slug: string, lang: Lang = "tr") => kbEntries(lang).find((e) => e.local_slug === slug) ?? null;
 
 export const categoryLabel = (c: KbCategory) => KB_CATEGORIES.find((k) => k.key === c)?.label ?? c;
 
@@ -112,7 +150,7 @@ export function entryText(e: KbEntry): string {
 }
 
 /** llms-full.txt için Markdown gövde. */
-export function entryMarkdown(e: KbEntry): string {
+export function entryMarkdown(e: KbEntry, t: (s: string) => string = (s) => s): string {
   const out: string[] = [e.summary, ""];
   for (const b of e.body) {
     if (b.type === "p") out.push(b.text, "");
@@ -121,7 +159,7 @@ export function entryMarkdown(e: KbEntry): string {
     else if (b.type === "list") out.push(...b.items.map((it, i) => (b.ordered ? `${i + 1}. ${it}` : `- ${it}`)), "");
     else out.push(`| ${b.head.join(" | ")} |`, `| ${b.head.map(() => "---").join(" | ")} |`, ...b.rows.map((r) => `| ${r.join(" | ")} |`), "");
   }
-  if (e.faq.length) out.push("### Sık sorulan sorular", "", ...e.faq.flatMap((f) => [`**${f.q}**`, f.a, ""]));
-  out.push("Kaynaklar: " + e.sources.map((s) => `[${s.title}](${s.url})`).join("; "));
+  if (e.faq.length) out.push(`### ${t("Sık sorulan sorular")}`, "", ...e.faq.flatMap((f) => [`**${f.q}**`, f.a, ""]));
+  out.push(`${t("Kaynaklar:")} ` + e.sources.map((s) => `[${s.title}](${s.url})`).join("; "));
   return out.join("\n");
 }

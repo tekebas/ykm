@@ -1,0 +1,43 @@
+{
+  "slug": "fee-and-tax-exemptions",
+  "title": "Fee and tax exemptions in urban transformation",
+  "summary": "Under Article 7 of Law No. 6306, notary fees, land registry and cadastre fees, municipal fees, stamp duty and inheritance and transfer tax are not charged for transactions relating to risky buildings.",
+  "tags": [
+    "fees",
+    "tax",
+    "exemption"
+  ],
+  "legal_basis": [
+    "Law No. 6306 Art. 7"
+  ],
+  "body": [
+    {
+      "type": "list",
+      "items": [
+        "Notary fees",
+        "Land registry and cadastre fees",
+        "Municipal fees (for new construction area of up to 1.5 times the existing construction area)",
+        "Stamp duty",
+        "Inheritance and transfer tax",
+        "Banking and insurance transaction tax",
+        "Revolving fund fees"
+      ]
+    },
+    {
+      "type": "p",
+      "text": "For the exemption to apply, it must be documented that the contracts were made under Law No. 6306. A reduced VAT rate may apply to deliveries of new homes; consult your financial adviser for the current rate and conditions."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is title deed fee paid in urban transformation?",
+      "a": "Land registry and cadastre fees are not charged for transactions under Law No. 6306."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Law No. 6306 on the Transformation of Areas under Disaster Risk (in Turkish)",
+      "publisher": "Legislation Information System"
+    }
+  ]
+}

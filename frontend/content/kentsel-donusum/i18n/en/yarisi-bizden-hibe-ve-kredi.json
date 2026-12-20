@@ -1,0 +1,81 @@
+{
+  "slug": "yarisi-bizden-grant-and-loan",
+  "title": "Yarısı Bizden: grant and loan support",
+  "summary": "Under the Yarısı Bizden campaign, risky homes in Istanbul receive a 875,000 TL grant, a 875,000 TL loan and 125,000 TL moving support, 1,875,000 TL in total. The campaign has been extended until 31 December 2027.",
+  "tags": [
+    "Yarısı Bizden",
+    "grant",
+    "loan"
+  ],
+  "legal_basis": [],
+  "body": [
+    {
+      "type": "table",
+      "head": [
+        "",
+        "Grant",
+        "Loan",
+        "Moving",
+        "Total"
+      ],
+      "rows": [
+        [
+          "Home",
+          "875,000 TL",
+          "875,000 TL",
+          "125,000 TL",
+          "1,875,000 TL"
+        ],
+        [
+          "Business premises",
+          "437,500 TL",
+          "437,500 TL",
+          "125,000 TL",
+          "1,000,000 TL"
+        ],
+        [
+          "Other homes",
+          "None",
+          "1,750,000 TL",
+          "None",
+          "1,750,000 TL"
+        ],
+        [
+          "Other business premises",
+          "None",
+          "875,000 TL",
+          "None",
+          "875,000 TL"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Loan repayments start 2 years after the building permit, with a term of up to 10 years. No interest is charged in the first year; in later years the debt is adjusted by half the CPI rate. The grant is not repaid."
+    },
+    {
+      "type": "p",
+      "text": "This campaign does not look at income or credit score. The same person cannot benefit from both Yarısı Bizden and the World Bank-backed 3 million TL loan; compare which suits you with the [3 million TL loan](/kentsel-donusum/bilgi-bankasi/dunya-bankasi-destekli-3-milyon-tl-kredi/) article."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do I have to pay back the grant?",
+      "a": "No. Only the loan part is repaid."
+    },
+    {
+      "q": "Until when is the campaign valid?",
+      "a": "31 December 2027."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Ministry: Yarısı Bizden support amounts increased (in Turkish)",
+      "publisher": "Ministry of Environment, Urbanisation and Climate Change"
+    },
+    {
+      "title": "Anadolu Agency: Yarısı Bizden extended to 31 December 2027 (in Turkish)",
+      "publisher": "Anadolu Agency"
+    }
+  ]
+}

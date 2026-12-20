@@ -1,9 +1,16 @@
+import { DEFAULT_LANG, LANGS, type Lang } from "@/i18n/config";
+import { makeT } from "@/i18n/translate";
+import { localizeWith } from "@/i18n/localize";
+
 import { absoluteMediaUrl, absoluteUrl, BRAND_LOGO, DEFAULT_OG_IMAGE, SITE_URL } from "./site";
 import { FOUNDING, SUB_BRANDS } from "./brands";
 import { SERVICES } from "./geo";
 import type { SiteInfo, StreamBlock } from "./types";
 
 type Json = Record<string, unknown>;
+
+/** schema.org inLanguage (BCP 47) */
+export const IN_LANGUAGE: Record<Lang, string> = { tr: "tr-TR", en: "en", ar: "ar" };
 
 export const ORG_ID = `${SITE_URL}/#organization`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
@@ -20,7 +27,10 @@ export function mapUrl(o: SiteInfo["organization"]): string | null {
 }
 
 /** Organization + GeneralContractor (LocalBusiness alt tipi). areaServed hizmet ilçelerinden gelir. */
-export function organizationLd({ organization: o, served_districts, serves_all_istanbul }: SiteInfo): Json {
+export function organizationLd(site: SiteInfo, lang: Lang = DEFAULT_LANG): Json {
+  const { organization: o, served_districts, serves_all_istanbul } = site;
+  const t = makeT(lang);
+  const services = SERVICES.map((s) => ({ ...s, name: t(s.name), text: t(s.text) }));
   return {
     "@context": "https://schema.org",
     "@type": ["Organization", "GeneralContractor"],
@@ -28,7 +38,7 @@ export function organizationLd({ organization: o, served_districts, serves_all_i
     name: o.brand_name,
     legalName: o.legal_name,
     url: SITE_URL,
-    description: o.short_description || undefined,
+    description: orgDescriptionFor(o.short_description, lang) || undefined,
     logo: o.logo
       ? { "@type": "ImageObject", url: absoluteMediaUrl(o.logo.url), width: o.logo.width, height: o.logo.height }
       : { "@type": "ImageObject", url: absoluteUrl(BRAND_LOGO.png), width: BRAND_LOGO.width, height: BRAND_LOGO.height },
@@ -59,17 +69,17 @@ export function organizationLd({ organization: o, served_districts, serves_all_i
       : served_districts.map((d) => ({ "@type": "AdministrativeArea", name: `${d.name}, İstanbul` })),
     // GEO: yapay zekâ motorlarının firmayı hangi konularla eşleştireceği (hizmetler + yasal çerçeve)
     knowsAbout: [
-      "Kentsel dönüşüm",
-      "6306 sayılı Afet Riski Altındaki Alanların Dönüştürülmesi Hakkında Kanun",
-      "Konut inşaatı",
-      ...SERVICES.filter((s) => s.path !== "/teklif-al/").map((s) => s.name),
+      t("Kentsel dönüşüm"),
+      t("6306 sayılı Afet Riski Altındaki Alanların Dönüştürülmesi Hakkında Kanun"),
+      t("Konut inşaatı"),
+      ...services.filter((s) => s.path !== "/teklif-al/").map((s) => s.name),
     ],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
-      name: "Hizmetler",
-      itemListElement: SERVICES.map((s) => ({
+      name: t("Hizmetler"),
+      itemListElement: services.map((s) => ({
         "@type": "Offer",
-        itemOffered: { "@type": "Service", name: s.name, description: s.text, url: absoluteUrl(s.path) },
+        itemOffered: { "@type": "Service", name: s.name, description: s.text, url: absoluteUrl(localizeStatic(s.path, lang)) },
       })),
     },
     sameAs: o.same_as.length ? o.same_as : undefined,
@@ -94,7 +104,8 @@ export function websiteLd({ organization: o }: SiteInfo): Json {
     name: o.brand_name,
     alternateName: o.legal_name && o.legal_name !== o.brand_name ? o.legal_name : undefined,
     url: `${SITE_URL}/`,
-    inLanguage: "tr-TR",
+    // Tek WebSite düğümü, üç dil (/, /en/, /ar/); sayfa düğümleri kendi dilini taşır
+    inLanguage: LANGS.map((l) => IN_LANGUAGE[l]),
     publisher: { "@id": ORG_ID },
   };
 }
@@ -128,7 +139,7 @@ export function faqLd(blocks: StreamBlock[]): Json | null {
 }
 
 /** İlçe rehberinin konusu olan yer: AdministrativeArea (Place alt tipi), İstanbul'un içinde. */
-export function placeLd(opts: { district: string; path: string }): Json {
+export function placeLd(opts: { district: string; path: string; lang?: Lang }): Json {
   return {
     "@context": "https://schema.org",
     "@type": "AdministrativeArea",
@@ -139,6 +150,7 @@ export function placeLd(opts: { district: string; path: string }): Json {
 }
 
 export function serviceLd(opts: {
+  lang?: Lang;
   name: string;
   description?: string;
   path: string;
@@ -148,7 +160,7 @@ export function serviceLd(opts: {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
-    serviceType: "Kentsel dönüşüm",
+    serviceType: makeT(opts.lang ?? DEFAULT_LANG)("Kentsel dönüşüm"),
     name: opts.name,
     description: opts.description,
     url: absoluteUrl(opts.path),
@@ -162,6 +174,7 @@ export function serviceLd(opts: {
 }
 
 export function articleLd(opts: {
+  lang?: Lang;
   headline: string;
   path: string;
   dateModified?: string | null;
@@ -180,7 +193,7 @@ export function articleLd(opts: {
     description: opts.description,
     about: opts.aboutId ? { "@id": opts.aboutId } : undefined,
     mainEntityOfPage: absoluteUrl(opts.path),
-    inLanguage: "tr-TR",
+    inLanguage: IN_LANGUAGE[opts.lang ?? DEFAULT_LANG],
     image: absoluteMediaUrl(opts.image || DEFAULT_OG_IMAGE.url),
     citation: opts.citations?.length
       ? opts.citations.map((c) => ({
@@ -199,6 +212,7 @@ export function articleLd(opts: {
 
 /** Konut projesi: ApartmentComplex (Place > Residence). Temsili projeler için ÜRETİLMEZ. */
 export function projectLd(opts: {
+  lang?: Lang;
   name: string;
   description: string;
   path: string;
@@ -215,6 +229,7 @@ export function projectLd(opts: {
     name: opts.name,
     description: opts.description,
     url: absoluteUrl(opts.path),
+    inLanguage: IN_LANGUAGE[opts.lang ?? DEFAULT_LANG],
     image: imgs.length > 1 ? imgs : imgs[0],
     numberOfAccommodationUnits: opts.units ?? undefined,
     address: opts.district
@@ -236,14 +251,14 @@ export function itemListLd(name: string, items: { name: string; path: string }[]
 }
 
 /** Hakkımızda / İletişim: sayfanın konusu kurumdur (Organization + GeneralContractor, layout'ta tanımlı). */
-export function webPageLd(opts: { type: "AboutPage" | "ContactPage" | "WebPage"; name: string; description?: string; path: string; dateModified?: string | null }): Json {
+export function webPageLd(opts: { type: "AboutPage" | "ContactPage" | "WebPage"; name: string; description?: string; path: string; dateModified?: string | null; lang?: Lang }): Json {
   return {
     "@context": "https://schema.org",
     "@type": opts.type,
     name: opts.name,
     description: opts.description || undefined,
     url: absoluteUrl(opts.path),
-    inLanguage: "tr-TR",
+    inLanguage: IN_LANGUAGE[opts.lang ?? DEFAULT_LANG],
     dateModified: opts.dateModified ?? undefined,
     isPartOf: { "@id": WEBSITE_ID },
     mainEntity: opts.type === "WebPage" ? undefined : { "@id": ORG_ID },
@@ -266,6 +281,7 @@ export function faqPairsLd(items: { q: string; a: string }[]): Json | null {
  * küçük resim kapak görselidir. Tarih ya da görsel yoksa üretilmez (zorunlu alanlar).
  */
 export function videoLd(opts: {
+  lang?: Lang;
   name: string;
   description: string;
   contentUrl: string;
@@ -282,6 +298,7 @@ export function videoLd(opts: {
     contentUrl: absoluteMediaUrl(opts.contentUrl),
     thumbnailUrl: absoluteMediaUrl(opts.thumbnail),
     uploadDate: opts.uploadDate,
+    // Filmin konuşma dili Türkçe (çeviri sayfasında da)
     inLanguage: "tr-TR",
     url: `${absoluteUrl(opts.path)}#tanitim-filmi`,
     publisher: { "@id": ORG_ID },
@@ -289,7 +306,7 @@ export function videoLd(opts: {
 }
 
 /** Sitedeki ücretsiz araçlar (imar sorgusu, hesaplayıcılar): WebApplication, tarayıcıda çalışır. */
-export function webAppLd(opts: { name: string; description: string; path: string; featureList?: string[] }): Json {
+export function webAppLd(opts: { name: string; description: string; path: string; featureList?: string[]; lang?: Lang }): Json {
   return {
     "@context": "https://schema.org",
     "@type": "WebApplication",
@@ -297,8 +314,8 @@ export function webAppLd(opts: { name: string; description: string; path: string
     description: opts.description,
     url: absoluteUrl(opts.path),
     applicationCategory: "UtilitiesApplication",
-    operatingSystem: "Tüm tarayıcılar",
-    inLanguage: "tr-TR",
+    operatingSystem: makeT(opts.lang ?? DEFAULT_LANG)("Tüm tarayıcılar"),
+    inLanguage: IN_LANGUAGE[opts.lang ?? DEFAULT_LANG],
     isAccessibleForFree: true,
     offers: { "@type": "Offer", price: "0", priceCurrency: "TRY" },
     featureList: opts.featureList,
@@ -306,3 +323,14 @@ export function webAppLd(opts: { name: string; description: string; path: string
     isPartOf: { "@id": WEBSITE_ID },
   };
 }
+
+/** Kurum tanıtım cümlesi: CMS'teki Türkçe metin; çeviri sitesinde sözlükteki karşılığı. */
+export function orgDescriptionFor(text: string | null | undefined, lang: Lang): string {
+  return text ? makeT(lang)(text) : "";
+}
+
+/** Kod sayfası yolunu (/teklif-al/) dile çevirir: CMS haritası gerektirmeyen yollar için. */
+function localizeStatic(path: string, lang: Lang): string {
+  return localizeWith(path, lang, {});
+}
+

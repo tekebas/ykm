@@ -1,0 +1,111 @@
+{
+  "slug": "how-to-apply-for-rent-assistance",
+  "title": "How do you apply for rent assistance and which documents are needed?",
+  "summary": "In Istanbul, rent assistance is applied for at the district municipality where the risky building is, within one year of vacating or demolition. Owners are asked for a petition, the title deed and a Ziraat Bank IBAN; tenants for a petition, an address report showing their old and new addresses, and an IBAN.",
+  "tags": [
+    "rent assistance",
+    "application",
+    "required documents",
+    "e-Devlet",
+    "Ziraat Bank",
+    "district municipality"
+  ],
+  "legal_basis": [
+    "Implementing Regulation Art. 16",
+    "Rent Assistance Guide Art. 4-10"
+  ],
+  "body": [
+    {
+      "type": "h",
+      "text": "Who applies with which documents?"
+    },
+    {
+      "type": "table",
+      "head": [
+        "Applicant",
+        "Documents required"
+      ],
+      "rows": [
+        [
+          "Owner",
+          "Application petition, title deed and current property record, record showing that the demolition has been entered in the system, Ziraat Bank IBAN (for legal entities also a signature circular)"
+        ],
+        [
+          "Home tenant",
+          "Application petition, address report showing the old and new addresses, demolition record, IBAN"
+        ],
+        [
+          "Workplace tenant",
+          "Application petition, chamber registration or tax office letter, demolition record, IBAN"
+        ],
+        [
+          "Holder of a limited real right",
+          "Application petition, title deed record showing the right, address report, demolition record, IBAN"
+        ],
+        [
+          "Caretaker",
+          "In addition to the above, a notarised resolution book or Social Security monthly service list"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Application steps"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Vacate the building; for payments to start, the building must have been **demolished** and the demolition entered in the system.",
+        "Prepare your documents. Payment is made only to a **T.C. Ziraat Bankası** TL current account; open one if you do not have one.",
+        "In Istanbul, apply to the **district municipality** where the risky building is. The procedures have been delegated to district municipalities.",
+        "If you have an e-signature or mobile signature, you can also use the **Urban Transformation Rent Assistance Application** service on e-Devlet.",
+        "Your application is given a registration date and number; follow it up with this number."
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Deadline"
+    },
+    {
+      "type": "p",
+      "text": "The application must be made within **one year** of the vacating date or the date the building was demolished. In shared flats, each co-owner applies with their own petition."
+    },
+    {
+      "type": "note",
+      "text": "An application with missing documents is also accepted and registered; payment starts once the missing items are completed. Apply without waiting for the last days of the period."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Which documents are needed for rent assistance?",
+      "a": "For owners: petition, title deed and current property record, demolition record and Ziraat Bank IBAN. For tenants: petition, address report showing the old and new addresses, demolition record and IBAN."
+    },
+    {
+      "q": "Is the rent assistance application made on e-Devlet?",
+      "a": "Those with an e-signature or mobile signature can use the Urban Transformation Rent Assistance Application service on e-Devlet. In Istanbul, applications are received by district municipalities."
+    },
+    {
+      "q": "Into which bank is rent assistance paid?",
+      "a": "Into a T.C. Ziraat Bankası account. No payment is made to right holders without an account at this bank."
+    },
+    {
+      "q": "What is the application deadline?",
+      "a": "One year from the vacating or demolition date."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Rent Assistance Application Guide (2024, in Turkish)",
+      "publisher": "Ministry of Environment, Urbanisation and Climate Change, Urban Transformation Presidency"
+    },
+    {
+      "title": "Implementing Regulation of Law No. 6306 (last amended 4 February 2026, in Turkish)",
+      "publisher": "Legislation Information System"
+    },
+    {
+      "title": "Ministry Istanbul page: rent assistance (in Turkish)",
+      "publisher": "Ministry of Environment, Urbanisation and Climate Change"
+    }
+  ]
+}

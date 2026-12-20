@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { getT } from "@/i18n/server";
 import { withBase } from "@/lib/site";
 import type { Image as Img, ProjectStatus } from "@/lib/types";
 
@@ -16,24 +17,26 @@ export const DELIVERY_LABEL: Record<string, string> = {
   anahtar_teslim: "Anahtar teslim",
 };
 
-export function StatusBadge({ status, tone = "light" }: { status: ProjectStatus; tone?: "light" | "dark" }) {
+export async function StatusBadge({ status, tone = "light" }: { status: ProjectStatus; tone?: "light" | "dark" }) {
   if (!status) return null; // durum doğrulanmamış: etiket yok
+  const t = await getT();
   return (
     <span className={`eyebrow inline-flex items-center gap-2 ${tone === "dark" ? "tone-gold shrink-0 px-3 py-1.5 !text-xs font-semibold" : "text-accent"}`}>
       <span className="h-1.5 w-1.5 rotate-45 bg-current" aria-hidden="true" />
-      {STATUS_LABEL[status] ?? status}
+      {t(STATUS_LABEL[status] ?? status)}
     </span>
   );
 }
 
 /** Gerçek olmayan (örnek) projeyi ziyaretçiye ve editöre açıkça belli eder. */
-export function DemoBadge() {
+export async function DemoBadge() {
+  const t = await getT();
   return (
     <span
       className="eyebrow inline-flex bg-night px-2.5 py-1.5 !text-xs text-fg"
-      title="Bu proje gerçek değildir; tasarım ve içerik yerleşimi için örnek olarak eklenmiştir."
+      title={t("Bu proje gerçek değildir; tasarım ve içerik yerleşimi için örnek olarak eklenmiştir.")}
     >
-      Temsili
+      {t("Temsili")}
     </span>
   );
 }
@@ -54,15 +57,15 @@ export type ProjectCardData = {
 };
 
 /** "120 daire" gibi kısa künye; yalnız bilinen alanlar. */
-export function projectMeta(p: Pick<ProjectCardData, "unitCount">) {
-  return p.unitCount ? `${p.unitCount} daire` : "";
+export function projectMeta(p: Pick<ProjectCardData, "unitCount">, t: (s: string, v?: Record<string, number>) => string = (s, v) => s.replace("{n}", String(v?.n))) {
+  return p.unitCount ? t("{n} daire", { n: p.unitCount }) : "";
 }
 
 /**
  * Proje kutusu: görselin üstünde başlık (rakip sitelerdeki vitrin düzeni). Tüm kutu tıklanabilir,
  * erişilebilir ad yalnız başlık. Görsel alt yarısı koyulaştırılır ki metin her fotoğrafta okunsun.
  */
-export function ProjectTile({
+export async function ProjectTile({
   p,
   headingLevel = "h3",
   aspect = "aspect-[4/3]",
@@ -76,14 +79,15 @@ export function ProjectTile({
   large?: boolean;
 }) {
   const H = headingLevel;
+  const t = await getT();
   const img = p.cover ?? p.thumb;
-  const meta = projectMeta(p);
+  const meta = projectMeta(p, t);
   return (
     <article className={`reveal group relative overflow-hidden bg-night text-fg shadow-[0_30px_60px_-35px_rgb(0_0_0/0.7)] ${aspect}`}>
       {img ? (
         <Image
           src={withBase(img.url)}
-          alt={[p.title, p.district].filter(Boolean).join(", ")}
+          alt={[p.title, p.district ? t(p.district) : null].filter(Boolean).join(", ")}
           fill
           sizes={sizes}
           className="object-cover transition-transform duration-[1.6s] ease-out group-hover:scale-[1.07] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
@@ -93,7 +97,7 @@ export function ProjectTile({
       {/* Üst şerit: açık gökyüzü fotoğraflarında da ilçe ve durum okunsun */}
       <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-night/50 to-transparent" aria-hidden="true" />
       <div className="absolute inset-x-0 top-0 flex items-start justify-between gap-4 p-6 md:p-8">
-        <span className="eyebrow min-w-0 truncate text-white [text-shadow:0_1px_8px_rgb(0_0_0/0.55)]">{p.district}</span>
+        <span className="eyebrow min-w-0 truncate text-white [text-shadow:0_1px_8px_rgb(0_0_0/0.55)]">{p.district ? t(p.district) : null}</span>
         {p.isDemo ? <DemoBadge /> : <StatusBadge status={p.status} tone="dark" />}
       </div>
       <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-6 p-6 md:p-8">
@@ -109,7 +113,7 @@ export function ProjectTile({
           className="hidden h-14 w-14 shrink-0 items-center justify-center border border-white/30 text-lg transition-colors duration-500 group-hover:border-gilt group-hover:bg-gilt group-hover:text-night sm:flex"
           aria-hidden="true"
         >
-          →
+          <span className="dir-arrow">→</span>
         </span>
       </div>
       {/* Klavye odağı görünür olsun (after: katmanı odak halkasını gizler) */}

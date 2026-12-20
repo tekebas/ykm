@@ -24,6 +24,7 @@ from django.db import transaction
 from wagtail.images import get_image_model
 from wagtail.models import Collection
 
+from apps.core.i18n import default_locale_id
 from apps.core.models import OrganizationSettings
 from apps.locations.models import District
 from apps.pages.models import HomePage, ProjectIndexPage, ProjectPage
@@ -307,16 +308,16 @@ class Command(BaseCommand):
     def handle(self, *args, reset=False, force=False, **opts):
         if not settings.DEBUG and not force:
             raise CommandError("DEBUG kapalı: canlıya örnek içerik basmamak için --force gerekli.")
-        if not HomePage.objects.exists():
+        if not HomePage.objects.filter(locale_id=default_locale_id()).exists():
             call_command("bootstrap_site", "--dev", verbosity=0)
         with transaction.atomic():
             if reset:
                 self._reset()
-            index = ProjectIndexPage.objects.get()
+            index = ProjectIndexPage.objects.filter(locale_id=default_locale_id()).get()
             self._organization()
             self._index(index)
             # Gerçek proje varsa (import_portfolio) temsili proje basılmaz: canlı vitrine örnek karışmasın.
-            real = ProjectPage.objects.filter(is_demo=False).exists()
+            real = ProjectPage.objects.filter(locale_id=default_locale_id()).filter(is_demo=False).exists()
             if not real:
                 for spec in PROJECTS:
                     self._project(index, spec)
@@ -343,10 +344,10 @@ class Command(BaseCommand):
         return img
 
     def _reset(self):
-        for p in ProjectPage.objects.filter(is_demo=True):
+        for p in ProjectPage.objects.filter(locale_id=default_locale_id()).filter(is_demo=True):
             p.delete()
         get_image_model().objects.filter(collection__name=DEMO_COLLECTION).delete()
-        home = HomePage.objects.get()
+        home = HomePage.objects.filter(locale_id=default_locale_id()).get()
         home.body = []
         home.save_revision().publish()
 
@@ -426,11 +427,13 @@ class Command(BaseCommand):
         return page
 
     def _home(self):
-        home = HomePage.objects.get()
+        home = HomePage.objects.filter(locale_id=default_locale_id()).get()
         if home.body:  # editör içerik girdiyse dokunma
             return
-        real = list(ProjectPage.objects.live().filter(is_demo=False).order_by("path")[:3])
-        featured = real or [ProjectPage.objects.get(slug=s) for s in FEATURED]
+        real = list(
+            ProjectPage.objects.filter(locale_id=default_locale_id()).live().filter(is_demo=False).order_by("path")[:3]
+        )
+        featured = real or [ProjectPage.objects.filter(locale_id=default_locale_id()).get(slug=s) for s in FEATURED]
         home.seo_title = "İstanbul Kentsel Dönüşüm ve İnşaat | Kanca İnşaat"
         home.search_description = (
             "İstanbul'da riskli yapı tespitinden anahtar teslime kentsel dönüşüm: kat karşılığı, anahtar teslim "

@@ -1,0 +1,114 @@
+{
+  "slug": "who-can-receive-rent-assistance",
+  "title": "Who can receive rent assistance in urban transformation?",
+  "summary": "Owners, tenants and holders of limited real rights in a risky building, and a caretaker living in the caretaker's flat, can receive rent assistance. Owners do not have to live in the building; each person receives assistance for only one independent unit of the same type.",
+  "tags": [
+    "rent assistance",
+    "who is eligible",
+    "owner",
+    "tenant",
+    "caretaker",
+    "conditions"
+  ],
+  "legal_basis": [
+    "Implementing Regulation Art. 16",
+    "Rent Assistance Guide Art. 9, 11"
+  ],
+  "body": [
+    {
+      "type": "table",
+      "head": [
+        "Who",
+        "Condition",
+        "Assistance"
+      ],
+      "rows": [
+        [
+          "Owner",
+          "Does not need to live in the building; at most one independent unit of the same type",
+          "Monthly amount, 18 months"
+        ],
+        [
+          "Tenant (home)",
+          "Living in the risky building as a tenant",
+          "2 times the monthly amount, in a single payment"
+        ],
+        [
+          "Tenant (workplace)",
+          "Running a workplace in the risky building",
+          "2 times the monthly amount, in a single payment"
+        ],
+        [
+          "Holder of a limited real right",
+          "Living in the building or running a workplace there",
+          "5 times the monthly amount, in a single payment"
+        ],
+        [
+          "Caretaker",
+          "Living in the caretaker's flat",
+          "5 times the monthly amount, in a single payment"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Rules to know"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Assistance is given for buildings **vacated by agreement**, and the building must have been demolished for payments to start.",
+        "An owner receives assistance for only **one** independent unit of the same type. An owner with a home and a workplace can apply separately for each.",
+        "In a shared flat, each co-owner benefits **in proportion to their share**.",
+        "In the same flat, relatives of the first, second and third degree cannot separately receive assistance as owner and tenant. If the owner does not live in that building, a relative living in the flat can benefit as a tenant.",
+        "A new owner who bought the flat before demolition can apply. Applications from those who bought after the building was demolished and became land are not considered.",
+        "If the right holder dies while payments are ongoing, the remaining instalments are paid to their heirs.",
+        "The same person cannot benefit from both rent assistance and housing loan interest support."
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Those without a title deed"
+    },
+    {
+      "type": "p",
+      "text": "The Regulation also provides that rent assistance may be given, within the framework of the relevant Council of Ministers Decision, to those who use the building without being an owner, tenant or holder of a limited real right, and to owners of informal houses (gecekondu). Details: [houses without a title deed and gecekondu](/kentsel-donusum/bilgi-bankasi/tapusuz-ev-gecekondu-kira-yardimi/)."
+    },
+    {
+      "type": "note",
+      "text": "Where possible, the administration may also allocate temporary housing or workplaces until the new home is delivered, instead of rent assistance."
+    }
+  ],
+  "faq": [
+    {
+      "q": "If the owner does not live in the flat, do they receive rent assistance?",
+      "a": "Yes. Owners do not have to be resident; it is paid for at most one independent unit of the same type."
+    },
+    {
+      "q": "I have two flats; can I receive rent assistance for both?",
+      "a": "No. It is paid for only one independent unit of the same type. Separate applications can be made for one home and one workplace."
+    },
+    {
+      "q": "Can both the landlord and the tenant receive assistance for the same flat?",
+      "a": "Yes; the owner receives the monthly assistance and the tenant the one-off assistance. However, an owner and tenant who are relatives up to the third degree cannot both benefit for the same flat."
+    },
+    {
+      "q": "I bought the building after demolition; can I receive rent assistance?",
+      "a": "No. Applications from a new owner who bought after the building was demolished and became land are not considered."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Implementing Regulation of Law No. 6306 (last amended 4 February 2026, in Turkish)",
+      "publisher": "Legislation Information System"
+    },
+    {
+      "title": "Rent Assistance Application Guide (2024, in Turkish)",
+      "publisher": "Ministry of Environment, Urbanisation and Climate Change, Urban Transformation Presidency"
+    },
+    {
+      "title": "Ministry Istanbul page: rent assistance (in Turkish)",
+      "publisher": "Ministry of Environment, Urbanisation and Climate Change"
+    }
+  ]
+}

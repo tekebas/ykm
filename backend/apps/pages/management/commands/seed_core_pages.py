@@ -12,6 +12,7 @@ from django.core.management.base import BaseCommand
 from django.db import transaction
 from wagtail.models import Page
 
+from apps.core.i18n import default_locale_id
 from apps.pages.content.core_pages import ABOUT, CONTACT
 from apps.pages.content.legal import ANALYTICS_STALE_MARKERS, LEGAL_PAGES, REVIEW_NOTE
 from apps.pages.management.commands.seed_demo_content import fill_organization
@@ -56,7 +57,7 @@ class Command(BaseCommand):
 
     @transaction.atomic
     def handle(self, *args, force=False, analytics=False, **opts):
-        home = HomePage.objects.first()
+        home = HomePage.objects.filter(locale_id=default_locale_id()).first()
         if home is None:
             self.stderr.write("Önce bootstrap_site çalıştırın.")
             return
@@ -72,7 +73,7 @@ class Command(BaseCommand):
     # --- yardımcılar -------------------------------------------------------------------
     @staticmethod
     def _mentions_no_analytics(kind) -> bool:
-        page = LegalPage.objects.filter(legal_kind=kind).first()
+        page = LegalPage.objects.filter(locale_id=default_locale_id()).filter(legal_kind=kind).first()
         return page is not None and any(m in page.body for m in ANALYTICS_STALE_MARKERS)
 
     def _publish(self, page):
@@ -98,14 +99,14 @@ class Command(BaseCommand):
         self._publish(page)
 
     def _legal(self, home, slug, title, kind, intro, body, description, force):
-        existing = LegalPage.objects.filter(legal_kind=kind).first()
+        existing = LegalPage.objects.filter(locale_id=default_locale_id()).filter(legal_kind=kind).first()
         if existing is None:
             old = home.get_children().filter(slug=slug).first()
             if old is not None:
                 old = old.specific
                 # Eski iskelet /kvkk/'yı boş esnek sayfa olarak açıyordu: boşsa hukuki metin sayfasına çevir.
                 if isinstance(old, FlexPage) and not len(old.body) and not old.intro:
-                    Page.objects.get(pk=old.pk).delete()
+                    Page.objects.filter(locale_id=default_locale_id()).get(pk=old.pk).delete()
                 else:
                     self.stderr.write(f"/{slug}/ dolu ve hukuki metin sayfası değil; atlandı.")
                     return

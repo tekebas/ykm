@@ -1,0 +1,106 @@
+{
+  "slug": "tenants-rights-in-urban-transformation",
+  "title": "What are a tenant's rights in urban transformation?",
+  "summary": "A tenant cannot object to the risky building assessment and does not take part in the decision; when the building is vacated, they move out too. In return, the tenant can receive one-off rent assistance equal to twice the monthly rent assistance (16,000 TL in Istanbul, based on 8,000 TL).",
+  "tags": [
+    "tenant",
+    "rent assistance",
+    "vacating",
+    "workplace"
+  ],
+  "legal_basis": [
+    "Law No. 6306 Art. 3, 5, 6, 7",
+    "Implementing Regulation Art. 16"
+  ],
+  "body": [
+    {
+      "type": "table",
+      "head": [
+        "Topic",
+        "Tenant's position"
+      ],
+      "rows": [
+        [
+          "Objection to the risky building assessment",
+          "The right to object belongs to the owners and their legal representatives"
+        ],
+        [
+          "Rebuilding decision",
+          "Owners take the decision by a majority of land shares; the tenant has no vote"
+        ],
+        [
+          "Vacating",
+          "The period given for demolition applies to everyone in the building"
+        ],
+        [
+          "Rent assistance",
+          "2 times the monthly rent assistance, in a single payment"
+        ],
+        [
+          "Tenant running a workplace",
+          "Likewise 2 times, in a single payment"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "text": "How does a tenant receive rent assistance?"
+    },
+    {
+      "type": "list",
+      "items": [
+        "The application is made **within one year** of the vacating or demolition date.",
+        "In Istanbul, applications are made to the **district municipality** where the risky building is.",
+        "The conditions and documents in the Ministry's Rent Assistance Guide apply; keep ready documents showing that you actually lived in the building (lease, utility subscriptions, residence certificate)."
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Relationship with the landlord"
+    },
+    {
+      "type": "p",
+      "text": "Before vacating, settle the deposit, rent paid in advance and utility accounts with the landlord in writing. The Law also provides that those who have used the building as tenants for at least one year may be given a home, workplace or loan, and that they can benefit from fee and tax exemptions in their transactions under Law No. 6306."
+    },
+    {
+      "type": "note",
+      "text": "Other claims arising from the lease (such as compensation or re-letting) are subject to general tenancy law; consult a lawyer on this."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can a tenant stop urban transformation?",
+      "a": "No. The rights to object and decide lie with the owners; if vacating is obstructed, the administration can carry it out with police support."
+    },
+    {
+      "q": "How much rent assistance is given to a tenant?",
+      "a": "Twice the monthly rent assistance set by the Ministry, in a single payment. As the monthly amount in Istanbul is 8,000 TL, the tenant receives 16,000 TL."
+    },
+    {
+      "q": "Where does a tenant apply for rent assistance?",
+      "a": "In Istanbul, to the district municipality where the risky building is, within one year of vacating or demolition."
+    },
+    {
+      "q": "Does a shop tenant also receive assistance?",
+      "a": "Yes. Tenants running a workplace in the building can also receive one-off assistance equal to twice the monthly amount."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Law No. 6306 on the Transformation of Areas under Disaster Risk (in Turkish)",
+      "publisher": "Legislation Information System"
+    },
+    {
+      "title": "Implementing Regulation of Law No. 6306 (last amended 4 February 2026, in Turkish)",
+      "publisher": "Legislation Information System"
+    },
+    {
+      "title": "Ministry Istanbul page: rent assistance (in Turkish)",
+      "publisher": "Ministry of Environment, Urbanisation and Climate Change"
+    },
+    {
+      "title": "Ministry: rent support in Istanbul 8,000 TL (in Turkish)",
+      "publisher": "Ministry of Environment, Urbanisation and Climate Change"
+    }
+  ]
+}

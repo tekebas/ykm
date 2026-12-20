@@ -2,26 +2,30 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { JsonLd } from "@/components/JsonLd";
+import { LANG_META, langPrefix, type Lang } from "@/i18n/config";
+import { getLocalizer } from "@/i18n/paths";
+import { getLang, getT } from "@/i18n/server";
 import { getAncestors } from "@/lib/cms";
 import { breadcrumbLd } from "@/lib/jsonld";
 import { withBase } from "@/lib/site";
 import type { AnyPage } from "@/lib/types";
 
-export const fmtDate = (d: string | null | undefined, style: "long" | "month" = "long") =>
+export const fmtDate = (d: string | null | undefined, style: "long" | "month" = "long", lang: Lang = "tr") =>
   d
-    ? new Intl.DateTimeFormat("tr-TR", style === "month" ? { month: "long", year: "numeric" } : { dateStyle: "long" }).format(
+    ? new Intl.DateTimeFormat(LANG_META[lang].intl, style === "month" ? { month: "long", year: "numeric" } : { dateStyle: "long" }).format(
         new Date(d),
       )
     : null;
 
 export async function Breadcrumbs({ page, path, tone = "light" }: { page: AnyPage; path: string; tone?: "light" | "dark" }) {
   const dark = tone === "dark";
-  const ancestors = await getAncestors(page.id);
-  const items = [{ name: "Ana sayfa", path: "/" }, ...ancestors, { name: page.title, path }];
+  const [lang, t] = await Promise.all([getLang(), getT()]);
+  const ancestors = await getAncestors(page.id, lang);
+  const items = [{ name: t("Ana sayfa"), path: `${langPrefix(lang)}/` }, ...ancestors, { name: page.title, path }];
   return (
     <>
       <nav
-        aria-label="Konum"
+        aria-label={t("Konum")}
         className={dark ? "eyebrow text-stone-700" : "container-x eyebrow pt-10 text-stone-500 md:pt-14"}
       >
         <ol className="flex flex-wrap gap-1">
@@ -83,7 +87,7 @@ export async function PhotoHeader({
         </div>
         {/* Fotoğraf: karartma yok; sağ altta kayık altın çerçeve derinlik verir */}
         <div className="relative md:col-span-6 xl:col-span-5">
-          <span className="absolute -bottom-3 -right-3 left-8 top-8 border border-gilt/70 md:-bottom-4 md:-right-4" aria-hidden="true" />
+          <span className="absolute -bottom-3 -end-3 start-8 top-8 border border-gilt/70 md:-bottom-4 md:-end-4" aria-hidden="true" />
           <div className="relative aspect-[4/3] overflow-hidden bg-raised md:aspect-[4/5] xl:aspect-[5/6]">
             <Image src={withBase(image.url)} alt="" fill priority sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
           </div>
@@ -116,13 +120,14 @@ export async function ProcessHeader({
   steps: number;
   stepsAnchor: string;
 }) {
+  const [t, L] = await Promise.all([getT(), getLocalizer()]);
   return (
     <header className="relative bg-night text-fg md:grid md:min-h-[38rem] md:grid-cols-2 xl:min-h-[44rem]">
       <div className="relative aspect-[10/9] w-full overflow-hidden md:order-2 md:aspect-auto md:h-full">
         <Image src={withBase(KD_HERO_IMAGE)} alt="" fill priority sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
         <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-night to-transparent md:hidden" aria-hidden="true" />
       </div>
-      <div className="container-x relative -mt-16 flex flex-col pb-10 md:order-1 md:mt-0 md:max-w-none md:justify-center md:py-16 md:pl-12 md:pr-12 xl:pl-16">
+      <div className="container-x relative -mt-16 flex flex-col pb-10 md:order-1 md:mt-0 md:max-w-none md:justify-center md:py-16 md:ps-12 md:pe-12 xl:ps-16">
         {/* Sayfa yolu: geniş ekranda başlığın üstünde, mobilde düğmelerin altında (ilk ekran fotoğraf ve başlığa kalsın) */}
         <div className="order-last mt-8 md:order-first md:mt-0">
           <Breadcrumbs page={page} path={path} tone="dark" />
@@ -130,11 +135,11 @@ export async function ProcessHeader({
         <h1 className="display text-[3.4rem] font-semibold leading-[0.92] md:mt-10 md:text-7xl xl:text-[6.25rem]">{title}</h1>
         {intro ? <p className="mt-5 max-w-xl text-lg leading-relaxed text-stone-700 md:mt-7">{intro}</p> : null}
         <div className="mt-6 flex gap-3 md:mt-9">
-          <Link href="/teklif-al/" className="btn btn-gilt flex-1 justify-center whitespace-nowrap !px-4 sm:flex-none sm:!px-6">
-            Ön analiz iste
+          <Link href={L("/teklif-al/")} className="btn btn-gilt flex-1 justify-center whitespace-nowrap !px-4 sm:flex-none sm:!px-6">
+            {t("Ön analiz iste")}
           </Link>
           <a href={`#${stepsAnchor}`} className="btn btn-outline-light flex-1 justify-center whitespace-nowrap !px-4 sm:flex-none sm:!px-6">
-            {steps} adımı gör
+            {t("{n} adımı gör", { n: steps })}
           </a>
         </div>
       </div>

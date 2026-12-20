@@ -1,0 +1,213 @@
+{
+  "slug": "world-bank-backed-3-million-tl-loan",
+  "title": "World Bank-backed 3 million TL urban transformation loan",
+  "summary": "The Ministry of Environment, Urbanisation and Climate Change, with World Bank financing, lends owners of risky buildings up to 3 million TL per independent unit: 0.69% monthly interest, no payments for the first 12 months, maturity up to 180 months.",
+  "tags": [
+    "3 million TL",
+    "World Bank",
+    "Ministry",
+    "loan",
+    "0.69%"
+  ],
+  "legal_basis": [
+    "Law No. 6306"
+  ],
+  "body": [
+    {
+      "type": "p",
+      "text": "The loan is part of the **Climate and Disaster Resilient Cities Project**, run by the Ministry with World Bank financing. The package for Istanbul was announced on 3 April 2026; the first phase covers Istanbul, İzmir, Kocaeli, Sakarya, Tekirdağ, Manisa and Kahramanmaraş."
+    },
+    {
+      "type": "table",
+      "head": [
+        "Condition",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Upper limit",
+          "3,000,000 TL per independent unit (in proportion to the title deed share)"
+        ],
+        [
+          "Interest",
+          "0.69% per month"
+        ],
+        [
+          "Grace period",
+          "First 12 months"
+        ],
+        [
+          "Maturity",
+          "At most 180 months, equal instalments"
+        ],
+        [
+          "Example instalment",
+          "About 29,157 TL/month for 3,000,000 TL"
+        ],
+        [
+          "Income condition",
+          "The instalment cannot exceed 70% of documented household income"
+        ],
+        [
+          "Collateral",
+          "First-degree mortgage of at least 2 times the loan amount"
+        ],
+        [
+          "Early repayment",
+          "No penalty"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Who can apply?"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Individual owners of buildings assessed as risky under Law No. 6306.",
+        "Each right holder can apply for only one independent unit.",
+        "Foundation work on the new building must not have started.",
+        "There must be no enforcement, collection or seizure record.",
+        "Joint ownership must be converted into shared (co-)ownership before applying."
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Interest discount"
+    },
+    {
+      "type": "table",
+      "head": [
+        "Criterion",
+        "Annual discount"
+      ],
+      "rows": [
+        [
+          "No titled home other than the risky building",
+          "0.25 points"
+        ],
+        [
+          "Household income below the provincial threshold (Istanbul: 72,314 TL)",
+          "0.25 points"
+        ],
+        [
+          "Retiree, over 65, relative of a martyr, veteran, widow/orphan, 40% disabled, female head of household",
+          "0.25 points"
+        ],
+        [
+          "New building with A-class Energy Performance Certificate",
+          "0.50 points"
+        ],
+        [
+          "New building with B-class Energy Performance Certificate",
+          "0.25 points"
+        ],
+        [
+          "Maximum total",
+          "1.25 points"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Application steps"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "The owners agree with a contractor holding a suitable authorisation certificate (at least group G).",
+        "The contractor who obtains the building permit registers the project in the Ministry's system via e-Devlet.",
+        "After Ministry approval, the owner makes a preliminary application on e-Devlet.",
+        "Within three months of approval, the owner applies with their documents to a partner bank.",
+        "The bank carries out the income and credit assessment; the loan is deposited into a blocked account in the owner's name."
+      ]
+    },
+    {
+      "type": "h",
+      "text": "How is the money paid to the contractor?"
+    },
+    {
+      "type": "table",
+      "head": [
+        "Construction stage",
+        "Share released"
+      ],
+      "rows": [
+        [
+          "Excavation and foundation",
+          "15%"
+        ],
+        [
+          "40% of the structural system",
+          "20%"
+        ],
+        [
+          "Remaining structural system",
+          "20%"
+        ],
+        [
+          "Completion of the shell",
+          "15%"
+        ],
+        [
+          "Installations and interior works",
+          "15%"
+        ],
+        [
+          "Handover",
+          "15%"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Difference from Yarısı Bizden"
+    },
+    {
+      "type": "p",
+      "text": "The same person cannot benefit from both; owners in the same building can choose different support. Yarısı Bizden includes a grant and does not look at income; this loan has no grant, a higher amount and an income condition. You can see your instalment in the [calculator](/kentsel-donusum/#destek)."
+    },
+    {
+      "type": "note",
+      "text": "The conditions are taken from the Ministry's implementation guide and may be updated. Confirm with a partner bank and the Provincial Directorate before applying."
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is the monthly instalment for the 3 million TL loan?",
+      "a": "About 29,157 TL at 0.69% monthly interest over 180 months. If you meet the interest discount conditions, the instalment falls."
+    },
+    {
+      "q": "I applied for Yarısı Bizden; can I also get this loan?",
+      "a": "The same person cannot benefit from both. You need to choose one."
+    },
+    {
+      "q": "Which banks provide the loan?",
+      "a": "Banks that have signed a protocol with the Urban Transformation Presidency. See the Ministry's project page for the current list."
+    },
+    {
+      "q": "Will I make payments in the first year?",
+      "a": "No, the first 12 months are payment-free; instalments start at the end of this period."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Implementation Guide for Owners of Risky Buildings (Climate and Disaster Resilient Cities Project, in Turkish)",
+      "publisher": "Ministry of Environment, Urbanisation and Climate Change, Urban Transformation Presidency"
+    },
+    {
+      "title": "Ministry: new support package for Istanbul (in Turkish)",
+      "publisher": "Ministry of Environment, Urbanisation and Climate Change"
+    },
+    {
+      "title": "Climate and Disaster Resilient Cities Project",
+      "publisher": "Ministry of Environment, Urbanisation and Climate Change"
+    },
+    {
+      "title": "Milliyet: Can Yarısı Bizden applicants take out the loan? (in Turkish)",
+      "publisher": "Milliyet"
+    }
+  ]
+}

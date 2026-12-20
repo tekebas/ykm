@@ -19,6 +19,7 @@ from django.core.management.base import BaseCommand
 from django.db import transaction
 from wagtail.models import Page, Site
 
+from apps.core.i18n import default_locale_id
 from apps.core.models import OrganizationSettings
 from apps.pages.content.core_pages import ABOUT, CONTACT
 from apps.pages.management.commands.seed_core_pages import Command as CoreSeed
@@ -94,7 +95,7 @@ class Command(BaseCommand):
             site.site_name = BRAND
             site.save(update_fields=["site_name"])
             self._log(f"Site adı: {site.hostname}")
-        home = HomePage.objects.first()
+        home = HomePage.objects.filter(locale_id=default_locale_id()).first()
         if home and home.title == "YKM":
             home.title = BRAND
             home.draft_title = BRAND
@@ -102,7 +103,7 @@ class Command(BaseCommand):
             self._log("Ana sayfa başlığı")
 
     def _seo(self):
-        for page in Page.objects.all().specific():
+        for page in Page.objects.filter(locale_id=default_locale_id()).all().specific():
             if page.depth < 2:
                 continue
             new_seo, new_desc = rebrand_text(page.seo_title or ""), rebrand_text(page.search_description or "")
@@ -116,7 +117,7 @@ class Command(BaseCommand):
             self._log(f"SEO metni: {page.url_path}")
 
     def _flex(self):
-        home = HomePage.objects.first()
+        home = HomePage.objects.filter(locale_id=default_locale_id()).first()
         if home is None:
             return
         seed = CoreSeed()
@@ -137,7 +138,7 @@ class Command(BaseCommand):
     def _legal(self, old_ctx, new_ctx):
         keys = ("{org_address}", "{org_phone}")
         pairs = [(old_ctx[k], new_ctx[k]) for k in keys if old_ctx[k] not in ("—", new_ctx[k])]
-        for page in LegalPage.objects.all():
+        for page in LegalPage.objects.filter(locale_id=default_locale_id()).all():
             body = page.body
             for old, new in pairs:
                 body = body.replace(old, new)

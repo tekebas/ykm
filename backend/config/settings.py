@@ -40,6 +40,8 @@ INSTALLED_APPS = [
     "wagtail.contrib.forms",
     "wagtail.contrib.redirects",
     "wagtail.contrib.settings",
+    "wagtail.contrib.simple_translation",
+    "wagtail.locales",
     "wagtail.embeds",
     "wagtail.sites",
     "wagtail.users",
@@ -113,6 +115,9 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 
 LANGUAGE_CODE = "tr"
+# Site dilleri (12/2026): Türkçe ana dil (önek yok), İngilizce /en/, Arapça /ar/ (RTL). Panel dili ayrı
+# (WAGTAILADMIN_PERMITTED_LANGUAGES); bu liste yalnız içerik ve sayfa adresleri içindir.
+LANGUAGES = [("tr", "Türkçe"), ("en", "English"), ("ar", "العربية")]
 TIME_ZONE = "Europe/Istanbul"
 USE_I18N = True
 USE_TZ = True
@@ -164,7 +169,12 @@ FRONTEND_URL = env("FRONTEND_URL", "http://localhost:3000").rstrip("/")
 # ISR yenileme çağrısı için iç ağ adresi (docker: http://frontend:3000); boşsa genel adres kullanılır
 FRONTEND_INTERNAL_URL = env("FRONTEND_INTERNAL_URL", FRONTEND_URL).rstrip("/")
 WAGTAILADMIN_BASE_URL = env("WAGTAILADMIN_BASE_URL", "http://localhost:8000")
-WAGTAIL_I18N_ENABLED = False  # VARSAYIM: v1 yalnız Türkçe
+# Çok dilli içerik: her dilin kendi sayfa ağacı (Türkçe ağacın çevirileri). Çeviriler panelden
+# "Çevir" ile ya da `sync_translations` komutuyla (content/i18n/) oluşturulur.
+WAGTAIL_I18N_ENABLED = True
+WAGTAIL_CONTENT_LANGUAGES = LANGUAGES
+WAGTAILADMIN_PERMITTED_LANGUAGES = [("tr", "Türkçe"), ("en", "English")]
+WAGTAILSIMPLETRANSLATION_SYNC_PAGE_TREE = False
 WAGTAILSEARCH_BACKENDS = {"default": {"BACKEND": "wagtail.search.backends.database"}}
 WAGTAILIMAGES_FORMAT_CONVERSIONS = {"bmp": "jpeg", "webp": "webp", "avif": "avif"}
 WAGTAILDOCS_EXTENSIONS = ["pdf", "docx", "xlsx"]

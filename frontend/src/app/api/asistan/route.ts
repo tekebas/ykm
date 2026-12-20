@@ -4,6 +4,7 @@ import { allow } from "@/lib/assistant/rate-limit";
 import { answerFromSite } from "@/lib/assistant/search";
 import { assistantMode, errorMessage, streamAnswer } from "@/lib/assistant/server";
 import { parseChat } from "@/lib/assistant/shared";
+import { DEFAULT_LANG, isLang } from "@/i18n/config";
 import { clientIpFrom } from "@/lib/backend";
 
 export const dynamic = "force-dynamic";
@@ -31,7 +32,9 @@ export async function POST(request: Request) {
   if (!messages) return NextResponse.json({ error: "Mesaj okunamadı ya da çok uzun." }, { status: 400, headers: NO_STORE });
 
   if (mode === "search") {
-    const answer = await answerFromSite(messages[messages.length - 1].content);
+    const raw = (body as { lang?: unknown }).lang;
+    const lang = typeof raw === "string" && isLang(raw) ? raw : DEFAULT_LANG;
+    const answer = await answerFromSite(messages[messages.length - 1].content, lang);
     return new Response(answer, { headers: TEXT });
   }
 

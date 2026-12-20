@@ -1,0 +1,66 @@
+{
+  "slug": "when-can-the-contractor-sell-flats-in-its-share",
+  "title": "When can the contractor sell the flats in its own share?",
+  "summary": "Under Law No. 6306, the contractor can sell the independent units in its share only in line with the progress of construction and with the authority's permission. The authority determines the completion rate and allows sales up to ten percentage points below that rate; selling more requires the consent of all owners.",
+  "tags": [
+    "contractor",
+    "flat sales",
+    "construction progress",
+    "10 percent",
+    "off-plan sales"
+  ],
+  "legal_basis": [
+    "Law No. 6306 Art. 6/13"
+  ],
+  "body": [
+    {
+      "type": "p",
+      "text": "This rule protects against the risk of a contractor selling all the flats in its share before finishing the building and then abandoning the work."
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "The contractor applies to the authority for permission to sell the independent units in its share.",
+        "The authority determines the **completion rate** of the construction through an on-site inspection or by checking the building inspection system.",
+        "The authority notifies the land registry office that the contractor's share may be sold up to a rate **ten percentage points below** the completion rate.",
+        "Selling at or above the completion rate requires the consent of **all owners**."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "In other words, the share the contractor may sell always stays behind the level the construction has reached; the contractor's entire share cannot be sold before the building progresses."
+    },
+    {
+      "type": "h",
+      "text": "In practice"
+    },
+    {
+      "type": "list",
+      "items": [
+        "The sales permission is sent to the land registry office, and sales at the land registry follow this permission.",
+        "You can also write into your contract at which stage the flats in the contractor's share are released; the limit in the Law is a minimum safeguard."
+      ]
+    },
+    {
+      "type": "note",
+      "text": "If you are buying a flat from a contractor, confirm with the land registry office that the flat is in the contractor's share and that a sales permission exists."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can the contractor sell flats before construction starts?",
+      "a": "In projects under Law 6306 the contractor can sell the flats in its share only in line with construction progress and with the authority's permission; the authority allows sales up to ten percentage points below the completion rate it determines."
+    },
+    {
+      "q": "Can more be sold with the owners' permission?",
+      "a": "Yes, but this requires the consent of all owners."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Law No. 6306 on the Transformation of Areas under Disaster Risk (in Turkish)",
+      "publisher": "Legislation Information System"
+    }
+  ]
+}

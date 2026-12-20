@@ -1,11 +1,13 @@
 import "server-only";
 
+import { DEFAULT_LANG, type Lang } from "@/i18n/config";
+import { getLocalizer } from "@/i18n/paths";
+import { makeT } from "@/i18n/translate";
 import { emptyOnError, getSiteInfo, listAllPages, listLlmsFull, type IndexedPage, type LlmsFullPage } from "@/lib/cms";
 import { entryMarkdown, kbEntries, kbPath } from "@/lib/kb";
+import { apartmentSpec } from "@/lib/kb/apartment-spec";
 import { absolutizeLinks, joinLines, llmsHeader } from "@/lib/llms";
 import { absoluteUrl } from "@/lib/site";
-
-import spec from "../../content/kentsel-donusum/daire-yapilari.json";
 
 const date = (d: string | null) => (d ? d.slice(0, 10) : null);
 
@@ -14,34 +16,39 @@ const date = (d: string | null) => (d ? d.slice(0, 10) : null);
  * İndekslenebilir Wagtail sayfaları (temsili projeler, noindex sayfalar, pasif bloklar backend'de çıkarılır),
  * yayındaki bilgi bankası maddeleri ve daire yapıları. Her bölüm kaynak URL'si ve son güncelleme tarihiyle başlar.
  */
-export async function buildLlmsFull(): Promise<string> {
-  const [site, pages, index] = await Promise.all([
-    getSiteInfo(),
-    listLlmsFull().catch(emptyOnError<LlmsFullPage>),
-    listAllPages().catch(emptyOnError<IndexedPage>),
+export async function buildLlmsFull(lang: Lang = DEFAULT_LANG): Promise<string> {
+  const t = makeT(lang);
+  const [site, pages, index, L] = await Promise.all([
+    getSiteInfo(lang),
+    listLlmsFull(lang).catch(emptyOnError<LlmsFullPage>),
+    listAllPages(lang).catch(emptyOnError<IndexedPage>),
+    getLocalizer(lang),
   ]);
+  const spec = apartmentSpec(lang);
+  // Site içi göreli bağlantılar önce dile, sonra mutlak adrese çevrilir
+  const links = (md: string) => absolutizeLinks(md.replace(/\]\((\/[^)\s]*)\)/g, (_, p: string) => `](${L(p)})`));
   const sections = pages.flatMap((p) => [
     "",
     "---",
     "",
     `# ${p.title}`,
     "",
-    `Kaynak: ${absoluteUrl(p.path)}`,
-    date(p.lastmod) ? `Son güncelleme: ${date(p.lastmod)}` : "",
+    `${t("Kaynak:")} ${absoluteUrl(p.path)}`,
+    date(p.lastmod) ? `${t("Son güncelleme:")} ${date(p.lastmod)}` : "",
     "",
     // Backend blok başlıklarını ## ve altından yazar; sayfa başlığı # olarak kalır
-    p.markdown ? absolutizeLinks(p.markdown) : p.description,
+    p.markdown ? links(p.markdown) : p.description,
   ]);
-  const kb = kbEntries().flatMap((e) => [
+  const kb = kbEntries(lang).flatMap((e) => [
     "",
     "---",
     "",
     `# ${e.title}`,
     "",
-    `Kaynak: ${absoluteUrl(kbPath(e.slug))}`,
-    `Son güncelleme: ${e.updated}`,
+    `${t("Kaynak:")} ${absoluteUrl(L(kbPath(e.slug)))}`,
+    `${t("Son güncelleme:")} ${e.updated}`,
     "",
-    absolutizeLinks(entryMarkdown(e)),
+    links(entryMarkdown(e, t)),
   ]);
   const specMd = [
     "",
@@ -49,11 +56,11 @@ export async function buildLlmsFull(): Promise<string> {
     "",
     `# ${spec.title}`,
     "",
-    `Kaynak: ${absoluteUrl("/kentsel-donusum/daire-yapilari/")}`,
-    `Son güncelleme: ${spec.updated}`,
+    `${t("Kaynak:")} ${absoluteUrl(L("/kentsel-donusum/daire-yapilari/"))}`,
+    `${t("Son güncelleme:")} ${spec.updated}`,
     "",
     spec.intro,
-    ...(spec.groups as { title: string; rows: string[][]; note?: string }[]).flatMap((g) => ["", `## ${g.title}`, "", ...g.rows.map(([k, v]) => `- **${k}:** ${v}`), ...(g.note ? ["", g.note] : [])]),
+    ...spec.groups.flatMap((g) => ["", `## ${g.title}`, "", ...g.rows.map(([k, v]) => `- **${k}:** ${v}`), ...(g.note ? ["", g.note] : [])]),
   ];
-  return joinLines([...llmsHeader(site, index), ...sections, ...kb, ...specMd]);
+  return joinLines([...llmsHeader(site, index, lang, L), ...sections, ...kb, ...specMd]);
 }

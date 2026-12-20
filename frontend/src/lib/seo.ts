@@ -1,7 +1,37 @@
 import type { Metadata } from "next";
 
+import { DEFAULT_LANG, LANG_META, LANGS, type Lang } from "@/i18n/config";
+import { makeT } from "@/i18n/translate";
+
 import { absoluteUrl, DEFAULT_OG_IMAGE } from "./site";
 import type { BasePage, Image, SiteInfo } from "./types";
+
+/** Sayfanın dil karşılıkları (Türkçe/İngilizce/Arapça yollar). */
+export type Alternates = Partial<Record<Lang, string>>;
+
+/**
+ * hreflang: sayfanın yayındaki her dil karşılığı + x-default (Türkçe; yoksa ilk bulunan).
+ * Yalnız kendisi olan sayfada (çeviri yok) hreflang yazılmaz.
+ */
+export function hreflangs(alternates?: Alternates): Record<string, string> | undefined {
+  if (!alternates) return undefined;
+  const present = LANGS.filter((l) => alternates[l]);
+  if (present.length < 2) return undefined;
+  const out: Record<string, string> = {};
+  for (const l of present) out[LANG_META[l].hreflang] = absoluteUrl(alternates[l]!);
+  out["x-default"] = absoluteUrl(alternates[DEFAULT_LANG] ?? alternates[present[0]]!);
+  return out;
+}
+
+/** Diğer dillerin OpenGraph yerel kodları (og:locale:alternate). */
+const ogAlternates = (lang: Lang, alternates?: Alternates) =>
+  alternates ? LANGS.filter((l) => l !== lang && alternates[l]).map((l) => LANG_META[l].og) : undefined;
+
+/** Kurumun kısa tanıtımı (CMS'te Türkçe); çeviri sitesinde sözlükteki karşılığı. */
+export function orgDescription(site: SiteInfo | null, lang: Lang): string {
+  const text = site?.organization.short_description ?? "";
+  return text ? makeT(lang)(text) : "";
+}
 
 /** Uzun içerik (rehber/proje) Article, diğerleri website olarak paylaşılır. */
 const ARTICLE_TYPES = new Set(["DistrictGuidePage", "NeighbourhoodGuidePage", "ProjectPage", "LegalPage"]);
@@ -36,7 +66,7 @@ export function clipDescription(text: string | null | undefined, max = 158): str
  * Editörün elle yazdığı başka bir başlığa dokunulmaz.
  */
 function projectTitle(raw: string, brand?: string): string {
-  const m = raw.match(/^(.+?)(?:\s+—\s+(.+?))?\s*\|\s*Konut Projesi$/);
+  const m = raw.match(/^(.+?)(?:\s+—\s+(.+?))?\s*\|\s*(?:Konut Projesi|Residential Project|مشروع سكني)$/);
   if (!m || !brand) return raw;
   const [, name, district] = m;
   return `${name}${district && !name.includes(district) ? `, ${district}` : ""} | ${brand}`;
@@ -46,7 +76,13 @@ function projectTitle(raw: string, brand?: string): string {
  * Sayfa metadata'sı: title, description, canonical, robots, OpenGraph, Twitter.
  * Editör SEO başlığına markayı kendisi yazdıysa ("… | Kanca İnşaat") şablon ikinci kez eklemez.
  */
-export function pageMetadata(page: BasePage, path: string, site: SiteInfo | null = null): Metadata {
+export function pageMetadata(
+  page: BasePage,
+  path: string,
+  site: SiteInfo | null = null,
+  opts: { lang?: Lang; alternates?: Alternates } = {},
+): Metadata {
+  const lang = opts.lang ?? DEFAULT_LANG;
   const brand = site?.organization.brand_name;
   const type = page.meta.type.replace(/^pages\./, "");
   const seo = page.meta.seo_title || page.title;
@@ -65,11 +101,12 @@ export function pageMetadata(page: BasePage, path: string, site: SiteInfo | null
   return {
     title,
     description,
-    alternates: { canonical: url },
+    alternates: { canonical: url, languages: hreflangs(opts.alternates) },
     robots: page.noindex ? { index: false, follow: true } : undefined,
     openGraph: {
       type: isArticle ? "article" : "website",
-      locale: "tr_TR",
+      locale: LANG_META[lang].og,
+      alternateLocale: ogAlternates(lang, opts.alternates),
       siteName: brand,
       url,
       title: fullTitle,
@@ -89,8 +126,17 @@ export function pageMetadata(page: BasePage, path: string, site: SiteInfo | null
 /** Koddaki (CMS dışı) sayfalar için metadata: tek canonical, OG ve Twitter kartı. */
 export function staticMetadata(
   site: SiteInfo | null,
-  opts: { title: string; description: string; path: string; noindex?: boolean; article?: { modified?: string } },
+  opts: {
+    title: string;
+    description: string;
+    path: string;
+    noindex?: boolean;
+    article?: { modified?: string };
+    lang?: Lang;
+    alternates?: Alternates;
+  },
 ): Metadata {
+  const lang = opts.lang ?? DEFAULT_LANG;
   const brand = site?.organization.brand_name;
   const url = absoluteUrl(opts.path);
   const image = shareImage(site);
@@ -99,11 +145,12 @@ export function staticMetadata(
   return {
     title: opts.title,
     description,
-    alternates: { canonical: url },
+    alternates: { canonical: url, languages: hreflangs(opts.alternates) },
     robots: opts.noindex ? { index: false, follow: true } : undefined,
     openGraph: {
       type: opts.article ? "article" : "website",
-      locale: "tr_TR",
+      locale: LANG_META[lang].og,
+      alternateLocale: ogAlternates(lang, opts.alternates),
       siteName: brand,
       url,
       title: fullTitle,

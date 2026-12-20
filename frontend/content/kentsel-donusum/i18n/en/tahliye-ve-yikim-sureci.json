@@ -1,0 +1,72 @@
+{
+  "slug": "evacuation-and-demolition-process",
+  "title": "The evacuation and demolition process",
+  "summary": "Owners are given a period of no more than 90 days to have a risky building demolished. If demolition is not carried out in time, the authority evacuates and demolishes the building and recovers the cost from the owners. The demolition permit is issued within 6 working days once the building has been vacated and the subscriptions closed.",
+  "tags": [
+    "evacuation",
+    "demolition",
+    "90 days"
+  ],
+  "legal_basis": [
+    "Law No. 6306 Arts. 4, 5",
+    "Implementing Regulation Art. 8"
+  ],
+  "body": [
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Once the assessment is final, the authority asks the owners to evacuate and demolish the building and grants a period of **no more than 90 days**. Notice is given by a report posted on the building and a 15-day notice on e-Government and at the neighbourhood headman's office.",
+        "The owners vacate the building; electricity, water and natural gas subscriptions are closed.",
+        "The **demolition permit** is issued within 6 working days on the application of any one owner, without requiring the consent of the other owners.",
+        "A building not demolished within the period is reported to the district governor; evacuation and demolition are carried out by or on behalf of the authority with police support.",
+        "The cost of evacuation and demolition carried out by the authority is collected from the owners in proportion to their shares.",
+        "After demolition, the risky building annotation on the title deed is removed and it is noted that the parcel falls under the Law; the ground survey and permit procedures begin."
+      ]
+    },
+    {
+      "type": "h",
+      "text": "What to do before evacuation"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Close your subscriptions and photograph the final meter readings; the closure documents are needed for the demolition permit.",
+        "If you have a tenant, give written notice and settle the deposit and any rent paid in advance.",
+        "Prepare the documents for the rent assistance application; the application period is one year from evacuation or demolition."
+      ]
+    },
+    {
+      "type": "note",
+      "text": "The execution of the Regulation provision requiring electricity, water and natural gas to be cut off at the authority's request in buildings not demolished on time was suspended by the Council of State on 12 February 2026. The general provision of the Law and the requirement to close subscriptions for the demolition permit remain in force."
+    }
+  ],
+  "faq": [
+    {
+      "q": "What happens if I do not vacate?",
+      "a": "When the period expires, the authority can carry out evacuation and demolition with the district governor's permission and police support; the cost is collected from the owners."
+    },
+    {
+      "q": "Do all owners have to sign for demolition?",
+      "a": "No. The demolition permit is issued on the application of any one owner, without requiring the others' consent."
+    },
+    {
+      "q": "Who pays for demolition?",
+      "a": "The owners. In flat-for-land agreements the contractor usually takes on demolition; this should be written into the contract."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Law No. 6306 on the Transformation of Areas under Disaster Risk (in Turkish)",
+      "publisher": "Legislation Information System"
+    },
+    {
+      "title": "Implementing Regulation of Law No. 6306 (last amended 4 February 2026, in Turkish)",
+      "publisher": "Legislation Information System"
+    },
+    {
+      "title": "Istanbul Provincial Directorate of Environment, Urbanisation and Climate Change",
+      "publisher": "Ministry of Environment, Urbanisation and Climate Change"
+    }
+  ]
+}

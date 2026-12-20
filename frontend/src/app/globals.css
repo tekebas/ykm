@@ -8,6 +8,13 @@
 @import "@fontsource/cormorant-garamond/500.css";
 @import "@fontsource/cormorant-garamond/500-italic.css";
 @import "@fontsource/cormorant-garamond/600.css";
+/* Arapça sayfalar (12/2026): yalnız Arapça harf dilimi; Latin harfler yine Jost / Cormorant ile çizilir.
+   Türkçe/İngilizce sayfalarda Arapça karakter olmadığı için indirilmez. */
+@import "@fontsource/ibm-plex-sans-arabic/arabic-400.css";
+@import "@fontsource/ibm-plex-sans-arabic/arabic-500.css";
+@import "@fontsource/ibm-plex-sans-arabic/arabic-600.css";
+@import "@fontsource/amiri/arabic-400.css";
+@import "@fontsource/amiri/arabic-700.css";
 
 /*
  * Görsel kimlik "Lacivert & Altın" (12/2026): sitenin tamamı koyu lacivert kurumsal tema.
@@ -176,7 +183,7 @@ body { font-feature-settings: "kern", "liga"; font-size: 1.0625rem; line-height:
   /* Alt çizgili metin bağlantısı: çizgi hover'da soldan dolar */
   .link-line { position: relative; display: inline-flex; align-items: center; gap: .6rem; min-height: 2.75rem; padding-block: .6rem .45rem; font-size: .875rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; }
   .link-line::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor; opacity: .35; }
-  .link-line::before { content: ""; position: absolute; left: 0; bottom: 0; height: 1px; width: 0; background: currentColor; transition: width .6s var(--ease-out-soft); }
+  .link-line::before { content: ""; position: absolute; inset-inline-start: 0; bottom: 0; height: 1px; width: 0; background: currentColor; transition: width .6s var(--ease-out-soft); }
   .link-line:hover::before { width: 100%; }
 
   .hairline { border-color: var(--hair); }
@@ -188,10 +195,10 @@ body { font-feature-settings: "kern", "liga"; font-size: 1.0625rem; line-height:
 .prose-ykm h2 { font-family: var(--font-serif); font-weight: 500; font-size: 2.25rem; line-height: 1.15; color: var(--color-fg); margin: 2.75rem 0 1rem; }
 .prose-ykm h3 { font-family: var(--font-serif); font-weight: 500; font-size: 1.5rem; color: var(--color-fg); margin: 2rem 0 .5rem; }
 .prose-ykm p { margin: 1rem 0; }
-.prose-ykm ul { list-style: none; padding-left: 0; }
-.prose-ykm ul li { position: relative; padding-left: 1.5rem; margin: .4rem 0; }
-.prose-ykm ul li::before { content: ""; position: absolute; left: 0; top: .9em; width: .75rem; height: 1px; background: var(--color-accent); }
-.prose-ykm ol { list-style: decimal; padding-left: 1.5rem; }
+.prose-ykm ul { list-style: none; padding-inline-start: 0; }
+.prose-ykm ul li { position: relative; padding-inline-start: 1.5rem; margin: .4rem 0; }
+.prose-ykm ul li::before { content: ""; position: absolute; inset-inline-start: 0; top: .9em; width: .75rem; height: 1px; background: var(--color-accent); }
+.prose-ykm ol { list-style: decimal; padding-inline-start: 1.5rem; }
 .prose-ykm a { color: var(--color-accent); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .prose-ykm strong { font-weight: 500; color: var(--color-fg); }
 
@@ -331,3 +338,21 @@ body:has([data-quote-page]) .closing-cta { display: none; }
   @keyframes ai-pulse { 50% { box-shadow: 0 0 22px 5px rgb(94 231 255 / 0.8), 0 0 44px 8px rgb(139 123 255 / 0.5); } }
   @keyframes ai-ring { from { transform: scale(0.85); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }
 }
+
+/*
+ * SAĞDAN SOLA (Arapça, 12/2026). Bileşenler mantıksal sınıflar kullanır (ms-/me-/ps-/pe-/start-/end-,
+ * text-start); burada yalnız yazı tipi, harf aralığı ve yön gösteren işaretler.
+ * Arapça harfler birbirine bağlanır: harf aralığı (tracking) ve büyük harf dönüşümü bitişik yazıyı bozar.
+ */
+:root:lang(ar) {
+  --font-sans: "IBM Plex Sans Arabic", "Jost", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+  --font-serif: "Amiri", "Cormorant Garamond", Georgia, "Times New Roman", serif;
+}
+:lang(ar) * { letter-spacing: 0 !important; }
+:lang(ar) body { line-height: 1.8; }
+:lang(ar) .display { line-height: 1.35; }
+/* Yön oku (→): RTL'de aynalanır; okuyucuya "ileri" yine okuma yönünü gösterir */
+[dir="rtl"] .dir-arrow { display: inline-block; transform: scaleX(-1); }
+/* Telefon, e-posta, ada/parsel gibi Latin değerler sağdan sola satırda karışmasın */
+[dir="rtl"] .phone, [dir="rtl"] [data-ltr] { direction: ltr; unicode-bidi: isolate; }
+

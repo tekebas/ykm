@@ -1,5 +1,8 @@
 import "server-only";
 
+import { DEFAULT_LANG, type Lang } from "@/i18n/config";
+import { getLocalizer } from "@/i18n/paths";
+import { makeT } from "@/i18n/translate";
 import { emptyOnError, getSiteInfo, listAllPages, type IndexedPage } from "@/lib/cms";
 import { KEY_FACTS, SERVICES } from "@/lib/geo";
 import { kbEntries, kbPath } from "@/lib/kb";
@@ -52,26 +55,63 @@ const SYNONYMS: Record<string, string> = {
   kredi: "kredi destek",
 };
 
-/** Küçük harf (tr), aksansız, noktalamasız kelimeler; 5 harften uzunları ilk 5 harfe indirilir (Türkçe ekleri atar). */
-function stems(text: string): string[] {
-  return text
+const STOP_EN = new Set(
+  "a an the and or of to in on for with is are was be can do does did i we you my our your me us it this that what how which who when where why will would should could please hello hi thanks about from at by as if".split(" "),
+);
+// Arapça: sık bağlaç ve soru kelimeleri (harf birleştirmesinden sonraki biçimleriyle)
+const STOP_AR = new Set("في من الي علي عن مع هل ما ماذا كيف متي اين لماذا هو هي انا نحن انت هذا هذه ذلك التي الذي او و ثم كم مرحبا شكرا لو ان".split(" "));
+
+/** Arapça yazım farklarını birleştirir: hareke ve tatvil silinir, elif/ye/te-merbuta biçimleri tekleşir. */
+const foldAr = (s: string) =>
+  s
+    .replace(/[\u064B-\u0652\u0640]/g, "")
+    .replace(/[إأآٱ]/g, "ا")
+    .replace(/ى/g, "ي")
+    .replace(/ة/g, "ه")
+    .replace(/[ؤئ]/g, "ء");
+
+/**
+ * Arama kökleri. Türkçe: küçük harf, aksansız, 5 harften uzunları ilk 5 harf (ekleri atar). İngilizce: küçük harf,
+ * çoğul/sık ekler atılır, ilk 6 harf. Arapça: harf birleştirme, "ال" ve bağlaç önekleri ile sık sonekler atılır.
+ */
+function stems(text: string, lang: Lang = DEFAULT_LANG): string[] {
+  const base = text.replace(/\[([^\]]*)\]\([^)]*\)/g, "$1");
+  if (lang === "ar") {
+    return foldAr(base)
+      .replace(/[^\u0621-\u064A0-9a-zA-Z]+/g, " ")
+      .split(" ")
+      .map((w) => w.replace(/^(وال|بال|كال|فال|لل|ال)/, "").replace(/^[وف](?=...)/, ""))
+      .map((w) => w.replace(/(ات|ون|ين|ها|هم|كم|نا|يه|يه)$/, ""))
+      .filter((w) => w.length >= 2 && !STOP_AR.has(w))
+      .map((w) => (w.length > 5 ? w.slice(0, 5) : w));
+  }
+  if (lang === "en") {
+    return base
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, " ")
+      .split(" ")
+      .filter((w) => w.length >= 2 && !STOP_EN.has(w))
+      .map((w) => w.replace(/(ies|es|s|ing|ed)$/, "") || w)
+      .map((w) => (w.length > 6 ? w.slice(0, 6) : w));
+  }
+  return base
     .toLocaleLowerCase("tr-TR")
     .replace(/[çğıöşüâîû]/g, (c) => FOLD[c] ?? c)
-    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
     .replace(/[^a-z0-9]+/g, " ")
     .split(" ")
     .filter((w) => w.length >= 2 && !STOP.has(w))
     .map((w) => (w.length > 5 ? w.slice(0, 5) : w));
 }
 
-const withSynonyms = (q: string[]) => [...new Set(q.flatMap((t) => [t, ...(SYNONYMS[t] ? stems(SYNONYMS[t]) : [])]))];
+const withSynonyms = (q: string[], lang: Lang) =>
+  lang === "tr" ? [...new Set(q.flatMap((t) => [t, ...(SYNONYMS[t] ? stems(SYNONYMS[t]) : [])]))] : q;
 
 /* ---------- Dizin ---------- */
 
 type Field = { tf: Map<string, number>[]; len: number[]; avg: number };
-type Index = { docs: Doc[]; title: Field; body: Field; df: Map<string, number>; vocab: string[]; contact: string; cta: string };
+type Index = { lang: Lang; docs: Doc[]; title: Field; body: Field; df: Map<string, number>; vocab: string[]; contact: string; cta: string };
 
-let cache: { index: Index; at: number } | null = null;
+const cache = new Map<Lang, { index: Index; at: number }>();
 const TTL = 60 * 60 * 1000;
 
 const plain = (s: string) => s.replace(/\s+/g, " ").trim();
@@ -89,126 +129,137 @@ export function clip(text: string): string {
   return `${(space > 0 ? t.slice(0, space) : t).replace(/[,;:·–-]+$/, "")}…`;
 }
 
-async function buildIndex(): Promise<Index> {
-  const [site, pages] = await Promise.all([getSiteInfo(), listAllPages().catch(emptyOnError<IndexedPage>)]);
+async function buildIndex(lang: Lang): Promise<Index> {
+  const t = makeT(lang);
+  const [site, pages, L] = await Promise.all([getSiteInfo(lang), listAllPages(lang).catch(emptyOnError<IndexedPage>), getLocalizer(lang)]);
   const o = site.organization;
+  const stem = (x: string) => stems(x, lang);
   const docs: Doc[] = [];
   const add = (d: Omit<Doc, "match" | "titleMatch"> & { keywords?: string }) =>
     docs.push({ title: d.title, answer: d.answer, path: d.path, link: d.link, boost: d.boost, titleMatch: `${d.title} ${d.keywords ?? ""}`, match: `${d.title} ${d.keywords ?? ""} ${d.answer}` });
 
   // Bilgi bankası: madde özeti + her SSS sorusu ayrı yanıt
-  for (const e of kbEntries()) {
-    const path = kbPath(e.slug);
-    add({ title: e.title, answer: e.summary, path, link: "Ayrıntılı yanıt", keywords: e.tags.join(" "), boost: 1.15 });
-    for (const f of e.faq) add({ title: f.q, answer: f.a, path, link: e.title, keywords: e.tags.join(" ") });
+  for (const e of kbEntries(lang)) {
+    const path = L(kbPath(e.slug));
+    add({ title: e.title, answer: localizeLinks(e.summary, L), path, link: t("Ayrıntılı yanıt"), keywords: e.tags.join(" "), boost: 1.15 });
+    for (const f of e.faq) add({ title: f.q, answer: localizeLinks(f.a, L), path, link: e.title, keywords: e.tags.join(" ") });
   }
-  for (const f of KEY_FACTS) add({ title: f.q, answer: f.a, path: f.path, link: "Ayrıntılı bilgi" });
-  for (const s of SERVICES) add({ title: s.name, answer: s.text, path: s.path, link: s.name, keywords: "hizmet hizmetler model" });
+  for (const f of KEY_FACTS) add({ title: t(f.q), answer: t(f.a), path: L(f.path), link: t("Ayrıntılı bilgi") });
+  for (const s of SERVICES) add({ title: t(s.name), answer: t(s.text), path: L(s.path), link: t(s.name), keywords: t("hizmet hizmetler model") });
 
   // Projeler (yalnız gerçek, indekslenebilir olanlar)
   const projects = pages.filter((p) => p.type === "ProjectPage" && !p.noindex);
   for (const p of projects) {
     const f = p.project;
-    const facts = [f?.district, f?.status, f?.unit_count ? `${f.unit_count} daire` : null].filter(Boolean).join(" · ");
+    const facts = [f?.district ? t(f.district) : null, f?.status ? t(f.status) : null, f?.unit_count ? t("{n} daire", { n: f.unit_count }) : null]
+      .filter(Boolean)
+      .join(" · ");
     add({
       title: p.title,
       answer: [facts, clip(p.search_description)].filter(Boolean).join(". "),
       path: p.path,
-      link: "Projeyi inceleyin",
+      link: t("Projeyi inceleyin"),
 
-      keywords: `proje projeniz ${f?.district ?? ""} ${f?.status ?? ""}`,
+      keywords: `${t("proje projeniz")} ${f?.district ?? ""} ${f?.status ? t(f.status) : ""}`,
     });
   }
   {
-    const list = projects.slice(0, 12).map((p) => `- [${p.title}](${p.path})${p.project?.status ? `: ${p.project.status}` : ""}`);
+    const list = projects.slice(0, 12).map((p) => `- [${p.title}](${p.path})${p.project?.status ? `: ${t(p.project.status)}` : ""}`);
     add({
-      title: "Projelerimiz",
+      title: t("Projelerimiz"),
       answer: list.length
-        ? `${projects.length} projemiz sitede yer alıyor:\n${list.join("\n")}`
-        : "Devam eden, tamamlanan ve planlanan projelerimizi görselleri ve künyeleriyle Projeler sayfasında bulabilirsiniz.",
-      path: "/projeler/",
-      link: "Tüm projeler",
+        ? `${t("{n} projemiz sitede yer alıyor:", { n: projects.length })}\n${list.join("\n")}`
+        : t("Devam eden, tamamlanan ve planlanan projelerimizi görselleri ve künyeleriyle Projeler sayfasında bulabilirsiniz."),
+      path: L("/projeler/"),
+      link: t("Tüm projeler"),
 
-      keywords: "projeler projeleriniz hangi proje portfoy referans devam eden tamamlanan biten insaat yaptiginiz",
+      keywords: t("projeler projeleriniz hangi proje portfoy referans devam eden tamamlanan biten insaat yaptiginiz"),
       boost: 1.3,
     });
   }
 
   // İlçe rehberleri ve diğer içerik sayfaları
   for (const p of pages.filter((x) => !x.noindex && ["DistrictGuidePage", "NeighbourhoodGuidePage"].includes(x.type))) {
-    add({ title: p.title, answer: clip(p.search_description) || `${p.title} için süreç, başvuru yerleri ve sık sorulan sorular.`, path: p.path, link: "Rehberi okuyun", keywords: "ilce rehber belediye basvuru" });
+    add({
+      title: p.title,
+      answer: clip(p.search_description) || t("{title} için süreç, başvuru yerleri ve sık sorulan sorular.", { title: p.title }),
+      path: p.path,
+      link: t("Rehberi okuyun"),
+      keywords: t("ilce rehber belediye basvuru"),
+    });
   }
-  const about = pages.find((p) => p.path === "/hakkimizda/");
+  const aboutPath = L("/hakkimizda/");
+  const about = pages.find((p) => p.path === aboutPath);
   add({
-    title: "Kanca İnşaat hakkında",
+    title: t("Kanca İnşaat hakkında"),
     answer: [
-      "Kanca İnşaat 1992'de Kemal Kanca tarafından kuruldu; bugün ikinci nesil Yusuf Kanca ile Mehmet Yıldız tarafından yürütülüyor. YKM ve Bir İstanbul Yapı, Kanca İnşaat'ın markalarıdır.",
+      t("Kanca İnşaat 1992'de Kemal Kanca tarafından kuruldu; bugün ikinci nesil Yusuf Kanca ile Mehmet Yıldız tarafından yürütülüyor. YKM ve Bir İstanbul Yapı, Kanca İnşaat'ın markalarıdır."),
       about ? clip(about.search_description) : "",
     ]
       .filter(Boolean)
       .join(" "),
-    path: "/hakkimizda/",
-    link: "Hakkımızda",
+    path: aboutPath,
+    link: t("Hakkımızda"),
 
-    keywords: "kimsiniz firma sirket hakkinizda kurulus kurucu tecrube yil ykm bir istanbul yapi marka",
+    keywords: t("kimsiniz firma sirket hakkinizda kurulus kurucu tecrube yil ykm bir istanbul yapi marka"),
   });
 
   // İletişim ve araçlar
   const addr = [o.address.street_address, o.address.district, o.address.city].filter(Boolean).join(", ");
   const contact = [
-    o.phone ? `- Telefon: [${displayPhone(o.phone)}](tel:${o.phone})` : "",
+    o.phone ? `- ${t("Telefon")}: [${displayPhone(o.phone)}](tel:${o.phone})` : "",
     o.whatsapp ? `- WhatsApp: [${displayPhone(o.whatsapp)}](https://wa.me/${o.whatsapp.replace(/\D/g, "")})` : "",
-    o.email ? `- E-posta: [${o.email}](mailto:${o.email})` : "",
-    addr ? `- Adres: ${addr}` : "",
+    o.email ? `- ${t("E-posta")}: [${o.email}](mailto:${o.email})` : "",
+    addr ? `- ${t("Adres")}: ${addr}` : "",
   ]
     .filter(Boolean)
     .join("\n");
   add({
-    title: "İletişim bilgilerimiz",
+    title: t("İletişim bilgilerimiz"),
     answer: contact,
-    path: "/iletisim/",
-    link: "İletişim sayfası",
+    path: L("/iletisim/"),
+    link: t("İletişim sayfası"),
 
-    keywords: "iletisim telefon numara numaraniz ara arayin whatsapp adres adresiniz nerede ofis yeriniz e-posta mail ulasmak gorusme randevu",
+    keywords: t("iletisim telefon numara numaraniz ara arayin whatsapp adres adresiniz nerede ofis yeriniz e-posta mail ulasmak gorusme randevu"),
     boost: 1.3,
   });
   add({
-    title: "Ücretsiz ön analiz",
-    answer: "Binanızın konumunu, yapı bilgilerini ve malik durumunu formdan iletirseniz ekibimiz binanıza özel ilk değerlendirmeyi yapıp sizi telefonla arar. Ücret alınmaz.",
-    path: "/teklif-al/",
-    link: "Ön analiz isteyin",
+    title: t("Ücretsiz ön analiz"),
+    answer: t("Binanızın konumunu, yapı bilgilerini ve malik durumunu formdan iletirseniz ekibimiz binanıza özel ilk değerlendirmeyi yapıp sizi telefonla arar. Ücret alınmaz."),
+    path: L("/teklif-al/"),
+    link: t("Ön analiz isteyin"),
 
-    keywords: "teklif fiyat ucret ne kadar tutar binam bina degerlendirme analiz basvuru form geri arama anlasma muteahhit",
+    keywords: t("teklif fiyat ucret ne kadar tutar binam bina degerlendirme analiz basvuru form geri arama anlasma muteahhit"),
   });
   add({
-    title: "İmar durumu sorgusu",
-    answer: "İstanbul'daki parselinizin imar durumunu (emsal, kat adedi, plan bilgisi) ilçe, ada ve parsel numarasıyla sitemizden sorgulayabilirsiniz.",
-    path: "/kentsel-donusum/imar-durumu/",
-    link: "İmar durumunu sorgulayın",
+    title: t("İmar durumu sorgusu"),
+    answer: t("İstanbul'daki parselinizin imar durumunu (emsal, kat adedi, plan bilgisi) ilçe, ada ve parsel numarasıyla sitemizden sorgulayabilirsiniz."),
+    path: L("/kentsel-donusum/imar-durumu/"),
+    link: t("İmar durumunu sorgulayın"),
 
-    keywords: "imar durumu emsal kat adedi kac kat ada parsel plan sorgu sorgulama",
+    keywords: t("imar durumu emsal kat adedi kac kat ada parsel plan sorgu sorgulama"),
   });
   add({
-    title: "Hesaplama araçları",
-    answer: "Kira yardımı, kredi ve inşaat maliyeti gibi hesaplamaları sitedeki araçlarla yaklaşık olarak yapabilirsiniz. Sonuçlar kesin değildir.",
-    path: "/kentsel-donusum/hesaplama/",
-    link: "Hesaplama araçları",
+    title: t("Hesaplama araçları"),
+    answer: t("Kira yardımı, kredi ve inşaat maliyeti gibi hesaplamaları sitedeki araçlarla yaklaşık olarak yapabilirsiniz. Sonuçlar kesin değildir."),
+    path: L("/kentsel-donusum/hesaplama/"),
+    link: t("Hesaplama araçları"),
 
-    keywords: "hesaplama hesapla maliyet metrekare m2 kredi taksit odeme",
+    keywords: t("hesaplama hesapla maliyet metrekare m2 kredi taksit odeme"),
   });
   add({
-    title: "Daire yapılarımız",
-    answer: "Projelerimizde kullandığımız yapı ve daire standartlarını (taşıyıcı sistem, yalıtım, iç mekân) sitede tek sayfada topladık.",
-    path: "/kentsel-donusum/daire-yapilari/",
-    link: "Daire yapılarımız",
+    title: t("Daire yapılarımız"),
+    answer: t("Projelerimizde kullandığımız yapı ve daire standartlarını (taşıyıcı sistem, yalıtım, iç mekân) sitede tek sayfada topladık."),
+    path: L("/kentsel-donusum/daire-yapilari/"),
+    link: t("Daire yapılarımız"),
 
-    keywords: "daire yapi malzeme kalite standart yalitim deprem beton mutfak banyo",
+    keywords: t("daire yapi malzeme kalite standart yalitim deprem beton mutfak banyo"),
   });
 
   const field = (texts: string[]) => {
     const tf = texts.map((t) => {
       const m = new Map<string, number>();
-      for (const w of stems(t)) m.set(w, (m.get(w) ?? 0) + 1);
+      for (const w of stem(t)) m.set(w, (m.get(w) ?? 0) + 1);
       return m;
     });
     const len = tf.map((m) => [...m.values()].reduce((a, b) => a + b, 0));
@@ -220,20 +271,24 @@ async function buildIndex(): Promise<Index> {
   for (const m of body.tf) for (const k of m.keys()) df.set(k, (df.get(k) ?? 0) + 1);
   // Her yanıtın sonunda: ziyaretçiyi ekibe yönlendiren kısa çağrı (telefon, WhatsApp, ön analiz)
   const reach = [
-    o.phone ? `[${displayPhone(o.phone)}](tel:${o.phone}) numarasından arayın` : "",
-    o.whatsapp ? `[WhatsApp'tan yazın](https://wa.me/${o.whatsapp.replace(/\D/g, "")})` : "",
+    o.phone ? t("[{phone}](tel:{tel}) numarasından arayın", { phone: displayPhone(o.phone), tel: o.phone }) : "",
+    o.whatsapp ? `[${t("WhatsApp'tan yazın")}](https://wa.me/${o.whatsapp.replace(/\D/g, "")})` : "",
   ].filter(Boolean);
   const cta = [
-    "**Binanıza özel net yanıt için ekibimizle görüşün.**",
-    [...reach, "[ücretsiz ön analiz isteyin](/teklif-al/)"].join(", ").replace(/^\[(.)/, (_, c: string) => `[${c.toLocaleUpperCase("tr-TR")}`) + ".",
+    `**${t("Binanıza özel net yanıt için ekibimizle görüşün.")}**`,
+    [...reach, `[${t("ücretsiz ön analiz isteyin")}](${L("/teklif-al/")})`].join(", ").replace(/^\[(.)/, (_, c: string) => `[${c.toLocaleUpperCase(lang)}`) + ".",
   ].join(" ");
-  return { docs, title, body, df, vocab: [...df.keys()], contact, cta };
+  return { lang, docs, title, body, df, vocab: [...df.keys()], contact, cta };
 }
 
-async function getIndex(): Promise<Index> {
-  if (cache && Date.now() - cache.at < TTL) return cache.index;
-  const index = await buildIndex();
-  cache = { index, at: Date.now() };
+/** Bilgi bankası metnindeki site içi bağlantılar (`[metin](/yol/)`) dile çevrilir. */
+const localizeLinks = (text: string, L: (href: string) => string) => text.replace(/\]\((\/[^)\s]*)\)/g, (_, href: string) => `](${L(href)})`);
+
+async function getIndex(lang: Lang): Promise<Index> {
+  const hit = cache.get(lang);
+  if (hit && Date.now() - hit.at < TTL) return hit.index;
+  const index = await buildIndex(lang);
+  cache.set(lang, { index, at: Date.now() });
   return index;
 }
 
@@ -258,7 +313,7 @@ function expand(ix: Index, t: string): { term: string; w: number }[] {
 const bm25 = (f: number, len: number, avg: number) => (f * (K1 + 1)) / (f + K1 * (1 - B + (B * len) / avg));
 
 function search(ix: Index, query: string): Hit[] {
-  const q = withSynonyms([...new Set(stems(query))]);
+  const q = withSynonyms([...new Set(stems(query, ix.lang))], ix.lang);
   if (!q.length) return [];
   const N = ix.docs.length;
   const idf = (t: string) => Math.log(1 + (N - (ix.df.get(t) ?? 0) + 0.5) / ((ix.df.get(t) ?? 0) + 0.5));
@@ -285,7 +340,7 @@ function search(ix: Index, query: string): Hit[] {
         }
       }
       // Soru, yanıtın başlığıyla neredeyse aynıysa (ör. öneri soruları) o yanıt öne geçer
-      const titleTerms = new Set(stems(doc.title));
+      const titleTerms = new Set(stems(doc.title, ix.lang));
       const same = titleTerms.size > 0 && q.filter((t) => titleTerms.has(t)).length >= Math.max(2, titleTerms.size - 1);
       return { doc, score: score * (doc.boost ?? 1) * (same ? 1.5 : 1), coverage: totalIdf ? matched / totalIdf : 0 };
     })
@@ -293,24 +348,26 @@ function search(ix: Index, query: string): Hit[] {
     .sort((a, b) => b.score - a.score);
 }
 
-const GREETING = /^(merhaba|selam|selamlar|iyi gunler|iyi aksamlar|gunaydin|hey|sa|slm|mrb)\b/;
+const GREETING = /^(merhaba|selam|selamlar|iyi gunler|iyi aksamlar|gunaydin|hey|sa|slm|mrb|hello|hi|good morning|good evening)\b|^(مرحبا|السلام|اهلا|صباح الخير|مساء الخير)/;
 
-/** Ziyaretçi sorusuna sitedeki hazır yanıtlardan Markdown yanıt üretir. */
-export async function answerFromSite(question: string): Promise<string> {
-  const ix = await getIndex();
-  const folded = question.toLocaleLowerCase("tr-TR").replace(/[çğıöşüâîû]/g, (c) => FOLD[c] ?? c).trim();
-  if (GREETING.test(folded) && stems(question).length === 0) {
-    return "Merhaba! Kentsel dönüşüm süreci, kira yardımı, haklarınız ya da projelerimiz hakkında sorunuzu yazın; sitedeki yanıtı bulayım.";
+/** Ziyaretçi sorusuna sitedeki hazır yanıtlardan (ziyaretçinin dilinde) Markdown yanıt üretir. */
+export async function answerFromSite(question: string, lang: Lang = DEFAULT_LANG): Promise<string> {
+  const ix = await getIndex(lang);
+  const t = makeT(lang);
+  const L = await getLocalizer(lang);
+  const folded = foldAr(question.toLocaleLowerCase("tr-TR").replace(/[çğıöşüâîû]/g, (c) => FOLD[c] ?? c).trim());
+  if (GREETING.test(folded) && stems(question, lang).length === 0) {
+    return t("Merhaba! Kentsel dönüşüm süreci, kira yardımı, haklarınız ya da projelerimiz hakkında sorunuzu yazın; sitedeki yanıtı bulayım.");
   }
 
   const hits = search(ix, question);
   const best = hits[0];
   if (!best || best.coverage < 0.34 || best.score < 2.5) {
     return [
-      "Bu soruya sitemizde hazır bir yanıt bulamadım. Sorunuzu farklı kelimelerle yazabilir ya da ekibimize doğrudan sorabilirsiniz:",
+      t("Bu soruya sitemizde hazır bir yanıt bulamadım. Sorunuzu farklı kelimelerle yazabilir ya da ekibimize doğrudan sorabilirsiniz:"),
       "",
       ix.contact,
-      "- [Ücretsiz ön analiz isteyin](/teklif-al/)",
+      `- [${t("Ücretsiz ön analiz isteyin")}](${L("/teklif-al/")})`,
     ].join("\n");
   }
 
@@ -331,7 +388,7 @@ export async function answerFromSite(question: string): Promise<string> {
     "",
     `[${best.doc.link}](${best.doc.path})`,
     // İletişim sorusunun yanıtı zaten iletişim bilgisi; orada çağrıyı tekrarlama
-    ...(best.doc.path === "/iletisim/" ? [] : ["", ix.cta]),
-    ...(related.length ? ["", "Şunlar da ilginizi çekebilir:", ...related.map((d) => `- [${plain(d.title)}](${d.path})`)] : []),
+    ...(best.doc.path === L("/iletisim/") ? [] : ["", ix.cta]),
+    ...(related.length ? ["", t("Şunlar da ilginizi çekebilir:"), ...related.map((d) => `- [${plain(d.title)}](${d.path})`)] : []),
   ].join("\n");
 }

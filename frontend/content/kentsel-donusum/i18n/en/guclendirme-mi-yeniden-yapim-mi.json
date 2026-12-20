@@ -1,0 +1,84 @@
+{
+  "slug": "strengthening-or-rebuilding",
+  "title": "Can a risky building be strengthened instead of demolished?",
+  "summary": "Yes, but under strict conditions. For strengthening, within the period given for demolition it must be established that strengthening is technically possible, the decision must be taken with the written consent of four-fifths of the flat owners, a design must be prepared and a permit obtained.",
+  "tags": [
+    "strengthening",
+    "retrofitting",
+    "4/5",
+    "demolition"
+  ],
+  "legal_basis": [
+    "Implementing Regulation Art. 8/7",
+    "Condominium Law No. 634 Art. 19"
+  ],
+  "body": [
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "It is established that strengthening is **technically possible**.",
+        "Under Article 19 of the Condominium Law, the strengthening decision is taken **with the written consent of four-fifths of all flat owners**.",
+        "A strengthening design is prepared and a **permit** is obtained under zoning legislation.",
+        "All of this must be done within the period given to owners for demolishing the risky building (at most 90 days)."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "After strengthening is completed within the period set by the administration that issued the permit, an application is made to the Directorate to remove the risky building annotation from the title deed."
+    },
+    {
+      "type": "h",
+      "text": "Difference from rebuilding"
+    },
+    {
+      "type": "table",
+      "head": [
+        "",
+        "Strengthening",
+        "Rebuilding"
+      ],
+      "rows": [
+        [
+          "Majority for the decision",
+          "4/5 of flat owners",
+          "Absolute majority by land share"
+        ],
+        [
+          "Timing",
+          "Assessment, decision, design and permit must be completed within the period given for demolition",
+          "The decision can be taken before or after the building is demolished"
+        ],
+        [
+          "Result",
+          "The existing building stays and the annotation is removed",
+          "A new building is built under the current earthquake regulation"
+        ]
+      ]
+    },
+    {
+      "type": "note",
+      "text": "Whether strengthening is possible is a technical question that depends on the building; have a civil engineer examine it before deciding."
+    }
+  ],
+  "faq": [
+    {
+      "q": "How many owners must approve strengthening?",
+      "a": "The written consent of four-fifths of all flat owners is required."
+    },
+    {
+      "q": "If strengthening is done, is the risky building annotation removed?",
+      "a": "After strengthening is completed, an application is made to the Directorate to remove the annotation."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Implementing Regulation of Law No. 6306 (last amended 4 February 2026, in Turkish)",
+      "publisher": "Legislation Information System"
+    },
+    {
+      "title": "Condominium Law No. 634 (in Turkish)",
+      "publisher": "Legislation Information System"
+    }
+  ]
+}

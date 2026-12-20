@@ -1,37 +1,76 @@
 import type { MetadataRoute } from "next";
 
-import { emptyOnError, listAllPages, type IndexedPage } from "@/lib/cms";
-import { KB_BASE, kbEntries, kbPath } from "@/lib/kb";
+import { DEFAULT_LANG, LANGS, langPrefix, publicStaticPath, type Lang } from "@/i18n/config";
+import { emptyOnError, listAllPagesAnyLang, type IndexedPage } from "@/lib/cms";
+import { KB_BASE, kbEntries, kbPath, kbTranslationsOf } from "@/lib/kb";
+import { apartmentSpec } from "@/lib/kb/apartment-spec";
 import { absoluteUrl } from "@/lib/site";
-
-import spec from "../../content/kentsel-donusum/daire-yapilari.json";
 
 export const revalidate = 3600;
 
+type Alts = Partial<Record<Lang, string>>;
+
+/** hreflang eşleri (mutlak) + x-default Türkçe. Tek dilli sayfada alternatif yazılmaz. */
+function languages(alts: Alts): Record<string, string> | undefined {
+  const langs = LANGS.filter((l) => alts[l]);
+  if (langs.length < 2) return undefined;
+  const out: Record<string, string> = Object.fromEntries(langs.map((l) => [l, absoluteUrl(alts[l]!)]));
+  if (alts[DEFAULT_LANG]) out["x-default"] = absoluteUrl(alts[DEFAULT_LANG]!);
+  return out;
+}
+
+/** Her dilin adresi ayrı kayıt; her kayıt tüm dil eşlerini taşır (Google'ın önerdiği sitemap hreflang biçimi). */
+function withAlternates(alts: Alts, extra: Omit<MetadataRoute.Sitemap[number], "url"> = {}): MetadataRoute.Sitemap {
+  const langs = languages(alts);
+  return LANGS.filter((l) => alts[l]).map((l) => ({ url: absoluteUrl(alts[l]!), ...extra, ...(langs ? { alternates: { languages: langs } } : {}) }));
+}
+
+/** Kod sayfasının (CMS dışı) tüm dillerdeki adresleri. */
+function staticAlts(trPath: string): Alts {
+  return Object.fromEntries(LANGS.map((l) => [l, l === DEFAULT_LANG ? trPath : `${langPrefix(l)}${publicStaticPath(trPath, l)}`])) as Alts;
+}
+
 /**
- * Dinamik sitemap: Wagtail'de yayında ve indekslenebilir her sayfa (kurumsal, rehberler, 39 ilçe, projeler,
- * yasal) panelden eklenip yayımlanınca kendiliğinden girer; temsili/noindex sayfalar girmez.
+ * Dinamik sitemap (tüm diller): Wagtail'de yayında ve indekslenebilir her sayfa (kurumsal, rehberler, 39 ilçe,
+ * projeler, yasal) ve çevirileri, hreflang eşleriyle birlikte. Temsili/noindex sayfalar girmez.
  * Projelerde kapak, galeri ve kat planı görselleri image sitemap olarak eklenir (Google Görseller).
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const pages = await listAllPages().catch(emptyOnError<IndexedPage>);
-  const entries: MetadataRoute.Sitemap = pages
-    .filter((p) => !p.noindex)
-    .map((p) => ({
-      url: absoluteUrl(p.path),
-      lastModified: p.lastmod ?? undefined,
-      ...(p.images?.length ? { images: p.images.map((src) => (src.startsWith("http") ? src : absoluteUrl(src))) } : {}),
-    }));
-  // Sihirbaz CMS dışı bir route; yalnız parametresiz URL girer
-  entries.push({ url: absoluteUrl("/teklif-al/") });
-  // Bilgi deposu (koddaki içerik): yalnız editörün yayına aldığı maddeler
-  const kb = kbEntries();
+  const pages = (await listAllPagesAnyLang().catch(emptyOnError<IndexedPage>)).filter((p) => !p.noindex);
+  const groups = new Map<string, IndexedPage[]>();
+  for (const p of pages) {
+    const key = p.translation_key ?? `id-${p.id}`;
+    groups.set(key, [...(groups.get(key) ?? []), p]);
+  }
+  const entries: MetadataRoute.Sitemap = [];
+  for (const group of groups.values()) {
+    const alts: Alts = Object.fromEntries(group.map((p) => [(p.locale ?? DEFAULT_LANG) as Lang, p.path]));
+    const langs = languages(alts);
+    for (const p of group) {
+      entries.push({
+        url: absoluteUrl(p.path),
+        lastModified: p.lastmod ?? undefined,
+        ...(p.images?.length ? { images: p.images.map((src) => (src.startsWith("http") ? src : absoluteUrl(src))) } : {}),
+        ...(langs ? { alternates: { languages: langs } } : {}),
+      });
+    }
+  }
+  // Kod sayfaları: sihirbaz (yalnız parametresiz URL), daire yapıları, hesaplama, imar sorgusu
   entries.push(
-    { url: absoluteUrl("/kentsel-donusum/daire-yapilari/"), lastModified: spec.updated },
-    { url: absoluteUrl("/kentsel-donusum/hesaplama/") },
-    { url: absoluteUrl("/kentsel-donusum/imar-durumu/") },
-    { url: absoluteUrl(`${KB_BASE}/`), lastModified: kb.map((e) => e.updated).sort().at(-1) },
-    ...kb.map((e) => ({ url: absoluteUrl(kbPath(e.slug)), lastModified: e.updated })),
+    ...withAlternates(staticAlts("/teklif-al/")),
+    ...withAlternates(staticAlts("/kentsel-donusum/daire-yapilari/"), { lastModified: apartmentSpec().updated }),
+    ...withAlternates(staticAlts("/kentsel-donusum/hesaplama/")),
+    ...withAlternates(staticAlts("/kentsel-donusum/imar-durumu/")),
   );
+  // Bilgi deposu: yalnız editörün yayına aldığı maddeler ve onların çevirileri
+  const kb = kbEntries();
+  const kbIndexAlts: Alts = { tr: `${KB_BASE}/` };
+  for (const l of LANGS) if (l !== DEFAULT_LANG && kbEntries(l).length) kbIndexAlts[l] = `${langPrefix(l)}${publicStaticPath(`${KB_BASE}/`, l)}`;
+  entries.push(...withAlternates(kbIndexAlts, { lastModified: kb.map((e) => e.updated).sort().at(-1) }));
+  for (const e of kb) {
+    const alts: Alts = { tr: kbPath(e.slug) };
+    for (const tr of kbTranslationsOf(e.slug)) alts[tr.lang] = `${langPrefix(tr.lang)}${publicStaticPath(kbPath(e.slug), tr.lang)}`;
+    entries.push(...withAlternates(alts, { lastModified: e.updated }));
+  }
   return entries;
 }

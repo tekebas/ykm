@@ -1,0 +1,114 @@
+{
+  "slug": "where-to-apply-for-urban-transformation-in-istanbul",
+  "title": "Where do you apply for urban transformation in Istanbul?",
+  "summary": "The route is the same in all 39 districts of Istanbul: for the risky building assessment, a Ministry-licensed institution; for demolition and building permits and rent assistance, the district municipality where the building is; for objections to the assessment, the Ministry's Urban Transformation Directorate in Istanbul; for the loan, e-Devlet.",
+  "tags": [
+    "Istanbul",
+    "district municipality",
+    "application",
+    "where to apply",
+    "e-Devlet"
+  ],
+  "legal_basis": [
+    "Law No. 6306 Art. 3, 5",
+    "Implementing Regulation Art. 7, 8, 16"
+  ],
+  "body": [
+    {
+      "type": "table",
+      "head": [
+        "Procedure",
+        "Where to apply",
+        "Who applies"
+      ],
+      "rows": [
+        [
+          "Risky building assessment",
+          "A Ministry-licensed institution (the request is opened through the electronic system)",
+          "One of the owners or their legal representative"
+        ],
+        [
+          "Objection to the assessment",
+          "By petition to the Urban Transformation Directorate, within 15 days of the last day of the announcement",
+          "Owner or legal representative"
+        ],
+        [
+          "Demolition permit",
+          "District municipality; issued within 6 working days",
+          "One of the owners or their proxy"
+        ],
+        [
+          "Rent assistance",
+          "The district municipality where the risky building is",
+          "Owner, tenant or holder of a limited real right"
+        ],
+        [
+          "Building permit",
+          "District municipality",
+          "Owners or the contractor"
+        ],
+        [
+          "Loan of up to 3 million TL",
+          "e-Devlet (ARAAD), then a partner bank",
+          "First the contractor registers the project, then the owner"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Is there a difference between Büyükçekmece and Kadıköy?"
+    },
+    {
+      "type": "p",
+      "text": "The legislation is the same; Law No. 6306 is applied in the same way in all districts. Three things vary from district to district: **zoning status** (floor area ratio and building height differ by parcel), **the municipality's processing time** and **land values**, and therefore the allocation with the contractor. This is why two buildings of the same size in two different districts can have very different results. For your district, see the [district guides](/kentsel-donusum/istanbul/)."
+    },
+    {
+      "type": "h",
+      "text": "Contact"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Ministry call line: **ALO 181**",
+        "The Ministry's directorate in Istanbul: Altunizade Mah. Ord. Prof. Fahrettin Kerim Gökay Cad. No: 34 Üsküdar, +90 216 547 21 00",
+        "You can check on e-Devlet whether the assessment has been entered on the title deed."
+      ]
+    },
+    {
+      "type": "note",
+      "text": "For the demolition permit, documents showing that the building has been vacated and that the electricity, water and natural gas subscriptions have been closed are required."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is the urban transformation application made to the municipality?",
+      "a": "For the first step, the risky building assessment, you apply to a licensed institution. For permits and, in Istanbul, rent assistance, you go to the district municipality."
+    },
+    {
+      "q": "Can I apply on my own?",
+      "a": "Yes. A single owner can request the risky building assessment alone."
+    },
+    {
+      "q": "Where is rent assistance applied for in Istanbul?",
+      "a": "To the district municipality where the risky building is; the procedures have been delegated by the Ministry to district municipalities."
+    },
+    {
+      "q": "Do the rules change by district?",
+      "a": "The Law is the same. Zoning status, municipal processing times and land values vary by district and parcel."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Law No. 6306 on the Transformation of Areas under Disaster Risk (in Turkish)",
+      "publisher": "Legislation Information System"
+    },
+    {
+      "title": "Implementing Regulation of Law No. 6306 (last amended 4 February 2026, in Turkish)",
+      "publisher": "Legislation Information System"
+    },
+    {
+      "title": "Ministry Istanbul page: rent assistance (in Turkish)",
+      "publisher": "Ministry of Environment, Urbanisation and Climate Change"
+    }
+  ]
+}

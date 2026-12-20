@@ -1,0 +1,75 @@
+{
+  "slug": "what-if-the-contractor-does-not-start-construction",
+  "title": "What can be done if the contractor does not start or abandons construction?",
+  "summary": "If, for reasons attributable to the contractor, construction has not started within one year, or work has stopped and has not continued with an adequate team for at least six months, the owners can decide by an absolute majority of land shares to terminate the contract and apply to the Presidency. If work still does not start within the 30 days granted by the Presidency, the contract is deemed terminated without the need for a lawsuit.",
+  "tags": [
+    "termination",
+    "unfinished construction",
+    "contractor",
+    "one year"
+  ],
+  "legal_basis": [
+    "Law No. 6306 Art. 6"
+  ],
+  "body": [
+    {
+      "type": "h",
+      "text": "When can you apply?"
+    },
+    {
+      "type": "list",
+      "items": [
+        "If construction of the new building has not started **within one year** of the agreement or the majority decision,",
+        "or construction has stopped at a certain level and for **at least six months** no team and equipment sufficient to finish the project have been working on site,",
+        "and this situation is **attributable to the contractor**."
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Steps"
+    },
+    {
+      "type": "list",
+      "items": [
+        "The owners decide by an absolute majority, in proportion to their shares, to terminate the contracts.",
+        "With this decision they apply to the Presidency and ask for the situation to be determined.",
+        "If the Presidency confirms the situation, it warns the contractor and grants 30 days to start or resume the work.",
+        "If work does not start or resume by the end of this period, the contracts are **deemed terminated ex officio** as of that date, without any further notice.",
+        "The contract annotation on the title deed is removed at the request of the owners or the Presidency."
+      ],
+      "ordered": true
+    },
+    {
+      "type": "h",
+      "text": "After termination"
+    },
+    {
+      "type": "p",
+      "text": "General legal provisions apply to the work done up to that day, the shares transferred and the payments made. Rent assistance paid by the contractor to the owners up to the termination date cannot be reclaimed."
+    },
+    {
+      "type": "note",
+      "text": "This route applies only to parcels within the scope of Law No. 6306. Consult a lawyer about the guarantee and penalty clauses in your contract."
+    }
+  ],
+  "faq": [
+    {
+      "q": "The contractor has not started construction for a year. Do I have to go to court?",
+      "a": "For buildings within the scope of Law 6306, the owners can decide by absolute majority and apply to the Presidency; if work does not start within the 30 days granted, the contract is deemed terminated."
+    },
+    {
+      "q": "Do all owners have to sign the termination decision?",
+      "a": "No, an absolute majority in proportion to shares is enough."
+    },
+    {
+      "q": "Do I have to pay back the rent the contractor paid?",
+      "a": "No. Rent assistance paid up to the termination date cannot be reclaimed from the owners."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Law No. 6306 on the Transformation of Areas under Disaster Risk (in Turkish)",
+      "publisher": "Legislation Information System"
+    }
+  ]
+}

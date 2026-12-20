@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
+import { useLocalize, useT } from "@/i18n/client";
 import { ANALYTICS_ENABLED, CONSENT_EVENT, CONSENT_KEY, GA_ID, GTM_ID, track } from "@/lib/analytics";
 
 type W = Window & { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void };
@@ -51,6 +52,8 @@ function load(granted: boolean) {
  * tıklamaları "contact_click" olayı olarak (yalnız kanal adı) ölçülür.
  */
 export function Analytics() {
+  const t = useT();
+  const L = useLocalize();
   const [ask, setAsk] = useState(false);
 
   useEffect(() => {
@@ -90,20 +93,19 @@ export function Analytics() {
   };
 
   return (
-    <div role="dialog" aria-label="Çerez tercihleri" className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-xl bg-night p-5 text-base text-stone-700 shadow-2xl md:inset-x-auto md:left-6 md:mx-0 print:hidden">
+    <div role="dialog" aria-label={t("Çerez tercihleri")} className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-xl bg-night p-5 text-base text-stone-700 shadow-2xl md:inset-x-auto md:start-6 md:mx-0 print:hidden">
       <p className="leading-relaxed">
-        Siteyi geliştirmek için ziyaret istatistiği (Google Analytics) kullanıyoruz. Onayınız olmadan çerez
-        yazılmaz, yalnız anonim sayfa sinyali gönderilir. Ayrıntılar:{" "}
-        <Link href="/cerez-politikasi/" className="text-gilt underline underline-offset-4">
-          Çerez politikası
+        {t("Siteyi geliştirmek için ziyaret istatistiği (Google Analytics) kullanıyoruz. Onayınız olmadan çerez yazılmaz, yalnız anonim sayfa sinyali gönderilir. Ayrıntılar:")}{" "}
+        <Link href={L("/cerez-politikasi/")} className="text-gilt underline underline-offset-4">
+          {t("Çerez politikası")}
         </Link>
       </p>
       <div className="mt-4 flex gap-3">
         <button type="button" onClick={() => decide(true)} className="btn btn-gilt !px-5 !py-3">
-          Kabul et
+          {t("Kabul et")}
         </button>
         <button type="button" onClick={() => decide(false)} className="btn btn-outline-light !px-5 !py-3">
-          Reddet
+          {t("Reddet")}
         </button>
       </div>
     </div>
@@ -112,10 +114,11 @@ export function Analytics() {
 
 /** Footer'daki "Çerez tercihleri" bağlantısı: bandı yeniden açar. Ölçüm kapalıysa görünmez. */
 export function CookieSettingsButton() {
+  const t = useT();
   if (!ANALYTICS_ENABLED) return null;
   return (
     <button type="button" onClick={() => window.dispatchEvent(new Event(CONSENT_EVENT))} className="hover:text-gilt">
-      Çerez tercihleri
+      {t("Çerez tercihleri")}
     </button>
   );
 }

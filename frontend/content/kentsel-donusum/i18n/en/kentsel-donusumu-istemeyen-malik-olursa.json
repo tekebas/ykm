@@ -1,0 +1,76 @@
+{
+  "slug": "what-if-an-owner-does-not-want-urban-transformation",
+  "title": "What happens if an owner does not want urban transformation?",
+  "summary": "An owner who does not join the decision taken by a majority of land shares is notified of the offer and given 15 days. If they do not accept, their land share is sold by public auction, first to the agreeing owners, at no less than the market value set by the Presidency. A minority owner cannot stop the process alone.",
+  "tags": [
+    "dissenting owner",
+    "share sale",
+    "public auction",
+    "minority"
+  ],
+  "legal_basis": [
+    "Law No. 6306 Art. 6",
+    "Implementing Regulation Art. 15, 15/A"
+  ],
+  "body": [
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "**Meeting call.** At the request of one of the owners, all owners are called to a meeting. The place and time are announced for 15 days at the headman's office or on the building door, or notified through a notary.",
+        "**Decision.** The meeting is held with at least an absolute majority of the co-owners in proportion to their shares; the decision taken is signed and recorded in minutes.",
+        "**Notification of the offer.** The decision and terms of agreement are notified to the owners who did not join by electronic notification, through a notary or by a 15-day announcement at the headman's office.",
+        "**15-day period.** The same notification states that if the offer is not accepted within 15 days, the share will be sold under the Law.",
+        "**Sale.** The share is sold by public auction to the agreeing co-owners at no less than the market value determined by the Presidency. For risky buildings, if no buyer comes forward, the process is repeated until a sale is made to third parties who agree to comply with the agreement made."
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Rights of the owner who does not join"
+    },
+    {
+      "type": "list",
+      "items": [
+        "They can join the process by accepting the offer within 15 days.",
+        "If they think the sale price was calculated too low, they can file a lawsuit. If the court finds the price too low, the sale is not cancelled; the owner who bought the share pays the difference.",
+        "Rights on the share such as mortgage, seizure and usufruct continue over the sale price."
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Condition for the building permit"
+    },
+    {
+      "type": "p",
+      "text": "With the February 2026 amendment to the regulation, before a building permit application based on an absolute majority decision, the offer must have been served on the owners who did not join and an application must have been made to the Directorate for the sale of their shares."
+    },
+    {
+      "type": "note",
+      "text": "Making the call, minutes and notifications properly is important for the validity of the decision and the sale. Get a lawyer's support at this stage."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can a single owner block urban transformation?",
+      "a": "No. The decision is taken by a majority of land shares; the share of an owner who does not join can be sold."
+    },
+    {
+      "q": "Who buys the dissenting owner's share?",
+      "a": "The agreeing owners have priority. For risky buildings, if no buyer comes forward, it can be sold to third parties who agree to comply with the agreement."
+    },
+    {
+      "q": "What can I do if my share is sold at a low price?",
+      "a": "You can file a lawsuit on the grounds that the price was calculated too low; the difference set by the court is paid to you, but the sale is not automatically reversed."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Law No. 6306 on the Transformation of Areas under Disaster Risk (in Turkish)",
+      "publisher": "Legislation Information System"
+    },
+    {
+      "title": "Implementing Regulation of Law No. 6306 (last amended 4 February 2026, in Turkish)",
+      "publisher": "Legislation Information System"
+    }
+  ]
+}

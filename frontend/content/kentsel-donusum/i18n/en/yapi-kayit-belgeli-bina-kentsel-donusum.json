@@ -1,0 +1,60 @@
+{
+  "slug": "building-with-a-registration-certificate-in-urban-transformation",
+  "title": "What happens if a building with a registration certificate (zoning amnesty) enters urban transformation?",
+  "summary": "A building registration certificate is valid until the building is rebuilt or enters urban transformation. When the building is demolished and renewed, extra floors or area covered by the certificate are not preserved; the new building is built according to the zoning plan in force.",
+  "tags": [
+    "zoning amnesty",
+    "building registration certificate",
+    "unauthorised floor",
+    "zoning"
+  ],
+  "legal_basis": [
+    "Zoning Law No. 3194 Provisional Art. 16"
+  ],
+  "body": [
+    {
+      "type": "p",
+      "text": "Provisional Article 16 of the Zoning Law is clear: a building registration certificate is valid until the building is rebuilt or an urban transformation project is carried out; when buildings with a certificate are renewed, the zoning legislation in force applies."
+    },
+    {
+      "type": "h",
+      "text": "The practical result"
+    },
+    {
+      "type": "list",
+      "items": [
+        "An unauthorised floor, roof space or extension registered under the zoning amnesty does not automatically create a right in the new building.",
+        "The total area of the new building is determined by the parcel's current zoning status (floor area ratio, building height, setbacks).",
+        "The allocation is calculated on the basis of the land shares on the title deed and the new building rights, not the actual size of the old building."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "So before deciding, obtain the current zoning status from the district municipality and see how many square metres can be built in the new building: [how many square metres will my flat be?](/kentsel-donusum/bilgi-bankasi/kentsel-donusumde-kac-metrekare-daire-alirim/)"
+    },
+    {
+      "type": "note",
+      "text": "Tax, fee and charge exemptions apply regardless of whether the existing building complies with zoning legislation."
+    }
+  ],
+  "faq": [
+    {
+      "q": "If my building that benefited from the zoning amnesty is demolished, can I rebuild it at the same size?",
+      "a": "Only if the current zoning plan allows it. A building registration certificate does not create a right for the new building."
+    },
+    {
+      "q": "Can a building without a permit enter urban transformation?",
+      "a": "A risky building assessment looks at earthquake safety, not zoning compliance, and the exemptions apply without requiring zoning compliance. The new building, however, is built according to current zoning legislation."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Zoning Law No. 3194 (provisional article 16, in Turkish)",
+      "publisher": "Legislation Information System"
+    },
+    {
+      "title": "Implementing Regulation of Law No. 6306 (last amended 4 February 2026, in Turkish)",
+      "publisher": "Legislation Information System"
+    }
+  ]
+}

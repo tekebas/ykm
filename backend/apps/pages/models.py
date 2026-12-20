@@ -137,7 +137,8 @@ class LegalPage(BasePage):
     ]
     REVIEW_CHOICES = [("pending", "Hukukçu kontrolü bekliyor"), ("reviewed", "Hukukçu kontrol etti")]
 
-    legal_kind = models.CharField("Metin türü", max_length=30, choices=KIND_CHOICES, unique=True)
+    # Her dilde bir sayfa (çeviriler aynı türü taşır); tekillik dil başına `clean()` ile denetlenir
+    legal_kind = models.CharField("Metin türü", max_length=30, choices=KIND_CHOICES)
     intro = models.TextField(blank=True, max_length=500)
     body = RichTextField(features=["h2", "h3", "bold", "italic", "ol", "ul", "link"])
     review_status = models.CharField(
@@ -172,6 +173,12 @@ class LegalPage(BasePage):
         if self.legal_kind not in CONSENT_KINDS:
             return None
         return version_summary(LegalTextVersion.current(self.legal_kind))
+
+    def clean(self):
+        super().clean()
+        clash = LegalPage.objects.filter(legal_kind=self.legal_kind, locale_id=self.locale_id).exclude(pk=self.pk)
+        if self.legal_kind and clash.exists():
+            raise ValidationError({"legal_kind": "Bu dilde bu türde bir metin zaten var."})
 
     def displayed_html(self) -> str:
         """Ziyaretçinin gördüğü HTML (API ile aynı): parmak izi bunun üzerinden alınır."""
@@ -382,7 +389,8 @@ class DistrictIndexPage(BasePage):
 class DistrictGuidePage(BasePage):
     """/kentsel-donusum/istanbul/{ilce} — GEO odaklı, soru-cevap yapılı ilçe rehberi."""
 
-    district = models.OneToOneField("locations.District", on_delete=models.PROTECT, related_name="guide_page")
+    # Çevirilerle birlikte ilçe başına dil başına bir rehber (bkz. `clean`, `localized_guide`)
+    district = models.ForeignKey("locations.District", on_delete=models.PROTECT, related_name="guide_pages")
     answer_summary = models.TextField(
         "Kısa cevap",
         max_length=600,
@@ -415,6 +423,14 @@ class DistrictGuidePage(BasePage):
     ] + SeoMixin.seo_api_fields
     parent_page_types = ["pages.DistrictIndexPage"]
 
+    def clean(self):
+        super().clean()
+        clash = DistrictGuidePage.objects.filter(district_id=self.district_id, locale_id=self.locale_id).exclude(
+            pk=self.pk
+        )
+        if self.district_id and clash.exists():
+            raise ValidationError({"district": "Bu ilçenin bu dilde zaten bir rehberi var."})
+
     @property
     def nearby_guides(self) -> list[dict]:
         """Komşu/yakın ilçelerin YAYINDAKİ rehberleri (iç linkleme; taslak rehbere link verilmez)."""
@@ -425,7 +441,7 @@ class DistrictGuidePage(BasePage):
             p.district.slug: p
             for p in DistrictGuidePage.objects.live()
             .public()
-            .filter(district__slug__in=slugs)
+            .filter(district__slug__in=slugs, locale_id=self.locale_id)
             .select_related("district")
         }
         out = []
@@ -445,7 +461,7 @@ class DistrictGuidePage(BasePage):
 class NeighbourhoodGuidePage(BasePage):
     """Yalnız proje veya özgün içerik varsa açılır (ince içerik/doorway riskine karşı)."""
 
-    neighbourhood = models.OneToOneField("locations.Neighbourhood", on_delete=models.PROTECT, related_name="guide_page")
+    neighbourhood = models.ForeignKey("locations.Neighbourhood", on_delete=models.PROTECT, related_name="guide_pages")
     answer_summary = models.TextField("Kısa cevap", max_length=600)
     body = StreamField(PAGE_BLOCKS, blank=True, use_json_field=True)
 
@@ -492,3 +508,16 @@ class Testimonial(models.Model):
 
     class Meta:
         verbose_name = "Müşteri yorumu"
+
+
+def localized_guide(district, locale_id=None):
+    """İlçenin verilen dildeki (yoksa ana dildeki) rehber sayfası; yoksa None. Yayın durumu çağıranda."""
+    from wagtail.models import Locale
+
+    if district is None:
+        return None
+    guides = {g.locale_id: g for g in district.guide_pages.all()}
+    if locale_id in guides:
+        return guides[locale_id]
+    default = Locale.get_default()
+    return guides.get(default.pk) if locale_id is None else None

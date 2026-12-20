@@ -1,0 +1,61 @@
+{
+  "slug": "rent-assistance-for-houses-without-title-deeds-and-gecekondu",
+  "title": "Can owners of houses without a title deed or gecekondu receive rent assistance?",
+  "summary": "The Regulation provides that rent assistance may also be paid to people using buildings under Law 6306 without being owners, tenants or holders of limited real rights, and to gecekondu (informal house) owners. In risky buildings, gecekondu owners may receive twice the monthly rent assistance amount.",
+  "tags": [
+    "gecekondu",
+    "without title deed",
+    "rent assistance",
+    "right holder"
+  ],
+  "legal_basis": [
+    "Implementing Regulation Art. 16/2",
+    "Council of Ministers Decision No. 2016/8663"
+  ],
+  "body": [
+    {
+      "type": "p",
+      "text": "The basis is Council of Ministers Decision No. 2016/8663 on assistance to people using buildings under Law No. 6306 without being owners, tenants or holders of limited real rights. Based on this decision, the Regulation lists the following assistance:"
+    },
+    {
+      "type": "table",
+      "head": [
+        "Who",
+        "In a risky building",
+        "In a risky area or reserve building area"
+      ],
+      "rows": [
+        [
+          "Those recognised as right holders under the Decision",
+          "18 months",
+          "Period and amount set by the relevant institution, not exceeding 48 months"
+        ],
+        [
+          "Gecekondu owners",
+          "Twice the monthly rent assistance amount",
+          "Not exceeding two thirds of the period and amount set for right holders"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Who counts as a right holder is determined by the conditions in the Decision; the application is again made to the relevant authority."
+    },
+    {
+      "type": "note",
+      "text": "Ownership and entitlement issues in buildings without a title deed are separate from, and more complex than, rent assistance. Consult your district municipality's urban transformation unit and a lawyer about your own situation."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do gecekondu owners receive rent assistance?",
+      "a": "Under the Regulation, gecekondu owners in risky buildings may receive twice the monthly rent assistance amount."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Implementing Regulation of Law No. 6306 (last amended 4 February 2026, in Turkish)",
+      "publisher": "Legislation Information System"
+    }
+  ]
+}

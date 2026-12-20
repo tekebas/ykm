@@ -1,0 +1,63 @@
+{
+  "slug": "objection-and-lawsuit-against-a-risky-building-assessment",
+  "title": "Objection and lawsuit against a risky building assessment",
+  "summary": "Owners can object to a risky building assessment within 15 days of notification; a technical committee reviews the objection. Objecting is not mandatory; an action can also be filed at the administrative court within 30 days.",
+  "tags": [
+    "objection",
+    "lawsuit",
+    "deadline"
+  ],
+  "legal_basis": [
+    "Law No. 6306 Art. 3"
+  ],
+  "body": [
+    {
+      "type": "p",
+      "text": "The date of notification is the last day of the 15-day notice at the neighbourhood headman's office. The objection period starts from this date."
+    },
+    {
+      "type": "table",
+      "head": [
+        "Route",
+        "Deadline",
+        "Who reviews it?"
+      ],
+      "rows": [
+        [
+          "Objection",
+          "15 days from notification",
+          "Technical committee"
+        ],
+        [
+          "Action for annulment",
+          "30 days",
+          "Administrative court"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "text": "An objection or lawsuit does not automatically stop the other owners from taking decisions or preparing; the court decides whether to suspend execution."
+    },
+    {
+      "type": "note",
+      "text": "These deadlines are strict and cannot be revived once missed. Consult a lawyer at this stage."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can I file a lawsuit without objecting first?",
+      "a": "Yes. An objection is not a mandatory precondition."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Law No. 6306 on the Transformation of Areas under Disaster Risk (in Turkish)",
+      "publisher": "Legislation Information System"
+    },
+    {
+      "title": "Amendments made by Law No. 7471 (in Turkish)",
+      "publisher": "Official Gazette"
+    }
+  ]
+}
