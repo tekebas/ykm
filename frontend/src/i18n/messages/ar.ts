@@ -446,6 +446,7 @@ const messages: Messages = {
   "Kentsel dönüşüm rehberi": "دليل التحول الحضري",
   "Kentsel Dönüşüm Teklifi ve Ücretsiz Ön Analiz": "عرض التحول الحضري والتحليل الأولي المجاني",
   "Kentsel Dönüşüm ve İnşaat": "التحول الحضري والبناء",
+  "Kanca İnşaat kuruluşu": "إحدى مؤسسات Kanca İnşaat",
   "Kentsel dönüşüm ve konut projelerinde Kanca İnşaat güvencesiyle çalışan grup markamız.": "علامة مجموعتنا العاملة في مشاريع التحول الحضري والإسكان بضمان Kanca İnşaat.",
   "Kentsel dönüşüm: kısa yanıtlar": "التحول الحضري: إجابات مختصرة",
   "Kentsel dönüşümde aradığınız her şey,": "كل ما تبحث عنه في التحول الحضري،",

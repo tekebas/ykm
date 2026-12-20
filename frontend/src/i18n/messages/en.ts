@@ -443,6 +443,7 @@ const messages: Messages = {
   "Kentsel dönüşüm rehberi": "Urban transformation guide",
   "Kentsel Dönüşüm Teklifi ve Ücretsiz Ön Analiz": "Urban Transformation Quote and Free Preliminary Assessment",
   "Kentsel Dönüşüm ve İnşaat": "Urban Transformation and Construction",
+  "Kanca İnşaat kuruluşu": "An organisation of Kanca İnşaat",
   "Kentsel dönüşüm ve konut projelerinde Kanca İnşaat güvencesiyle çalışan grup markamız.": "Our group brand working on urban transformation and housing projects with the assurance of Kanca İnşaat.",
   "Kentsel dönüşüm: kısa yanıtlar": "Urban transformation: short answers",
   "Kentsel dönüşümde aradığınız her şey,": "Everything you need on urban transformation,",

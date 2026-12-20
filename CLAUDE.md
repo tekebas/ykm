@@ -50,6 +50,14 @@ Bu dosyadaki kurallar her oturumda geçerlidir. Bir kural değişecekse önce bu
 - Rakam içeren her madde resmi kaynağa (Bakanlık, Resmî Gazete) bağlanır ve `updated` tarihi taşır. Ham anlatımı bu şemaya çevirmek için `kentsel-donusum-ingest` skill'i kullanılır.
 - 3 milyon TL'lik Bakanlık kredisinin sabitleri tek yerde: `frontend/src/lib/support-loan.ts`. Rakam değişirse orası, ilgili bilgi bankası maddesi, `backend/apps/pages/content/support.py` ve `frontend/src/lib/geo.ts` birlikte güncellenir.
 
+## 8b. Çok dilli site (İngilizce + Arapça)
+- Türkçe varsayılan dildir ve adresleri değişmez. İngilizce `/en/`, Arapça `/ar/` (sağdan sola). Adres parçaları iki dilde de İngilizcedir; Arapça harfli adres yoktur.
+- Arayüz metinleri `t("Türkçe metin")` ile yazılır; karşılıkları `frontend/src/i18n/messages/{en,ar}.ts`. Yeni metin eklenince `cd frontend && npm run i18n:check` 0 eksik vermelidir (CI'da da çalışır).
+- Sabit kod sayfalarının adresleri `frontend/src/i18n/config.ts` içindeki `STATIC_SEGMENTS`. Site içi bağlantılar Türkçe yolla yazılır, dile çevirme `getLocalizer` / `localizeHtml` ile yapılır.
+- CMS sayfa çevirileri sözlükten üretilir: `backend/apps/pages/content/i18n/{en,ar}/*.json`, adresler `slugs.json`, ilçe rehberleri `content/i18n/districts.py`. Uygulama: `manage.py sync_translations` (eksik metni olan sayfa taslak kalır).
+- Bilgi bankası çevirileri `frontend/content/kentsel-donusum/i18n/{en,ar}/<türkçe-slug>.json`; blok sayısı ve türleri Türkçeyle aynı olmalıdır (`npm run kb` denetler). Türkçe madde değişince çevirisi de güncellenir.
+- Çevirilerde rakam, tarih, proje ve kişi bilgisi Türkçe metinle birebir aynıdır; yeni bilgi eklenmez. Marka, proje ve ilçe adları Latin harfle kalır. Hukuki metin çevirilerinde "bağlayıcı olan Türkçe metindir" notu bulunur.
+
 ## 9. Her değişiklikten sonra kontrol
 ```
 bash scripts/check-site.sh          # eski logo, kat karşılığı hesaplayıcısı, sabit renk, bilgi deposu
