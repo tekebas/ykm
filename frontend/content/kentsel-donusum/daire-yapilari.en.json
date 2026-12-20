@@ -1,0 +1,322 @@
+{
+  "title": "Our apartment specifications",
+  "updated": "2026-12-18",
+  "source": "Kanca İnşaat construction principles (12/2026). Dimensions, brands and details vary by project; for each project its own contract applies.",
+  "intro": "We openly explain which concrete, which insulation and which windows we use when building our apartments. The materials and methods here are our general approach; dimensions and details vary with each building's architecture and project.",
+  "highlights": [
+    {
+      "value": "C35",
+      "label": "Concrete class"
+    },
+    {
+      "value": "TS 500",
+      "label": "Design compliant with the earthquake code"
+    },
+    {
+      "value": "TSE",
+      "label": "and CE certified, first-class materials"
+    },
+    {
+      "value": "12 months",
+      "label": "From building permit to handover"
+    }
+  ],
+  "groups": [
+    {
+      "key": "genel",
+      "title": "General principles and design",
+      "summary": "Design based on a soil survey, compliant with TS 500 and the Turkish Building Earthquake Code.",
+      "rows": [
+        [
+          "Standard",
+          "TS 500; the Turkish Building Earthquake Code in force"
+        ],
+        [
+          "Materials",
+          "TSE approved and/or CE certified, first class"
+        ],
+        [
+          "Soil survey",
+          "Drilling by a ministry-licensed laboratory; Soil Survey and Geology Report"
+        ],
+        [
+          "Architectural design",
+          "Presented to the flat owners for approval before submission to the municipality"
+        ],
+        [
+          "Fees",
+          "Building permit and occupancy permit fees are paid by the contractor"
+        ],
+        [
+          "Handover",
+          "12 months from the building permit"
+        ]
+      ],
+      "note": "The design and permit process varies with the plot's zoning status and municipal procedures."
+    },
+    {
+      "key": "beton",
+      "title": "Concrete",
+      "summary": "C35 ready-mixed concrete, with samples and vibration at every pour.",
+      "rows": [
+        [
+          "Concrete class",
+          "C35"
+        ],
+        [
+          "Supply",
+          "From TSE certified ready-mix concrete plants"
+        ],
+        [
+          "Sampling",
+          "The building inspection company takes concrete samples before every pour"
+        ],
+        [
+          "Monitoring",
+          "Chip-tracked 7-day strength tests; results are presented to the flat owners' board"
+        ],
+        [
+          "Application",
+          "Vibration at every pour; square formwork"
+        ],
+        [
+          "Retaining walls",
+          "Reinforced concrete walls and waterproofing for car park and garden walls"
+        ]
+      ],
+      "note": "Concrete class and pouring details may vary according to the building's structural design; we never go below the class specified in the structural design."
+    },
+    {
+      "key": "donati",
+      "title": "Steel and reinforcement",
+      "summary": "Reinforcement is placed according to the structural design prepared on the basis of the soil survey and inspected before pouring.",
+      "rows": [
+        [
+          "Design",
+          "Foundation, frame and shear walls are calculated according to the soil survey and geology report"
+        ],
+        [
+          "Inspection",
+          "The building inspection company takes steel samples before every concrete pour"
+        ],
+        [
+          "Control",
+          "Reinforced concrete work is closely supervised; formwork and reinforcement are approved before pouring"
+        ],
+        [
+          "Foundation",
+          "If the design requires pier foundations, the contractor builds them at no cost to the owners"
+        ]
+      ],
+      "note": "The grade and diameters of the reinforcing steel are set in each building's structural design; they vary with the soil and the architecture."
+    },
+    {
+      "key": "duvar",
+      "title": "Walls",
+      "summary": "Brick, gypsum plaster and satin paint on exterior and interior walls.",
+      "rows": [
+        [
+          "Exterior walls",
+          "Brick; thickness set by the architectural design and the thermal insulation calculation"
+        ],
+        [
+          "Interior walls",
+          "Brick; thickness set by the architectural design"
+        ],
+        [
+          "Plaster",
+          "Gypsum plaster over base plaster; gypsum on ceilings"
+        ],
+        [
+          "Paint",
+          "Water-based satin paint over satin gypsum finish"
+        ]
+      ],
+      "note": "Wall materials and thicknesses vary with the architectural design."
+    },
+    {
+      "key": "yalitim",
+      "title": "Thermal and waterproof insulation",
+      "summary": "Stone wool thermal insulation on the facade, waterproofing on retaining walls.",
+      "rows": [
+        [
+          "Facade",
+          "Stone wool thermal insulation; thickness set by the thermal insulation design"
+        ],
+        [
+          "Underside of projections",
+          "Mesh-reinforced thermal insulation board"
+        ],
+        [
+          "Retaining walls",
+          "Liquid membrane waterproofing"
+        ],
+        [
+          "Facade cladding",
+          "Composite and ceramic on the front facade; matching cladding on side facades"
+        ],
+        [
+          "Facade approval",
+          "A 3D rendering is prepared; work starts after the owners approve it"
+        ]
+      ],
+      "note": "Insulation thicknesses and facade materials vary with the architectural design."
+    },
+    {
+      "key": "cati",
+      "title": "Roof",
+      "summary": "A roof suited to the design, tile covering and silent downpipes.",
+      "rows": [
+        [
+          "Covering",
+          "Tiles or the covering specified in the architectural design"
+        ],
+        [
+          "Downpipes and gutters",
+          "Silent pipes"
+        ]
+      ],
+      "note": "Roof type and covering vary with the architectural design."
+    },
+    {
+      "key": "dograma",
+      "title": "Windows and doors",
+      "summary": "Double-glazed PVC windows, steel entrance door, lacquered interior doors.",
+      "rows": [
+        [
+          "Windows",
+          "Double-glazed, tilt-and-turn PVC frames; colour chosen to suit the facade"
+        ],
+        [
+          "Living room",
+          "French balcony where the architectural design allows"
+        ],
+        [
+          "Apartment entrance door",
+          "First-class steel door"
+        ],
+        [
+          "Interior doors",
+          "Lacquered doors"
+        ],
+        [
+          "Building entrance door",
+          "Double-leaf, in keeping with the building's architecture"
+        ],
+        [
+          "Railings",
+          "Aluminium handrails; wrought iron or aluminium on balconies"
+        ]
+      ],
+      "note": "Window sizes, colours and models vary with the architectural design."
+    },
+    {
+      "key": "tesisat",
+      "title": "Mechanical and electrical installations",
+      "summary": "Silent waste pipes, individual combi boilers, LED lighting, video intercom and security cameras.",
+      "rows": [
+        [
+          "Water and heating",
+          "TSE certified pipes and valves"
+        ],
+        [
+          "Combi boiler",
+          "Individual combi boiler in every apartment"
+        ],
+        [
+          "Waste water",
+          "Silent pipes"
+        ],
+        [
+          "Natural gas",
+          "Line according to the design; boiler and hob connections"
+        ],
+        [
+          "Switches and sockets",
+          "First-class switch and socket range"
+        ],
+        [
+          "Lighting",
+          "LED lighting"
+        ],
+        [
+          "Video intercom",
+          "In every apartment"
+        ],
+        [
+          "Security",
+          "Night-vision recording security cameras"
+        ],
+        [
+          "Fire",
+          "Fire alarm system infrastructure; TSE certified cabling"
+        ]
+      ],
+      "note": "Equipment capacities, quantities and brands vary with the mechanical and electrical designs."
+    },
+    {
+      "key": "ic-mekan",
+      "title": "Floors, kitchen and bathroom",
+      "summary": "Ceramic tiles, laminate flooring, granite or quartz worktop, built-in appliance set.",
+      "rows": [
+        [
+          "Wet areas and kitchen floor",
+          "First-class ceramic tiles"
+        ],
+        [
+          "Living room and bedrooms",
+          "First-class laminate flooring"
+        ],
+        [
+          "Stairs",
+          "First-class marble"
+        ],
+        [
+          "Kitchen worktop",
+          "Granite or quartz composite"
+        ],
+        [
+          "Kitchen cabinets",
+          "MDF laminate carcass, acrylic doors, soft-close drawers"
+        ],
+        [
+          "Built-in appliances",
+          "3-piece set (hob, oven, extractor hood)"
+        ],
+        [
+          "Shower cabin",
+          "Tempered glass"
+        ],
+        [
+          "Ceiling",
+          "Plasterboard spotlight strip in living room, kitchen and hallway; cornices in bedrooms"
+        ]
+      ],
+      "note": "Material options, colours and dimensions vary with the apartment type and the architectural design."
+    },
+    {
+      "key": "ortak",
+      "title": "Lift and common areas",
+      "summary": "TSE certified lift, water tank, landscaping and garden wall.",
+      "rows": [
+        [
+          "Lift",
+          "TSE certified, class A; capacity set by the size of the building"
+        ],
+        [
+          "Lift equipment",
+          "Digital controls, bidirectional brake"
+        ],
+        [
+          "Water tank",
+          "Water tank sized to the building's needs"
+        ],
+        [
+          "Garden",
+          "Garden wall in keeping with the building, landscaping and LED lighting"
+        ]
+      ],
+      "note": "The scope of common areas varies with the plot size and the architectural design."
+    }
+  ]
+}

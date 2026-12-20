@@ -93,7 +93,7 @@ export function HeroRotator({ slides, children }: { slides: Slide[]; children: R
             <span className="display mt-2 block text-3xl leading-tight transition-colors group-hover:text-gilt md:text-4xl">
               {cur.title} <span aria-hidden="true" className="dir-arrow text-2xl">→</span>
             </span>
-            {cur.district ? <span className="eyebrow mt-2 block !text-xs text-stone-500">{cur.district}, İstanbul</span> : null}
+            {cur.district ? <span className="eyebrow mt-2 block !text-xs text-stone-500">{t(cur.district)}, {t("İstanbul")}</span> : null}
           </Link>
           {count > 1 ? (
             <div className="flex items-center gap-6">
@@ -103,7 +103,7 @@ export function HeroRotator({ slides, children }: { slides: Slide[]; children: R
                     <button
                       type="button"
                       onClick={() => setIdx(i)}
-                      aria-label={`${s.title} göster`}
+                      aria-label={t("{title} göster", { title: s.title })}
                       aria-current={i === idx}
                       className="block py-3"
                     >

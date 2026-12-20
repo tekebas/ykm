@@ -66,7 +66,7 @@ export default async function RootLayout({ children, params }: { children: React
           <WhatsAppButton number={site.organization.whatsapp} brand={site.organization.brand_name} />
         </LangProvider>
         {/* Her sayfada: WebPage.isPartOf ve Article.publisher bu düğümlere @id ile bağlanır */}
-        <JsonLd data={[organizationLd(site, lang), websiteLd(site, lang)]} />
+        <JsonLd data={[organizationLd(site, lang), websiteLd(site)]} />
       </body>
     </html>
   );

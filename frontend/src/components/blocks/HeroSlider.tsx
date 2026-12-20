@@ -184,10 +184,10 @@ export function HeroSlider({ slides, eyebrow }: { slides: HeroSlide[]; eyebrow?:
         <div className="pointer-events-auto flex items-center justify-between md:hidden">
           <p className="eyebrow flex items-center gap-3 !text-xs text-gilt">
             <span className="h-px w-8 bg-current" aria-hidden="true" />
-            Konut projelerimiz
+            {t("Konut projelerimiz")}
           </p>
-          <Link href="/projeler/" className="eyebrow inline-flex min-h-11 items-center gap-2 !text-xs text-fg">
-            Tümü <span aria-hidden="true" className="text-gilt">→</span>
+          <Link href={L("/projeler/")} className="eyebrow inline-flex min-h-11 items-center gap-2 !text-xs text-fg">
+            {t("Tümü")} <span aria-hidden="true" className="dir-arrow text-gilt">→</span>
           </Link>
         </div>
         {/* Mobil: fotoğraf kutusunun akıştaki yeri (fotoğraf arkada mutlak konumlu) */}

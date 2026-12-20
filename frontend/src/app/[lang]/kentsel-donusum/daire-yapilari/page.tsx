@@ -3,31 +3,33 @@ import Link from "next/link";
 
 import { JsonLd } from "@/components/JsonLd";
 import { Crumbs, KbFooterCta, KdSubnav } from "@/components/kb/KbChrome";
+import { getAlternates, getLocalizer } from "@/i18n/paths";
+import { getLang, getT } from "@/i18n/server";
 import { getSiteInfo } from "@/lib/cms";
 import { webPageLd } from "@/lib/jsonld";
+import { apartmentSpec } from "@/lib/kb/apartment-spec";
 import { staticMetadata } from "@/lib/seo";
-
-import spec from "../../../../content/kentsel-donusum/daire-yapilari.json";
 
 const PATH = "/kentsel-donusum/daire-yapilari/";
 const TITLE = "Daire Yapılarımız: Dairelerimizi Nasıl Yapıyoruz?";
 const DESCRIPTION =
   "Kanca İnşaat dairelerini yaparken neler kullanıyor: C35 hazır beton, taşyünü dış cephe yalıtımı, ısı camlı PVC doğrama, sessiz boru tesisat. Detaylar proje mimarisine göre değişir.";
 
-type Group = { key: string; title: string; summary: string; rows: string[][]; note?: string };
-
 export async function generateMetadata(): Promise<Metadata> {
-  return staticMetadata(await getSiteInfo(), { title: TITLE, description: DESCRIPTION, path: PATH });
+  const [lang, t, L] = await Promise.all([getLang(), getT(), getLocalizer()]);
+  return staticMetadata(await getSiteInfo(lang), { title: t(TITLE), description: t(DESCRIPTION), path: L(PATH), lang, alternates: await getAlternates(PATH) });
 }
 
-export default function Page() {
-  const groups = spec.groups as Group[];
+export default async function Page() {
+  const [lang, t, L] = await Promise.all([getLang(), getT(), getLocalizer()]);
+  const spec = apartmentSpec(lang);
+  const groups = spec.groups;
   return (
     <>
       <KdSubnav current={PATH} />
-      <Crumbs items={[{ name: "Kentsel Dönüşüm", path: "/kentsel-donusum/" }, { name: spec.title, path: PATH }]} />
+      <Crumbs items={[{ name: t("Kentsel Dönüşüm"), path: "/kentsel-donusum/" }, { name: spec.title, path: PATH }]} />
       <header className="container-x pb-10 pt-6 md:pb-14 md:pt-10">
-        <p className="eyebrow text-gilt">Dairelerimizi yaparken</p>
+        <p className="eyebrow text-gilt">{t("Dairelerimizi yaparken")}</p>
         <h1 className="display mt-4 max-w-4xl text-[2.6rem] leading-[1.02] md:text-7xl">{spec.title}</h1>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-stone-700 md:text-xl">{spec.intro}</p>
         <dl className="mt-10 grid grid-cols-2 gap-px border border-white/15 bg-white/15 lg:grid-cols-4">
@@ -41,7 +43,7 @@ export default function Page() {
       </header>
 
       {/* Bölüm çapaları: uzun sayfada hızlı geçiş (parametre yok) */}
-      <nav aria-label="Sayfa bölümleri" className="sticky top-20 z-30 border-y border-white/10 bg-ground/95 backdrop-blur">
+      <nav aria-label={t("Sayfa bölümleri")} className="sticky top-20 z-30 border-y border-white/10 bg-ground/95 backdrop-blur">
         <ul className="container-x flex gap-1 overflow-x-auto py-1.5 [scrollbar-width:none]">
           {groups.map((g) => (
             <li key={g.key} className="shrink-0">
@@ -74,18 +76,17 @@ export default function Page() {
 
       <section className="container-x pb-14 md:pb-20">
         <div role="note" className="border-s-2 border-gilt bg-raised px-6 py-5 text-[17px] leading-relaxed text-stone-700">
-          <b className="font-medium text-fg">Detaylar projeye göre değişir.</b> Bu sayfada dairelerimizi yaparken kullandığımız
-          malzeme ve uygulamaları anlattık. Ölçüler, markalar ve detaylar her binanın mimarisine, statik ve tesisat
-          projelerine göre değişkenlik gösterir; binanız için geçerli olan, kat malikleriyle imzalanan sözleşmede
-          yazanlardır. Sözleşmede nelere bakmanız gerektiğini{" "}
-          <Link href="/kentsel-donusum/bilgi-bankasi/muteahhit-sozlesmesinde-dikkat-edilecekler/" className="text-accent underline underline-offset-4">
-            bilgi bankasında
-          </Link>{" "}
-          anlattık.
+          <b className="font-medium text-fg">{t("Detaylar projeye göre değişir.")}</b>{" "}
+          {t(
+            "Bu sayfada dairelerimizi yaparken kullandığımız malzeme ve uygulamaları anlattık. Ölçüler, markalar ve detaylar her binanın mimarisine, statik ve tesisat projelerine göre değişkenlik gösterir; binanız için geçerli olan, kat malikleriyle imzalanan sözleşmede yazanlardır.",
+          )}{" "}
+          <Link href={L("/kentsel-donusum/bilgi-bankasi/muteahhit-sozlesmesinde-dikkat-edilecekler/")} className="text-accent underline underline-offset-4">
+            {t("Sözleşmede nelere bakmanız gerektiğini bilgi bankasında anlattık.")}
+          </Link>
         </div>
       </section>
       <KbFooterCta />
-      <JsonLd data={webPageLd({ type: "WebPage", name: TITLE, description: DESCRIPTION, path: PATH, dateModified: spec.updated })} />
+      <JsonLd data={webPageLd({ type: "WebPage", name: t(TITLE), description: t(DESCRIPTION), path: L(PATH), dateModified: spec.updated, lang })} />
     </>
   );
 }

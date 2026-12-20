@@ -96,7 +96,7 @@ export function organizationLd(site: SiteInfo, lang: Lang = DEFAULT_LANG): Json 
 }
 
 /** WebSite: site adı (Google "site name") ve yayıncı. Site içi arama olmadığı için SearchAction yok. */
-export function websiteLd({ organization: o }: SiteInfo, lang: Lang = DEFAULT_LANG): Json {
+export function websiteLd({ organization: o }: SiteInfo): Json {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",

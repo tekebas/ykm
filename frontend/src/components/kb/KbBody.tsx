@@ -1,5 +1,6 @@
-import Link from "next/link";
 import { Fragment } from "react";
+
+import { LocalLink } from "@/components/LocalLink";
 
 import type { KbBlock } from "@/lib/kb";
 
@@ -15,7 +16,7 @@ export function Inline({ text }: { text: string }) {
         if (link) {
           const cls = "text-accent underline decoration-gilt/50 underline-offset-4 hover:text-accent-strong";
           return link[2].startsWith("/") ? (
-            <Link key={i} href={link[2]} className={cls}>{link[1]}</Link>
+            <LocalLink key={i} href={link[2]} className={cls}>{link[1]}</LocalLink>
           ) : (
             <a key={i} href={link[2]} rel="noopener" className={cls}>{link[1]}</a>
           );

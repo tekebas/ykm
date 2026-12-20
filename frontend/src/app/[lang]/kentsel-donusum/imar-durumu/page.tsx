@@ -4,6 +4,8 @@ import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { Crumbs, KdSubnav } from "@/components/kb/KbChrome";
 import { ZoningLookup } from "@/components/zoning/ZoningLookup";
+import { getAlternates, getLocalizer } from "@/i18n/paths";
+import { getLang, getT } from "@/i18n/server";
 import { getLegalVersions, getSiteInfo } from "@/lib/cms";
 import { faqPairsLd, webAppLd } from "@/lib/jsonld";
 import { kbPath } from "@/lib/kb";
@@ -48,22 +50,32 @@ const FAQ: { q: string; a: string; link?: { href: string; label: string } }[] = 
 ];
 
 export async function generateMetadata(): Promise<Metadata> {
-  return staticMetadata(await getSiteInfo(), { title: TITLE, description: DESCRIPTION, path: PATH, noindex: !ZONING_PUBLIC });
+  const [lang, t, L] = await Promise.all([getLang(), getT(), getLocalizer()]);
+  return staticMetadata(await getSiteInfo(lang), {
+    title: t(TITLE),
+    description: t(DESCRIPTION),
+    path: L(PATH),
+    noindex: !ZONING_PUBLIC,
+    lang,
+    alternates: await getAlternates(PATH),
+  });
 }
 
 export default async function Page() {
-  const [site, legal] = await Promise.all([getSiteInfo(), getLegalVersions()]);
-  const districts = [...site.served_districts].sort((a, b) => a.name.localeCompare(b.name, "tr")).map((d) => ({ name: d.name, slug: d.slug }));
+  const [lang, t, L] = await Promise.all([getLang(), getT(), getLocalizer()]);
+  const [site, legal] = await Promise.all([getSiteInfo(lang), getLegalVersions()]);
+  // İlçe adı görünürde dile çevrilir; sorguya giden değer Türkçe slug'dır
+  const districts = [...site.served_districts].map((d) => ({ name: t(d.name), slug: d.slug })).sort((a, b) => a.name.localeCompare(b.name, lang));
+  const faq = FAQ.map((f) => ({ q: t(f.q), a: t(f.a), link: f.link ? { href: L(f.link.href), label: t(f.link.label) } : undefined }));
   return (
     <>
       <KdSubnav current={PATH} />
-      <Crumbs items={[{ name: "Kentsel Dönüşüm", path: "/kentsel-donusum/" }, { name: "İmar durumu sorgulama", path: PATH }]} />
+      <Crumbs items={[{ name: t("Kentsel Dönüşüm"), path: "/kentsel-donusum/" }, { name: t("İmar durumu sorgulama"), path: PATH }]} />
       <header className="container-x pb-8 pt-6 md:pb-12 md:pt-10">
-        <p className="eyebrow text-gilt">Yalnız İstanbul</p>
-        <h1 className="display mt-4 max-w-4xl text-[2.6rem] leading-[1.02] md:text-7xl">Ada ve parsel ile imar durumu</h1>
+        <p className="eyebrow text-gilt">{t("Yalnız İstanbul")}</p>
+        <h1 className="display mt-4 max-w-4xl text-[2.6rem] leading-[1.02] md:text-7xl">{t("Ada ve parsel ile imar durumu")}</h1>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-stone-700 md:text-xl">
-          Ada ve parsel numarasıyla parselinizi haritada sınırlarıyla görün; alanını, emsalini, kat adedini ve plan kararını öğrenin. Bilgiler İBB
-          e-Plan ve ilçe belediyesinin e-İmar sisteminden anlık alınır.
+          {t("Ada ve parsel numarasıyla parselinizi haritada sınırlarıyla görün; alanını, emsalini, kat adedini ve plan kararını öğrenin. Bilgiler İBB e-Plan ve ilçe belediyesinin e-İmar sisteminden anlık alınır.")}
         </p>
       </header>
       <section className="container-x pb-16 md:pb-24">
@@ -72,10 +84,10 @@ export default async function Page() {
       <section aria-labelledby="imar-sorular" className="container-x pb-16 md:pb-24">
         <div className="mx-auto max-w-3xl">
           <h2 id="imar-sorular" className="display text-[1.9rem] leading-tight md:text-[2.4rem]">
-            İmar durumu hakkında sık sorulanlar
+            {t("İmar durumu hakkında sık sorulanlar")}
           </h2>
           <div className="mt-5 border-t hairline">
-            {FAQ.map((f) => (
+            {faq.map((f) => (
               <details key={f.q} className="group border-b hairline">
                 <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-6 py-4 [&::-webkit-details-marker]:hidden">
                   <h3 className="text-xl font-medium leading-snug text-fg">{f.q}</h3>
@@ -88,15 +100,15 @@ export default async function Page() {
                   <p>{f.a}</p>
                   {f.link ? (
                     <Link href={f.link.href} className="link-line mt-3 text-gilt">
-                      {f.link.label} <span aria-hidden="true">→</span>
+                      {f.link.label} <span className="dir-arrow inline-block" aria-hidden="true">→</span>
                     </Link>
                   ) : null}
                 </div>
               </details>
             ))}
           </div>
-          <Link href="/kentsel-donusum/hesaplama/" className="link-line mt-6 text-gilt">
-            Arsanıza kaç daire sığar? Hesaplama araçları <span aria-hidden="true">→</span>
+          <Link href={L("/kentsel-donusum/hesaplama/")} className="link-line mt-6 text-gilt">
+            {t("Arsanıza kaç daire sığar? Hesaplama araçları")} <span className="dir-arrow inline-block" aria-hidden="true">→</span>
           </Link>
         </div>
       </section>
@@ -104,12 +116,13 @@ export default async function Page() {
         <JsonLd
           data={[
             webAppLd({
-              name: TITLE,
-              description: DESCRIPTION,
-              path: PATH,
-              featureList: ["Parsel sınırı harita üzerinde", "Tapu alanı", "Emsal (KAKS) ve TAKS", "Kat adedi ve inşaat nizamı", "Plan kararı"],
+              lang,
+              name: t(TITLE),
+              description: t(DESCRIPTION),
+              path: L(PATH),
+              featureList: ["Parsel sınırı harita üzerinde", "Tapu alanı", "Emsal (KAKS) ve TAKS", "Kat adedi ve inşaat nizamı", "Plan kararı"].map((x) => t(x)),
             }),
-            faqPairsLd(FAQ.map(({ q, a }) => ({ q, a }))),
+            faqPairsLd(faq.map(({ q, a }) => ({ q, a }))),
           ]}
         />
       ) : null}

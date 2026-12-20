@@ -4,6 +4,8 @@ import "leaflet/dist/leaflet.css";
 
 import { useEffect, useRef } from "react";
 
+import { useT } from "@/i18n/client";
+
 type LatLng = [number, number];
 
 /**
@@ -11,6 +13,7 @@ type LatLng = [number, number];
  * Mobilde tek parmakla sayfa kaydırılabilsin diye harita sürükleme kapalı; yakınlaştırma düğmeleri açık.
  */
 export function ParcelMap({ polygon, label }: { polygon: LatLng[][]; label: string }) {
+  const t = useT();
   const el = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -38,5 +41,5 @@ export function ParcelMap({ polygon, label }: { polygon: LatLng[][]; label: stri
     };
   }, [polygon, label]);
 
-  return <div ref={el} role="img" aria-label={`${label} sınırları haritada`} className="parcel-map h-[320px] w-full md:h-[440px]" />;
+  return <div ref={el} role="img" aria-label={t("{label} sınırları haritada", { label })} className="parcel-map h-[320px] w-full md:h-[440px]" />;
 }

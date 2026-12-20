@@ -155,7 +155,7 @@ export async function CmsPage({ path, page: given }: { path: string; page?: AnyP
               {t("Bu metin bilgilendirme amaçlı bir çeviridir. Hukuken bağlayıcı olan Türkçe metindir.")}{" "}
               {alternates.tr ? (
                 <Link href={alternates.tr} hrefLang="tr" lang="tr" className="underline underline-offset-4 hover:text-accent">
-                  Türkçe metin
+                  {t("Türkçe metin")}
                 </Link>
               ) : null}
             </p>

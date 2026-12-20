@@ -18,7 +18,9 @@ const catIndex = (c: KbCategory) => KB_CATEGORIES.findIndex((k) => k.key === c);
  * Bir dildeki maddeler. Çeviride `slug` Türkçe slug olarak kalır (site içi yollar Türkçe yazılır ve
  * sayfada dile çevrilir); adresteki slug `local_slug`. Çevirisi olmayan madde o dilde listelenmez.
  */
-export function kbEntries(lang: Lang = "tr"): (KbEntry & { local_slug: string })[] {
+export type LocalKbEntry = KbEntry & { local_slug: string };
+
+export function kbEntries(lang: Lang = "tr"): LocalKbEntry[] {
   const base = ALL_ENTRIES.filter((e) => visible(e.review));
   const list =
     lang === "tr"
@@ -77,15 +79,15 @@ export const SUPPORT_QUESTIONS = [
   "kira-yardimi-mi-faiz-destegi-mi",
 ];
 
-export function kbFeatured(limit = FEATURED.length, lang: Lang = "tr"): KbEntry[] {
+export function kbFeatured(limit = FEATURED.length, lang: Lang = "tr"): LocalKbEntry[] {
   const all = kbEntries(lang);
-  return FEATURED.map((s) => all.find((e) => e.slug === s)).filter((e): e is KbEntry => Boolean(e)).slice(0, limit);
+  return FEATURED.map((s) => all.find((e) => e.slug === s)).filter((e): e is LocalKbEntry => Boolean(e)).slice(0, limit);
 }
 
 /** Verilen sırayla, yalnız yayındaki maddeler. */
-export function kbBySlugs(slugs: string[], lang: Lang = "tr"): KbEntry[] {
+export function kbBySlugs(slugs: string[], lang: Lang = "tr"): LocalKbEntry[] {
   const all = kbEntries(lang);
-  return slugs.map((s) => all.find((e) => e.slug === s)).filter((e): e is KbEntry => Boolean(e));
+  return slugs.map((s) => all.find((e) => e.slug === s)).filter((e): e is LocalKbEntry => Boolean(e));
 }
 
 /** Kategori sırasıyla gruplanmış tüm maddeler (SSS dizini, site içi bağlantılar). */
@@ -148,7 +150,7 @@ export function entryText(e: KbEntry): string {
 }
 
 /** llms-full.txt için Markdown gövde. */
-export function entryMarkdown(e: KbEntry): string {
+export function entryMarkdown(e: KbEntry, t: (s: string) => string = (s) => s): string {
   const out: string[] = [e.summary, ""];
   for (const b of e.body) {
     if (b.type === "p") out.push(b.text, "");
@@ -157,7 +159,7 @@ export function entryMarkdown(e: KbEntry): string {
     else if (b.type === "list") out.push(...b.items.map((it, i) => (b.ordered ? `${i + 1}. ${it}` : `- ${it}`)), "");
     else out.push(`| ${b.head.join(" | ")} |`, `| ${b.head.map(() => "---").join(" | ")} |`, ...b.rows.map((r) => `| ${r.join(" | ")} |`), "");
   }
-  if (e.faq.length) out.push("### Sık sorulan sorular", "", ...e.faq.flatMap((f) => [`**${f.q}**`, f.a, ""]));
-  out.push("Kaynaklar: " + e.sources.map((s) => `[${s.title}](${s.url})`).join("; "));
+  if (e.faq.length) out.push(`### ${t("Sık sorulan sorular")}`, "", ...e.faq.flatMap((f) => [`**${f.q}**`, f.a, ""]));
+  out.push(`${t("Kaynaklar:")} ` + e.sources.map((s) => `[${s.title}](${s.url})`).join("; "));
   return out.join("\n");
 }

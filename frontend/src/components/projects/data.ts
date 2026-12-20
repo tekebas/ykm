@@ -1,6 +1,7 @@
 import "server-only";
 
 import { listPages, toPath } from "@/lib/cms";
+import type { Lang } from "@/i18n/config";
 import type { Image, ProjectStatus } from "@/lib/types";
 
 import type { ProjectCardData } from "./ProjectCard";
@@ -12,7 +13,7 @@ export type ProjectSummary = ProjectCardData & {
 };
 
 /** Yayındaki tüm projeler, kart verisine dönüştürülmüş. Tek önbellek etiketi: type:ProjectPage. */
-export async function listProjects(parentId?: number): Promise<ProjectSummary[]> {
+export async function listProjects(parentId?: number, lang: Lang = "tr"): Promise<ProjectSummary[]> {
   const res = await listPages(
     {
       type: "pages.ProjectPage",
@@ -21,6 +22,7 @@ export async function listProjects(parentId?: number): Promise<ProjectSummary[]>
       // order verilmez: Wagtail sayfa ağacı sırası (path) = paneldeki sıralama (sürükle-bırak)
     },
     ["type:ProjectPage"],
+    lang,
   ).catch(() => null);
   return (res?.items ?? []).map((x) => {
     const district = x.district as { name: string; slug: string } | null;

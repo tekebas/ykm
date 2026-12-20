@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useRef, useState } from "react";
 
+import { useLang, useT } from "@/i18n/client";
 import { withBase } from "@/lib/site";
 
 export type GalleryItem = { url: string; width: number; height: number; alt: string; caption?: string };
@@ -29,6 +30,8 @@ function smallSpan(i: number, count: number) {
  * Ok tuşları / kaydırma ile gezinme. Görseller sunucu HTML'inde de var (JS'siz ve tarayıcı botları için).
  */
 export function ProjectGallery({ items, title }: { items: GalleryItem[]; title: string }) {
+  const t = useT();
+  const rtl = useLang() === "ar";
   const dialog = useRef<HTMLDialogElement>(null);
   const [idx, setIdx] = useState(0);
   const [shown, setShown] = useState(false); // büyük görsel yalnız görüntüleyici açıkken indirilir
@@ -59,11 +62,11 @@ export function ProjectGallery({ items, title }: { items: GalleryItem[]; title: 
                   type="button"
                   onClick={(e) => open(i, e.currentTarget)}
                   className="group relative block h-full w-full overflow-hidden bg-stone-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                  aria-label={`${g.alt || title} — büyüt (${i + 1}/${count})`}
+                  aria-label={t("{name} — büyüt ({n}/{count})", { name: g.alt || title, n: i + 1, count })}
                 >
                   <Image
                     src={withBase(g.url)}
-                    alt={g.alt || `${title} — görsel ${i + 1}`}
+                    alt={g.alt || t("{title} — görsel {n}", { title, n: i + 1 })}
                     fill
                     sizes={big ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 768px) 25vw, 50vw"}
                     className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04] motion-reduce:transition-none"
@@ -90,14 +93,15 @@ export function ProjectGallery({ items, title }: { items: GalleryItem[]; title: 
 
       <dialog
         ref={dialog}
-        aria-label={`${title} galerisi`}
+        aria-label={t("{title} galerisi", { title })}
         className="m-0 h-dvh max-h-none w-screen max-w-none bg-night/97 p-0 text-fg backdrop:bg-night/80"
         onClick={(e) => {
           if (e.target === e.currentTarget) dialog.current?.close();
         }}
         onKeyDown={(e) => {
-          if (e.key === "ArrowRight") go(1);
-          if (e.key === "ArrowLeft") go(-1);
+          // Sağdan sola düzende "sonraki" soldadır
+          if (e.key === "ArrowRight") go(rtl ? -1 : 1);
+          if (e.key === "ArrowLeft") go(rtl ? 1 : -1);
         }}
         onClose={() => {
           setShown(false);
@@ -107,7 +111,7 @@ export function ProjectGallery({ items, title }: { items: GalleryItem[]; title: 
         onTouchEnd={(e) => {
           if (touchX.current === null) return;
           const dx = e.changedTouches[0].clientX - touchX.current;
-          if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
+          if (Math.abs(dx) > 50) go((dx < 0) !== rtl ? 1 : -1);
           touchX.current = null;
         }}
       >
@@ -123,7 +127,7 @@ export function ProjectGallery({ items, title }: { items: GalleryItem[]; title: 
               type="button"
               onClick={() => dialog.current?.close()}
               className="flex h-11 w-11 items-center justify-center border border-white/20 transition-colors hover:border-gilt hover:text-gilt"
-              aria-label="Galeriyi kapat"
+              aria-label={t("Galeriyi kapat")}
               autoFocus
             >
               <svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" strokeWidth="1.2" aria-hidden="true">
@@ -133,12 +137,12 @@ export function ProjectGallery({ items, title }: { items: GalleryItem[]; title: 
           </div>
           <div className="relative flex min-h-0 flex-1 items-center justify-center px-4 md:px-24">
             {/* Büyük görsel: CMS rendition'ı (en çok 1600px) olduğu gibi; yalnız açıkken yüklenir */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
             {shown ? (
+              // eslint-disable-next-line @next/next/no-img-element
               <img
               key={cur.url}
               src={withBase(cur.url)}
-              alt={cur.alt || `${title} — görsel ${idx + 1}`}
+              alt={cur.alt || t("{title} — görsel {n}", { title, n: idx + 1 })}
               width={cur.width}
               height={cur.height}
               className="max-h-full w-auto max-w-full object-contain"
@@ -149,18 +153,18 @@ export function ProjectGallery({ items, title }: { items: GalleryItem[]; title: 
                 <button
                   type="button"
                   onClick={() => go(-1)}
-                  aria-label="Önceki görsel"
+                  aria-label={t("Önceki görsel")}
                   className="absolute start-2 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center border border-white/20 bg-night/50 transition-colors hover:border-gilt hover:text-gilt md:start-8"
                 >
-                  <span aria-hidden="true">←</span>
+                  <span className="dir-arrow" aria-hidden="true">←</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => go(1)}
-                  aria-label="Sonraki görsel"
+                  aria-label={t("Sonraki görsel")}
                   className="absolute end-2 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center border border-white/20 bg-night/50 transition-colors hover:border-gilt hover:text-gilt md:end-8"
                 >
-                  <span aria-hidden="true">→</span>
+                  <span className="dir-arrow" aria-hidden="true">→</span>
                 </button>
               </>
             ) : null}

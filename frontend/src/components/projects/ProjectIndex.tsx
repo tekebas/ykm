@@ -4,6 +4,8 @@ import Link from "next/link";
 import { RichText } from "@/components/blocks/RichText";
 import { JsonLd } from "@/components/JsonLd";
 import { Breadcrumbs } from "@/components/PageChrome";
+import { getLocalizer } from "@/i18n/paths";
+import { getLang, getT } from "@/i18n/server";
 import { itemListLd } from "@/lib/jsonld";
 import { withBase } from "@/lib/site";
 import type { ProjectIndexPage, ProjectStatus } from "@/lib/types";
@@ -12,11 +14,11 @@ import { listProjects, type ProjectSummary } from "./data";
 import { DemoBadge, StatusBadge } from "./ProjectCard";
 
 // Sıra: önce planlanan (satıştaki/yeni projeler öne), sonra devam eden, durumu belirtilmemiş ve tamamlanan
-const GROUPS: { key: ProjectStatus; label: string; anchor: string }[] = [
-  { key: "planned", label: "Planlanan", anchor: "planlanan" },
-  { key: "ongoing", label: "Devam eden", anchor: "devam-eden" },
-  { key: "", label: "Projelerimiz", anchor: "projelerimiz" }, // durumu belirtilmemiş gerçek projeler
-  { key: "completed", label: "Tamamlanan", anchor: "tamamlanan" },
+const GROUPS: { key: ProjectStatus; label: string; heading: string; anchor: string }[] = [
+  { key: "planned", label: "Planlanan", heading: "Planlanan projeler", anchor: "planlanan" },
+  { key: "ongoing", label: "Devam eden", heading: "Devam eden projeler", anchor: "devam-eden" },
+  { key: "", label: "Projelerimiz", heading: "Projelerimiz", anchor: "projelerimiz" }, // durumu belirtilmemiş gerçek projeler
+  { key: "completed", label: "Tamamlanan", heading: "Tamamlanan projeler", anchor: "tamamlanan" },
 ];
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -26,7 +28,8 @@ const STATUS_TEXT: Record<string, string> = { completed: "Tamamlandı", ongoing:
  * Proje satırı: büyük fotoğraf + künye, satırlar sağ/sol dönüşümlü (editoryal portföy düzeni).
  * Fotoğraf ve başlık aynı linke gider; fotoğraf linki ekran okuyucudan gizli (tekrar okunmasın).
  */
-function ProjectRow({ p, index, total, flip, priority }: { p: ProjectSummary; index: number; total: number; flip: boolean; priority: boolean }) {
+async function ProjectRow({ p, index, total, flip, priority }: { p: ProjectSummary; index: number; total: number; flip: boolean; priority: boolean }) {
+  const t = await getT();
   const img = p.cover ?? p.thumb;
   return (
     // Mobil: küçük kare görsel + ad/konum/durum (kompakt liste); md'den itibaren büyük editoryal satır
@@ -60,21 +63,21 @@ function ProjectRow({ p, index, total, flip, priority }: { p: ProjectSummary; in
           </span>
           <span className="h-px flex-1 bg-fg/15" aria-hidden="true" />
         </div>
-        <p className="eyebrow !text-xs text-stone-500 md:mt-8 md:!text-xs">{[p.district, "İstanbul"].filter(Boolean).join(", ")}</p>
+        <p className="eyebrow !text-xs text-stone-500 md:mt-8 md:!text-xs">{[p.district ? t(p.district) : null, t("İstanbul")].filter(Boolean).join(", ")}</p>
         <h3 className="display mt-1.5 text-[1.55rem] font-semibold leading-[1.08] md:mt-4 md:text-6xl md:leading-[1.02]">
           <Link href={p.path} className="transition-colors hover:text-accent">
             {p.title}
           </Link>
         </h3>
-        {p.status && STATUS_TEXT[p.status] ? <p className="mt-1.5 text-[15px] text-accent md:hidden">{STATUS_TEXT[p.status]}</p> : null}
+        {p.status && STATUS_TEXT[p.status] ? <p className="mt-1.5 text-[15px] text-accent md:hidden">{t(STATUS_TEXT[p.status])}</p> : null}
         <p className="mt-6 hidden max-w-md text-[17px] leading-relaxed text-stone-600 md:block md:text-base">{p.summary}</p>
         {p.unitCount ? (
           <p className="mt-6 hidden border-t hairline pt-4 text-[15px] text-stone-500 md:block">
-            Bağımsız bölüm: <strong className="font-medium text-fg">{p.unitCount}</strong>
+            {t("Bağımsız bölüm:")} <strong className="font-medium text-fg">{p.unitCount}</strong>
           </p>
         ) : null}
-        <Link href={p.path} className="link-line mt-10 hidden text-fg md:inline-flex" aria-label={`${p.title} projesini incele`}>
-          Projeyi incele <span aria-hidden="true">→</span>
+        <Link href={p.path} className="link-line mt-10 hidden text-fg md:inline-flex" aria-label={t("{title} projesini incele", { title: p.title })}>
+          {t("Projeyi incele")} <span className="dir-arrow inline-block" aria-hidden="true">→</span>
         </Link>
       </div>
     </article>
@@ -82,7 +85,8 @@ function ProjectRow({ p, index, total, flip, priority }: { p: ProjectSummary; in
 }
 
 export async function ProjectIndex({ page, path }: { page: ProjectIndexPage; path: string }) {
-  const projects = await listProjects(page.id);
+  const [lang, t, L] = await Promise.all([getLang(), getT(), getLocalizer()]);
+  const projects = await listProjects(page.id, lang);
   const groups = GROUPS.map((g) => {
     const items = projects.filter((p) => (p.status || "") === g.key);
     // Tamamlananlar en yeni teslimden eskiye
@@ -134,13 +138,13 @@ export async function ProjectIndex({ page, path }: { page: ProjectIndexPage; pat
                   <Breadcrumbs page={page} path={path} tone="dark" />
                 </div>
                 <div className="relative sm:mt-8 md:mt-14">
-                  <p className="eyebrow text-gilt">Portföy · İstanbul</p>
+                  <p className="eyebrow text-gilt">{t("Portföy · İstanbul")}</p>
                   <h1 className="display mt-3 text-[4.4rem] font-semibold leading-[0.9] sm:text-[3rem] md:mt-6 md:text-[6.5rem]">{page.title}</h1>
                   {lead ? (
                     <Link href={lead.path} className="mt-4 inline-flex min-h-11 items-center gap-3 text-[17px] text-fg sm:hidden">
                       <span className="h-px w-8 bg-gilt" aria-hidden="true" />
                       {lead.title}
-                      <span className="text-gilt" aria-hidden="true">→</span>
+                      <span className="dir-arrow text-gilt" aria-hidden="true">→</span>
                     </Link>
                   ) : null}
                 </div>
@@ -154,7 +158,7 @@ export async function ProjectIndex({ page, path }: { page: ProjectIndexPage; pat
                       className={`flex items-baseline gap-3 py-4 hairline-light sm:block sm:py-3 lg:py-5 ${i % 2 ? "ps-5 lg:ps-6" : "border-e pe-5 sm:border-e-0 lg:border-e lg:pe-6"} ${i > 1 ? "border-t sm:border-t-0 lg:border-t" : ""}`}
                     >
                       <dd className="display text-[2.6rem] leading-none text-gilt [font-variant-numeric:lining-nums] sm:text-3xl lg:text-5xl">{st.value}</dd>
-                      <dt className="text-base text-stone-700 sm:mt-2 sm:text-xs sm:font-medium sm:uppercase sm:tracking-[0.06em] sm:text-stone-500 lg:mt-3 lg:tracking-[0.2em]">{st.label}</dt>
+                      <dt className="text-base text-stone-700 sm:mt-2 sm:text-xs sm:font-medium sm:uppercase sm:tracking-[0.06em] sm:text-stone-500 lg:mt-3 lg:tracking-[0.2em]">{t(st.label)}</dt>
                     </div>
                   ))}
                 </dl>
@@ -184,7 +188,7 @@ export async function ProjectIndex({ page, path }: { page: ProjectIndexPage; pat
                         ) : null}
                         <span className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-night/90 to-transparent" aria-hidden="true" />
                         <span className="absolute inset-x-0 bottom-0 p-4 md:p-5">
-                          {p.district ? <span className="eyebrow block !text-xs text-gilt">{p.district}</span> : null}
+                          {p.district ? <span className="eyebrow block !text-xs text-gilt">{t(p.district)}</span> : null}
                           <span className={`display mt-1 block leading-tight transition-colors group-hover:text-gilt ${big ? "text-3xl md:text-4xl" : "text-lg md:text-xl"}`}>
                             {p.title}
                           </span>
@@ -205,12 +209,12 @@ export async function ProjectIndex({ page, path }: { page: ProjectIndexPage; pat
         <div className="sticky top-20 z-30 border-b hairline bg-ground/95 backdrop-blur">
           <div className="container-x flex flex-col justify-between gap-4 py-3 md:flex-row md:items-center md:py-4">
             {/* Durum filtresi yerine sayfa içi çapa: ?durum= gibi parametre URL'leri üretmez (indeks hijyeni) */}
-            <nav aria-label="Proje durumları">
+            <nav aria-label={t("Proje durumları")}>
               {/* Mobilde tek satır, yana kaydırılır (yapışkan çubuk ekranın yarısını kaplamasın) */}
               <ul className="-mx-6 flex gap-2 overflow-x-auto px-6 [scrollbar-width:none] md:mx-0 md:flex-wrap md:px-0">
                 <li>
                   <a href="#projeler-listesi" className="eyebrow inline-flex items-center gap-2 whitespace-nowrap bg-night px-4 py-2.5 !text-xs text-fg">
-                    Tümü <span className="text-gilt">{pad(projects.length)}</span>
+                    {t("Tümü")} <span className="text-gilt">{pad(projects.length)}</span>
                   </a>
                 </li>
                 {groups.length > 1
@@ -220,7 +224,7 @@ export async function ProjectIndex({ page, path }: { page: ProjectIndexPage; pat
                           href={`#${g.anchor}`}
                           className="eyebrow inline-flex items-center gap-2 whitespace-nowrap border border-fg/20 px-4 py-2.5 !text-xs text-fg transition-colors hover:border-accent hover:text-accent"
                         >
-                          {g.label} <span className="text-stone-500">{pad(g.items.length)}</span>
+                          {t(g.label)} <span className="text-stone-500">{pad(g.items.length)}</span>
                         </a>
                       </li>
                     ))
@@ -229,7 +233,7 @@ export async function ProjectIndex({ page, path }: { page: ProjectIndexPage; pat
             </nav>
             {hasDemo ? (
               <p role="note" className="max-w-md text-[15px] text-stone-500 md:text-end">
-                “Temsili” rozetli projeler örnek içeriktir; gerçek projeler eklendikçe kaldırılacaktır.
+                {t("“Temsili” rozetli projeler örnek içeriktir; gerçek projeler eklendikçe kaldırılacaktır.")}
               </p>
             ) : null}
           </div>
@@ -242,7 +246,7 @@ export async function ProjectIndex({ page, path }: { page: ProjectIndexPage; pat
           <section key={g.key} id={g.anchor} aria-labelledby={`${g.anchor}-baslik`} className="container-x scroll-mt-40 py-10 md:py-16">
             {/* Tek grup varsa başlık görsel olarak gizli: sayfa H1'i zaten "Projeler" */}
             <h2 id={`${g.anchor}-baslik`} className={groups.length > 1 ? "display mb-6 text-3xl font-semibold md:mb-10 md:text-5xl" : "sr-only"}>
-              {g.key ? `${g.label} projeler` : g.label}
+              {t(g.heading)}
             </h2>
             <ul className="space-y-4 md:space-y-24 lg:space-y-36">
               {g.items.map((p) => {
@@ -257,24 +261,24 @@ export async function ProjectIndex({ page, path }: { page: ProjectIndexPage; pat
           </section>
         ))
       ) : (
-        <p className="container-x py-16 text-stone-600">Projelerimiz yakında burada olacak.</p>
+        <p className="container-x py-16 text-stone-600">{t("Projelerimiz yakında burada olacak.")}</p>
       )}
 
       {/* Mobilde gizli: hemen altındaki alt bilgi bandı aynı çağrıyı yapar */}
       <section aria-labelledby="proje-cta" className="hidden bg-raised md:block">
         <div className="container-x grid gap-10 py-14 md:py-20 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
-            <p className="eyebrow text-accent">Sıradaki proje sizin binanız olabilir</p>
+            <p className="eyebrow text-accent">{t("Sıradaki proje sizin binanız olabilir")}</p>
             <h2 id="proje-cta" className="display mt-6 text-4xl font-semibold leading-[1.04] md:text-6xl">
-              Binanız için dönüşüm modelini <em className="text-accent">birlikte</em> çıkaralım.
+              {t("Binanız için dönüşüm modelini")} <em className="text-accent">{t("birlikte")}</em> {t("çıkaralım.")}
             </h2>
           </div>
           <div className="flex flex-wrap gap-6 lg:col-span-4 lg:justify-end">
-            <Link href="/teklif-al/" className="btn btn-gilt">
-              Ücretsiz ön analiz <span aria-hidden="true">→</span>
+            <Link href={L("/teklif-al/")} className="btn btn-gilt">
+              {t("Ücretsiz ön analiz")} <span className="dir-arrow inline-block" aria-hidden="true">→</span>
             </Link>
-            <Link href="/kentsel-donusum/" className="link-line self-center text-fg">
-              Süreci inceleyin
+            <Link href={L("/kentsel-donusum/")} className="link-line self-center text-fg">
+              {t("Süreci inceleyin")}
             </Link>
           </div>
         </div>

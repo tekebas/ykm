@@ -3,6 +3,8 @@
 import Image from "next/image";
 import { useRef, useState } from "react";
 
+import { useIntlLocale, useLang, useT } from "@/i18n/client";
+import type { TFunction } from "@/i18n/translate";
 import { withBase } from "@/lib/site";
 import type { Image as Img } from "@/lib/types";
 
@@ -19,15 +21,15 @@ export type FloorPlan = {
 };
 
 const KIND: Record<FloorPlan["kind"], string> = { unit: "Daire planı", floor: "Kat planı", site: "Vaziyet planı" };
-const m2 = (n: number) => `${n.toLocaleString("tr-TR", { maximumFractionDigits: 2 })} m²`;
+const fmtM2 = (n: number, intl: string) => `${n.toLocaleString(intl, { maximumFractionDigits: 2 })} m²`;
 const pad = (n: number) => String(n).padStart(2, "0");
 
-function facts(p: FloorPlan): [string, string][] {
+function facts(p: FloorPlan, t: TFunction, m2: (n: number) => string): [string, string][] {
   const out: [string, string][] = [];
-  if (p.unit_type) out.push(["Daire tipi", p.unit_type]);
-  if (p.count) out.push([p.kind === "floor" ? "Katta" : "Adet", `${p.count} daire`]);
-  if (p.net_area) out.push(["Net alan", m2(p.net_area)]);
-  if (p.gross_area) out.push([p.kind === "floor" ? "Kat alanı" : "Brüt alan", m2(p.gross_area)]);
+  if (p.unit_type) out.push([t("Daire tipi"), p.unit_type]);
+  if (p.count) out.push([p.kind === "floor" ? t("Katta") : t("Adet"), t("{n} daire", { n: p.count })]);
+  if (p.net_area) out.push([t("Net alan"), m2(p.net_area)]);
+  if (p.gross_area) out.push([p.kind === "floor" ? t("Kat alanı") : t("Brüt alan"), m2(p.gross_area)]);
   return out;
 }
 
@@ -37,6 +39,10 @@ function facts(p: FloorPlan): [string, string][] {
  * görünen plan indirir. Büyütme yerel <dialog>: Esc ile kapanır, iki kademeli yakınlaştırma + kaydırma.
  */
 export function FloorPlans({ plans, title }: { plans: FloorPlan[]; title: string }) {
+  const t = useT();
+  const lang = useLang();
+  const intl = useIntlLocale();
+  const m2 = (n: number) => fmtM2(n, intl);
   const [active, setActive] = useState(0);
   const [zoomed, setZoomed] = useState(false);
   const [open, setOpen] = useState(false);
@@ -97,7 +103,7 @@ export function FloorPlans({ plans, title }: { plans: FloorPlan[]; title: string
               {p.unit_type || p.net_area ? (
                 <span className={`mt-3 flex items-baseline gap-3 text-[15px] ${on ? "text-stone-700" : "text-stone-500"}`}>
                   {p.unit_type ? <span className={`phone text-lg ${on ? "text-fg" : "text-fg"}`}>{p.unit_type}</span> : null}
-                  {p.net_area ? <span>net {m2(p.net_area)}</span> : null}
+                  {p.net_area ? <span>{t("net {area}", { area: m2(p.net_area) })}</span> : null}
                 </span>
               ) : null}
             </button>
@@ -114,12 +120,12 @@ export function FloorPlans({ plans, title }: { plans: FloorPlan[]; title: string
                 type="button"
                 onClick={show}
                 className="group relative block w-full cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                aria-label={`${p.title} planını büyüt`}
+                aria-label={t("{title} planını büyüt", { title: p.title })}
               >
                 <span className="relative block" style={{ aspectRatio: `${p.image!.width} / ${p.image!.height}` }}>
                   <Image
                     src={withBase(p.image!.url)}
-                    alt={`${title} — ${p.title} (${KIND[p.kind].toLocaleLowerCase("tr")})`}
+                    alt={`${title} — ${p.title} (${t(KIND[p.kind]).toLocaleLowerCase(lang)})`}
                     fill
                     sizes="(min-width: 1024px) 60vw, 100vw"
                     className="object-contain"
@@ -129,14 +135,14 @@ export function FloorPlans({ plans, title }: { plans: FloorPlan[]; title: string
                   <svg width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true">
                     <path d="M1 5V1h4M13 9v4H9M9 1h4v4M5 13H1V9" />
                   </svg>
-                  Büyüt
+                  {t("Büyüt")}
                 </span>
               </button>
             </figure>
 
-            {facts(p).length ? (
+            {facts(p, t, m2).length ? (
               <dl className="mt-6 grid grid-cols-2 border-t hairline sm:grid-cols-4">
-                {facts(p).map(([k, v]) => (
+                {facts(p, t, m2).map(([k, v]) => (
                   <div key={k} className="border-b hairline py-4 pe-4 sm:border-b-0">
                     <dt className="eyebrow !text-xs text-stone-500">{k}</dt>
                     <dd className="phone mt-1.5 text-xl text-fg md:text-2xl">{v}</dd>
@@ -147,7 +153,7 @@ export function FloorPlans({ plans, title }: { plans: FloorPlan[]; title: string
 
             {p.rooms?.length ? (
               <table className="mt-6 w-full text-[17px]">
-                <caption className="eyebrow pb-3 text-start !text-xs text-stone-500">Mekânlar ve alanları</caption>
+                <caption className="eyebrow pb-3 text-start !text-xs text-stone-500">{t("Mekânlar ve alanları")}</caption>
                 <tbody className="grid gap-x-10 sm:grid-cols-2">
                   {p.rooms.map((r, k) => (
                     <tr key={`${r.name}-${k}`} className="flex items-baseline gap-3 border-b hairline py-2 text-base md:py-2.5 md:text-[17px]">
@@ -168,13 +174,13 @@ export function FloorPlans({ plans, title }: { plans: FloorPlan[]; title: string
         {items.length > 1 ? (
           <div className="mt-6 flex items-center justify-between gap-4 lg:hidden">
             <button type="button" onClick={() => go(-1)} className="eyebrow border border-fg/20 px-4 py-3 !text-xs">
-              ← Önceki
+              <span className="dir-arrow inline-block">←</span> {t("Önceki")}
             </button>
             <span className="eyebrow !text-xs text-stone-500">
               {pad(active + 1)} / {pad(items.length)}
             </span>
             <button type="button" onClick={() => go(1)} className="eyebrow border border-fg/20 px-4 py-3 !text-xs">
-              Sonraki →
+              {t("Sonraki")} <span className="dir-arrow inline-block">→</span>
             </button>
           </div>
         ) : null}
@@ -184,23 +190,23 @@ export function FloorPlans({ plans, title }: { plans: FloorPlan[]; title: string
       <dialog
         ref={dialog}
         onClose={() => setOpen(false)}
-        aria-label={`${cur.title} planı`}
+        aria-label={t("{title} planı", { title: cur.title })}
         className="m-0 h-[100dvh] max-h-none w-screen max-w-none bg-night p-0 text-fg backdrop:bg-night/90"
       >
         <div className="flex h-full flex-col">
           <div className="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-4 md:px-8">
             <p className="min-w-0">
-              <span className="eyebrow block !text-xs text-gilt">{KIND[cur.kind]}</span>
+              <span className="eyebrow block !text-xs text-gilt">{t(KIND[cur.kind])}</span>
               <span className="display mt-1 block truncate text-xl md:text-2xl">{cur.title}</span>
             </p>
             <div className="flex shrink-0 items-center gap-2">
               {items.length > 1 ? (
                 <>
-                  <button type="button" onClick={() => go(-1)} aria-label="Önceki plan" className="h-11 w-11 border border-white/20 hover:border-gilt">
-                    ←
+                  <button type="button" onClick={() => go(-1)} aria-label={t("Önceki plan")} className="h-11 w-11 border border-white/20 hover:border-gilt">
+                    <span className="dir-arrow inline-block">←</span>
                   </button>
-                  <button type="button" onClick={() => go(1)} aria-label="Sonraki plan" className="h-11 w-11 border border-white/20 hover:border-gilt">
-                    →
+                  <button type="button" onClick={() => go(1)} aria-label={t("Sonraki plan")} className="h-11 w-11 border border-white/20 hover:border-gilt">
+                    <span className="dir-arrow inline-block">→</span>
                   </button>
                 </>
               ) : null}
@@ -210,9 +216,9 @@ export function FloorPlans({ plans, title }: { plans: FloorPlan[]; title: string
                 className="eyebrow h-11 border border-white/20 px-4 !text-xs hover:border-gilt"
                 aria-pressed={zoomed}
               >
-                {zoomed ? "Sığdır" : "Yakınlaştır"}
+                {zoomed ? t("Sığdır") : t("Yakınlaştır")}
               </button>
-              <button type="button" onClick={() => dialog.current?.close()} aria-label="Kapat" className="h-11 w-11 bg-fg text-night hover:bg-gilt">
+              <button type="button" onClick={() => dialog.current?.close()} aria-label={t("Kapat")} className="h-11 w-11 bg-fg text-night hover:bg-gilt">
                 ✕
               </button>
             </div>

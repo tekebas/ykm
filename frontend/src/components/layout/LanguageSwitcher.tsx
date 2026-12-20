@@ -1,10 +1,33 @@
 "use client";
 
-import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useMemo, useSyncExternalStore } from "react";
 
 import { useLang, useT } from "@/i18n/client";
 import { LANG_META, LANGS, langPrefix, type Lang } from "@/i18n/config";
+
+/** <head> değişince (istemci tarafı gezinmede hreflang bağlantıları yenilenir) yeniden okunur. */
+function subscribeHead(onChange: () => void) {
+  const obs = new MutationObserver(onChange);
+  obs.observe(document.head, { childList: true, subtree: true, attributes: true, attributeFilter: ["href"] });
+  return () => obs.disconnect();
+}
+
+/** Sabit anlık görüntü için JSON metni döner (aynı içerik → aynı dize). */
+function readAlternates(): string {
+  const found: Partial<Record<Lang, string>> = {};
+  document.querySelectorAll<HTMLLinkElement>('link[rel="alternate"][hreflang]').forEach((el) => {
+    const code = el.getAttribute("hreflang");
+    if (code && (LANGS as readonly string[]).includes(code)) {
+      try {
+        const u = new URL(el.href);
+        found[code as Lang] = u.pathname + u.search;
+      } catch {
+        /* geçersiz adres yok sayılır */
+      }
+    }
+  });
+  return JSON.stringify(found);
+}
 
 /**
  * Dil seçici. Hedef adres sayfanın <head>'indeki hreflang bağlantılarından okunur (sunucu her sayfa için
@@ -14,24 +37,8 @@ import { LANG_META, LANGS, langPrefix, type Lang } from "@/i18n/config";
 export function LanguageSwitcher({ variant = "bar" }: { variant?: "bar" | "menu" }) {
   const lang = useLang();
   const t = useT();
-  const pathname = usePathname();
-  const [targets, setTargets] = useState<Partial<Record<Lang, string>>>({});
-
-  useEffect(() => {
-    const found: Partial<Record<Lang, string>> = {};
-    document.querySelectorAll<HTMLLinkElement>('link[rel="alternate"][hreflang]').forEach((el) => {
-      const code = el.getAttribute("hreflang");
-      if (code && (LANGS as readonly string[]).includes(code)) {
-        try {
-          const u = new URL(el.href);
-          found[code as Lang] = u.pathname + u.search;
-        } catch {
-          /* geçersiz adres yok sayılır */
-        }
-      }
-    });
-    setTargets(found);
-  }, [pathname]);
+  const raw = useSyncExternalStore(subscribeHead, readAlternates, () => "");
+  const targets = useMemo(() => (raw ? (JSON.parse(raw) as Partial<Record<Lang, string>>) : {}), [raw]);
 
   const items = LANGS.map((l) => ({ l, href: targets[l] ?? `${langPrefix(l)}/` }));
   if (variant === "menu") {

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Fragment, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 
 import { RevealOnScroll } from "@/components/layout/RevealOnScroll";
+import { useLang, useLocalize, useT } from "@/i18n/client";
 import { track } from "@/lib/analytics";
 import { ASSISTANT_API, LIMITS, type AssistantMode, type ChatMessage } from "@/lib/assistant/shared";
 import { withBase } from "@/lib/site";
@@ -61,6 +62,9 @@ export function useAssistantMode() {
 export function Assistant() {
   const mode = useAssistantMode();
   const ai = mode === "ai";
+  const t = useT();
+  const L = useLocalize();
+  const lang = useLang();
   const [open, setOpen] = useState(false);
   // Sunucuda panel hiç çizilmez (enabled ilk çizimde false), bu yüzden sekme deposundan okumak güvenli
   const [messages, setMessages] = useState<ChatMessage[]>(() => readStore<ChatMessage[]>(STORE_KEY, []));
@@ -107,11 +111,11 @@ export function Assistant() {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           // Arama modunda yalnız son soru gider (geçmiş gerekmez)
-          body: JSON.stringify(ai ? { consent: true, messages: history } : { messages: history.slice(-1) }),
+          body: JSON.stringify(ai ? { consent: true, messages: history, lang } : { messages: history.slice(-1), lang }),
         });
         if (!res.ok || !res.body) {
           const data = await res.json().catch(() => ({}));
-          throw new Error((data as { error?: string }).error || "Asistan şu anda yanıt veremiyor.");
+          throw new Error(t((data as { error?: string }).error || "Asistan şu anda yanıt veremiyor."));
         }
         const reader = res.body.getReader();
         const dec = new TextDecoder();
@@ -122,18 +126,18 @@ export function Assistant() {
           answer += dec.decode(value, { stream: true });
           if (ai) setMessages([...history, { role: "assistant", content: answer }]);
         }
-        if (!answer.trim()) throw new Error("Asistan şu anda yanıt veremiyor.");
+        if (!answer.trim()) throw new Error(t("Asistan şu anda yanıt veremiyor."));
         // Arama modunda yanıt tek parça gelir: kısa bir "yazıyor" beklemesinden sonra kelime kelime yazılır
         if (!ai) await typeOut(answer, (text) => setMessages([...history, { role: "assistant", content: text }]));
       } catch (e) {
         setMessages(history.slice(0, -1));
         setInput(q);
-        setError(e instanceof Error ? e.message : "Asistan şu anda yanıt veremiyor.");
+        setError(e instanceof Error ? e.message : t("Asistan şu anda yanıt veremiyor."));
       } finally {
         setBusy(false);
       }
     },
-    [ai, busy, consent, limitReached, messages],
+    [ai, busy, consent, limitReached, messages, lang, t],
   );
 
   // Dışarıdan açma (bant, öneri soruları)
@@ -198,8 +202,8 @@ export function Assistant() {
           }}
           className="ai-neon ai-neon-soft fixed bottom-5 end-[5.5rem] z-40 flex h-14 w-14 items-center justify-center transition-[opacity,transform,box-shadow] duration-300 group-data-[hidden]/reveal:pointer-events-none group-data-[hidden]/reveal:translate-y-4 group-data-[hidden]/reveal:opacity-0 sm:end-[12rem] md:bottom-8 md:end-[12.75rem] md:group-data-[hidden]/reveal:pointer-events-auto md:group-data-[hidden]/reveal:translate-y-0 md:group-data-[hidden]/reveal:opacity-100"
           aria-haspopup="dialog"
-          aria-label={ai ? "Yapay zekâya sorun" : "Akıllı asistana sorun"}
-          title={ai ? "Yapay zekâya sorun" : "Akıllı asistana sorun"}
+          aria-label={ai ? t("Yapay zekâya sorun") : t("Akıllı asistana sorun")}
+          title={ai ? t("Yapay zekâya sorun") : t("Akıllı asistana sorun")}
         >
           <span className="ai-orb h-5 w-5" aria-hidden="true" />
         </button>
@@ -209,7 +213,7 @@ export function Assistant() {
       {open && (
         <div
           role="dialog"
-          aria-label="Kanca İnşaat soru-cevap asistanı"
+          aria-label={t("Kanca İnşaat soru-cevap asistanı")}
           className="bg-night ai-grid fixed inset-0 z-50 flex flex-col shadow-[0_0_60px_-12px_var(--neon-violet)] sm:inset-auto sm:bottom-6 sm:end-6 sm:h-[min(40rem,calc(100dvh-3rem))] sm:w-[25rem] sm:border sm:border-[var(--neon-cyan)]/40"
         >
           {/* Başlık */}
@@ -218,15 +222,15 @@ export function Assistant() {
               <span className="ai-orb h-7 w-7" />
             </span>
             <div className="min-w-0 flex-1">
-              <p className="font-serif text-xl font-semibold leading-tight">Kanca Asistan</p>
-              <p className="ai-glow text-xs uppercase tracking-[0.14em]">{ai ? "Yapay zekâ · çevrimiçi" : "Çevrimiçi"}</p>
+              <p className="font-serif text-xl font-semibold leading-tight">{t("Kanca Asistan")}</p>
+              <p className="ai-glow text-xs uppercase tracking-[0.14em]">{ai ? t("Yapay zekâ · çevrimiçi") : t("Çevrimiçi")}</p>
             </div>
             {messages.length > 0 && (
               <button type="button" onClick={reset} disabled={busy} className="min-h-11 px-2 text-sm text-stone-600 underline-offset-4 hover:text-gilt hover:underline disabled:opacity-50">
-                Yeni sohbet
+                {t("Yeni sohbet")}
               </button>
             )}
-            <button type="button" onClick={() => setOpen(false)} className="flex h-11 w-11 items-center justify-center text-fg hover:text-gilt" aria-label="Asistanı kapat">
+            <button type="button" onClick={() => setOpen(false)} className="flex h-11 w-11 items-center justify-center text-fg hover:text-gilt" aria-label={t("Asistanı kapat")}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
                 <path d="M6 6l12 12M18 6 6 18" />
               </svg>
@@ -237,14 +241,14 @@ export function Assistant() {
           <div ref={listRef} className="flex-1 space-y-4 overflow-y-auto px-4 py-5" aria-live="polite">
             <Bubble role="assistant">
               {ai
-                ? "Merhaba, Kanca İnşaat'ın yapay zekâ asistanıyım. Kentsel dönüşüm süreci, haklarınız, destekler ve projelerimiz hakkında sitedeki bilgilerle yanıt veririm."
-                : "Merhaba! Kentsel dönüşüm süreci, haklarınız, destekler ya da projelerimiz hakkında sorunuzu yazın; bilgi bankamızdaki yanıtı hemen getireyim."}
+                ? t("Merhaba, Kanca İnşaat'ın yapay zekâ asistanıyım. Kentsel dönüşüm süreci, haklarınız, destekler ve projelerimiz hakkında sitedeki bilgilerle yanıt veririm.")
+                : t("Merhaba! Kentsel dönüşüm süreci, haklarınız, destekler ya da projelerimiz hakkında sorunuzu yazın; bilgi bankamızdaki yanıtı hemen getireyim.")}
             </Bubble>
             {messages.length === 0 && (
               <div className="flex flex-wrap gap-2">
                 {SUGGESTIONS.map((s) => (
-                  <button key={s} type="button" onClick={() => void send(s)} className="min-h-11 border border-[var(--neon-cyan)]/30 bg-surface/70 px-3 py-2 text-start text-[15px] leading-snug text-fg transition-[border-color,box-shadow] hover:border-[var(--neon-cyan)] hover:shadow-[0_0_16px_-6px_var(--neon-cyan)]">
-                    {s}
+                  <button key={s} type="button" onClick={() => void send(t(s))} className="min-h-11 border border-[var(--neon-cyan)]/30 bg-surface/70 px-3 py-2 text-start text-[15px] leading-snug text-fg transition-[border-color,box-shadow] hover:border-[var(--neon-cyan)] hover:shadow-[0_0_16px_-6px_var(--neon-cyan)]">
+                    {t(s)}
                   </button>
                 ))}
               </div>
@@ -260,7 +264,10 @@ export function Assistant() {
             ))}
             {limitReached && !busy && (
               <p className="text-[15px] text-stone-600">
-                Bu sohbette soru sınırına ulaşıldı. Ayrıntılı değerlendirme için <Link href="/teklif-al/" className="text-accent underline">ücretsiz ön analiz</Link> isteyebilir ya da <Link href="/iletisim/" className="text-accent underline">bizi arayabilirsiniz</Link>.
+                {t("Bu sohbette soru sınırına ulaşıldı.")}{" "}
+                <Link href={L("/teklif-al/")} className="text-accent underline">{t("Ücretsiz ön analiz isteyin")}</Link>
+                {" · "}
+                <Link href={L("/iletisim/")} className="text-accent underline">{t("Bizi arayın")}</Link>
               </p>
             )}
             {error && <p className="text-[15px] text-stone-700" role="alert">{error}</p>}
@@ -278,8 +285,8 @@ export function Assistant() {
               <label className={`mb-3 flex items-start gap-3 text-[13px] leading-snug text-stone-600 ${needConsent ? "outline outline-1 outline-offset-4 outline-[var(--color-gilt)]" : ""}`}>
                 <input type="checkbox" checked={consent} onChange={(e) => acceptConsent(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-[var(--navy-800)]" />
                 <span>
-                  Mesajlarımın yanıtlanması için yurt dışındaki yapay zekâ hizmet sağlayıcısına aktarılmasına{" "}
-                  <Link href="/kvkk/" className="text-accent underline">KVKK</Link> kapsamında açık rıza veriyorum.
+                  {t("Mesajlarımın yanıtlanması için yurt dışındaki yapay zekâ hizmet sağlayıcısına aktarılmasına KVKK kapsamında açık rıza veriyorum.")}{" "}
+                  <Link href={L("/kvkk/")} className="text-accent underline">KVKK</Link>
                 </span>
               </label>
             )}
@@ -297,25 +304,25 @@ export function Assistant() {
                 rows={1}
                 maxLength={LIMITS.userChars}
                 disabled={limitReached}
-                placeholder="Sorunuzu yazın…"
-                aria-label="Sorunuz"
+                placeholder={t("Sorunuzu yazın…")}
+                aria-label={t("Sorunuz")}
                 className="max-h-32 min-h-12 flex-1 resize-none border border-[var(--neon-cyan)]/30 bg-surface px-3 py-3 text-[17px] leading-snug text-fg placeholder:text-stone-500 focus:border-[var(--neon-cyan)] focus:shadow-[0_0_18px_-6px_var(--neon-cyan)] focus:outline-none"
               />
               <button
                 type="submit"
                 disabled={busy || !input.trim() || limitReached}
                 className="btn ai-neon !min-h-12 !px-4 !py-3 disabled:opacity-50"
-                aria-label="Gönder"
+                aria-label={t("Gönder")}
               >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true" className="dir-arrow">
                   <path d="M4 12h15M13 6l6 6-6 6" />
                 </svg>
               </button>
             </div>
             <p className="mt-2 text-xs leading-snug text-stone-600">
               {ai
-                ? "Yanıtlar yapay zekâ ile üretilir, hatalı olabilir; kesin bilgi için ekibimizle görüşün. Kimlik no, sağlık gibi kişisel bilgilerinizi yazmayın."
-                : "Yanıtlar sitemizdeki genel bilgilerdir; binanıza özel değerlendirme için ekibimizle görüşün. Kişisel bilgilerinizi yazmayın."}
+                ? t("Yanıtlar yapay zekâ ile üretilir, hatalı olabilir; kesin bilgi için ekibimizle görüşün. Kimlik no, sağlık gibi kişisel bilgilerinizi yazmayın.")
+                : t("Yanıtlar sitemizdeki genel bilgilerdir; binanıza özel değerlendirme için ekibimizle görüşün. Kişisel bilgilerinizi yazmayın.")}
             </p>
           </form>
         </div>
@@ -353,8 +360,9 @@ function Bubble({ role, children }: { role: ChatMessage["role"]; children: React
 }
 
 function Typing() {
+  const t = useT();
   return (
-    <span className="inline-flex gap-1 py-2" aria-label="Yanıt yazılıyor">
+    <span className="inline-flex gap-1 py-2" aria-label={t("Yanıt yazılıyor")}>
       {[0, 1, 2].map((i) => (
         <span key={i} className="h-1.5 w-1.5 animate-pulse rounded-full bg-[var(--neon-cyan)] shadow-[0_0_8px_var(--neon-cyan)]" style={{ animationDelay: `${i * 150}ms` }} />
       ))}

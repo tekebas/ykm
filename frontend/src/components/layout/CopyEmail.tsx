@@ -30,7 +30,7 @@ export function CopyEmail({ email, className = "" }: { email: string; className?
         type="button"
         onClick={copy}
         className="min-h-11 border border-white/20 px-3.5 text-[13px] font-medium uppercase tracking-[0.14em] text-stone-700 transition-colors hover:border-gilt hover:text-gilt"
-        aria-label={`${email} adresini kopyala`}
+        aria-label={t("{email} adresini kopyala", { email })}
       >
         {copied ? t("Kopyalandı") : t("Kopyala")}
       </button>
