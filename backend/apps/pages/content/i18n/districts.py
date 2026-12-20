@@ -32,7 +32,9 @@ AR_NAMES = {
 # Ortak kaynak bağlantılarının etiketleri (adresler aynı kalır)
 SOURCE_LABELS = {
     "en": {
-        G.SRC_LAW[0]: "Law No. 6306 on the Transformation of Areas under Disaster Risk (Legislation Information System)",
+        G.SRC_LAW[
+            0
+        ]: "Law No. 6306 on the Transformation of Areas under Disaster Risk (Legislation Information System)",
         G.SRC_7471[0]: "Amendments made by Law No. 7471, Official Gazette, 9 November 2023",
         G.SRC_MEVZUAT[0]: "Implementing Regulation of Law No. 6306 (searchable in the Legislation Information System)",
         G.SRC_CSB[0]: "Ministry of Environment, Urbanisation and Climate Change of the Republic of Türkiye",

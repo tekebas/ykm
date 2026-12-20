@@ -32,7 +32,8 @@ I18N_DIR = Path(__file__).resolve().parent / "content" / "i18n"
 
 # Wagtail'in kendi alanları ve dil/ağaç bilgisi: çeviriye kopyalanmaz
 PAGE_INTERNAL = {
-    "id", "path", "depth", "numchild", "translation_key", "locale", "latest_revision", "live", "has_unpublished_changes",
+    "id", "path", "depth", "numchild", "translation_key", "locale", "latest_revision", "live",
+    "has_unpublished_changes",
     "first_published_at", "last_published_at", "live_revision", "go_live_at", "expire_at", "expired", "locked",
     "locked_at", "locked_by", "draft_title", "slug", "content_type", "url_path", "owner", "alias_of",
     "latest_revision_created_at", "page_ptr",
@@ -51,7 +52,7 @@ def needs_translation(text: str) -> bool:
 
 def segment_id(text: str) -> str:
     """Türkçe metnin kısa, kararlı kimliği (baş/son boşluk önemsiz)."""
-    return hashlib.sha1(text.strip().encode("utf-8")).hexdigest()[:12]
+    return hashlib.sha1(text.strip().encode("utf-8"), usedforsecurity=False).hexdigest()[:12]
 
 
 def load_dictionary(lang: str) -> dict:

@@ -42,11 +42,10 @@ page_unpublished.connect(_on_change, dispatch_uid="ykm_revalidate_unpublished")
 
 def _on_legal_published(sender, instance, **kwargs):
     """Aydınlatma / açık rıza sayfası yayınlanınca metin değiştiyse yeni değişmez sürüm aç."""
+    from apps.core.i18n import default_locale_id
     from apps.leads.legal import publish_legal_text
 
     from .models import LegalPage
-
-    from apps.core.i18n import default_locale_id
 
     page = instance.specific
     # Onaylar Türkçe (bağlayıcı) metnin sürümüne bağlıdır; çeviriler bilgilendirme amaçlıdır, sürüm açmaz
