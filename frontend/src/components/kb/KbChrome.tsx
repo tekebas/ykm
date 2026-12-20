@@ -182,7 +182,7 @@ export function DistrictQuestions({ district }: { district: string }) {
               <dd className="mt-3 flex grow flex-col text-[17px] leading-relaxed text-stone-700">
                 <p>{it.a}</p>
                 <Link href={it.more.path} className="mt-auto inline-flex min-h-11 items-center pt-3 text-base font-medium text-accent hover:underline">
-                  {it.more.label} <span className="ml-1.5" aria-hidden="true">→</span>
+                  {it.more.label} <span className="ms-1.5" aria-hidden="true">→</span>
                 </Link>
               </dd>
             </div>

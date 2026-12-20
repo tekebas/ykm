@@ -85,7 +85,7 @@ export function FloorPlans({ plans, title }: { plans: FloorPlan[]; title: string
                 setActive(i);
                 setZoomed(false);
               }}
-              className={`group min-w-[15.5rem] shrink-0 border p-5 text-left transition-colors duration-300 lg:min-w-0 ${
+              className={`group min-w-[15.5rem] shrink-0 border p-5 text-start transition-colors duration-300 lg:min-w-0 ${
                 on ? "border-night bg-night text-fg" : "border-fg/15 bg-ground hover:border-accent"
               }`}
             >
@@ -125,7 +125,7 @@ export function FloorPlans({ plans, title }: { plans: FloorPlan[]; title: string
                     className="object-contain"
                   />
                 </span>
-                <span className="eyebrow absolute bottom-4 right-4 flex items-center gap-2 bg-night/85 px-4 py-3 !text-xs text-fg transition-colors group-hover:bg-accent">
+                <span className="eyebrow absolute bottom-4 end-4 flex items-center gap-2 bg-night/85 px-4 py-3 !text-xs text-fg transition-colors group-hover:bg-accent">
                   <svg width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true">
                     <path d="M1 5V1h4M13 9v4H9M9 1h4v4M5 13H1V9" />
                   </svg>
@@ -137,7 +137,7 @@ export function FloorPlans({ plans, title }: { plans: FloorPlan[]; title: string
             {facts(p).length ? (
               <dl className="mt-6 grid grid-cols-2 border-t hairline sm:grid-cols-4">
                 {facts(p).map(([k, v]) => (
-                  <div key={k} className="border-b hairline py-4 pr-4 sm:border-b-0">
+                  <div key={k} className="border-b hairline py-4 pe-4 sm:border-b-0">
                     <dt className="eyebrow !text-xs text-stone-500">{k}</dt>
                     <dd className="phone mt-1.5 text-xl text-fg md:text-2xl">{v}</dd>
                   </div>
@@ -147,7 +147,7 @@ export function FloorPlans({ plans, title }: { plans: FloorPlan[]; title: string
 
             {p.rooms?.length ? (
               <table className="mt-6 w-full text-[17px]">
-                <caption className="eyebrow pb-3 text-left !text-xs text-stone-500">Mekânlar ve alanları</caption>
+                <caption className="eyebrow pb-3 text-start !text-xs text-stone-500">Mekânlar ve alanları</caption>
                 <tbody className="grid gap-x-10 sm:grid-cols-2">
                   {p.rooms.map((r, k) => (
                     <tr key={`${r.name}-${k}`} className="flex items-baseline gap-3 border-b hairline py-2 text-base md:py-2.5 md:text-[17px]">
@@ -155,7 +155,7 @@ export function FloorPlans({ plans, title }: { plans: FloorPlan[]; title: string
                         {r.name}
                       </th>
                       <td aria-hidden="true" className="flex-1 border-b border-dotted border-stone-300" />
-                      <td className="phone text-right text-fg">{m2(r.area)}</td>
+                      <td className="phone text-end text-fg">{m2(r.area)}</td>
                     </tr>
                   ))}
                 </tbody>

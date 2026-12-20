@@ -14,6 +14,7 @@ Editör sayfaya zaten ilçe bağlantıları bloğu eklediyse hiçbir şey yapmaz
 from django.core.management.base import BaseCommand, CommandError
 from wagtail.images import get_image_model
 
+from apps.core.i18n import default_locale_id
 from apps.pages.content import portfolio
 from apps.pages.models import FlexPage, HomePage, ProjectPage
 
@@ -27,7 +28,7 @@ class Command(BaseCommand):
     help = "Kentsel Dönüşüm sayfasına başlık görseli, hizmetler, projeler ve ilçe bağlantıları ekler."
 
     def handle(self, *args, **opts):
-        page = FlexPage.objects.filter(slug="kentsel-donusum").first()
+        page = FlexPage.objects.filter(locale_id=default_locale_id()).filter(slug="kentsel-donusum").first()
         if page is None:
             raise CommandError("Kentsel Dönüşüm sayfası yok: önce seed_guide_content çalıştırın.")
         if any(b.block_type == "district_links" for b in page.body):
@@ -66,7 +67,13 @@ class Command(BaseCommand):
                     out.append(("services", services))
                     changed.append("hizmetler")
             if btype == "process_steps":
-                projects = list(ProjectPage.objects.live().public().filter(is_demo=False).order_by("title")[:6])
+                projects = list(
+                    ProjectPage.objects.filter(locale_id=default_locale_id())
+                    .live()
+                    .public()
+                    .filter(is_demo=False)
+                    .order_by("title")[:6]
+                )
                 if projects:
                     out.append(
                         (
@@ -83,7 +90,7 @@ class Command(BaseCommand):
         self.stdout.write(self.style.SUCCESS(f"Kentsel Dönüşüm sayfası güncellendi: {', '.join(changed) or 'yok'}."))
 
     def _home_services(self):
-        home = HomePage.objects.first()
+        home = HomePage.objects.filter(locale_id=default_locale_id()).first()
         if home is None:
             return None
         for b in home.body:

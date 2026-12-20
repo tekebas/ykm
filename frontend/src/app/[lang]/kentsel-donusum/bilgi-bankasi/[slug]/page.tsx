@@ -53,7 +53,7 @@ export default async function Page({ params }: Props) {
           <p className="eyebrow text-gilt">{categoryLabel(e.category)}</p>
           <h1 className="display mt-4 text-[2.4rem] leading-[1.04] md:text-6xl">{e.title}</h1>
           {/* GEO: doğrudan cevap ilk paragrafta */}
-          <p className="mt-7 border-l-2 border-gilt pl-5 text-xl leading-relaxed text-fg md:text-2xl">{e.summary}</p>
+          <p className="mt-7 border-s-2 border-gilt ps-5 text-xl leading-relaxed text-fg md:text-2xl">{e.summary}</p>
           <p className="mt-5 text-[15px] text-stone-500">
             Son kontrol: {fmtDate(e.review.checked_on ?? e.updated)}
             {e.legal_basis?.length ? ` · Dayanak: ${e.legal_basis.join(", ")}` : ""}
@@ -76,7 +76,7 @@ export default async function Page({ params }: Props) {
                         <span className="absolute inset-y-0 left-1/2 w-0.5 -translate-x-1/2 bg-current transition-transform duration-300 group-open:scale-y-0" />
                       </span>
                     </summary>
-                    <p className="pb-6 pr-10 text-lg leading-relaxed text-stone-700">
+                    <p className="pb-6 pe-10 text-lg leading-relaxed text-stone-700">
                       <Inline text={f.a} />
                     </p>
                   </details>
@@ -99,8 +99,8 @@ export default async function Page({ params }: Props) {
                     {n.key_points.length ? (
                       <ul className="mt-3 grid gap-1.5 text-[17px] text-stone-700">
                         {n.key_points.map((k) => (
-                          <li key={k} className="relative pl-6">
-                            <span className="absolute left-0 top-[0.8em] h-px w-3.5 bg-gilt" aria-hidden="true" />
+                          <li key={k} className="relative ps-6">
+                            <span className="absolute start-0 top-[0.8em] h-px w-3.5 bg-gilt" aria-hidden="true" />
                             {k}
                           </li>
                         ))}

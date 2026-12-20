@@ -196,7 +196,7 @@ export function Assistant() {
             setOpen(true);
             track("assistant_open", { source: "launcher" });
           }}
-          className="ai-neon ai-neon-soft fixed bottom-5 right-[5.5rem] z-40 flex h-14 w-14 items-center justify-center transition-[opacity,transform,box-shadow] duration-300 group-data-[hidden]/reveal:pointer-events-none group-data-[hidden]/reveal:translate-y-4 group-data-[hidden]/reveal:opacity-0 sm:right-[12rem] md:bottom-8 md:right-[12.75rem] md:group-data-[hidden]/reveal:pointer-events-auto md:group-data-[hidden]/reveal:translate-y-0 md:group-data-[hidden]/reveal:opacity-100"
+          className="ai-neon ai-neon-soft fixed bottom-5 end-[5.5rem] z-40 flex h-14 w-14 items-center justify-center transition-[opacity,transform,box-shadow] duration-300 group-data-[hidden]/reveal:pointer-events-none group-data-[hidden]/reveal:translate-y-4 group-data-[hidden]/reveal:opacity-0 sm:end-[12rem] md:bottom-8 md:end-[12.75rem] md:group-data-[hidden]/reveal:pointer-events-auto md:group-data-[hidden]/reveal:translate-y-0 md:group-data-[hidden]/reveal:opacity-100"
           aria-haspopup="dialog"
           aria-label={ai ? "Yapay zekâya sorun" : "Akıllı asistana sorun"}
           title={ai ? "Yapay zekâya sorun" : "Akıllı asistana sorun"}
@@ -210,7 +210,7 @@ export function Assistant() {
         <div
           role="dialog"
           aria-label="Kanca İnşaat soru-cevap asistanı"
-          className="bg-night ai-grid fixed inset-0 z-50 flex flex-col shadow-[0_0_60px_-12px_var(--neon-violet)] sm:inset-auto sm:bottom-6 sm:right-6 sm:h-[min(40rem,calc(100dvh-3rem))] sm:w-[25rem] sm:border sm:border-[var(--neon-cyan)]/40"
+          className="bg-night ai-grid fixed inset-0 z-50 flex flex-col shadow-[0_0_60px_-12px_var(--neon-violet)] sm:inset-auto sm:bottom-6 sm:end-6 sm:h-[min(40rem,calc(100dvh-3rem))] sm:w-[25rem] sm:border sm:border-[var(--neon-cyan)]/40"
         >
           {/* Başlık */}
           <div className="flex items-center gap-3 border-b border-[var(--neon-cyan)]/30 px-4 py-3 shadow-[0_6px_24px_-12px_var(--neon-cyan)]">
@@ -243,7 +243,7 @@ export function Assistant() {
             {messages.length === 0 && (
               <div className="flex flex-wrap gap-2">
                 {SUGGESTIONS.map((s) => (
-                  <button key={s} type="button" onClick={() => void send(s)} className="min-h-11 border border-[var(--neon-cyan)]/30 bg-surface/70 px-3 py-2 text-left text-[15px] leading-snug text-fg transition-[border-color,box-shadow] hover:border-[var(--neon-cyan)] hover:shadow-[0_0_16px_-6px_var(--neon-cyan)]">
+                  <button key={s} type="button" onClick={() => void send(s)} className="min-h-11 border border-[var(--neon-cyan)]/30 bg-surface/70 px-3 py-2 text-start text-[15px] leading-snug text-fg transition-[border-color,box-shadow] hover:border-[var(--neon-cyan)] hover:shadow-[0_0_16px_-6px_var(--neon-cyan)]">
                     {s}
                   </button>
                 ))}
@@ -346,9 +346,9 @@ async function typeOut(answer: string, show: (text: string) => void) {
 
 function Bubble({ role, children }: { role: ChatMessage["role"]; children: ReactNode }) {
   return role === "user" ? (
-    <div className="ml-10 border border-[var(--neon-violet)]/40 bg-raised px-4 py-3 text-[17px] leading-[1.6] text-fg">{children}</div>
+    <div className="ms-10 border border-[var(--neon-violet)]/40 bg-raised px-4 py-3 text-[17px] leading-[1.6] text-fg">{children}</div>
   ) : (
-    <div className="mr-4 border-l-2 border-[var(--neon-cyan)] bg-surface/90 px-4 py-3 text-[17px] leading-[1.65] text-stone-800 shadow-[-6px_0_18px_-10px_var(--neon-cyan)]">{children}</div>
+    <div className="me-4 border-s-2 border-[var(--neon-cyan)] bg-surface/90 px-4 py-3 text-[17px] leading-[1.65] text-stone-800 shadow-[-6px_0_18px_-10px_var(--neon-cyan)]">{children}</div>
   );
 }
 
@@ -407,7 +407,7 @@ function Markdown({ text, onNavigate }: { text: string; onNavigate: () => void }
       blocks.push(
         <ul key={blocks.length} className="space-y-1">
           {list.map((li, i) => (
-            <li key={i} className="relative pl-4 before:absolute before:left-0 before:top-[0.8em] before:h-px before:w-2 before:bg-[var(--color-accent)]">
+            <li key={i} className="relative ps-4 before:absolute before:start-0 before:top-[0.8em] before:h-px before:w-2 before:bg-[var(--color-accent)]">
               <Inline text={li} onNavigate={onNavigate} />
             </li>
           ))}

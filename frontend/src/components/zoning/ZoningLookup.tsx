@@ -289,7 +289,7 @@ export function ZoningLookup({ districts, legal: initialLegal }: { districts: Op
                 {rowsOf(result.info).map(([k, v]) => (
                   <div key={k} className="flex items-baseline justify-between gap-4 py-3 md:border-b md:border-white/10">
                     <dt className="basis-1/2 text-[17px] text-stone-600">{k}</dt>
-                    <dd className="basis-1/2 text-right text-lg text-fg">{v}</dd>
+                    <dd className="basis-1/2 text-end text-lg text-fg">{v}</dd>
                   </div>
                 ))}
               </dl>
@@ -299,7 +299,7 @@ export function ZoningLookup({ districts, legal: initialLegal }: { districts: Op
                     {est.map(([k, v]) => (
                       <div key={k} className="flex items-baseline justify-between gap-4 py-1.5">
                         <dt className="text-[17px] text-stone-600">{k}</dt>
-                        <dd className="text-right text-xl font-medium text-gilt">{v}</dd>
+                        <dd className="text-end text-xl font-medium text-gilt">{v}</dd>
                       </div>
                     ))}
                     <p className="mt-2 text-[14px] leading-relaxed text-stone-600">

@@ -1,0 +1,53 @@
+import { NextResponse, type NextRequest } from "next/server";
+
+import { DEFAULT_LANG, internalStaticPath, publicStaticPath, splitLang } from "@/i18n/config";
+
+/**
+ * Dil yönlendirmesi. Tüm sayfa rotaları `app/[lang]/` altındadır:
+ *   /hakkimizda/                              → (iç) /tr/hakkimizda/      Türkçe adresler öneksiz kalır
+ *   /en/about-us/                             → /en/about-us/            CMS sayfası, slug panelde
+ *   /en/urban-transformation/knowledge-base/  → (iç) /en/kentsel-donusum/bilgi-bankasi/  kod sayfası
+ *   /tr/...                                   → 308 /...                  tek adres (kopya içerik yok)
+ *   /en/kentsel-donusum/bilgi-bankasi/        → 308 /en/urban-transformation/knowledge-base/
+ */
+export function proxy(request: NextRequest) {
+  const { pathname } = request.nextUrl;
+
+  if (pathname === `/${DEFAULT_LANG}` || pathname.startsWith(`/${DEFAULT_LANG}/`)) {
+    const url = request.nextUrl.clone();
+    url.pathname = pathname.slice(DEFAULT_LANG.length + 1) || "/";
+    return NextResponse.redirect(url, 308);
+  }
+
+  const { lang, rest } = splitLang(pathname);
+  if (lang === DEFAULT_LANG) {
+    const url = request.nextUrl.clone();
+    url.pathname = `/${DEFAULT_LANG}${pathname}`;
+    return NextResponse.rewrite(url);
+  }
+
+  // Çeviri adresinde iç (Türkçe) kod rotası yazılmışsa İngilizce adrese kalıcı yönlendir
+  const publicPath = publicStaticPath(rest);
+  if (publicPath) {
+    const url = request.nextUrl.clone();
+    url.pathname = `/${lang}${publicPath}`;
+    return NextResponse.redirect(url, 308);
+  }
+  // Ön teklif linki yalnız Türkçe
+  if (rest.startsWith("/on-teklif/")) return new NextResponse(null, { status: 404 });
+
+  const internal = internalStaticPath(rest);
+  if (internal) {
+    const url = request.nextUrl.clone();
+    url.pathname = `/${lang}${internal}`;
+    return NextResponse.rewrite(url);
+  }
+  return NextResponse.next();
+}
+
+export const config = {
+  // API, Next iç dosyaları, CMS medyası, public/ dosyaları ve kökteki üretilen dosyalar (sitemap, robots, llms)
+  matcher: [
+    "/((?!api/|_next/|__next|media/|documents/|brand/|decor/|video/|cms/|sitemap|robots\\.txt|llms|og-default\\.png|icon\\.svg|apple-icon\\.png|favicon\\.ico|[0-9a-f]{32}\\.txt).*)",
+  ],
+};

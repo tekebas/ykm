@@ -47,7 +47,7 @@ export default async function PreQuotePage({ params }: { params: Promise<{ key: 
               </h1>
               <dl className="mt-8 space-y-3 border-t hairline pt-6 text-[17px]">
                 <div className="flex justify-between gap-4"><dt className="text-stone-600">Teklif türü</dt><dd>{pq.kind_label}</dd></div>
-                <div className="flex justify-between gap-4"><dt className="text-stone-600">Konum</dt><dd className="text-right">{place}</dd></div>
+                <div className="flex justify-between gap-4"><dt className="text-stone-600">Konum</dt><dd className="text-end">{place}</dd></div>
                 {pq.sent_at ? <div className="flex justify-between gap-4"><dt className="text-stone-600">Tarih</dt><dd>{date(pq.sent_at)}</dd></div> : null}
                 <div className="flex justify-between gap-4"><dt className="text-stone-600">Geçerlilik</dt><dd>{date(pq.valid_until)}</dd></div>
                 <div className="flex justify-between gap-4"><dt className="text-stone-600">Durum</dt><dd>{pq.status_label}</dd></div>
@@ -69,7 +69,7 @@ export default async function PreQuotePage({ params }: { params: Promise<{ key: 
                     {pq.terms.map((t) => (
                       <div key={t.label} className="flex justify-between gap-6 border-b hairline py-3 text-[17px]">
                         <dt className="text-stone-600">{t.label}</dt>
-                        <dd className="text-right font-medium">{t.value}</dd>
+                        <dd className="text-end font-medium">{t.value}</dd>
                       </div>
                     ))}
                   </dl>
@@ -80,35 +80,35 @@ export default async function PreQuotePage({ params }: { params: Promise<{ key: 
                 <>
                   <h2 className="eyebrow mt-10 text-accent">Kalemler</h2>
                   <div className="mt-4 overflow-x-auto">
-                    <table className="w-full min-w-[520px] text-left text-[17px]">
+                    <table className="w-full min-w-[520px] text-start text-[17px]">
                       <thead>
                         <tr className="eyebrow border-b border-accent !text-xs text-stone-600">
                           <th className="py-3 font-normal">Kalem</th>
-                          <th className="py-3 text-right font-normal">Miktar</th>
-                          {priced ? <th className="py-3 text-right font-normal">Birim fiyat</th> : null}
-                          {priced ? <th className="py-3 text-right font-normal">Tutar</th> : null}
+                          <th className="py-3 text-end font-normal">Miktar</th>
+                          {priced ? <th className="py-3 text-end font-normal">Birim fiyat</th> : null}
+                          {priced ? <th className="py-3 text-end font-normal">Tutar</th> : null}
                         </tr>
                       </thead>
                       <tbody>
                         {pq.lines.map((l, i) => (
                           <tr key={i} className="border-b hairline align-top">
-                            <td className="py-3 pr-4">
+                            <td className="py-3 pe-4">
                               {l.label}
                               {l.detail ? <span className="block text-[15px] text-stone-500">{l.detail}</span> : null}
                             </td>
-                            <td className="py-3 text-right whitespace-nowrap">{qty(l.quantity, l.unit)}</td>
-                            {priced ? <td className="py-3 text-right whitespace-nowrap">{money(l.unit_price)}</td> : null}
-                            {priced ? <td className="py-3 text-right whitespace-nowrap">{money(l.amount)}</td> : null}
+                            <td className="py-3 text-end whitespace-nowrap">{qty(l.quantity, l.unit)}</td>
+                            {priced ? <td className="py-3 text-end whitespace-nowrap">{money(l.unit_price)}</td> : null}
+                            {priced ? <td className="py-3 text-end whitespace-nowrap">{money(l.amount)}</td> : null}
                           </tr>
                         ))}
                       </tbody>
                       {pq.total ? (
                         <tfoot>
                           <tr className="bg-stone-100">
-                            <td className="py-3 pl-2 font-medium" colSpan={priced ? 3 : 1}>
+                            <td className="py-3 ps-2 font-medium" colSpan={priced ? 3 : 1}>
                               Toplam <span className="text-[15px] font-normal text-stone-500">({pq.prices_include_vat ? "KDV dahil" : "KDV hariç"})</span>
                             </td>
-                            <td className="py-3 pr-2 text-right font-medium whitespace-nowrap">{money(pq.total)}</td>
+                            <td className="py-3 pe-2 text-end font-medium whitespace-nowrap">{money(pq.total)}</td>
                           </tr>
                         </tfoot>
                       ) : null}
@@ -120,7 +120,7 @@ export default async function PreQuotePage({ params }: { params: Promise<{ key: 
               {pq.assumptions.length ? (
                 <>
                   <h2 className="eyebrow mt-10 text-accent">Varsayımlar ve kapsam</h2>
-                  <ul className="mt-4 list-disc space-y-2 pl-5 text-[17px] text-stone-700">
+                  <ul className="mt-4 list-disc space-y-2 ps-5 text-[17px] text-stone-700">
                     {pq.assumptions.map((a) => <li key={a}>{a}</li>)}
                   </ul>
                 </>
@@ -133,7 +133,7 @@ export default async function PreQuotePage({ params }: { params: Promise<{ key: 
                 </>
               ) : null}
 
-              <p className="mt-10 border-l-2 border-gilt bg-stone-50 p-4 text-[15px] leading-relaxed text-stone-600">{pq.disclaimer}</p>
+              <p className="mt-10 border-s-2 border-gilt bg-stone-50 p-4 text-[15px] leading-relaxed text-stone-600">{pq.disclaimer}</p>
             </section>
 
             <PreQuoteResponse accessKey={key} initial={pq} />

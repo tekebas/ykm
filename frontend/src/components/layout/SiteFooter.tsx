@@ -1,6 +1,8 @@
 import Link from "next/link";
 
 import { CookieSettingsButton } from "@/components/analytics/Analytics";
+import { getLocalizer } from "@/i18n/paths";
+import { getT } from "@/i18n/server";
 
 import { SUB_BRANDS } from "@/lib/brands";
 import { BRAND_LOGO, CONTACT_EMAIL, displayPhone, withBase } from "@/lib/site";
@@ -51,8 +53,9 @@ const LEGAL = [
 ];
 
 /** Footer: kapanış çağrısı, marka + markalarımız + iletişim, iki bağlantı sütunu, yasal bağlantılar; en alt satırda e-posta. */
-export function SiteFooter({ site }: { site: SiteInfo }) {
+export async function SiteFooter({ site }: { site: SiteInfo }) {
   const o = site.organization;
+  const [t, L] = await Promise.all([getT(), getLocalizer()]);
   return (
     <footer className="bg-night text-stone-600">
       {/* Kapanış çağrısı: her sayfanın sonunda aynı tek eylem */}
@@ -61,20 +64,20 @@ export function SiteFooter({ site }: { site: SiteInfo }) {
           <div>
             <p className="eyebrow flex items-center gap-3 text-fg md:hidden">
               <span className="h-px w-8 bg-current" aria-hidden="true" />
-              Ücretsiz ön analiz
+              {t("Ücretsiz ön analiz")}
             </p>
             <p className="display mt-4 text-[2.1rem] font-semibold leading-[1.05] md:mt-0 md:text-6xl">
-              Binanız için ilk adımı <em>bugün atın.</em>
+              {t("Binanız için ilk adımı")} <em>{t("bugün atın.")}</em>
             </p>
-            <p className="mt-3 max-w-lg text-[17px] leading-relaxed text-stone-700 md:mt-4 md:text-lg">Kısa formu doldurun, ekibimiz sizi arasın.</p>
+            <p className="mt-3 max-w-lg text-[17px] leading-relaxed text-stone-700 md:mt-4 md:text-lg">{t("Kısa formu doldurun, ekibimiz sizi arasın.")}</p>
           </div>
           <div className="flex flex-col gap-4 md:shrink-0 md:items-end">
-            <Link href="/teklif-al/" className="btn btn-gilt w-full justify-center md:w-auto">
-              Ücretsiz ön analiz <span aria-hidden="true">→</span>
+            <Link href={L("/teklif-al/")} className="btn btn-gilt w-full justify-center md:w-auto">
+              {t("Ücretsiz ön analiz")} <span className="dir-arrow" aria-hidden="true">→</span>
             </Link>
             {o.phone ? (
               <a href={`tel:${o.phone}`} className="py-2 text-center text-[17px] font-medium text-fg underline-offset-4 hover:underline md:hidden">
-                veya arayın: <span className="phone">{displayPhone(o.phone)}</span>
+                {t("veya arayın:")} <span className="phone">{displayPhone(o.phone)}</span>
               </a>
             ) : null}
           </div>
@@ -95,7 +98,7 @@ export function SiteFooter({ site }: { site: SiteInfo }) {
             <img src={withBase(BRAND_LOGO.onDark)} alt={o.brand_name} width={218} height={50} loading="lazy" className="h-[50px] w-auto" />
             {/* Mobilde adres ve telefon logonun hemen altında (Kanca İnşaat'ın iletişimi), markalar satırı onların ardından */}
             <p className="order-3 mt-6 w-full border-t border-white/10 pt-6 text-base text-stone-700 md:order-none md:mt-5 md:w-auto md:border-0 md:pt-0">
-              <span className="eyebrow mr-3 text-gilt">Markalarımız</span>
+              <span className="eyebrow me-3 text-gilt">{t("Markalarımız")}</span>
               {SUB_BRANDS.map((b) => b.name).join(" · ")}
             </p>
             <div className="order-2 mt-6 md:order-none">
@@ -113,13 +116,13 @@ export function SiteFooter({ site }: { site: SiteInfo }) {
           </div>
 
           {COLUMNS.map((col) => (
-            <nav key={col.title} aria-label={col.title} className="border-t border-white/10 pt-6 md:col-span-3 md:border-0 md:pt-0">
-              <p className="eyebrow text-gilt">{col.title}</p>
+            <nav key={col.title} aria-label={t(col.title)} className="border-t border-white/10 pt-6 md:col-span-3 md:border-0 md:pt-0">
+              <p className="eyebrow text-gilt">{t(col.title)}</p>
               <ul className="mt-3 md:mt-5 md:space-y-1">
                 {col.links.map((l) => (
                   <li key={l.href}>
-                    <Link href={l.href} prefetch={l.prefetch} className="inline-block py-2.5 leading-snug hover:text-gilt md:py-1.5">
-                      {l.label}
+                    <Link href={L(l.href)} prefetch={l.prefetch} className="inline-block py-2.5 leading-snug hover:text-gilt md:py-1.5">
+                      {t(l.label)}
                     </Link>
                   </li>
                 ))}
@@ -137,8 +140,8 @@ export function SiteFooter({ site }: { site: SiteInfo }) {
           <ul className="flex flex-wrap gap-x-6">
             {LEGAL.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} prefetch={false} className="inline-block py-2.5 hover:text-gilt">
-                  {l.label}
+                <Link href={L(l.href)} prefetch={false} className="inline-block py-2.5 hover:text-gilt">
+                  {t(l.label)}
                 </Link>
               </li>
             ))}

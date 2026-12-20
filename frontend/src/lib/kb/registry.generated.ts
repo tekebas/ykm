@@ -1,5 +1,5 @@
 // OTOMATİK ÜRETİLİR: elle düzenlemeyin. `npm run kb` (scripts/kb-build.mjs)
-import type { ExpertSource, KbEntry } from "./types";
+import type { ExpertSource, KbEntry, KbTranslation } from "./types";
 
 import e_anlasmayan_malikin_hissesi_nasil_satilir from "../../../content/kentsel-donusum/bilgi-bankasi/anlasmayan-malikin-hissesi-nasil-satilir.json";
 import e_ayni_parselde_birden_fazla_bina_kentsel_donusum from "../../../content/kentsel-donusum/bilgi-bankasi/ayni-parselde-birden-fazla-bina-kentsel-donusum.json";
@@ -57,3 +57,8 @@ import s_av_busrakiraz from "../../../content/kentsel-donusum/kaynaklar/av-busra
 
 export const ALL_ENTRIES = [e_anlasmayan_malikin_hissesi_nasil_satilir, e_ayni_parselde_birden_fazla_bina_kentsel_donusum, e_binam_riskli_yapi_mi_nasil_ogrenirim, e_binayi_bosaltmayan_olursa_ne_olur, e_dukkan_ve_is_yeri_sahipleri_kentsel_donusum, e_dunya_bankasi_destekli_3_milyon_tl_kredi, e_ev_sahibi_kentsel_donusum_icin_kiraciyi_nasil_cikarir, e_evde_oturmayan_ev_sahibi_kira_yardimi_alabilir_mi, e_guclendirme_mi_yeniden_yapim_mi, e_hak_sahipleri_rehberi, e_harc_ve_vergi_muafiyetleri, e_hisseli_veya_miras_kalan_dairede_kentsel_donusum, e_ipotekli_hacizli_daire_kentsel_donusum, e_istanbulda_kentsel_donusum_icin_nereye_basvurulur, e_kat_irtifaki_ne_zaman_kurulur, e_kentsel_donusum_baskanligi_ve_il_mudurlugu_ne_yapar, e_kentsel_donusum_islemlerine_karsi_dava, e_kentsel_donusum_kira_yardimi_ne_kadar, e_kentsel_donusum_ne_kadar_surer, e_kentsel_donusum_sureci_adim_adim, e_kentsel_donusum_toplantisi_nasil_yapilir, e_kentsel_donusumde_devlet_destegi_ne_kadar, e_kentsel_donusumde_kac_metrekare_daire_alirim, e_kentsel_donusumde_kiracinin_haklari, e_kentsel_donusumde_muteahhit_nasil_secilir, e_kentsel_donusumde_para_oder_miyim, e_kentsel_donusumde_tapu_islemleri, e_kentsel_donusumde_tasinma_yardimi_ne_kadar, e_kentsel_donusumu_istemeyen_malik_olursa, e_kira_yardimi_basvurusu_nasil_yapilir, e_kira_yardimi_mi_faiz_destegi_mi, e_kira_yardimi_ne_zaman_baslar_ne_zaman_yatar, e_kira_yardimi, e_kira_yardimini_kimler_alabilir, e_malik_karari_salt_cogunluk, e_muteahhidin_borcu_yuzunden_arsaya_haciz_gelir_mi, e_muteahhit_insaata_baslamazsa_sozlesme_feshi, e_muteahhit_kendi_payindaki_daireleri_ne_zaman_satabilir, e_muteahhit_sozlesmesinde_dikkat_edilecekler, e_riskli_yapi_riskli_alan_rezerv_yapi_alani_farki, e_riskli_yapi_serhi_nasil_kaldirilir, e_riskli_yapi_tespiti_nasil_yapilir, e_riskli_yapi_tespitine_itiraz, e_riskli_yapi_tespitinin_masrafini_kim_oder, e_riskli_yapida_elektrik_su_dogalgaz_kesilir_mi, e_tahliye_ve_yikim_sureci, e_tapusuz_ev_gecekondu_kira_yardimi, e_tek_malik_riskli_yapi_tespiti_yaptirabilir_mi, e_yapi_kayit_belgeli_bina_kentsel_donusum, e_yarisi_bizden_hibe_ve_kredi, e_yeni_binada_iskan_ne_zaman_alinir, e_yikim_ruhsati_nasil_alinir] as unknown as KbEntry[];
 export const ALL_EXPERT_SOURCES = [s_av_busrakiraz] as unknown as ExpertSource[];
+/** Çeviriler: dil → Türkçe slug → çeviri */
+export const KB_TRANSLATIONS = {
+  en: {  },
+  ar: {  },
+} as unknown as Record<"en" | "ar", Record<string, KbTranslation>>;

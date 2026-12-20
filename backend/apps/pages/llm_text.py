@@ -12,6 +12,72 @@ from html.parser import HTMLParser
 
 from wagtail.rich_text import expand_db_html
 
+# /llms-full.txt çeviri sayfaları: Markdown'daki sabit etiketler sayfanın dilinde yazılır
+LABELS = {
+    "en": {
+        "süre": "duration",
+        "kaynak": "source",
+        "adet": "units",
+        "kat alanı": "floor area",
+        "brüt": "gross",
+        "Mekânlar": "Rooms",
+        "Kat planları": "Floor plans",
+        "Kaynaklar": "Sources",
+        "Durum": "Status",
+        "İlçe": "District",
+        "Teslim modeli": "Delivery model",
+        "Daire": "Apartments",
+        "Daire tipleri": "Unit types",
+        "Dükkân": "Shops",
+        "Dükkân alanı": "Retail area",
+        "Blok": "Blocks",
+        "Kat": "Floors",
+        "Kapalı otopark": "Indoor parking",
+        "kat": "floors",
+        "Yapım yılları": "Construction years",
+        "Başlangıç": "Start",
+        "Teslim": "Handover",
+        "Devam ediyor": "Under construction",
+        "Tamamlandı": "Completed",
+        "Planlanıyor": "Planned",
+        "Kat karşılığı": "Flat-for-land (kat karşılığı)",
+        "Anahtar teslim": "Turnkey",
+    },
+    "ar": {
+        "süre": "المدة",
+        "kaynak": "المصدر",
+        "adet": "وحدة",
+        "kat alanı": "مساحة الطابق",
+        "brüt": "إجمالي",
+        "Mekânlar": "الغرف",
+        "Kat planları": "المخططات",
+        "Kaynaklar": "المصادر",
+        "Durum": "الحالة",
+        "İlçe": "المنطقة",
+        "Teslim modeli": "نموذج التسليم",
+        "Daire": "الشقق",
+        "Daire tipleri": "أنواع الشقق",
+        "Dükkân": "المحلات",
+        "Dükkân alanı": "مساحة المحلات",
+        "Blok": "الكتل",
+        "Kat": "الطوابق",
+        "Kapalı otopark": "موقف مغلق",
+        "kat": "طوابق",
+        "Yapım yılları": "سنوات البناء",
+        "Başlangıç": "البدء",
+        "Teslim": "التسليم",
+        "Devam ediyor": "قيد الإنشاء",
+        "Tamamlandı": "مكتمل",
+        "Planlanıyor": "مخطط",
+        "Kat karşılığı": "مقابل الأرض (قات قارشيلغي)",
+        "Anahtar teslim": "تسليم مفتاح",
+    },
+}
+
+
+def _t(text: str, lang: str = "tr") -> str:
+    return LABELS.get(lang, {}).get(text, text)
+
 
 class _HtmlToMarkdown(HTMLParser):
     """Wagtail zengin metninin (h2/h3, p, ul/ol, b/i, a) küçük bir alt kümesini Markdown'a çevirir."""
@@ -93,7 +159,7 @@ def _heading(text: str | None, level: int = 2) -> str:
     return f"{'#' * level} {text}" if text else ""
 
 
-def blocks_to_markdown(stream, level: int = 2) -> str:
+def blocks_to_markdown(stream, level: int = 2, lang: str = "tr") -> str:
     """StreamField → Markdown. `level`: blok başlıklarının Markdown seviyesi (sayfa başlığı #)."""
     parts: list[str] = []
     for block in stream or []:
@@ -112,7 +178,7 @@ def blocks_to_markdown(stream, level: int = 2) -> str:
             parts += [_heading(v.get("heading"), level), v.get("intro") or ""]
             steps = []
             for n, s in enumerate(v.get("steps") or [], 1):
-                dur = f" (süre: {s['duration']})" if s.get("duration") else ""
+                dur = f" ({_t('süre', lang)}: {s['duration']})" if s.get("duration") else ""
                 steps.append(f"{n}. **{s['title']}**{dur}: {s['description']}")
             parts.append("\n".join(steps))
         elif t == "faq":
@@ -124,7 +190,7 @@ def blocks_to_markdown(stream, level: int = 2) -> str:
             parts.append(_heading(v.get("heading"), level))
             stats = []
             for i in v.get("items") or []:
-                note = f" (kaynak: {i['source_note']})" if i.get("source_note") else ""
+                note = f" ({_t('kaynak', lang)}: {i['source_note']})" if i.get("source_note") else ""
                 stats.append(f"- {i['label']}: {i['value']}{note}")
             parts.append("\n".join(stats))
         elif t == "cta_banner":
@@ -137,30 +203,32 @@ def _m2(value) -> str:
     return f"{value:.2f}".rstrip("0").rstrip(".").replace(".", ",") + " m²"
 
 
-def _plans(project) -> str:
+def _plans(project, lang: str = "tr") -> str:
     """Kat planları: daire tipi, adet, net/brüt alan ve mekân alanları (yapay zekâ yanıtlarında alıntılanabilsin)."""
     lines = []
     for b in project.floor_plans:
         v = b.value
         facts = [
             v["unit_type"],
-            f"{v['count']} adet" if v["count"] else "",
+            f"{v['count']} {_t('adet', lang)}" if v["count"] else "",
             f"net {_m2(v['net_area'])}" if v["net_area"] else "",
-            f"{'kat alanı' if v['kind'] == 'floor' else 'brüt'} {_m2(v['gross_area'])}" if v["gross_area"] else "",
+            f"{_t('kat alanı' if v['kind'] == 'floor' else 'brüt', lang)} {_m2(v['gross_area'])}"
+            if v["gross_area"]
+            else "",
         ]
         head = f"### {v['title']}"
         rooms = ", ".join(f"{r['name']} {_m2(r['area'])}" for r in v["rooms"] if r["name"] and r["area"])
         lines += [
             head,
             " · ".join(f for f in facts if f),
-            f"Mekânlar: {rooms}." if rooms else "",
+            f"{_t('Mekânlar', lang)}: {rooms}." if rooms else "",
             v["note"],
         ]
     body = "\n\n".join(s for s in lines if s)
-    return f"## Kat planları\n\n{body}" if body else ""
+    return f"## {_t('Kat planları', lang)}\n\n{body}" if body else ""
 
 
-def page_markdown(page) -> str:
+def page_markdown(page, lang: str = "tr") -> str:
     """Sayfanın gövdesi (başlık hariç) Markdown olarak. Tip başına alanlar."""
     from .models import (
         DistrictGuidePage,
@@ -176,34 +244,39 @@ def page_markdown(page) -> str:
     p = page.specific
     out: list[str] = []
     if isinstance(p, HomePage):
-        out.append(blocks_to_markdown(p.body))
+        out.append(blocks_to_markdown(p.body, lang=lang))
     elif isinstance(p, FlexPage | DistrictIndexPage):
-        out += [p.intro, blocks_to_markdown(p.body)]
+        out += [p.intro, blocks_to_markdown(p.body, lang=lang)]
     elif isinstance(p, DistrictGuidePage):
-        out += [p.answer_summary, blocks_to_markdown(p.body), blocks_to_markdown(p.faq)]
+        out += [p.answer_summary, blocks_to_markdown(p.body, lang=lang), blocks_to_markdown(p.faq, lang=lang)]
         if p.sources:
-            out += ["## Kaynaklar", html_to_markdown(p.sources)]
+            out += [f"## {_t('Kaynaklar', lang)}", html_to_markdown(p.sources)]
     elif isinstance(p, NeighbourhoodGuidePage):
-        out += [p.answer_summary, blocks_to_markdown(p.body)]
+        out += [p.answer_summary, blocks_to_markdown(p.body, lang=lang)]
     elif isinstance(p, LegalPage):
         out += [p.intro, html_to_markdown(p.body)]
     elif isinstance(p, ProjectIndexPage):
         out.append(html_to_markdown(p.intro))
     elif isinstance(p, ProjectPage):
         facts = [
-            ("Durum", p.get_status_display()),
-            ("İlçe", p.district.name if p.district else ""),
-            ("Teslim modeli", p.get_delivery_type_display() if p.delivery_type else ""),
-            ("Daire", str(p.unit_count) if p.unit_count else ""),
-            ("Daire tipleri", p.unit_mix),
-            ("Dükkân", str(p.shop_count) if p.shop_count else ""),
-            ("Dükkân alanı", f"{p.commercial_area} m²" if p.commercial_area else ""),
-            ("Blok", str(p.block_count) if p.block_count else ""),
-            ("Kat", p.floors_label or (str(p.floor_count) if p.floor_count else "")),
-            ("Kapalı otopark", f"{p.parking_floors} kat" if p.parking_floors else ""),
-            ("Yapım yılları", p.build_years),
-            ("Başlangıç", p.started_on.strftime("%m/%Y") if p.started_on else ""),
-            ("Teslim", p.delivered_on.strftime("%m/%Y") if p.delivered_on else ""),
+            (_t("Durum", lang), _t(p.get_status_display(), lang)),
+            (_t("İlçe", lang), p.district.name if p.district else ""),
+            (_t("Teslim modeli", lang), _t(p.get_delivery_type_display(), lang) if p.delivery_type else ""),
+            (_t("Daire", lang), str(p.unit_count) if p.unit_count else ""),
+            (_t("Daire tipleri", lang), p.unit_mix),
+            (_t("Dükkân", lang), str(p.shop_count) if p.shop_count else ""),
+            (_t("Dükkân alanı", lang), f"{p.commercial_area} m²" if p.commercial_area else ""),
+            (_t("Blok", lang), str(p.block_count) if p.block_count else ""),
+            (_t("Kat", lang), p.floors_label or (str(p.floor_count) if p.floor_count else "")),
+            (_t("Kapalı otopark", lang), f"{p.parking_floors} {_t('kat', lang)}" if p.parking_floors else ""),
+            (_t("Yapım yılları", lang), p.build_years),
+            (_t("Başlangıç", lang), p.started_on.strftime("%m/%Y") if p.started_on else ""),
+            (_t("Teslim", lang), p.delivered_on.strftime("%m/%Y") if p.delivered_on else ""),
         ]
-        out += [p.summary, "\n".join(f"- {k}: {v}" for k, v in facts if v), blocks_to_markdown(p.body), _plans(p)]
+        out += [
+            p.summary,
+            "\n".join(f"- {k}: {v}" for k, v in facts if v),
+            blocks_to_markdown(p.body, lang=lang),
+            _plans(p, lang),
+        ]
     return "\n\n".join(s.strip() for s in out if s and s.strip())

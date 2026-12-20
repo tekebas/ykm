@@ -20,6 +20,7 @@ from django.core.management.base import BaseCommand
 from wagtail.images import get_image_model
 from wagtail.models import Collection
 
+from apps.core.i18n import default_locale_id
 from apps.pages.models import FlexPage, HomePage
 
 IMAGES_DIR = Path(__file__).resolve().parents[2] / "content" / "decor_images"
@@ -69,7 +70,14 @@ class Command(BaseCommand):
     help = "Hizmet kartlarına 'Temsili görsel' işaretli dekoratif görselleri bağlar."
 
     def handle(self, *args, **opts):
-        pages = [p for p in (HomePage.objects.first(), FlexPage.objects.filter(slug="kentsel-donusum").first()) if p]
+        pages = [
+            p
+            for p in (
+                HomePage.objects.filter(locale_id=default_locale_id()).first(),
+                FlexPage.objects.filter(locale_id=default_locale_id()).filter(slug="kentsel-donusum").first(),
+            )
+            if p
+        ]
         total = 0
         for page in pages:
             count = self._apply(page)

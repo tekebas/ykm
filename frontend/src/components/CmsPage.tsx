@@ -11,6 +11,8 @@ import { Breadcrumbs, PageHeader, PhotoHeader, ProcessHeader } from "@/component
 import { ProjectDetail } from "@/components/projects/ProjectDetail";
 import { ProjectIndex } from "@/components/projects/ProjectIndex";
 import { ZoningIntroBox, ZoningSection } from "@/components/zoning/ZoningTeaser";
+import { getAlternates, getLocalizer, localizeHtml } from "@/i18n/paths";
+import { getLang, getT } from "@/i18n/server";
 import { getPageByPath, getSiteInfo, listPages, pageType, toPath } from "@/lib/cms";
 import { articleLd, faqItems, faqLd, faqPairsLd, itemListLd, placeLd, serviceLd, webPageLd } from "@/lib/jsonld";
 import { SUPPORT_QUESTIONS } from "@/lib/kb";
@@ -35,6 +37,9 @@ export async function CmsPage({ path, page: given }: { path: string; page?: AnyP
   const page = given ?? (await getPageByPath(path));
   if (!page) notFound();
   const type = pageType(page);
+  const [lang, t, L, alternates] = await Promise.all([getLang(), getT(), getLocalizer(), getAlternates(path)]);
+  // Sayfa kararları Türkçe yol üzerinden (çeviri sayfası Türkçe karşılığıyla aynı bölümleri gösterir)
+  const trPath = alternates.tr ?? path;
 
   switch (type) {
     case "HomePage": {
@@ -66,8 +71,8 @@ export async function CmsPage({ path, page: given }: { path: string; page?: AnyP
       const isContact = p.schema_type === "ContactPage";
       const isAbout = p.schema_type === "AboutPage";
       // Kentsel Dönüşüm ana sayfası bilgi deposunun girişidir: bölüm şeridi + alt sayfa kartları
-      const isKdHub = path === "/kentsel-donusum/";
-      const isSupport = path === "/devlet-destekleri/";
+      const isKdHub = trPath === "/kentsel-donusum/";
+      const isSupport = trPath === "/devlet-destekleri/";
       // Kentsel Dönüşüm girişindeki "N adımı gör" düğmesi süreç bloğuna iner
       const stepsBlock = isKdHub ? p.body.find((b) => b.type === "process_steps") : undefined;
       const stepsValue = stepsBlock?.value as { anchor?: string; steps?: { title: string }[] } | undefined;
@@ -75,11 +80,11 @@ export async function CmsPage({ path, page: given }: { path: string; page?: AnyP
       const kdStepsAnchor = stepsValue?.anchor || "adimlar";
       return (
         <>
-          {isKdHub || isSupport ? <KdSubnav current={path} /> : null}
+          {isKdHub || isSupport ? <KdSubnav current={trPath} /> : null}
           {p.hero_image && !heroFirst && isKdHub && kdSteps.length ? (
             <ProcessHeader page={p} path={path} title={p.title} intro={p.intro} steps={kdSteps.length} stepsAnchor={kdStepsAnchor} />
           ) : p.hero_image && !heroFirst ? (
-            <PhotoHeader page={p} path={path} title={p.title} intro={p.intro} image={p.hero_image} eyebrow={p.schema_type === "Service" ? "Hizmet" : undefined} updated={p.last_reviewed} />
+            <PhotoHeader page={p} path={path} title={p.title} intro={p.intro} image={p.hero_image} eyebrow={p.schema_type === "Service" ? t("Hizmet") : undefined} updated={p.last_reviewed} />
           ) : (
             <>
               <Breadcrumbs page={p} path={path} />
@@ -87,7 +92,7 @@ export async function CmsPage({ path, page: given }: { path: string; page?: AnyP
             </>
           )}
           {/* İletişim bilgileri Kurum bilgilerinden (tek kaynak): adres/telefon değişince tüm site güncellenir */}
-          {isContact ? <ContactDetails site={await getSiteInfo()} /> : null}
+          {isContact ? <ContactDetails site={await getSiteInfo(lang)} /> : null}
           {isKdHub ? (
             <>
               <StreamField blocks={p.body.slice(0, heroFirst ? 1 : 0)} hasH1={!heroFirst} />
@@ -100,7 +105,7 @@ export async function CmsPage({ path, page: given }: { path: string; page?: AnyP
           ) : (
             <StreamField blocks={p.body} hasH1={!heroFirst} />
           )}
-          {path === "/sss/" ? (
+          {trPath === "/sss/" ? (
             <>
               <KbQuestions />
               <KbIndex tone="tone-navy" />
@@ -109,15 +114,15 @@ export async function CmsPage({ path, page: given }: { path: string; page?: AnyP
           {isSupport ? (
             <KbQuestions
               slugs={SUPPORT_QUESTIONS}
-              title="Devlet destekleriyle ilgili en çok sorulanlar"
-              lead="Kira yardımı ne kadar, kimler alabilir, başvuru nereye yapılır, taşınma desteği kime verilir? Cevaplar Bakanlık kaynaklarına dayanır."
+              title={t("Devlet destekleriyle ilgili en çok sorulanlar")}
+              lead={t("Kira yardımı ne kadar, kimler alabilir, başvuru nereye yapılır, taşınma desteği kime verilir? Cevaplar Bakanlık kaynaklarına dayanır.")}
             />
           ) : null}
           {isAbout ? <Brands /> : null}
           <JsonLd
             data={[
               faqLd(p.body),
-              p.schema_type === "Service" ? serviceLd({ name: p.title, description: p.intro, path }) : null,
+              p.schema_type === "Service" ? serviceLd({ name: p.title, description: p.intro, path, lang }) : null,
               isContact || isAbout
                 ? webPageLd({
                     type: p.schema_type as "AboutPage" | "ContactPage",
@@ -125,6 +130,7 @@ export async function CmsPage({ path, page: given }: { path: string; page?: AnyP
                     description: p.intro || p.search_description,
                     path,
                     dateModified: p.last_reviewed ?? p.meta.last_published_at,
+                    lang,
                   })
                 : null,
             ]}
@@ -141,16 +147,26 @@ export async function CmsPage({ path, page: given }: { path: string; page?: AnyP
           <PageHeader title={p.title} intro={p.intro} updated={v?.published_at ?? p.last_reviewed ?? p.meta.last_published_at} />
           {v ? (
             <p className="container-x text-[15px] text-stone-500">
-              Sürüm {v.version} · Dijital parmak izi (SHA-256): <code className="break-all text-sm">{v.content_hash.slice(0, 16)}…</code>
+              {t("Sürüm {v}", { v: v.version })} · {t("Dijital parmak izi (SHA-256)")}: <code className="break-all text-sm">{v.content_hash.slice(0, 16)}…</code>
+            </p>
+          ) : null}
+          {lang !== "tr" ? (
+            <p className="container-x pb-6 text-[15px] text-stone-600">
+              {t("Bu metin bilgilendirme amaçlı bir çeviridir. Hukuken bağlayıcı olan Türkçe metindir.")}{" "}
+              {alternates.tr ? (
+                <Link href={alternates.tr} hrefLang="tr" lang="tr" className="underline underline-offset-4 hover:text-accent">
+                  Türkçe metin
+                </Link>
+              ) : null}
             </p>
           ) : null}
           <article className="container-x pb-24">
-            <div className="lg:ml-[25%]">
-              <RichText html={p.body} />
+            <div className="lg:ms-[25%]">
+              <RichText html={localizeHtml(p.body, L)} />
             </div>
           </article>
           <JsonLd
-            data={webPageLd({ type: "WebPage", name: p.title, description: p.intro, path, dateModified: v?.published_at ?? p.meta.last_published_at })}
+            data={webPageLd({ type: "WebPage", name: p.title, description: p.intro, path, dateModified: v?.published_at ?? p.meta.last_published_at, lang })}
           />
         </>
       );
@@ -161,11 +177,11 @@ export async function CmsPage({ path, page: given }: { path: string; page?: AnyP
       return <ProjectDetail page={page as ProjectPage} path={path} />;
     case "DistrictIndexPage": {
       const p = page as DistrictIndexPage;
-      const guides = await listPages({ type: "pages.DistrictGuidePage", child_of: String(p.id), fields: "district", order: "title" }, ["type:DistrictGuidePage"]);
-      // API sıralaması Türkçe alfabeye uymaz (Ç, Ş, Ü, İ sona düşer): Türkçe yerel ayarla sırala
+      const guides = await listPages({ type: "pages.DistrictGuidePage", child_of: String(p.id), fields: "district", order: "title" }, ["type:DistrictGuidePage"], lang);
+      // API sıralaması Türkçe alfabeye uymaz (Ç, Ş, Ü, İ sona düşer): sayfanın dilinde sırala
       const items = [...(guides?.items ?? [])]
-        .map((g) => ({ ...g, label: (g.district as DistrictRef)?.name ?? g.title }))
-        .sort((a, b) => a.label.localeCompare(b.label, "tr"));
+        .map((g) => ({ ...g, label: t((g.district as DistrictRef)?.name ?? g.title) }))
+        .sort((a, b) => a.label.localeCompare(b.label, lang));
       return (
         <>
           <Breadcrumbs page={p} path={path} />
@@ -173,12 +189,12 @@ export async function CmsPage({ path, page: given }: { path: string; page?: AnyP
           <ul className="container-x grid border-t hairline sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
             {items.map((g) => (
               <li key={g.id}>
-                <Link href={toPath(g.meta.html_url) ?? "#"} className="group flex items-baseline justify-between gap-4 border-b hairline py-6 pr-6">
+                <Link href={toPath(g.meta.html_url) ?? "#"} className="group flex items-baseline justify-between gap-4 border-b hairline py-6 pe-6">
                   <span className="display text-2xl group-hover:text-accent">
                     {g.label}
-                    {g.label !== g.title ? <span className="sr-only"> kentsel dönüşüm rehberi</span> : null}
+                    {g.label !== g.title ? <span className="sr-only"> {t("kentsel dönüşüm rehberi")}</span> : null}
                   </span>
-                  <span className="text-accent opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true">→</span>
+                  <span className="dir-arrow text-accent opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true">→</span>
                 </Link>
               </li>
             ))}
@@ -199,7 +215,8 @@ export async function CmsPage({ path, page: given }: { path: string; page?: AnyP
     }
     case "DistrictGuidePage": {
       const p = page as DistrictGuidePage;
-      const place = p.district ? placeLd({ district: p.district.name, path }) : null;
+      const dname = p.district ? t(p.district.name) : "";
+      const place = p.district ? placeLd({ district: p.district.name, path, lang }) : null;
       const placeId = place ? String(place["@id"]) : undefined;
       return (
         <>
@@ -212,14 +229,13 @@ export async function CmsPage({ path, page: given }: { path: string; page?: AnyP
           <StreamField blocks={p.body} hasH1 />
           <StreamField blocks={p.faq} hasH1 />
           {p.district ? (
-            <aside aria-label="İmar durumu sorgusu" className="container-x py-10 md:py-14">
+            <aside aria-label={t("İmar durumu sorgusu")} className="container-x py-10 md:py-14">
               <div className="flex flex-col gap-5 border border-gilt/40 p-6 md:flex-row md:items-center md:justify-between md:p-8">
                 <p className="text-lg leading-relaxed text-fg md:text-xl">
-                  {p.district.name} ilçesindeki arsanızın imar durumunu ada ve parsel numarasıyla sorgulayın; parseli
-                  haritada sınırlarıyla görün.
+                  {t("{d} ilçesindeki arsanızın imar durumunu ada ve parsel numarasıyla sorgulayın; parseli haritada sınırlarıyla görün.", { d: dname })}
                 </p>
-                <Link href={`${ZONING_PATH}?ilce=${p.district.slug}`} className="btn btn-gilt shrink-0">
-                  İmar durumunu sorgula <span aria-hidden="true">→</span>
+                <Link href={L(`${ZONING_PATH}?ilce=${p.district.slug}`)} className="btn btn-gilt shrink-0">
+                  {t("İmar durumunu sorgula")} <span className="dir-arrow" aria-hidden="true">→</span>
                 </Link>
               </div>
             </aside>
@@ -229,19 +245,19 @@ export async function CmsPage({ path, page: given }: { path: string; page?: AnyP
           {p.nearby_guides?.length ? (
             <nav aria-labelledby="komsu-ilceler" className="container-x border-t hairline py-16">
               <h2 id="komsu-ilceler" className="eyebrow mb-6 text-stone-600">
-                Komşu ilçelerin kentsel dönüşüm rehberleri
+                {t("Komşu ilçelerin kentsel dönüşüm rehberleri")}
               </h2>
               <ul className="flex flex-wrap gap-x-8 gap-y-3">
                 {p.nearby_guides.map((g) => (
                   <li key={g.slug}>
                     <Link href={g.path} className="display text-2xl hover:text-accent">
-                      {g.name}
+                      {t(g.name)}
                     </Link>
                   </li>
                 ))}
                 <li>
-                  <Link href="/kentsel-donusum/istanbul/" className="link-line text-stone-600">
-                    Tüm İstanbul ilçeleri
+                  <Link href={L("/kentsel-donusum/istanbul/")} className="link-line text-stone-600">
+                    {t("Tüm İstanbul ilçeleri")}
                   </Link>
                 </li>
               </ul>
@@ -251,24 +267,25 @@ export async function CmsPage({ path, page: given }: { path: string; page?: AnyP
             <div className={`bg-night ${p.sources ? "" : "hidden md:block"}`}>
               <div className="container-x flex flex-col justify-between gap-8 py-14 md:flex-row md:items-center md:py-20">
                 <p className="display text-4xl leading-tight text-fg md:text-5xl">
-                  {p.district.name} · binanız için ilk adım
+                  {t("{d} · binanız için ilk adım", { d: dname })}
                 </p>
-                <Link href={`/teklif-al/?ilce=${p.district.slug}`} className="btn btn-gilt shrink-0">
-                  {p.district.name} için ücretsiz ön analiz <span aria-hidden="true">→</span>
+                <Link href={L(`/teklif-al/?ilce=${p.district.slug}`)} className="btn btn-gilt shrink-0">
+                  {t("{d} için ücretsiz ön analiz", { d: dname })} <span className="dir-arrow" aria-hidden="true">→</span>
                 </Link>
               </div>
             </div>
           ) : null}
           {p.sources ? (
             <section className="container-x py-16 text-[15px]">
-              <h2 className="eyebrow mb-4 text-stone-600">Kaynaklar</h2>
-              <RichText html={p.sources} />
+              <h2 className="eyebrow mb-4 text-stone-600">{t("Kaynaklar")}</h2>
+              <RichText html={localizeHtml(p.sources, L)} />
             </section>
           ) : null}
           <JsonLd
             data={[
               place,
               articleLd({
+                lang,
                 headline: p.title,
                 path,
                 description: p.answer_summary,
@@ -276,9 +293,9 @@ export async function CmsPage({ path, page: given }: { path: string; page?: AnyP
                 dateModified: p.last_reviewed ?? p.meta.last_published_at,
                 datePublished: p.meta.first_published_at,
               }),
-              serviceLd({ name: `${p.district?.name ?? ""} kentsel dönüşüm`, description: p.answer_summary, path, areaId: placeId }),
+              serviceLd({ lang, name: t("{d} kentsel dönüşüm", { d: dname }), description: p.answer_summary, path, areaId: placeId }),
               // Tek FAQPage: paneldeki SSS + sayfada görünen ilçe soruları
-              faqPairsLd([...faqItems(p.faq), ...(p.district ? districtQuestions(p.district.name).map(({ q, a }) => ({ q, a })) : [])]),
+              faqPairsLd([...faqItems(p.faq), ...(p.district ? districtQuestions(p.district.name, lang).map(({ q, a }) => ({ q, a })) : [])]),
             ]}
           />
         </>
@@ -294,7 +311,7 @@ export async function CmsPage({ path, page: given }: { path: string; page?: AnyP
             <span className="display block max-w-4xl text-3xl leading-snug text-fg md:text-4xl">{p.answer_summary}</span>
           </p>
           <StreamField blocks={p.body} hasH1 />
-          <JsonLd data={[articleLd({ headline: p.title, path, dateModified: p.last_reviewed, datePublished: p.meta.first_published_at }), faqLd(p.body)]} />
+          <JsonLd data={[articleLd({ lang, headline: p.title, path, dateModified: p.last_reviewed, datePublished: p.meta.first_published_at }), faqLd(p.body)]} />
         </>
       );
     }

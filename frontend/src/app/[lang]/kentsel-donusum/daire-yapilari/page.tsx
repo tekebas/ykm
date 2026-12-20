@@ -73,7 +73,7 @@ export default function Page() {
       </div>
 
       <section className="container-x pb-14 md:pb-20">
-        <div role="note" className="border-l-2 border-gilt bg-raised px-6 py-5 text-[17px] leading-relaxed text-stone-700">
+        <div role="note" className="border-s-2 border-gilt bg-raised px-6 py-5 text-[17px] leading-relaxed text-stone-700">
           <b className="font-medium text-fg">Detaylar projeye göre değişir.</b> Bu sayfada dairelerimizi yaparken kullandığımız
           malzeme ve uygulamaları anlattık. Ölçüler, markalar ve detaylar her binanın mimarisine, statik ve tesisat
           projelerine göre değişkenlik gösterir; binanız için geçerli olan, kat malikleriyle imzalanan sözleşmede

@@ -69,7 +69,7 @@ export function ProjectGallery({ items, title }: { items: GalleryItem[]; title: 
                     className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04] motion-reduce:transition-none"
                   />
                   <span
-                    className="absolute bottom-3 right-3 flex h-10 w-10 items-center justify-center bg-night/70 text-fg opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
+                    className="absolute bottom-3 end-3 flex h-10 w-10 items-center justify-center bg-night/70 text-fg opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
                     aria-hidden="true"
                   >
                     <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2">
@@ -77,7 +77,7 @@ export function ProjectGallery({ items, title }: { items: GalleryItem[]; title: 
                     </svg>
                   </span>
                   {g.caption ? (
-                    <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-night/80 to-transparent px-4 pb-3 pt-8 text-left text-sm text-fg">
+                    <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-night/80 to-transparent px-4 pb-3 pt-8 text-start text-sm text-fg">
                       {g.caption}
                     </span>
                   ) : null}
@@ -150,7 +150,7 @@ export function ProjectGallery({ items, title }: { items: GalleryItem[]; title: 
                   type="button"
                   onClick={() => go(-1)}
                   aria-label="Önceki görsel"
-                  className="absolute left-2 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center border border-white/20 bg-night/50 transition-colors hover:border-gilt hover:text-gilt md:left-8"
+                  className="absolute start-2 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center border border-white/20 bg-night/50 transition-colors hover:border-gilt hover:text-gilt md:start-8"
                 >
                   <span aria-hidden="true">←</span>
                 </button>
@@ -158,7 +158,7 @@ export function ProjectGallery({ items, title }: { items: GalleryItem[]; title: 
                   type="button"
                   onClick={() => go(1)}
                   aria-label="Sonraki görsel"
-                  className="absolute right-2 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center border border-white/20 bg-night/50 transition-colors hover:border-gilt hover:text-gilt md:right-8"
+                  className="absolute end-2 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center border border-white/20 bg-night/50 transition-colors hover:border-gilt hover:text-gilt md:end-8"
                 >
                   <span aria-hidden="true">→</span>
                 </button>

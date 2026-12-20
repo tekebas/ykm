@@ -45,8 +45,18 @@ class SnippetChooserBlock(_SnippetChooserBlock):
         return rep() if rep else {"id": value.pk, "title": str(value)}
 
 
+def _context_locale(context) -> int | None:
+    """API bağlamındaki sayfa dili (ActiveStreamField ekler)."""
+    return (context or {}).get("locale_id")
+
+
 class ProjectChooserBlock(blocks.PageChooserBlock):
     def get_api_representation(self, value, context=None):
+        locale_id = _context_locale(context)
+        if value and locale_id and value.locale_id != locale_id:
+            # Çeviri sayfasında seçili Türkçe proje → aynı projenin o dildeki yayındaki çevirisi (varsa)
+            translated = value.get_translations().filter(locale_id=locale_id).live().first()
+            value = translated or value
         if not value or not value.live:
             return None
         p = value.specific
@@ -248,6 +258,9 @@ class FeaturedProjectsBlock(BaseSectionBlock):
 
         rep = super().get_api_representation(value, context)
         live = ProjectPage.objects.live().public().filter(is_demo=False)
+        locale_id = _context_locale(context)
+        if locale_id:
+            live = live.filter(locale_id=locale_id)
         rep["stats"] = {
             "projects": live.count(),
             "completed": live.filter(status="completed").count(),
@@ -278,6 +291,9 @@ class DistrictLinksBlock(BaseSectionBlock):
 
         rep = super().get_api_representation(value, context)
         guides = DistrictGuidePage.objects.live().public().select_related("district").order_by("district__name")
+        locale_id = _context_locale(context)
+        if locale_id:
+            guides = guides.filter(locale_id=locale_id)
         sides = {"avrupa": [], "anadolu": []}
         for g in guides:
             side = "anadolu" if g.district.slug in ANATOLIAN_DISTRICTS else "avrupa"

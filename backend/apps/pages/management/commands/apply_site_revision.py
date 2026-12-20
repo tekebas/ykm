@@ -25,6 +25,7 @@ from django.core.management.base import BaseCommand
 from django.db import transaction
 from wagtail.images import get_image_model
 
+from apps.core.i18n import default_locale_id
 from apps.core.models import OrganizationSettings
 from apps.pages.content import core_pages, support
 from apps.pages.management.commands.add_calculators_block import BLOCK as CALC_BLOCK
@@ -109,12 +110,12 @@ class Command(BaseCommand):
             org.save()
             notes.append("kurum adresi")
             new = org_context(org)["{org_address}"]
-            for page in LegalPage.objects.all():
+            for page in LegalPage.objects.filter(locale_id=default_locale_id()).all():
                 if old != "—" and old in page.body:
                     page.body = page.body.replace(old, new)
                     self._publish(page)
                     notes.append(f"hukuki metin ({page.slug})")
-        page = FlexPage.objects.filter(slug="iletisim").first()
+        page = FlexPage.objects.filter(locale_id=default_locale_id()).filter(slug="iletisim").first()
         if page is not None:
             blocks = _raw(page)
             hit = False
@@ -129,7 +130,7 @@ class Command(BaseCommand):
         return f"Adres Esenyurt: {', '.join(notes)}" if notes else None
 
     def _about(self):
-        page = FlexPage.objects.filter(slug="hakkimizda").first()
+        page = FlexPage.objects.filter(locale_id=default_locale_id()).filter(slug="hakkimizda").first()
         if page is None:
             return None
         blocks = _raw(page)
@@ -171,7 +172,7 @@ class Command(BaseCommand):
         return f"Hakkımızda: {', '.join(notes)}"
 
     def _calculators(self):
-        page = FlexPage.objects.filter(slug="kentsel-donusum").first()
+        page = FlexPage.objects.filter(locale_id=default_locale_id()).filter(slug="kentsel-donusum").first()
         if page is None:
             return None
         blocks = _raw(page)
@@ -187,7 +188,7 @@ class Command(BaseCommand):
         return "Kentsel Dönüşüm: hesaplama girişinden kat karşılığı payı kaldırıldı"
 
     def _support(self):
-        page = FlexPage.objects.filter(slug="devlet-destekleri").first()
+        page = FlexPage.objects.filter(locale_id=default_locale_id()).filter(slug="devlet-destekleri").first()
         if page is None:
             return None
         blocks = _raw(page)
@@ -221,7 +222,7 @@ class Command(BaseCommand):
 
     def _showcase(self):
         """Elmas İstanbul Konakları: listede ve vitrinlerde ilk sıra, yeni kapak."""
-        page = ProjectPage.objects.filter(slug=LEAD_PROJECT).first()
+        page = ProjectPage.objects.filter(locale_id=default_locale_id()).filter(slug=LEAD_PROJECT).first()
         if page is None:
             return None
         notes = []
@@ -245,7 +246,13 @@ class Command(BaseCommand):
         if first and first.pk != page.pk:
             page.move(first, pos="left")
             notes.append("liste sırası")
-        for target in filter(None, [HomePage.objects.first(), FlexPage.objects.filter(slug="kentsel-donusum").first()]):
+        for target in filter(
+            None,
+            [
+                HomePage.objects.filter(locale_id=default_locale_id()).first(),
+                FlexPage.objects.filter(locale_id=default_locale_id()).filter(slug="kentsel-donusum").first(),
+            ],
+        ):
             changed = False
             for block in target.body:
                 if block.block_type not in ("hero", "featured_projects") or not block.value.get("projects"):

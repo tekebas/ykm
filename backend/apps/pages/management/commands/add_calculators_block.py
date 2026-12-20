@@ -8,6 +8,7 @@ SSS bölümünden hemen önceye (SSS yoksa sona) eklenir. Sayfada zaten hesaplam
 
 from django.core.management.base import BaseCommand, CommandError
 
+from apps.core.i18n import default_locale_id
 from apps.pages.models import FlexPage
 
 BLOCK = (
@@ -28,7 +29,7 @@ class Command(BaseCommand):
     help = "Kentsel Dönüşüm sayfasına hesaplama araçları bölümünü ekler."
 
     def handle(self, *args, **opts):
-        page = FlexPage.objects.filter(slug="kentsel-donusum").first()
+        page = FlexPage.objects.filter(locale_id=default_locale_id()).filter(slug="kentsel-donusum").first()
         if page is None:
             raise CommandError("Kentsel Dönüşüm sayfası yok.")
         blocks = [(b.block_type, b.value) for b in page.body]

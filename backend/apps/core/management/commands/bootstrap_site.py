@@ -9,6 +9,7 @@ from django.core.management.base import BaseCommand
 from django.db import transaction
 from wagtail.models import Page, Site
 
+from apps.core.i18n import default_locale_id
 from apps.pages.models import DistrictIndexPage, FlexPage, HomePage, ProjectIndexPage
 
 
@@ -36,7 +37,7 @@ class Command(BaseCommand):
         call_command("seed_prequote_parameters")
 
         root = Page.get_first_root_node()
-        home = HomePage.objects.first()
+        home = HomePage.objects.filter(locale_id=default_locale_id()).first()
         if home is None:
             # Wagtail'in varsayılan "Welcome" sayfasını kaldır
             for p in root.get_children():

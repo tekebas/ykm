@@ -60,7 +60,7 @@ function Results({ rows, note }: { rows: [string, string, boolean?][]; note?: st
         {rows.map(([k, v, strong]) => (
           <div key={k} className="flex items-baseline justify-between gap-4 py-3">
             <dt className="text-[17px] text-stone-700 print:text-black">{k}</dt>
-            <dd className={`phone shrink-0 text-right ${strong ? "text-2xl text-gilt print:text-black" : "text-lg"}`}>{v}</dd>
+            <dd className={`phone shrink-0 text-end ${strong ? "text-2xl text-gilt print:text-black" : "text-lg"}`}>{v}</dd>
           </div>
         ))}
       </dl>
@@ -174,12 +174,12 @@ export function Calculators() {
             {label}
           </a>
         ))}
-        <button type="button" onClick={print} className="eyebrow ml-auto bg-night inline-flex min-h-11 items-center px-4 text-fg hover:bg-accent">
+        <button type="button" onClick={print} className="eyebrow ms-auto bg-night inline-flex min-h-11 items-center px-4 text-fg hover:bg-accent">
           Yazdır / PDF kaydet
         </button>
       </nav>
 
-      <div role="note" className="mb-4 border-l-2 border-gilt bg-raised px-5 py-4 text-base leading-relaxed text-fg print:border-black print:bg-white">
+      <div role="note" className="mb-4 border-s-2 border-gilt bg-raised px-5 py-4 text-base leading-relaxed text-fg print:border-black print:bg-white">
         <b className="font-medium">Önemli:</b> Bu hesaplama araçları genel varsayımlarla çalışır ve <b className="font-medium">kesin veri
         sunmaz</b>; sonuçlar teklif veya taahhüt yerine geçmez. İmar durumu, arsa payları, zemin ve güncel maliyetlere göre
         gerçek değerler farklı olabilir. Kesin bilgi için{" "}

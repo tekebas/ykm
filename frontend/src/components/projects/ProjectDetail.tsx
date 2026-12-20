@@ -125,7 +125,7 @@ export async function ProjectDetail({ page: p, path }: { page: ProjectPage; path
             // Künye hero'nun altında (rakip vitrinlerindeki gibi): yalnız panelde dolu alanlar
             <dl className="rise rise-2 mt-12 grid grid-cols-2 border-t hairline-light sm:grid-cols-3 lg:flex">
               {heroFacts.map(([k, v]) => (
-                <div key={k} className="pr-6 pt-6 lg:flex-1 lg:border-l lg:border-white/15 lg:px-8 lg:first:border-0 lg:first:pl-0">
+                <div key={k} className="pe-6 pt-6 lg:flex-1 lg:border-s lg:border-white/15 lg:px-8 lg:first:border-0 lg:first:ps-0">
                   <dt className="eyebrow !text-xs text-stone-500">{k}</dt>
                   <dd className="display mt-2 text-2xl md:text-[1.7rem]">{String(v)}</dd>
                 </div>
@@ -156,7 +156,7 @@ export async function ProjectDetail({ page: p, path }: { page: ProjectPage; path
 
       {p.is_demo ? (
         <div role="note" className="container-x mt-10">
-          <p className="border-l-2 border-accent bg-stone-100 px-5 py-4 text-[15px] text-stone-700">
+          <p className="border-s-2 border-accent bg-stone-100 px-5 py-4 text-[15px] text-stone-700">
             <strong className="font-medium">Temsili proje:</strong> Bu sayfa, sitenin tasarımını ve içerik yapısını göstermek için eklenmiş örnek
             içeriktir; gerçek bir projeyi anlatmaz. Arama motorlarına kapalıdır.
           </p>
@@ -172,9 +172,9 @@ export async function ProjectDetail({ page: p, path }: { page: ProjectPage; path
           {shownFacts.length ? (
             <dl className="reveal mt-12 grid border-t hairline sm:grid-cols-2">
               {shownFacts.map(([k, v]) => (
-                <div key={k} className="flex justify-between gap-4 border-b hairline py-4 text-[17px] sm:odd:pr-6 sm:even:pl-6">
+                <div key={k} className="flex justify-between gap-4 border-b hairline py-4 text-[17px] sm:odd:pe-6 sm:even:ps-6">
                   <dt className="text-stone-500">{k}</dt>
-                  <dd className="text-right text-fg">{String(v)}</dd>
+                  <dd className="text-end text-fg">{String(v)}</dd>
                 </div>
               ))}
             </dl>
@@ -279,7 +279,7 @@ export async function ProjectDetail({ page: p, path }: { page: ProjectPage; path
           {next.cover ?? next.thumb ? (
             <Image src={withBase((next.cover ?? next.thumb)!.url)} alt="" fill sizes="100vw" className="-z-10 object-cover opacity-70" />
           ) : null}
-          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-night/90 via-night/50 to-transparent" aria-hidden="true" />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-r rtl:bg-gradient-to-l from-night/90 via-night/50 to-transparent" aria-hidden="true" />
           <Link href={next.path} className="group container-x flex flex-col justify-between gap-10 py-16 md:flex-row md:items-end md:py-24">
             <span>
               <span className="eyebrow text-gilt">Sonraki proje</span>

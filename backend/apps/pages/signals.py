@@ -46,8 +46,11 @@ def _on_legal_published(sender, instance, **kwargs):
 
     from .models import LegalPage
 
+    from apps.core.i18n import default_locale_id
+
     page = instance.specific
-    if isinstance(page, LegalPage):
+    # Onaylar Türkçe (bağlayıcı) metnin sürümüne bağlıdır; çeviriler bilgilendirme amaçlıdır, sürüm açmaz
+    if isinstance(page, LegalPage) and page.locale_id == default_locale_id():
         publish_legal_text(page.legal_kind, page.displayed_html(), source_page=page)
 
 

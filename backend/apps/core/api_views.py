@@ -5,20 +5,29 @@ from rest_framework.views import APIView
 
 from apps.locations.models import District
 
+from .i18n import locale_for
 from .models import OrganizationSettings
 
 logger = logging.getLogger(__name__)
+
+
+def _request_locale(request):
+    """`?locale=en` → Locale (yoksa ana dil)."""
+    return locale_for(request.query_params.get("locale"))
 
 
 class SiteInfoView(APIView):
     """Next.js layout'u için: kurum bilgisi + hizmet ilçeleri (JSON-LD areaServed, llms.txt)."""
 
     def get(self, request):
+        from apps.pages.models import localized_guide
+
         org = OrganizationSettings.load(request_or_site=request)
-        districts = District.objects.filter(is_served=True).select_related("guide_page").order_by("name")
+        locale = _request_locale(request)
+        districts = District.objects.filter(is_served=True).prefetch_related("guide_pages").order_by("name")
         served = []
         for d in districts:
-            guide = getattr(d, "guide_page", None)
+            guide = localized_guide(d, locale.pk)
             parts = guide.get_url_parts() if guide is not None and guide.live else None
             # guide_path yalnız yayındaki rehber için dolu (taslak rehbere link verilmez)
             served.append({"name": d.name, "slug": d.slug, "guide_path": parts[2] if parts else None})
@@ -28,14 +37,26 @@ class SiteInfoView(APIView):
         return resp
 
 
-def _live_pages(request):
-    """Sitedeki yayında ve herkese açık sayfalar (ağaç sırasıyla), her biri için Next.js yolu."""
+def _live_pages(request, locale=None):
+    """Sitedeki yayında ve herkese açık sayfalar (ağaç sırasıyla), her biri için Next.js yolu.
+
+    Tüm dillerin ağaçları (ana sayfanın çevirileri kök); `locale` verilirse yalnız o dil.
+    """
+    from django.db.models import Q
     from wagtail.models import Page, Site
 
     site = Site.find_for_request(request) or Site.objects.filter(is_default_site=True).first()
     if site is None:
         return
-    pages = Page.objects.live().public().descendant_of(site.root_page, inclusive=True).specific().order_by("path")
+    roots = site.root_page.get_translations(inclusive=True)
+    if locale is not None:
+        roots = roots.filter(locale=locale)
+    tree = Q()
+    for root in roots:
+        tree |= Q(path__startswith=root.path)
+    if not tree:
+        return
+    pages = Page.objects.live().public().filter(tree).specific().order_by("path")
     for p in pages:
         parts = p.get_url_parts(request=request)
         if parts:
@@ -97,17 +118,37 @@ class PageIndexView(APIView):
                 "title": p.title,
                 "type": p.specific_class.__name__,
                 "path": path,
+                # hreflang / dil seçici: aynı translation_key'li sayfalar birbirinin çevirisidir
+                "locale": _lang(p),
+                "translation_key": str(p.translation_key),
                 "noindex": _noindex(p),
                 "search_description": p.search_description,
                 "lastmod": _lastmod(p),
                 "images": _page_images(p),
                 "project": _project_facts(p),
             }
-            for p, path in _live_pages(request)
+            for p, path in _live_pages(request, _locale_param(request))
         ]
         resp = Response(out)
         resp["Cache-Control"] = "public, max-age=300"
         return resp
+
+
+def _lang(page) -> str:
+    """Sayfanın dil kodu (Locale tablosu birkaç satır; sorgu başına tekrar okunmasın)."""
+    from wagtail.models import Locale
+
+    codes = getattr(_lang, "_codes", None)
+    if codes is None or page.locale_id not in codes:
+        codes = dict(Locale.objects.values_list("pk", "language_code"))
+        _lang._codes = codes
+    return codes.get(page.locale_id, "tr")
+
+
+def _locale_param(request):
+    """`?locale=` verilmişse o dil, yoksa tüm diller (None)."""
+    code = request.query_params.get("locale")
+    return locale_for(code) if code else None
 
 
 class LlmsFullView(APIView):
@@ -126,9 +167,9 @@ class LlmsFullView(APIView):
                 "path": path,
                 "description": p.search_description,
                 "lastmod": _lastmod(p),
-                "markdown": page_markdown(p),
+                "markdown": page_markdown(p, _lang(p)),
             }
-            for p, path in _live_pages(request)
+            for p, path in _live_pages(request, _request_locale(request))
             if not _noindex(p) and not getattr(p, "is_demo", False)
         ]
         resp = Response(out)

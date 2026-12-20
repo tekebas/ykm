@@ -15,6 +15,7 @@ from django.core.management import call_command
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 
+from apps.core.i18n import default_locale_id
 from apps.locations.models import District
 from apps.pages.content import guides as C
 from apps.pages.models import DistrictGuidePage, DistrictIndexPage, FlexPage, HomePage
@@ -39,10 +40,10 @@ class Command(BaseCommand):
     def handle(self, *args, publish=False, overwrite=False, **opts):
         self.publish, self.overwrite = publish, overwrite
         self.verbose = opts.get("verbosity", 1) > 0
-        if not HomePage.objects.exists():
+        if not HomePage.objects.filter(locale_id=default_locale_id()).exists():
             call_command("bootstrap_site", verbosity=0)
         call_command("seed_districts", verbosity=opts.get("verbosity", 1))
-        home = HomePage.objects.get()
+        home = HomePage.objects.filter(locale_id=default_locale_id()).get()
         with transaction.atomic():
             process = self._flex(home, "kentsel-donusum", self._process)
             sss = self._flex(home, "sss", self._sss)
@@ -159,8 +160,11 @@ class Command(BaseCommand):
         ]
 
     def _district_index(self, process):
-        parent = process or FlexPage.objects.get(slug="kentsel-donusum")
-        index = DistrictIndexPage.objects.child_of(parent).first() or DistrictIndexPage.objects.first()
+        parent = process or FlexPage.objects.filter(locale_id=default_locale_id()).get(slug="kentsel-donusum")
+        index = (
+            DistrictIndexPage.objects.filter(locale_id=default_locale_id()).child_of(parent).first()
+            or DistrictIndexPage.objects.filter(locale_id=default_locale_id()).first()
+        )
         if index is None:
             raise CommandError("İlçe rehberleri listesi yok: önce `bootstrap_site` çalıştırın.")
         stale = index.search_description in C.DISTRICT_INDEX_OLD_DESCRIPTIONS  # eski seed metni, editör değiştirmemiş
@@ -172,7 +176,7 @@ class Command(BaseCommand):
 
     def _guide(self, index, spec):
         district = District.objects.get(slug=spec["slug"])
-        page = DistrictGuidePage.objects.filter(district=district).first()
+        page = DistrictGuidePage.objects.filter(locale_id=default_locale_id()).filter(district=district).first()
         name = spec["name"]
         if page is None:
             page = DistrictGuidePage(

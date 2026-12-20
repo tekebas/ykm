@@ -48,12 +48,12 @@ function ProjectRow({ p, index, total, flip, priority }: { p: ProjectSummary; in
           />
         ) : null}
         {p.isDemo || p.status ? (
-          <span className="absolute left-5 top-5 hidden md:block">
+          <span className="absolute start-5 top-5 hidden md:block">
             {p.isDemo ? <DemoBadge /> : <StatusBadge status={p.status} tone="dark" />}
           </span>
         ) : null}
       </Link>
-      <div className={`lg:col-span-5 ${flip ? "lg:order-1 lg:pr-6" : "lg:pl-6"}`}>
+      <div className={`lg:col-span-5 ${flip ? "lg:order-1 lg:pe-6" : "lg:ps-6"}`}>
         <div className="hidden items-center gap-6 md:flex">
           <span className="display text-2xl text-accent" aria-hidden="true">
             {pad(index)} <span className="text-stone-400">/ {pad(total)}</span>
@@ -151,7 +151,7 @@ export async function ProjectIndex({ page, path }: { page: ProjectIndexPage; pat
                   {stats.map((st, i) => (
                     <div
                       key={st.label}
-                      className={`flex items-baseline gap-3 py-4 hairline-light sm:block sm:py-3 lg:py-5 ${i % 2 ? "pl-5 lg:pl-6" : "border-r pr-5 sm:border-r-0 lg:border-r lg:pr-6"} ${i > 1 ? "border-t sm:border-t-0 lg:border-t" : ""}`}
+                      className={`flex items-baseline gap-3 py-4 hairline-light sm:block sm:py-3 lg:py-5 ${i % 2 ? "ps-5 lg:ps-6" : "border-e pe-5 sm:border-e-0 lg:border-e lg:pe-6"} ${i > 1 ? "border-t sm:border-t-0 lg:border-t" : ""}`}
                     >
                       <dd className="display text-[2.6rem] leading-none text-gilt [font-variant-numeric:lining-nums] sm:text-3xl lg:text-5xl">{st.value}</dd>
                       <dt className="text-base text-stone-700 sm:mt-2 sm:text-xs sm:font-medium sm:uppercase sm:tracking-[0.06em] sm:text-stone-500 lg:mt-3 lg:tracking-[0.2em]">{st.label}</dt>
@@ -228,7 +228,7 @@ export async function ProjectIndex({ page, path }: { page: ProjectIndexPage; pat
               </ul>
             </nav>
             {hasDemo ? (
-              <p role="note" className="max-w-md text-[15px] text-stone-500 md:text-right">
+              <p role="note" className="max-w-md text-[15px] text-stone-500 md:text-end">
                 “Temsili” rozetli projeler örnek içeriktir; gerçek projeler eklendikçe kaldırılacaktır.
               </p>
             ) : null}

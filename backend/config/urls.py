@@ -1,4 +1,5 @@
 from django.conf import settings
+from django.conf.urls.i18n import i18n_patterns
 from django.urls import include, path
 from wagtail import urls as wagtail_urls
 from wagtail.admin import urls as wagtailadmin_urls
@@ -29,5 +30,6 @@ if settings.SERVE_MEDIA:
 
     urlpatterns += [re_path(r"^media/(?P<path>images/.+)$", core_views.media)]
 
-# Headless: Wagtail sayfa URL'leri yalnız önizleme/yönlendirme için; site Next.js'te.
-urlpatterns += [path("", include(wagtail_urls))]
+# Headless: Wagtail sayfa URL'leri yalnız önizleme/yönlendirme için; site Next.js'te. Dil öneki Next.js
+# adresleriyle birebir: Türkçe öneksiz (/hakkimizda/), çeviriler /en/..., /ar/... (Page.get_url_parts).
+urlpatterns += i18n_patterns(path("", include(wagtail_urls)), prefix_default_language=False)

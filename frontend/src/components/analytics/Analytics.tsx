@@ -90,7 +90,7 @@ export function Analytics() {
   };
 
   return (
-    <div role="dialog" aria-label="Çerez tercihleri" className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-xl bg-night p-5 text-base text-stone-700 shadow-2xl md:inset-x-auto md:left-6 md:mx-0 print:hidden">
+    <div role="dialog" aria-label="Çerez tercihleri" className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-xl bg-night p-5 text-base text-stone-700 shadow-2xl md:inset-x-auto md:start-6 md:mx-0 print:hidden">
       <p className="leading-relaxed">
         Siteyi geliştirmek için ziyaret istatistiği (Google Analytics) kullanıyoruz. Onayınız olmadan çerez
         yazılmaz, yalnız anonim sayfa sinyali gönderilir. Ayrıntılar:{" "}

@@ -33,7 +33,7 @@ export function AssistantBand() {
               <button
                 type="button"
                 onClick={() => openAssistant(q)}
-                className="flex min-h-12 w-full items-center justify-between gap-4 border border-[var(--neon-cyan)]/25 bg-surface/60 px-4 py-3 text-left text-fg backdrop-blur transition-[border-color,box-shadow] hover:border-[var(--neon-cyan)] hover:shadow-[0_0_18px_-6px_var(--neon-cyan)]"
+                className="flex min-h-12 w-full items-center justify-between gap-4 border border-[var(--neon-cyan)]/25 bg-surface/60 px-4 py-3 text-start text-fg backdrop-blur transition-[border-color,box-shadow] hover:border-[var(--neon-cyan)] hover:shadow-[0_0_18px_-6px_var(--neon-cyan)]"
               >
                 <span>{q}</span>
                 <span aria-hidden="true" className="ai-glow">→</span>

@@ -11,6 +11,12 @@ import type { Image as Img, StreamBlock } from "@/lib/types";
 import { RichText } from "./RichText";
 import { FOUNDING } from "@/lib/brands";
 import { CountUp } from "@/components/motion/CountUp";
+import { getLocalizer, localizeHtml } from "@/i18n/paths";
+import { getT } from "@/i18n/server";
+import type { TFunction } from "@/i18n/translate";
+
+/** Çeviri ve adres yerelleştirme: StreamField bir kez alır, yardımcı bileşenlere geçer. */
+type I18n = { t: TFunction; L: (href: string) => string };
 
 /** Kentsel Dönüşüm sayfasındaki hesaplama girişi: araçların kendisi /kentsel-donusum/hesaplama/ sayfasında. */
 const CALC_TOOLS = [
@@ -42,17 +48,17 @@ export function Emph({ text, tone = "brand" }: { text: string; tone?: "brand" | 
   );
 }
 
-function CtaLink({ cta, onDark = false }: { cta: Cta; onDark?: boolean }) {
+function CtaLink({ cta, onDark = false, i18n }: { cta: Cta; onDark?: boolean; i18n: I18n }) {
   const primary = cta.variant === "primary";
   const cls = primary ? (onDark ? "btn btn-gilt" : "btn btn-gilt") : onDark ? "link-line text-fg" : "link-line text-fg";
   const body = (
     <>
       {cta.label}
-      {primary ? <span aria-hidden="true">→</span> : null}
+      {primary ? <span className="dir-arrow" aria-hidden="true">→</span> : null}
     </>
   );
   return cta.href.startsWith("/") ? (
-    <Link href={cta.href} className={cls}>
+    <Link href={i18n.L(cta.href)} className={cls}>
       {body}
     </Link>
   ) : (
@@ -67,12 +73,15 @@ function Hero({
   isFirst,
   showcase = false,
   introExtra,
+  i18n,
 }: {
   v: Record<string, unknown>;
   isFirst: boolean;
   showcase?: boolean;
   introExtra?: React.ReactNode;
+  i18n: I18n;
 }) {
+  const { t } = i18n;
   const H = isFirst ? "h1" : "h2"; // sayfada tek H1
   const image = v.image as Img;
   const highlights = (v.highlights as string[] | undefined) ?? [];
@@ -98,12 +107,12 @@ function Hero({
       id: p.id,
       title: p.title,
       path: p.path,
-      district: p.district,
+      district: p.district ? t(p.district) : p.district,
       neighbourhood: p.neighbourhood,
       status: p.status,
       facts: [
-        p.unit_count ? `${p.unit_count} daire` : "",
-        p.floor_count ? `${p.floor_count} kat` : "",
+        p.unit_count ? t("{n} daire", { n: p.unit_count }) : "",
+        p.floor_count ? t("{n} kat", { n: p.floor_count }) : "",
       ].filter(Boolean),
       url: (p.hero ?? p.cover ?? p.thumb)!.url,
     }));
@@ -112,8 +121,8 @@ function Hero({
   if (showcase && slides.length) {
     return (
       <>
-        <HeroSlider slides={slides} eyebrow="Kanca İnşaat · Konut projeleri" />
-        <UrbanIntro v={v} H={H} highlights={highlights} extra={introExtra} />
+        <HeroSlider slides={slides} eyebrow={t("Kanca İnşaat · Konut projeleri")} />
+        <UrbanIntro v={v} H={H} highlights={highlights} extra={introExtra} i18n={i18n} />
       </>
     );
   }
@@ -130,7 +139,7 @@ function Hero({
       {(v.ctas as Cta[] | undefined)?.length ? (
         <div className="rise rise-3 mt-11 flex flex-wrap items-center gap-x-8 gap-y-5">
           {(v.ctas as Cta[]).map((c) => (
-            <CtaLink key={c.href + c.label} cta={c} onDark />
+            <CtaLink key={c.href + c.label} cta={c} onDark i18n={i18n} />
           ))}
         </div>
       ) : null}
@@ -146,11 +155,11 @@ function Hero({
         // Editör görseli: tam genişlik arka plan + okunabilirlik için koyu degrade
         <>
           <Image src={withBase(image.url)} alt={image.alt} fill priority={isFirst} sizes="100vw" className="-z-20 object-cover" />
-          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-night via-night/80 to-night/20" aria-hidden="true" />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-r rtl:bg-gradient-to-l from-night via-night/80 to-night/20" aria-hidden="true" />
         </>
       ) : (
         // Görsel yoksa: özgün mimari çizim (statik SVG)
-        <div className="absolute inset-y-0 right-0 -z-10 hidden w-[58%] md:block" aria-hidden="true">
+        <div className="absolute inset-y-0 end-0 -z-10 hidden w-[58%] md:block" aria-hidden="true">
           <ElevationArt className="absolute inset-x-0 bottom-0 h-[82%] w-full opacity-60" />
         </div>
       )}
@@ -180,12 +189,14 @@ function UrbanIntro({
   H,
   highlights,
   extra,
+  i18n,
 }: {
   v: Record<string, unknown>;
   H: "h1" | "h2";
   highlights: string[];
   /** Ana sayfa: başlığın hemen altında imar sorgusu kısa formu */
   extra?: React.ReactNode;
+  i18n: I18n;
 }) {
   const ctas = ((v.ctas as Cta[] | undefined) ?? []).filter((c) => !c.href.startsWith("/projeler"));
   return (
@@ -208,10 +219,10 @@ function UrbanIntro({
             {ctas.length ? (
               <div className="mt-7 flex flex-wrap items-center gap-x-8 gap-y-5 md:mt-9">
                 {ctas.map((c, i) => (
-                  <CtaLink key={c.href + c.label} cta={i === 0 ? { ...c, variant: "primary" } : c} />
+                  <CtaLink key={c.href + c.label} cta={i === 0 ? { ...c, variant: "primary" } : c} i18n={i18n} />
                 ))}
-                <Link href="/kentsel-donusum/" className="link-line text-fg">
-                  Kentsel dönüşüm süreci
+                <Link href={i18n.L("/kentsel-donusum/")} className="link-line text-fg">
+                  {i18n.t("Kentsel dönüşüm süreci")}
                 </Link>
               </div>
             ) : null}
@@ -300,7 +311,7 @@ const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
 type ServiceItem = { title: string; description: string; href?: string; link_label?: string; image?: Img; image_is_illustrative?: boolean };
 
 /** Fotoğraflı hizmet kartları. ("Temsili görsel" notu ufuk'un isteğiyle kaldırıldı, 2026-12-13.) */
-function ServiceCards({ items }: { items: ServiceItem[] }) {
+function ServiceCards({ items, i18n }: { items: ServiceItem[]; i18n: I18n }) {
   return (
     // Mobilde yatay kaydırmalı şerit (sayfa boyunu ~1700 px kısaltır); md'den itibaren ızgara
     <ul
@@ -323,12 +334,12 @@ function ServiceCards({ items }: { items: ServiceItem[] }) {
             ) : (
               <ElevationArt className="absolute inset-0 h-full w-full text-gilt/40" />
             )}
-            <span className="tone-gold absolute left-0 top-0 flex h-12 w-12 items-center justify-center text-[15px] font-semibold">{String(i + 1).padStart(2, "0")}</span>
+            <span className="tone-gold absolute start-0 top-0 flex h-12 w-12 items-center justify-center text-[15px] font-semibold">{String(i + 1).padStart(2, "0")}</span>
           </div>
           <div className="flex flex-1 flex-col p-6 md:p-7">
             <h3 className="display text-[1.85rem] font-semibold leading-tight">
               {it.href ? (
-                <Link href={it.href} className="after:absolute after:inset-0 focus-visible:outline-none">
+                <Link href={i18n.L(it.href)} className="after:absolute after:inset-0 focus-visible:outline-none">
                   {it.title}
                 </Link>
               ) : (
@@ -338,7 +349,7 @@ function ServiceCards({ items }: { items: ServiceItem[] }) {
             <p className="mt-3 text-[17px] leading-relaxed text-stone-600">{it.description}</p>
             {it.href ? (
               <span className="eyebrow mt-auto pt-6 text-accent" aria-hidden="true">
-                {it.link_label || "Detaylı bilgi"} <span className="inline-block transition-transform duration-500 group-hover:translate-x-1.5">→</span>
+                {it.link_label || i18n.t("Detaylı bilgi")} <span className="dir-arrow inline-block transition-transform duration-500 group-hover:translate-x-1.5 rtl:group-hover:-translate-x-1.5">→</span>
               </span>
             ) : null}
           </div>
@@ -348,7 +359,7 @@ function ServiceCards({ items }: { items: ServiceItem[] }) {
   );
 }
 
-export function StreamField({
+export async function StreamField({
   blocks,
   hasH1 = false,
   showcase = false,
@@ -361,6 +372,9 @@ export function StreamField({
   /** Ana sayfada kentsel dönüşüm mesajının altına eklenen içerik (imar sorgusu) */
   introExtra?: React.ReactNode;
 }) {
+  const [t, L] = await Promise.all([getT(), getLocalizer()]);
+  const i18n: I18n = { t, L };
+  const html = (h: string) => localizeHtml(h ?? "", L);
   // Sayfada tek H1: yalnız ilk hero bloğu (sayfa başlığı ayrıca H1 değilse)
   const h1HeroId = hasH1 ? null : (blocks.find((b) => b.type === "hero")?.id ?? null);
   let n = 0; // başlıklı bölümlerin sıra numarası
@@ -372,7 +386,7 @@ export function StreamField({
         const idx = !hasH1 && v.heading && b.type !== "hero" && b.type !== "cta_banner" ? ++n : undefined;
         switch (b.type) {
           case "hero":
-            return <Hero key={b.id} v={v} isFirst={b.id === h1HeroId} showcase={showcase && b.id === h1HeroId} introExtra={introExtra} />;
+            return <Hero key={b.id} v={v} isFirst={b.id === h1HeroId} showcase={showcase && b.id === h1HeroId} introExtra={introExtra} i18n={i18n} />;
           case "rich_text":
             // Hakkımızda > Tarihçemiz: kuruluş yılı büyük rakamla, metin panelden
             if (v.anchor === "tarihce")
@@ -383,12 +397,12 @@ export function StreamField({
                       <p className="display text-[5.5rem] leading-none text-gilt md:text-[8.5rem]" aria-hidden="true">
                         {FOUNDING.year}
                       </p>
-                      <p className="eyebrow mt-3 text-stone-500">Kurucu {FOUNDING.founder} · Bugün {FOUNDING.leader} ve {FOUNDING.partner}</p>
+                      <p className="eyebrow mt-3 text-stone-500">{t("Kurucu {f} · Bugün {l} ve {p}", { f: FOUNDING.founder, l: FOUNDING.leader, p: FOUNDING.partner })}</p>
                     </div>
                     <div className="lg:col-span-8">
                       <h2 className="display text-[2.2rem] leading-[1.06] md:text-6xl">{v.heading}</h2>
                       <div className="mt-6 [&_.prose-ykm]:text-xl [&_.prose-ykm]:text-stone-700">
-                        <RichText html={v.body} />
+                        <RichText html={html(v.body)} />
                       </div>
                     </div>
                   </div>
@@ -397,7 +411,7 @@ export function StreamField({
             return (
               <Section key={b.id} anchor={v.anchor} index={idx} heading={v.heading}>
                 <div className="max-w-4xl">
-                  <RichText html={v.body} />
+                  <RichText html={html(v.body)} />
                 </div>
               </Section>
             );
@@ -406,7 +420,7 @@ export function StreamField({
               <Section key={b.id} anchor={v.anchor} index={idx} heading={v.heading} tone="night">
                 <dl className="grid border-t hairline sm:grid-cols-2 lg:grid-cols-4">
                   {v.items.map((s: { value: string; label: string; source_note?: string }) => (
-                    <div key={s.label} className="border-b hairline py-8 pr-6 sm:border-r">
+                    <div key={s.label} className="border-b hairline py-8 pe-6 sm:border-e">
                       <dd className="display text-6xl text-fg">{s.value}</dd>
                       <dt className="eyebrow mt-4 text-stone-600">{s.label}</dt>
                       {s.source_note ? <dd className="mt-2 text-sm text-stone-500">{s.source_note}</dd> : null}
@@ -424,12 +438,12 @@ export function StreamField({
                       key={s.title}
                       className="reveal group relative w-[78%] shrink-0 snap-start overflow-hidden border hairline bg-raised p-6 transition-colors duration-500 hover:border-gilt md:w-auto md:p-9"
                     >
-                      <span className="outline-text display pointer-events-none absolute -right-2 -top-6 text-[8.5rem] font-semibold leading-none opacity-40 transition-opacity duration-500 group-hover:opacity-90" aria-hidden="true">
+                      <span className="outline-text display pointer-events-none absolute -end-2 -top-6 text-[8.5rem] font-semibold leading-none opacity-40 transition-opacity duration-500 group-hover:opacity-90" aria-hidden="true">
                         {String(i + 1).padStart(2, "0")}
                       </span>
                       <p className="eyebrow flex items-center gap-3 text-gilt">
                         <span className="h-2 w-2 rotate-45 bg-current" aria-hidden="true" />
-                        {s.duration || `Adım ${i + 1}`}
+                        {s.duration || t("Adım {n}", { n: i + 1 })}
                       </p>
                       <h3 className="display relative mt-10 text-[1.9rem] font-semibold leading-tight text-fg md:mt-16">{s.title}</h3>
                       <p className="relative mt-3 text-[17px] leading-relaxed text-stone-600">{s.description}</p>
@@ -453,12 +467,12 @@ export function StreamField({
                           <span className="absolute inset-y-0 left-1/2 w-px bg-current transition-transform duration-500 group-open:scale-y-0" />
                         </span>
                       </summary>
-                      <RichText html={q.answer} className="pb-8 pr-12 text-stone-600" />
+                      <RichText html={html(q.answer)} className="pb-8 pe-12 text-stone-600" />
                     </details>
                   ))}
                   {v.items.length > 4 ? (
-                    <Link href="/sss/" className="link-line mt-8 text-fg md:hidden">
-                      Tüm sorular <span aria-hidden="true">→</span>
+                    <Link href={L("/sss/")} className="link-line mt-8 text-fg md:hidden">
+                      {t("Tüm sorular")} <span className="dir-arrow" aria-hidden="true">→</span>
                     </Link>
                   ) : null}
                 </div>
@@ -499,15 +513,15 @@ export function StreamField({
                 tone="night"
                 // Ana sayfada mobil vitrin zaten proje şeridi: ikinci bir proje şeridi mobilde tekrar olur
                 aside={
-                  <Link href="/projeler/" className="link-line shrink-0 text-fg">
-                    Tüm projeler
+                  <Link href={L("/projeler/")} className="link-line shrink-0 text-fg">
+                    {t("Tüm projeler")}
                   </Link>
                 }
               >
-                {v.stats?.projects ? <PortfolioStats stats={v.stats} /> : null}
+                {v.stats?.projects ? <PortfolioStats stats={v.stats} t={t} /> : null}
                 <ProjectGrid
                   scroller
-                  items={items.map((p) => ({ id: p.id, title: p.title, path: p.path, summary: p.summary, status: p.status, district: p.district, unitCount: p.unit_count, isDemo: p.is_demo, thumb: p.thumb, cover: p.cover, photoCount: p.photo_count }))}
+                  items={items.map((p) => ({ id: p.id, title: p.title, path: p.path, summary: p.summary, status: p.status, district: p.district ? t(p.district) : p.district, unitCount: p.unit_count, isDemo: p.is_demo, thumb: p.thumb, cover: p.cover, photoCount: p.photo_count }))}
                 />
               </Section>
             );
@@ -518,7 +532,7 @@ export function StreamField({
             return (
               <Section key={b.id} anchor={v.anchor} index={idx} heading={v.heading} intro={v.intro}>
                 {pictured ? (
-                  <ServiceCards items={v.items} />
+                  <ServiceCards items={v.items} i18n={i18n} />
                 ) : linked ? (
                   // Bağlantılı hizmetler: satır listesi, tüm satır tıklanabilir
                   <ul className="border-t hairline max-w-4xl">
@@ -527,7 +541,7 @@ export function StreamField({
                         <span className="eyebrow text-accent">{ROMAN[i] ?? i + 1}</span>
                         <h3 className="display text-3xl md:text-[2.1rem]">
                           {it.href ? (
-                            <Link href={it.href} className="after:absolute after:inset-0 focus-visible:outline-none">
+                            <Link href={L(it.href)} className="after:absolute after:inset-0 focus-visible:outline-none">
                               {it.title}
                             </Link>
                           ) : (
@@ -536,7 +550,7 @@ export function StreamField({
                         </h3>
                         <p className="text-[17px] leading-relaxed text-stone-600">{it.description}</p>
                         {it.href ? (
-                          <span className="hidden text-accent transition-transform duration-500 group-hover:translate-x-1 md:block" aria-hidden="true">
+                          <span className="dir-arrow hidden text-accent transition-transform duration-500 group-hover:translate-x-1 rtl:group-hover:-translate-x-1 md:block" aria-hidden="true">
                             →
                           </span>
                         ) : null}
@@ -595,15 +609,15 @@ export function StreamField({
                   {groups.map((g) => (
                     <div key={g.key}>
                       <h3 className="eyebrow flex items-center justify-between border-b border-fg pb-4 text-fg">
-                        {g.label} <span className="text-stone-500">{String(g.items.length).padStart(2, "0")} ilçe</span>
+                        {t(g.label)} <span className="text-stone-500">{t("{n} ilçe", { n: String(g.items.length).padStart(2, "0") })}</span>
                       </h3>
                       <ul className="grid grid-cols-2 sm:grid-cols-3">
                         {g.items.map((d) =>
                           d.path ? (
                             <li key={d.name} className="border-b hairline">
-                              <Link href={d.path} className="group flex items-center justify-between gap-2 py-3.5 pr-4 text-[17px] text-stone-700 transition-colors hover:text-accent">
-                                {d.name}
-                                <span className="text-accent opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true">→</span>
+                              <Link href={d.path} className="group flex items-center justify-between gap-2 py-3.5 pe-4 text-[17px] text-stone-700 transition-colors hover:text-accent">
+                                {t(d.name)}
+                                <span className="dir-arrow text-accent opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true">→</span>
                               </Link>
                             </li>
                           ) : null,
@@ -620,22 +634,22 @@ export function StreamField({
               <Section key={b.id} anchor={v.anchor} index={idx} heading={v.heading} intro={v.intro} tone="raised">
                 {/* Araçlar ayrı sayfada (/kentsel-donusum/hesaplama/): bu sayfa mobilde çok uzuyordu. Burada yalnız üç kısa giriş kartı. */}
                 <ul className="grid gap-3 md:grid-cols-3 md:gap-4">
-                  {CALC_TOOLS.map((t, i) => (
+                  {CALC_TOOLS.map((tool, i) => (
                     // id: CMS metinlerindeki eski /kentsel-donusum/#destek gibi bağlantılar bu karta iner
-                    <li key={t.href} id={t.href.split("#")[1]} className="scroll-mt-28">
-                      <Link href={t.href} className="group flex h-full items-start gap-4 border hairline bg-surface p-5 transition-colors hover:border-gilt md:flex-col md:p-7">
+                    <li key={tool.href} id={tool.href.split("#")[1]} className="scroll-mt-28">
+                      <Link href={L(tool.href)} className="group flex h-full items-start gap-4 border hairline bg-surface p-5 transition-colors hover:border-gilt md:flex-col md:p-7">
                         <span className="eyebrow pt-1 text-accent" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
                         <span className="flex-1">
-                          <span className="display block text-2xl font-semibold leading-tight md:text-3xl">{t.title}</span>
-                          <span className="mt-1.5 block text-base leading-snug text-stone-700">{t.desc}</span>
+                          <span className="display block text-2xl font-semibold leading-tight md:text-3xl">{t(tool.title)}</span>
+                          <span className="mt-1.5 block text-base leading-snug text-stone-700">{t(tool.desc)}</span>
                         </span>
-                        <span className="pt-1 text-accent transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
+                        <span className="dir-arrow pt-1 text-accent transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1" aria-hidden="true">→</span>
                       </Link>
                     </li>
                   ))}
                 </ul>
-                <Link href="/kentsel-donusum/hesaplama/" className="btn btn-gilt mt-7">
-                  Hesaplama araçlarını aç <span aria-hidden="true">→</span>
+                <Link href={L("/kentsel-donusum/hesaplama/")} className="btn btn-gilt mt-7">
+                  {t("Hesaplama araçlarını aç")} <span className="dir-arrow" aria-hidden="true">→</span>
                 </Link>
               </Section>
             );
@@ -655,9 +669,9 @@ export function StreamField({
                     </h2>
                     {v.text ? <p className="mt-4 max-w-xl text-lg text-stone-600">{v.text}</p> : null}
                   </div>
-                  <div className="md:text-right">
-                    <Link href={v.cta.href} className="btn btn-gilt">
-                      {v.cta.label} <span aria-hidden="true">→</span>
+                  <div className="md:text-end">
+                    <Link href={L(v.cta.href)} className="btn btn-gilt">
+                      {v.cta.label} <span className="dir-arrow" aria-hidden="true">→</span>
                     </Link>
                   </div>
                 </div>
@@ -675,16 +689,16 @@ export function StreamField({
 type Stats = { projects: number; completed: number; districts: number };
 
 /** Portföy sayaçları: backend'in saydığı gerçek, yayındaki projeler (elle yazılmış rakam yok). */
-function PortfolioStats({ stats }: { stats: Stats }) {
+function PortfolioStats({ stats, t }: { stats: Stats; t: TFunction }) {
   const rows = [
-    [stats.completed, "tamamlanan proje"],
-    [stats.projects, "proje portföyü"],
-    [stats.districts, "İstanbul ilçesi"],
+    [stats.completed, t("tamamlanan proje")],
+    [stats.projects, t("proje portföyü")],
+    [stats.districts, t("İstanbul ilçesi")],
   ].filter(([n]) => Number(n) > 0) as [number, string][];
   return (
     <dl className="mb-8 grid grid-cols-3 gap-3 md:mb-10 md:gap-10">
       {rows.map(([n, label]) => (
-        <div key={label} className="flex flex-col border-l-2 border-gilt pl-3 md:pl-6">
+        <div key={label} className="flex flex-col border-s-2 border-gilt ps-3 md:ps-6">
           <dt className="eyebrow order-2 mt-2 block !text-xs !tracking-[0.08em] text-stone-600 md:!text-[13px] md:!tracking-[0.18em]">{label}</dt>
           <dd className="display order-1 text-6xl font-semibold leading-none text-fg [font-variant-numeric:lining-nums] md:text-[5rem]">
             <CountUp value={n} />

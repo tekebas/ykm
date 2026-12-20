@@ -84,7 +84,7 @@ export default async function Page() {
                     <span className="absolute inset-y-0 left-1/2 w-0.5 -translate-x-1/2 bg-current transition-transform duration-300 group-open:scale-y-0" />
                   </span>
                 </summary>
-                <div className="pb-6 pr-10 text-lg leading-relaxed text-stone-700">
+                <div className="pb-6 pe-10 text-lg leading-relaxed text-stone-700">
                   <p>{f.a}</p>
                   {f.link ? (
                     <Link href={f.link.href} className="link-line mt-3 text-gilt">

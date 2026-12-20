@@ -15,6 +15,7 @@ python manage.py upgrade_home_page
 
 from django.core.management.base import BaseCommand, CommandError
 
+from apps.core.i18n import default_locale_id
 from apps.pages.models import HomePage, ProjectPage
 
 ORDER = ["hero", "featured_projects", "services:hizmetler", "process_steps", "services:yaklasim", "faq", "cta_banner"]
@@ -42,10 +43,10 @@ class Command(BaseCommand):
     help = "Ana sayfayı projelerle açılan düzene taşır."
 
     def handle(self, *args, **opts):
-        home = HomePage.objects.first()
+        home = HomePage.objects.filter(locale_id=default_locale_id()).first()
         if home is None:
             raise CommandError("Ana sayfa yok: önce bootstrap_site çalıştırın.")
-        live = ProjectPage.objects.live().public().filter(is_demo=False)
+        live = ProjectPage.objects.filter(locale_id=default_locale_id()).live().public().filter(is_demo=False)
         by_slug = {p.slug: p for p in live.filter(slug__in=SHOWCASE)}
         projects = [by_slug[s] for s in SHOWCASE if s in by_slug] or list(live.order_by("title")[:6])
         blocks = [(b.block_type, b.value) for b in home.body]

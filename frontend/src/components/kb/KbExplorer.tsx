@@ -32,7 +32,7 @@ export function KbExplorer({ cards, categories }: { cards: KbCard[]; categories:
         <label className="block">
           <span className="sr-only">Bilgi bankasında ara</span>
           <span className="flex items-center border border-white/25 bg-surface focus-within:border-gilt">
-            <svg viewBox="0 0 24 24" className="ml-4 size-5 shrink-0 text-gilt" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+            <svg viewBox="0 0 24 24" className="ms-4 size-5 shrink-0 text-gilt" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
               <circle cx="11" cy="11" r="7" />
               <path d="m20 20-3.5-3.5" />
             </svg>
