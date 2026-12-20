@@ -58,7 +58,9 @@ def load_dictionary(lang: str) -> dict:
     """slugs (tüm diller ortak, Arapça adresler de İngilizce slug kullanır) + segments (kimlik → çeviri)."""
     slugs_file = I18N_DIR / "slugs.json"
     slugs = json.loads(slugs_file.read_text(encoding="utf-8")) if slugs_file.exists() else {}
-    segments: dict[str, str] = {}
+    from .content.i18n.districts import district_segments
+
+    segments: dict[str, str] = district_segments(lang)  # ilçe rehberleri: şablondan üretilir
     for part in sorted((I18N_DIR / lang).glob("*.json")):
         segments.update(json.loads(part.read_text(encoding="utf-8")))
     return {"slugs": slugs, "segments": segments}
