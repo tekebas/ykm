@@ -45,13 +45,8 @@ export async function SiteHeader({ brand }: { brand: string }) {
           ))}
         </nav>
         <div className="flex items-center gap-2 md:gap-3">
-          <div className="hidden md:block">
-            <LanguageSwitcher />
-          </div>
-          <div className="md:hidden">
-            <LanguageSwitcher variant="compact" />
-          </div>
-          <Link href={L("/teklif-al/")} className="btn btn-gilt hidden whitespace-nowrap !min-h-0 !px-5 !py-3 sm:inline-flex">
+          <LanguageSwitcher />
+          <Link href={L("/teklif-al/")} className="btn btn-gilt hidden whitespace-nowrap !min-h-0 !px-5 !py-3 sm:inline-flex xl:max-[1439px]:hidden">
             {t("Ön analiz talep et")}
           </Link>
           <MobileMenu nav={nav} quoteHref={L("/teklif-al/")} />

@@ -23,10 +23,12 @@ export type FloorPlan = {
 const KIND: Record<FloorPlan["kind"], string> = { unit: "Daire planı", floor: "Kat planı", site: "Vaziyet planı" };
 const fmtM2 = (n: number, intl: string) => `${n.toLocaleString(intl, { maximumFractionDigits: 2 })} m²`;
 const pad = (n: number) => String(n).padStart(2, "0");
+/** "4+1 dubleks" gibi panelden gelen daire tipinde yalnız "dubleks" sözcüğü çevrilir. */
+const unitType = (v: string, t: TFunction) => v.replace(/dubleks/gi, () => t("dubleks"));
 
 function facts(p: FloorPlan, t: TFunction, m2: (n: number) => string): [string, string][] {
   const out: [string, string][] = [];
-  if (p.unit_type) out.push([t("Daire tipi"), p.unit_type]);
+  if (p.unit_type) out.push([t("Daire tipi"), unitType(p.unit_type, t)]);
   if (p.count) out.push([p.kind === "floor" ? t("Katta") : t("Adet"), t("{n} daire", { n: p.count })]);
   if (p.net_area) out.push([t("Net alan"), m2(p.net_area)]);
   if (p.gross_area) out.push([p.kind === "floor" ? t("Kat alanı") : t("Brüt alan"), m2(p.gross_area)]);
@@ -96,13 +98,13 @@ export function FloorPlans({ plans, title }: { plans: FloorPlan[]; title: string
               }`}
             >
               <span className={`eyebrow flex items-center justify-between gap-3 !text-xs ${on ? "text-gilt" : "text-accent"}`}>
-                {KIND[p.kind]}
+                {t(KIND[p.kind])}
                 <span className={on ? "text-stone-500" : "text-stone-400"}>{pad(i + 1)}</span>
               </span>
               <span className="display mt-3 block text-[1.45rem] leading-tight">{p.title}</span>
               {p.unit_type || p.net_area ? (
                 <span className={`mt-3 flex items-baseline gap-3 text-[15px] ${on ? "text-stone-700" : "text-stone-500"}`}>
-                  {p.unit_type ? <span className={`phone text-lg ${on ? "text-fg" : "text-fg"}`}>{p.unit_type}</span> : null}
+                  {p.unit_type ? <span className={`phone text-lg ${on ? "text-fg" : "text-fg"}`}>{unitType(p.unit_type, t)}</span> : null}
                   {p.net_area ? <span>{t("net {area}", { area: m2(p.net_area) })}</span> : null}
                 </span>
               ) : null}
