@@ -85,7 +85,10 @@ function inValuePosition(node) {
 }
 
 function isTCall(n) {
-  return ts.isCallExpression(n) && ts.isIdentifier(n.expression) && (n.expression.text === "t" || n.expression.text === "T");
+  if (!ts.isCallExpression(n)) return false;
+  // t("…"), T("…") ve i18n.t("…") gibi nesne üzerinden çağrılar
+  const callee = ts.isPropertyAccessExpression(n.expression) ? n.expression.name : n.expression;
+  return ts.isIdentifier(callee) && (callee.text === "t" || callee.text === "T");
 }
 function isTArg(node) {
   const p = node.parent;
@@ -97,7 +100,7 @@ for (const file of walk(SRC)) {
   if (SKIP.some((r) => r.test(rel))) continue;
   const code = fs.readFileSync(file, "utf8");
   const sf = ts.createSourceFile(file, code, ts.ScriptTarget.Latest, true, file.endsWith("x") ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
-  const collectIndirect = /\bt\(|\bT\(/.test(code) || LABEL_MODULES.some((r) => r.test(rel));
+  const collectIndirect = /\bt\(|\bT\(|\.t\(/.test(code) || LABEL_MODULES.some((r) => r.test(rel));
   (function visit(n) {
     if (isTCall(n) && n.arguments.length) {
       const a = n.arguments[0];
@@ -155,8 +158,10 @@ for (const lang of ["en", "ar"]) {
   const missing = [...all].filter((k) => !(k in dict)).sort((a, b) => a.localeCompare(b, "tr"));
   // Değişken uyumu: {n} gibi yer tutucular çeviride de olmalı
   const badVars = Object.entries(dict).filter(([k, v]) => {
-    const a = (k.match(/\{\w+\}/g) || []).sort().join();
-    const b = (String(v).match(/\{\w+\}/g) || []).sort().join();
+    // {n#one:…|other:…} çoğul biçimi de {n} sayılır
+    const names = (t) => [...new Set([...String(t).matchAll(/\{(\w+)(?:#[^{}]*)?\}/g)].map((m) => m[1]))].sort().join();
+    const a = names(k);
+    const b = names(v);
     return a !== b;
   });
   missingOut[lang] = missing;

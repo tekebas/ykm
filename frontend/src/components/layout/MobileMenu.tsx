@@ -6,8 +6,6 @@ import { useEffect, useRef } from "react";
 
 import { useT } from "@/i18n/client";
 
-import { LanguageSwitcher } from "./LanguageSwitcher";
-
 type NavItem = { href: string; label: string };
 
 /**
@@ -52,7 +50,6 @@ export function MobileMenu({ nav, quoteHref }: { nav: NavItem[]; quoteHref: stri
         </span>
       </summary>
       <nav aria-label={t("Mobil menü")} className="fixed inset-x-0 top-20 max-h-[calc(100svh-5rem)] overflow-y-auto border-t border-white/10 bg-night px-6 pb-10 pt-6">
-        <LanguageSwitcher variant="menu" />
         <ul>
           {nav.map((n) => (
             <li key={n.href} className="border-b border-white/10">
