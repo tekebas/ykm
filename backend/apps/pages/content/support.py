@@ -13,6 +13,10 @@ SRC_YARISI = "https://csb.gov.tr/haberler/yarisi-bizden-kampanyasinda-destek-tut
 SRC_PAKET = "https://csb.gov.tr/haberler/bakan-kurum-istanbul-un-donusumu-icin-yeni-destek-paketini-acikladi-304634"
 SRC_AKDM = "http://istanbulakdm.csb.gov.tr/kira-yardimi-i-3822"
 SRC_UZATMA = "https://www.aa.com.tr/tr/ekonomi/bakan-kurumdan-yarisi-bizden-kampanyasi-paylasimi/4050682"
+SRC_IBB_KARAR = (
+    "https://www.karar.com/guncel-haberler/ibbden-kentsel-donusume-1-milyon-300-bin-tl-geri-odemesiz-destek-ilk-2091127"
+)
+SRC_IBB_SPUTNIK = "https://anlatilaninotesi.com.tr/20261217/ibbden-kentsel-donusum-destegi-konut-ve-is-yerleri-icin-odeme-miktari-belli-oldu-1111106252.html"
 SRC_IBB = "https://www.karar.com/sehir-haberleri/ibb-kentsel-donusum-mujdesi-1-milyon-300-bin-tl-yapim-ve-es-deger-kira-2086941"
 
 
@@ -57,6 +61,40 @@ WB_LOAN_HTML = (
 )
 
 
+# İBB inşaat desteği (12/2026, ufuk'un onayıyla basın kaynağından; resmî karar metni yayımlanınca karşılaştırın).
+# `apply_site_revision` canlıdaki "meclis kararı bekleniyor" metnini bu parçalarla değiştirir.
+IBB_HEADING = "İBB'nin geri ödemesiz inşaat desteği"
+IBB_HTML = (
+    "<p>Basında yer alan haberlere göre İBB Meclisi, Aralık 2026 oturumunda kentsel dönüşüm için geri ödemesiz "
+    "inşaat desteğini oy birliğiyle kabul etti. Aşağıdaki bilgiler haberlerden derlendi; başvurmadan önce "
+    "koşulları İBB'nin kendi duyurusundan teyit edin.</p><ul><li><b>Tutar:</b> konut başına en çok <b>1.300.000 "
+    "TL</b>, iş yeri başına en çok <b>650.000 TL</b>; geri ödenmez.</li><li><b>İlk etaptaki 8 ilçe:</b> Fatih, "
+    "Zeytinburnu, Bakırköy, Küçükçekmece, Avcılar, Beylikdüzü, Büyükçekmece ve Silivri.</li><li><b>Bina "
+    "koşulu:</b> İBB hızlı taramasında D veya E sınıfı çıkmış ve 31 Aralık 2027'ye kadar 6306 sayılı Kanun "
+    "kapsamında riskli yapı olarak tespit edilmiş binalar.</li><li><b>Ruhsat koşulu:</b> yeni yapı ruhsatının 1 "
+    "Ocak 2027'den itibaren alınmış olması.</li><li><b>Diğer desteklerle ilişkisi:</b> Yarısı Bizden'den "
+    "yararlananlar bu desteği alamaz. Tutar kira ve taşınma yardımını da kapsadığı için ayrıca kira yardımı "
+    "ödenmez.</li><li><b>Başvuru:</b> İBB ve KİPTAŞ'ın yürüttüğü İstanbul Yenileniyor platformu "
+    "üzerinden.</li></ul>"
+)
+IBB_SUMMARY_LI = (
+    "<li><b>İBB inşaat desteği:</b> haberlere göre İBB Meclisi Aralık 2026'da kabul etti: konut başına "
+    "<b>1.300.000 TL</b>'ye, iş yeri başına <b>650.000 TL</b>'ye kadar, geri ödemesiz. İlk etapta 8 ilçede; "
+    "Yarısı Bizden'den yararlananlar alamaz.</li>"
+)
+IBB_RENT_NEW = (
+    "Destek uygulanırsa İstanbul'da malikin eline geçen toplam kira desteği aylık 16.000 TL'ye çıkar. 22 Aralık "
+    "2026 itibarıyla bu ek kira desteği için açıklanmış bir meclis kararı görmedik.</p>"
+)
+IBB_SOURCE_LIS = "".join(
+    f'<li><a href="{url}" rel="noopener">{label}</a></li>'
+    for url, label in (
+        (SRC_IBB_KARAR, "Karar: İBB'den 1,3 milyon TL'ye kadar geri ödemesiz destek (18.12.2026)"),
+        (SRC_IBB_SPUTNIK, "Sputnik Türkiye: İBB kentsel dönüşüm desteğinin tutarları (17.12.2026)"),
+    )
+)
+
+
 def _rt(heading, html, anchor=""):
     return ("rich_text", {"is_active": True, "anchor": anchor, "heading": heading, "body": html})
 
@@ -81,7 +119,8 @@ SUPPORT = {
             "2026'da geçerli olan son resmî tutar budur; 2027 tablosu henüz açıklanmadı.</li>"
             "<li><b>İBB ek kira desteği (duyuru):</b> İBB, Yarısı Bizden'e uygun maliklere Bakanlığın kira "
             "yardımı kadar ek kira ödeyeceğini açıkladı; İstanbul'da toplam aylık 16.000 TL'ye çıkabilir.</li>"
-            "<li><b>Yarısı Bizden:</b> konut başına <b>875.000 TL hibe + 875.000 TL kredi + 125.000 TL taşınma "
+            + IBB_SUMMARY_LI
+            + "<li><b>Yarısı Bizden:</b> konut başına <b>875.000 TL hibe + 875.000 TL kredi + 125.000 TL taşınma "
             "desteği</b>, toplam 1.875.000 TL. Kampanya <b>31 Aralık 2027</b>'ye kadar uzatıldı.</li>"
             "<li><b>Dünya Bankası destekli Bakanlık kredisi:</b> bağımsız bölüm başına <b>3 milyon TL'ye kadar</b>, "
             "aylık %0,69 faiz, ilk 12 ay ödemesiz, 180 aya kadar vade. Yarısı Bizden ile aynı kişi tarafından "
@@ -102,17 +141,15 @@ SUPPORT = {
             f"<p><b>2027:</b> Yeni yılın kira yardımı tablosu {CHECKED} itibarıyla henüz yayımlanmadı. Tablo "
             "açıklandığında bu sayfayı güncelliyoruz; o zamana kadar geçerli tutar 8.000 TL'dir.</p>"
             "<p><b>İBB ek kira desteği:</b> İBB 29 Kasım 2026'da, Yarısı Bizden kampanyasına uygun bulunan "
-            "maliklere Bakanlığın ödediği kira yardımı kadar ek kira desteği vereceğini açıkladı. Bu durumda "
-            "İstanbul'da malikin eline geçen toplam kira desteği aylık 16.000 TL'ye çıkar. İBB ayrıca çözüm "
-            "üretilemeyen riskli yapılar için 1.300.000 TL'ye kadar inşaat desteği duyurdu. Desteklerin İBB "
-            "Meclisi'nden Aralık 2026 veya Ocak 2027'de geçmesi bekleniyor; başvuru koşulları karar "
-            "yayımlandığında netleşecek.</p>"
-            "<p>Kira yardımı riskli yapının boşaltılıp yıkılmasının ardından, binada oturan malike veya kiracıya "
+            "maliklere Bakanlığın ödediği kira yardımı kadar ek kira desteği vereceğini açıkladı. "
+            + IBB_RENT_NEW
+            + "<p>Kira yardımı riskli yapının boşaltılıp yıkılmasının ardından, binada oturan malike veya kiracıya "
             "yapılır. Yardımın kaç ay ödeneceği ve kiracıya yapılacak ödeme, başvuru sırasında İstanbul Altyapı ve "
             "Kentsel Dönüşüm Müdürlüğü tarafından belirlenir; başvuru ve belge listesi için "
             f'<a href="{SRC_AKDM}" rel="noopener">müdürlüğün kira yardımı sayfasına</a> bakın.</p>',
             anchor="kira-yardimi",
         ),
+        _rt(IBB_HEADING, IBB_HTML, anchor="ibb-insaat-destegi"),
         _rt(
             "Yarısı Bizden: hibe ve kredi",
             "<p>İstanbul'un tüm ilçelerini kapsayan Yarısı Bizden kampanyasında destek tutarları Nisan 2025'te "
@@ -198,6 +235,7 @@ SUPPORT = {
                     (SRC_IBB, "Karar: İBB'den eşdeğer kira ve 1,3 milyon TL inşaat desteği duyurusu (29.11.2026)"),
                 )
             )
+            + IBB_SOURCE_LIS
             + "</ul>",
             anchor="kaynaklar",
         ),

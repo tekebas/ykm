@@ -25,7 +25,7 @@ import { activeUnitPrices, UNIT_PRICES } from "@/lib/unit-prices";
 // Değer content/kentsel-donusum/birim-fiyatlar.json dosyasından gelir (güncel tablo geldiğinde orası dolar).
 const MIN_UNIT_COST = UNIT_PRICES.min_unit_cost;
 // Bakanlık kira yardımı, İstanbul: 8.000 TL/ay (22.12.2024'ten beri; 13.12.2026 itibarıyla 2027 tablosu yok).
-// İBB 29.11.2026'da Yarısı Bizden'e uygun maliklere aynı tutarda ek kira desteği duyurdu (meclis kararı bekleniyor).
+// İBB 29.11.2026'da Yarısı Bizden'e uygun maliklere aynı tutarda ek kira desteği duyurdu (22.12.2026: açıklanmış meclis kararı yok).
 const RENT_ISTANBUL = 8000;
 const YB = { homeGrant: 875000, homeLoan: 875000, move: 125000, extraHomeLoan: 1750000, shopGrant: 437500, shopLoan: 437500, extraShopLoan: 875000 };
 
@@ -295,7 +295,7 @@ export function Calculators() {
                 ...(ibb ? ([[t("İBB ek kira desteği (aynı tutar)"), tl(sup.ibbRent)]] as [string, string][]) : []),
                 [t("Toplam destek"), tl(sup.total), true],
               ]}
-              note={t("Yarısı Bizden 31 Aralık 2027'ye kadar geçerli. Hibe yalnız ilk konut ve ilk iş yeri için verilir; diğer konutlara 1.750.000 TL, diğer iş yerlerine 875.000 TL kredi. Kira yardımı 2026'daki son resmî tutarla (aylık 8.000 TL) hesaplanır; 2027 tablosu henüz açıklanmadı. İBB ek desteği duyuruldu, meclis kararı bekleniyor.")}
+              note={t("Yarısı Bizden 31 Aralık 2027'ye kadar geçerli. Hibe yalnız ilk konut ve ilk iş yeri için verilir; diğer konutlara 1.750.000 TL, diğer iş yerlerine 875.000 TL kredi. Kira yardımı 2026'daki son resmî tutarla (aylık 8.000 TL) hesaplanır; 2027 tablosu henüz açıklanmadı. İBB ek kira desteği duyuruldu, açıklanmış bir meclis kararı yok. İBB'nin geri ödemesiz inşaat desteği bu hesaba dahil değildir.")}
             />
           )
         }

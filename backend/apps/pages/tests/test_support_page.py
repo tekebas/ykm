@@ -109,3 +109,40 @@ class SiteRevisionTests(TestCase):
         out = StringIO()
         call_command("apply_site_revision", stdout=out)
         self.assertIn("(0 değişiklik)", out.getvalue())
+
+    def test_ibb_support_updates_live_wording_and_translates(self):
+        """Canlıdaki "meclis kararı bekleniyor" metni yerinde değişir; sonuç EN/AR sözlüğünde eksiksizdir."""
+        from io import StringIO
+
+        from apps.pages.content import support
+        from apps.pages.i18n_sync import load_dictionary, segment_id
+        from apps.pages.management.commands import apply_site_revision as rev
+
+        page = FlexPage.objects.get(slug="devlet-destekleri", locale__language_code="tr")
+        seed = [(b.block_type, dict(b.value)) for b in page.body]
+        old = []
+        for t, v in seed:
+            if v.get("anchor") == "ibb-insaat-destegi":
+                continue
+            if t == "rich_text":
+                html = v["body"].source.replace(support.IBB_RENT_NEW, rev.OLD_IBB_RENT)
+                html = html.replace(support.IBB_SUMMARY_LI, "").replace(support.IBB_SOURCE_LIS, "")
+                v = {**v, "body": html.replace("18 Aralık 2026 itibarıyla", "13 Aralık 2026 itibarıyla")}
+            old.append((t, v))
+        page.body = old
+        page.save_revision().publish()
+        self.assertIn("geçmesi bekleniyor", str(page.body))
+
+        call_command("apply_site_revision", stdout=StringIO())
+        page.refresh_from_db()
+        self.assertNotIn("geçmesi bekleniyor", str(page.body))
+        blocks = {b.value["anchor"]: b.value for b in page.body if b.block_type == "rich_text"}
+        self.assertEqual(blocks["ibb-insaat-destegi"]["body"].source, support.IBB_HTML)
+        self.assertIn("13 Aralık 2026 itibarıyla", blocks["kira-yardimi"]["body"].source)
+        for lang in ("en", "ar"):
+            segments = load_dictionary(lang)["segments"]
+            for source in ("ozet", "kira-yardimi", "ibb-insaat-destegi", "kaynaklar"):
+                self.assertIn(segment_id(blocks[source]["body"].source), segments, f"{lang} {source}")
+        out = StringIO()
+        call_command("apply_site_revision", stdout=out)
+        self.assertIn("(0 değişiklik)", out.getvalue())

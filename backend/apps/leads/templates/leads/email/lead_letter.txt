@@ -1,16 +1,23 @@
 {% autoescape off %}{% if for_team %}YENİ ÖN ANALİZ TALEBİ · {{ qr.public_ref }}
 {{ qr.full_name }} · {{ qr.district.name }}
-{% else %}Sayın {{ qr.full_name }},
+{% else %}{{ t.heading }}
 
-Ücretsiz ön analiz talebiniz bize ulaştı (talep no {{ qr.public_ref }}). Uzmanımız en kısa sürede sizinle iletişime geçecek. Bilgilerinizin özeti:
+{{ t.intro }}
+
+{{ t.ref_label }}: {{ qr.public_ref }}
 {% endif %}{{ created|date:"j F Y, H:i" }}
 {% for title, rows in sections %}{% if rows %}
 {{ title }}
 {% for r in rows %}- {{ r.label }}: {{ r.value }}
 {% endfor %}{% endif %}{% endfor %}
-{% if for_team %}Panel: {{ panel_url }}{% else %}Düzeltmek istediğiniz bir bilgi varsa bu e-postayı yanıtlayabilir{% if org_phone %} veya {{ org_phone }} numarasından bizi arayabilirsiniz{% endif %}.{% endif %}
+{% if for_team %}Panel: {{ panel_url }}{% else %}{{ t.correction }}{% if org_phone %}
+{{ org_phone }}{% endif %}
+
+{{ t.why }}
+{{ t.privacy_before }}{{ t.privacy }}{{ t.privacy_after }}
+{{ privacy_url }}{% endif %}
 
 --
 {{ org.legal_name }}
-{{ site_url }}
+{{ home_url }}
 {% endautoescape %}

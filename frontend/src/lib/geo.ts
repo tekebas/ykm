@@ -151,7 +151,13 @@ export const KEY_FACTS: { q: string; a: string; path: string }[] = [
   {
     q: "İstanbul'da kira yardımı ne kadar?",
     // Düz metin olmalı: çeviri anahtarı metnin kendisidir (`${CHECKED}` yazılınca İngilizce/Arapça karşılığı bulunamıyordu)
-    a: "Aylık 8.000 TL (Çevre, Şehircilik ve İklim Değişikliği Bakanlığı; Aralık 2024'ten beri geçerli, 18 Aralık 2026 itibarıyla 2027 tablosu açıklanmadı). İBB, Yarısı Bizden'e uygun maliklere aynı tutarda ek kira ödeyeceğini duyurdu; meclis kararı bekleniyor.",
+    a: "Aylık 8.000 TL (Çevre, Şehircilik ve İklim Değişikliği Bakanlığı; Aralık 2024'ten beri geçerli, 18 Aralık 2026 itibarıyla 2027 tablosu açıklanmadı). İBB, Yarısı Bizden'e uygun maliklere aynı tutarda ek kira ödeyeceğini duyurdu; bu ek kira için açıklanmış bir meclis kararı yok (22 Aralık 2026).",
+    path: "/devlet-destekleri/",
+  },
+  {
+    // Basın kaynaklı (Karar, Sputnik); resmî karar metni yayımlanınca karşılaştırın
+    q: "İBB'nin geri ödemesiz kentsel dönüşüm desteği ne kadar, kimler alabilir?",
+    a: "Haberlere göre İBB Meclisi Aralık 2026'da kabul etti: konut başına en çok 1.300.000 TL, iş yeri başına en çok 650.000 TL, geri ödemesiz. İlk etapta 8 ilçede (Fatih, Zeytinburnu, Bakırköy, Küçükçekmece, Avcılar, Beylikdüzü, Büyükçekmece, Silivri); İBB hızlı taramasında D veya E sınıfı çıkan riskli yapılar için. Yarısı Bizden'den yararlananlar alamaz, ayrıca kira yardımı ödenmez. Başvuru İstanbul Yenileniyor platformundan; koşulları İBB'nin duyurusundan teyit edin.",
     path: "/devlet-destekleri/",
   },
   {
