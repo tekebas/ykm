@@ -213,7 +213,7 @@ export async function ProjectIndex({ page, path }: { page: ProjectIndexPage; pat
               {/* Mobilde tek satır, yana kaydırılır (yapışkan çubuk ekranın yarısını kaplamasın) */}
               <ul className="-mx-6 flex gap-2 overflow-x-auto px-6 [scrollbar-width:none] md:mx-0 md:flex-wrap md:px-0">
                 <li>
-                  <a href="#projeler-listesi" className="eyebrow inline-flex items-center gap-2 whitespace-nowrap bg-night px-4 py-2.5 !text-xs text-fg">
+                  <a href="#projeler-listesi" className="eyebrow inline-flex min-h-11 items-center gap-2 whitespace-nowrap bg-night px-4 py-2.5 !text-xs text-fg">
                     {t("Tümü")} <span className="text-gilt">{pad(projects.length)}</span>
                   </a>
                 </li>
@@ -222,7 +222,7 @@ export async function ProjectIndex({ page, path }: { page: ProjectIndexPage; pat
                       <li key={g.key}>
                         <a
                           href={`#${g.anchor}`}
-                          className="eyebrow inline-flex items-center gap-2 whitespace-nowrap border border-fg/20 px-4 py-2.5 !text-xs text-fg transition-colors hover:border-accent hover:text-accent"
+                          className="eyebrow inline-flex min-h-11 items-center gap-2 whitespace-nowrap border border-fg/20 px-4 py-2.5 !text-xs text-fg transition-colors hover:border-accent hover:text-accent"
                         >
                           {t(g.label)} <span className="text-stone-500">{pad(g.items.length)}</span>
                         </a>

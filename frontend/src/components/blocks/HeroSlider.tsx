@@ -293,8 +293,9 @@ export function HeroSlider({ slides, eyebrow }: { slides: HeroSlide[]; eyebrow?:
           ) : null}
         </div>
 
+        {/* Sağ boşluk: sabit WhatsApp + asistan düğmeleri okların üstüne binmesin (çok geniş ekranda kenarda kalırlar) */}
         {count > 1 ? (
-          <div className="pointer-events-auto mt-8 hidden items-center justify-between gap-5 border-t border-white/20 pt-5 md:mt-12 md:flex">
+          <div className="pointer-events-auto mt-8 hidden items-center justify-between gap-5 border-t border-white/20 pt-5 md:mt-12 md:flex md:pe-60 min-[1820px]:pe-0">
             <ol className="flex gap-x-5" aria-label={t("Vitrin projeleri")}>
               {slides.map((s, i) => (
                 <li key={s.id}>
@@ -305,7 +306,7 @@ export function HeroSlider({ slides, eyebrow }: { slides: HeroSlide[]; eyebrow?:
                     aria-current={i === idx}
                     className={`group block text-start ${i === idx ? "text-fg" : "text-stone-500 hover:text-fg"}`}
                   >
-                    <span className="relative block h-[2px] w-24 overflow-hidden bg-white/20">
+                    <span className="relative block h-[2px] w-12 lg:w-24 overflow-hidden bg-white/20">
                       <span
                         className={`absolute inset-y-0 start-0 bg-gilt ${i === idx ? (paused ? "w-full" : "hero-progress") : i < idx ? "w-full" : "w-0"}`}
                         style={{ animationDuration: `${INTERVAL}ms` }}
@@ -317,7 +318,7 @@ export function HeroSlider({ slides, eyebrow }: { slides: HeroSlide[]; eyebrow?:
               ))}
             </ol>
             <div className="flex items-center gap-4 md:gap-6">
-              <p className="eyebrow hidden !text-xs text-stone-500 sm:block" aria-hidden="true">
+              <p className="eyebrow hidden max-w-72 truncate !text-xs text-stone-500 xl:block" aria-hidden="true">
                 {t("Sıradaki")} · <span className="text-fg">{next.title}</span>
               </p>
               <p className="eyebrow hidden !text-xs text-stone-500 sm:block" aria-hidden="true">

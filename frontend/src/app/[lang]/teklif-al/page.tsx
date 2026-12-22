@@ -66,7 +66,7 @@ export default async function QuotePage() {
         </div>
         {/* Sabit min. yükseklik: istemci adası hidrasyonunda CLS olmasın */}
         <div className="min-h-[520px] lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1">
-          <QuoteWizard districts={served_districts} legal={legal} />
+          <QuoteWizard districts={served_districts} legal={legal} uploads={Boolean(process.env.UPLOAD_ORIGIN)} />
         </div>
         <section className="lg:col-span-5 lg:row-start-2">
           <h2 className="eyebrow text-stone-600">{t("Sık sorulan sorular")}</h2>

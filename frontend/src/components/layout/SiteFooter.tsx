@@ -108,7 +108,7 @@ export async function SiteFooter({ site }: { site: SiteInfo }) {
                 </address>
               ) : null}
               {o.phone ? (
-                <a href={`tel:${o.phone}`} className="phone mt-3 inline-block py-1.5 text-xl text-fg hover:text-gilt">
+                <a href={`tel:${o.phone}`} className="phone mt-3 inline-flex min-h-11 items-center text-xl text-fg hover:text-gilt">
                   {displayPhone(o.phone)}
                 </a>
               ) : null}
@@ -121,7 +121,7 @@ export async function SiteFooter({ site }: { site: SiteInfo }) {
               <ul className="mt-3 md:mt-5 md:space-y-1">
                 {col.links.map((l) => (
                   <li key={l.href}>
-                    <Link href={L(l.href)} prefetch={l.prefetch} className="inline-block py-2.5 leading-snug hover:text-gilt md:py-1.5">
+                    <Link href={L(l.href)} prefetch={l.prefetch} className="inline-flex min-h-11 items-center leading-snug hover:text-gilt md:min-h-0 md:py-1.5">
                       {t(l.label)}
                     </Link>
                   </li>
@@ -140,7 +140,7 @@ export async function SiteFooter({ site }: { site: SiteInfo }) {
           <ul className="flex flex-wrap gap-x-6">
             {LEGAL.map((l) => (
               <li key={l.href}>
-                <Link href={L(l.href)} prefetch={false} className="inline-block py-2.5 hover:text-gilt">
+                <Link href={L(l.href)} prefetch={false} className="inline-flex min-h-11 items-center hover:text-gilt">
                   {t(l.label)}
                 </Link>
               </li>
