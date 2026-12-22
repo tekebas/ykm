@@ -14,6 +14,8 @@ bu komut yalnız panelde saklanan içeriği günceller:
   hukuki metinlerdeki eski adres ve İletişim sayfasındaki "Ofisimiz İstanbul Bahçelievler'dedir" cümlesi güncellenir.
 - Hakkımızda tarihçesi: şirketi Yusuf Kanca ile Mehmet Yıldız yürütür (2026-12-19, ufuk); yalnız eski cümle duruyorsa.
 - Elmas İstanbul Konakları'nın durumu boşsa "tamamlandı" yapılır (2026-12-19, ufuk).
+- Devlet destekleri (2026-12-22, ufuk): İBB inşaat desteği bölümü; "meclis kararı bekleniyor" cümleleri, özet ve
+  kaynaklar güncellenir (yalnız eski cümleler yerinde değişir, sayfanın kalan metnine dokunulmaz).
 - Devlet destekleri: "3 milyon TL" bölümü, Bakanlık kılavuzundaki ayrıntılı kredi koşullarıyla değişir.
 
 Editörün panelden değiştirdiği metne dokunulmaz: her adım yalnız eski seed metnini tanırsa yazar.
@@ -41,6 +43,13 @@ NEW_OFFICE_MARK = "Ofisimiz İstanbul Esenyurt'tadır"
 OLD_CALC_MARK = "kat karşılığında size kalacak payı"
 OLD_LOAN_MARK = "ayrıntılı yer almıyor"  # eski 3 milyon TL bölümünün son cümlesi
 OLD_SUMMARY_LI = "<li><b>Yeni destek paketi (Nisan 2026):</b>"
+# İBB desteği: 22.12.2026 öncesi metnin değişen parçası (support.IBB_RENT_NEW yerine geçer)
+OLD_IBB_RENT = (
+    "Bu durumda İstanbul'da malikin eline geçen toplam kira desteği aylık 16.000 TL'ye çıkar. İBB ayrıca çözüm "
+    "üretilemeyen riskli yapılar için 1.300.000 TL'ye kadar inşaat desteği duyurdu. Desteklerin İBB Meclisi'nden "
+    "Aralık 2026 veya Ocak 2027'de geçmesi bekleniyor; başvuru koşulları karar yayımlandığında netleşecek.</p>"
+)
+IBB_SUMMARY_BEFORE = "<li><b>Yarısı Bizden:</b>"
 LEAD_PROJECT = "elmas-istanbul-konaklari"
 LEAD_COVER_OLD = "elmas-ik-1"  # dosya adı parçası: kuşbakışı ilk kapak
 LEAD_COVER_NEW = "elmas-ik-4"  # havuzlu avlu
@@ -70,6 +79,7 @@ class Command(BaseCommand):
                 self._about(),
                 self._calculators(),
                 self._support(),
+                self._ibb_support(),
                 self._showcase(),
             )
             if m
@@ -219,6 +229,41 @@ class Command(BaseCommand):
         page.body = blocks
         self._publish(page)
         return f"Devlet destekleri: {', '.join(notes)}"
+
+    def _ibb_support(self):
+        page = FlexPage.objects.filter(locale_id=default_locale_id()).filter(slug="devlet-destekleri").first()
+        if page is None:
+            return None
+        blocks, notes = [], []
+        has_section = any(t == "rich_text" and v.get("anchor") == "ibb-insaat-destegi" for t, v in _raw(page))
+        for t, v in _raw(page):
+            html = _body_html(v) if t == "rich_text" else ""
+            anchor = v.get("anchor") if t == "rich_text" else None
+            new = html
+            if anchor == "ozet" and support.IBB_SUMMARY_LI not in html:
+                new = html.replace(IBB_SUMMARY_BEFORE, support.IBB_SUMMARY_LI + IBB_SUMMARY_BEFORE, 1)
+            elif anchor == "kira-yardimi":
+                new = html.replace(OLD_IBB_RENT, support.IBB_RENT_NEW, 1)
+            elif anchor == "kaynaklar" and support.SRC_IBB_KARAR not in html and html.endswith("</ul>"):
+                new = html.removesuffix("</ul>") + support.IBB_SOURCE_LIS + "</ul>"
+            if new != html:
+                v = {**dict(v), "body": new}
+                notes.append(anchor)
+            blocks.append((t, v))
+            if anchor == "kira-yardimi" and not has_section:
+                section = {
+                    "is_active": True,
+                    "anchor": "ibb-insaat-destegi",
+                    "heading": support.IBB_HEADING,
+                    "body": support.IBB_HTML,
+                }
+                blocks.append(("rich_text", section))
+                notes.append("ibb-insaat-destegi")
+        if not notes:
+            return None
+        page.body = blocks
+        self._publish(page)
+        return f"İBB desteği: {', '.join(notes)}"
 
     def _showcase(self):
         """Elmas İstanbul Konakları: listede ve vitrinlerde ilk sıra, yeni kapak."""

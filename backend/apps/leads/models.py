@@ -158,6 +158,12 @@ class QuoteRequest(models.Model):
         verbose_name_plural = "Teklif talepleri"
         permissions = [("reopen_quoterequest", "Kapalı talebi yeniden açabilir")]
 
+    @property
+    def language(self) -> str:
+        """Formun doldurulduğu dil: gönderilen sayfanın yolundan (/en/…, /ar/…); önek yoksa Türkçe."""
+        prefix = self.landing_path.strip("/").split("/", 1)[0]
+        return prefix if prefix in ("en", "ar") else "tr"
+
     def __str__(self):
         return f"{self.public_ref} · {self.full_name} · {self.district}"
 

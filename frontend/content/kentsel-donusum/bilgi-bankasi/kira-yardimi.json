@@ -4,7 +4,7 @@
   "category": "kira-yardimi",
   "order": 60,
   "summary": "İstanbul'da kentsel dönüşüm kira yardımı aylık 8.000 TL'dir ve riskli yapılarda 18 ay ödenir. Kiracıya aylık tutarın iki katı tek seferde verilir. Başvuru, tahliye veya yıkımdan itibaren bir yıl içinde binanın bulunduğu ilçe belediyesine yapılır. 2027 tutarları henüz açıklanmadı.",
-  "updated": "2026-12-18",
+  "updated": "2026-12-22",
   "tags": [
     "kira yardımı",
     "8.000 TL",
@@ -98,7 +98,7 @@
     },
     {
       "type": "p",
-      "text": "İBB 29 Kasım 2026'da, Yarısı Bizden kampanyasına uygun maliklere Bakanlığın ödediği tutar kadar ek kira desteği vereceğini açıkladı. Karar İBB Meclisi'nden geçerse İstanbul'da toplam aylık destek 16.000 TL'ye çıkar. Başvuru koşulları karar yayımlandığında netleşecek."
+      "text": "İBB 29 Kasım 2026'da, Yarısı Bizden kampanyasına uygun maliklere Bakanlığın ödediği tutar kadar ek kira desteği vereceğini açıkladı; uygulanırsa İstanbul'da toplam aylık destek 16.000 TL'ye çıkar. 22 Aralık 2026 itibarıyla bu destek için açıklanmış bir meclis kararı görmedik. İBB Meclisi'nin Aralık 2026'da kabul ettiği bildirilen [geri ödemesiz inşaat desteği](/devlet-destekleri/#ibb-insaat-destegi) ise ayrı bir destektir: kira yardımını da kapsadığı için onu alanlara ayrıca kira yardımı ödenmez."
     },
     {
       "type": "p",
@@ -154,12 +154,19 @@
       "publisher": "Karar",
       "date": "2026-11-29",
       "kind": "haber"
+    },
+    {
+      "title": "Karar: İBB'den 1,3 milyon TL'ye kadar geri ödemesiz destek",
+      "url": "https://www.karar.com/guncel-haberler/ibbden-kentsel-donusume-1-milyon-300-bin-tl-geri-odemesiz-destek-ilk-2091127",
+      "publisher": "Karar",
+      "date": "2026-12-18",
+      "kind": "haber"
     }
   ],
   "review": {
     "status": "yayinda",
-    "checked_on": "2026-12-18",
+    "checked_on": "2026-12-22",
     "checked_by": "Kanca İnşaat editörü",
-    "note": "Resmî kaynaklarla karşılaştırıldı. Hukuki görüş değildir."
+    "note": "Resmî kaynaklarla karşılaştırıldı; İBB inşaat desteği basın haberlerindendir (site sahibinin onayıyla). Hukuki görüş değildir."
   }
 }

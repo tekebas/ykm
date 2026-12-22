@@ -40,6 +40,48 @@ class LeadEmailTests(TestCase):
         self.assertNotIn("PANELDE", ahtml)
         self.assertNotIn("/cms/", applicant.body)
 
+    def test_applicant_letter_in_form_language(self):
+        cases = {
+            "en": ("/en/get-a-quote/", "Dear Ayşe Yılmaz", "Risky building assessment", "Block 123 / Parcel 45", "ltr"),
+            "ar": ("/ar/get-a-quote/", "مرحبًا Ayşe Yılmaz", "تحديد المبنى الخطر", "البلوك 123 / القطعة 45", "rtl"),
+        }
+        for lang, (path, greeting, kind, parcel, direction) in cases.items():
+            with self.subTest(lang=lang):
+                mail.outbox.clear()
+                qr = make_request(
+                    full_name="Ayşe Yılmaz",
+                    email="ayse@example.com",
+                    primary_type="riskli_yapi_tespiti",
+                    ada="123",
+                    parsel="45",
+                    unit_count=12,
+                    preferred_channel="phone",
+                    preferred_time="morning",
+                    landing_path=path,
+                    idempotency_key=f"lang-{lang}",
+                )
+                notify_new_lead.call_local(str(qr.pk))
+                team, applicant = mail.outbox
+                html = applicant.alternatives[0][0]
+                for text in (greeting, kind, parcel, f'dir="{direction}"', f"/{lang}/privacy-notice/"):
+                    self.assertIn(text, html)
+                for body in (html, applicant.body):
+                    # Türkçe kalıntı yok (adlar ve marka hariç)
+                    for tr in ("Sayın", "Talep", "Mahalle", "İlçe", "Telefon", "Sabah", "Bağımsız", "e-posta"):
+                        self.assertNotIn(tr, body)
+                self.assertNotIn("Ön analiz", applicant.subject)
+                self.assertIn("Yeni ön analiz talebi", team.subject)  # ekip iletisi Türkçe kalır
+                self.assertIn("Form dili", team.alternatives[0][0])
+
+    def test_every_choice_label_is_translated(self):
+        from apps.leads import choices as c
+        from apps.leads import emails_i18n as i18n
+
+        labels = {str(x) for e in (c.RequestType, c.Channel, c.TimeSlot) for x in e.labels}
+        for lang in ("en", "ar"):
+            self.assertEqual(labels - set(i18n.CHOICES[lang]), set(), lang)
+            self.assertEqual(set(i18n.TEXTS[lang]), set(i18n.TEXTS["tr"]), lang)
+
     def test_no_applicant_email_only_team(self):
         qr = make_request(email="")
         notify_new_lead.call_local(str(qr.pk))
