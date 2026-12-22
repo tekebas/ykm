@@ -16,6 +16,8 @@ bu komut yalnız panelde saklanan içeriği günceller:
 - Elmas İstanbul Konakları'nın durumu boşsa "tamamlandı" yapılır (2026-12-19, ufuk).
 - Devlet destekleri (2026-12-22, ufuk): İBB inşaat desteği bölümü; "meclis kararı bekleniyor" cümleleri, özet ve
   kaynaklar güncellenir (yalnız eski cümleler yerinde değişir, sayfanın kalan metnine dokunulmaz).
+- Hukuki metinler (2026-12-22, ufuk): KVKK, gizlilik ve çerez metinlerine imar durumu sorgusu; KVKK sayfasının
+  yayını yeni bir metin sürümü açar. Metin 12/2026 öncesi şablondan farklıysa dokunulmaz, uyarı yazılır.
 - Devlet destekleri: "3 milyon TL" bölümü, Bakanlık kılavuzundaki ayrıntılı kredi koşullarıyla değişir.
 
 Editörün panelden değiştirdiği metne dokunulmaz: her adım yalnız eski seed metnini tanırsa yazar.
@@ -30,8 +32,10 @@ from wagtail.images import get_image_model
 from apps.core.i18n import default_locale_id
 from apps.core.models import OrganizationSettings
 from apps.pages.content import core_pages, support
+from apps.pages.content.legal import LEGAL_PAGES
+from apps.pages.i18n_sync import segment_id
 from apps.pages.management.commands.add_calculators_block import BLOCK as CALC_BLOCK
-from apps.pages.management.commands.seed_core_pages import org_context
+from apps.pages.management.commands.seed_core_pages import org_context, render
 from apps.pages.models import FlexPage, HomePage, LegalPage, ProjectPage
 
 FOUNDING_YEAR = 1992
@@ -53,6 +57,9 @@ IBB_SUMMARY_BEFORE = "<li><b>Yarısı Bizden:</b>"
 LEAD_PROJECT = "elmas-istanbul-konaklari"
 LEAD_COVER_OLD = "elmas-ik-1"  # dosya adı parçası: kuşbakışı ilk kapak
 LEAD_COVER_NEW = "elmas-ik-4"  # havuzlu avlu
+# İmar sorgusu eklenmeden önceki hukuki metin şablonlarının kimliği (yer tutucular geri konarak hesaplanır)
+OLD_LEGAL_TEMPLATES = {"aydinlatma": "c7d30d095cc2", "cerez": "c04e272d464d", "gizlilik": "2649a353dffb"}
+LEGAL_REVIEW_NOTE = "12/2026: imar durumu sorgusu eklendi, eskimiş cümleler düzeltildi. Hukukçu kontrolü bekliyor."
 OLD_ABOUT_INTRO_MARK = "projelerini planlama, açık iş kapsamı ve uygulama koordinasyonuyla yürütür."
 
 
@@ -80,6 +87,7 @@ class Command(BaseCommand):
                 self._calculators(),
                 self._support(),
                 self._ibb_support(),
+                self._legal(),
                 self._showcase(),
             )
             if m
@@ -264,6 +272,29 @@ class Command(BaseCommand):
         page.body = blocks
         self._publish(page)
         return f"İBB desteği: {', '.join(notes)}"
+
+    def _legal(self):
+        """KVKK, gizlilik ve çerez metinleri: imar durumu sorgusu ve formun bugünkü alanları."""
+        ctx = org_context(OrganizationSettings.load())
+        notes = []
+        for slug, _title, kind, intro, body, description in LEGAL_PAGES:
+            page = LegalPage.objects.filter(locale_id=default_locale_id(), legal_kind=kind).first()
+            if kind not in OLD_LEGAL_TEMPLATES or page is None:
+                continue
+            new = render(body, ctx)
+            if page.body == new:
+                continue
+            template = page.body
+            for placeholder, value in ctx.items():
+                template = template.replace(value, placeholder)
+            if segment_id(template) != OLD_LEGAL_TEMPLATES[kind]:
+                self.stderr.write(f"/{slug}/ panelden değiştirilmiş; hukuki metin güncellenmedi.")
+                continue
+            page.body, page.intro, page.search_description = new, intro, description
+            page.review_status, page.review_note = "pending", LEGAL_REVIEW_NOTE
+            self._publish(page)
+            notes.append(slug)
+        return f"Hukuki metinler: {', '.join(notes)}" if notes else None
 
     def _showcase(self):
         """Elmas İstanbul Konakları: listede ve vitrinlerde ilk sıra, yeni kapak."""
