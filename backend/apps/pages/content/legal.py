@@ -7,13 +7,16 @@ metin de güncellenmeli; yayınlandığında yeni sürüm otomatik açılır. Hu
 metin `approve_reviewed_content` ile "Hukukçu kontrol etti" durumuna alınır. Metin değişirse yeniden
 kontrol ettirilmelidir.
 
+12/2026: imar durumu sorgusu (apps.zoning.models.ZoningQuery) eklendi, kısalan formda artık sorulmayan
+alanlar çıkarıldı, bildirim e-postası cümlesi düzeltildi. Bu ek henüz hukukçu kontrolünden geçmedi.
+
 Biçim: `{org_name}`, `{org_address}`, `{org_phone}` seed sırasında Kurum bilgilerinden doldurulur.
 """
 
 AYDINLATMA_INTRO = (
-    "Ücretsiz ön analiz ve teklif formu aracılığıyla paylaştığınız kişisel verilerin hangi amaçla, hangi "
-    "hukuki sebeple işlendiğini ve haklarınızı 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun (KVKK) "
-    "10. maddesi uyarınca açıklıyoruz."
+    "Ücretsiz ön analiz ve teklif formu ile İstanbul imar durumu sorgusu aracılığıyla paylaştığınız kişisel "
+    "verilerin hangi amaçla, hangi hukuki sebeple işlendiğini ve haklarınızı 6698 sayılı Kişisel Verilerin "
+    "Korunması Kanunu'nun (KVKK) 10. maddesi uyarınca açıklıyoruz."
 )
 
 AYDINLATMA = """
@@ -22,20 +25,21 @@ AYDINLATMA = """
 Adres: {org_address}. Telefon: {org_phone}.</p>
 
 <h2>2. Hangi kişisel verilerinizi işliyoruz?</h2>
-<p>Teklif ve ön analiz formunda yalnızca talebinizi değerlendirmek için gereken bilgileri istiyoruz:</p>
+<p>Yalnızca talebinizi değerlendirmek ve sorgunuzu yanıtlamak için gereken bilgileri istiyoruz:</p>
 <ul>
-<li><b>Kimlik ve iletişim:</b> ad soyad, telefon numarası, e-posta adresi (isteğe bağlı), tercih ettiğiniz
-iletişim kanalı ve zaman aralığı ve mesajınız (isteğe bağlı).</li>
-<li><b>Taşınmaz bilgileri:</b> ilçe, mahalle, ada ve parsel ile açık adres (isteğe bağlı), yapı tipi, yapım
-yılı aralığı, kat ve bağımsız bölüm sayısı, riskli yapı raporu ve iskân durumu.</li>
-<li><b>Talep ve malik durumu:</b> talep türü, başvuran olarak rolünüz (malik, yönetici, kiracı vb.), malik
-sayısı, maliklerin anlaşma düzeyi ve mevcut bir müteahhit teklifi olup olmadığı.</li>
+<li><b>Kimlik ve iletişim (teklif ve ön analiz formu):</b> ad soyad, telefon numarası, e-posta adresi ve
+mesajınız (isteğe bağlı).</li>
+<li><b>Taşınmaz bilgileri:</b> ilçe, mahalle, ada ve parsel.</li>
+<li><b>Talep bilgisi:</b> talep türü. Formun önceki sürümünü doldurduysanız o sırada verdiğiniz iletişim
+tercihi, adres, yapı ve malik bilgileri de saklama süresi boyunca kayıtlıdır.</li>
+<li><b>İmar durumu sorgusu:</b> ad, soyad, telefon numarası ve e-posta adresi; sorguladığınız ilçe, ada, parsel
+ve seçtiyseniz tapu mahallesi; sorgunun sonucu ve zamanı.</li>
 <li><b>Yüklediğiniz belgeler (isteğe bağlı):</b> tapu, riskli yapı raporu, ruhsat veya proje ve fotoğraflar.
 Fotoğraflardaki konum (GPS) ve cihaz bilgileri yükleme sonrasında otomatik olarak silinir.</li>
 <li><b>İşlem güvenliği:</b> IP adresinizin geri döndürülemeyecek biçimde özetlenmiş (hash) hâli (IP adresinin
 kendisi saklanmaz), tarayıcı bilgisi, gönderim zamanı ve onay kayıtlarınız (onayladığınız metnin sürümü ve
-dijital parmak izi). Otomatik (bot) gönderimleri engellemek için formun son adımında çalışan Cloudflare
-Turnstile doğrulaması cihaz ve tarayıcıya ilişkin teknik sinyaller işler.</li>
+dijital parmak izi). Otomatik (bot) gönderimleri engellemek için teklif formunda ve imar durumu sorgusunda
+çalışan Cloudflare Turnstile doğrulaması cihaz ve tarayıcıya ilişkin teknik sinyaller işler.</li>
 <li><b>Ziyaret kaynağı:</b> forma ulaştığınız sayfa, sizi yönlendiren sayfa ve bağlantıdaki kampanya
 parametreleri (ör. utm etiketleri, reklam tıklama kimliği).</li>
 </ul>
@@ -47,6 +51,8 @@ için gerekli belgeleri yükleyin, gerekmeyen kimlik numaralarını karartabilir
 <ul>
 <li>Talebinizi kaydetmek, ön analizini yapmak ve size dönüş yapmak,</li>
 <li>Teklif hazırlamak ve gerekirse saha ziyaretini planlamak,</li>
+<li>İmar durumu sorgunuzu yapmak ve sonucunu size göstermek,</li>
+<li>Sorguladığınız parselle ilgili sizinle iletişime geçmek,</li>
 <li>Mükerrer ve kötüye kullanım amaçlı başvuruları tespit etmek, bilgi güvenliğini sağlamak,</li>
 <li>Hangi iletişim kanallarının talep getirdiğini toplu olarak ölçmek,</li>
 <li>Hukuki yükümlülüklerimizi yerine getirmek ve olası uyuşmazlıklarda ispat sağlamak,</li>
@@ -57,25 +63,36 @@ için gerekli belgeleri yükleyin, gerekmeyen kimlik numaralarını karartabilir
 <p>Verileriniz KVKK'nın 5. maddesinin 2. fıkrasındaki şu sebeplere dayanılarak işlenir:</p>
 <ul>
 <li><b>(c) Bir sözleşmenin kurulması veya ifasıyla doğrudan ilgili olması:</b> talebinizin değerlendirilmesi,
-size dönüş yapılması ve teklif hazırlanması,</li>
+size dönüş yapılması ve teklif hazırlanması; istediğiniz imar durumu sorgusunun yapılması ve sonucunun
+sunulması,</li>
 <li><b>(ç) Hukuki yükümlülüğün yerine getirilmesi:</b> mevzuattan doğan saklama ve bildirim yükümlülükleri,</li>
 <li><b>(e) Bir hakkın tesisi, kullanılması veya korunması:</b> onay kayıtlarının ve talep geçmişinin
 saklanması,</li>
 <li><b>(f) Temel hak ve özgürlüklerinize zarar vermemek kaydıyla meşru menfaatimiz:</b> bilgi güvenliği, bot ve
-mükerrer başvuru tespiti, ziyaret kaynağının toplu ölçümü.</li>
+mükerrer başvuru tespiti, ziyaret kaynağının toplu ölçümü, sorguladığınız parselle ilgili sizinle iletişime
+geçilmesi.</li>
 </ul>
+<p>İmar sorgusundan sonra aranmak istemiyorsanız bize bildirmeniz yeterlidir; bu durumda sizi bu amaçla
+aramayız.</p>
 <p>Ticari elektronik ileti gönderimi yalnızca KVKK m. 5/1 uyarınca ayrıca vereceğiniz <b>açık rızaya</b>
 dayanır. Açık rıza vermemeniz talebinizin değerlendirilmesini etkilemez.</p>
 
 <h2>5. Toplama yöntemi</h2>
-<p>Verileriniz internet sitemizdeki form ve belge yükleme alanı aracılığıyla elektronik ortamda, kısmen
-otomatik yollarla; bizimle telefonla görüşmeniz hâlinde sözlü olarak toplanır.</p>
+<p>Verileriniz internet sitemizdeki form, imar durumu sorgusu ve belge yükleme alanı aracılığıyla
+elektronik ortamda, kısmen otomatik yollarla; bizimle telefonla görüşmeniz hâlinde sözlü olarak toplanır.</p>
 
 <h2>6. Kişisel verilerinizi kimlere aktarıyoruz?</h2>
 <ul>
 <li><b>Hizmet sağlayıcılarımız:</b> sunucu barındırma, veri tabanı ve dosya depolama, e-posta ve bot koruması
-hizmeti aldığımız tedarikçilere, yalnızca hizmetin gerektirdiği ölçüde. Yeni talep bildirim e-postalarına
-kişisel veri yazılmaz.</li>
+hizmeti aldığımız tedarikçilere, yalnızca hizmetin gerektirdiği ölçüde. Yeni talep bildirimleri, formdaki
+bilgilerle birlikte yalnızca yetkili ekibimizin e-posta adresine gönderilir; size de talebinizin özeti
+e-postayla iletilir.</li>
+<li><b>İmar bilgisinin alındığı sistemler:</b> sorgunuzu yanıtlamak için yalnızca ilçe, ada, parsel ve varsa tapu
+mahallesi bilgisi İstanbul Büyükşehir Belediyesi'nin ve ilgili ilçe belediyesinin imar sorgulama sistemlerine
+iletilir. Adınız, telefonunuz, e-posta adresiniz ve IP adresiniz bu sistemlere gönderilmez.</li>
+<li><b>Harita:</b> sonuç haritasının görüntüleri tarayıcınız tarafından doğrudan OpenStreetMap sunucularından
+yüklenir. Bu sırada IP adresiniz ve tarayıcı bilginiz ile haritada görüntülenen bölge OpenStreetMap tarafından
+görülebilir; adınız ve iletişim bilgileriniz iletilmez.</li>
 <li><b>Yetkili kamu kurum ve kuruluşları:</b> yalnızca mevzuattan doğan bir yükümlülük veya talep hâlinde.</li>
 </ul>
 <p>Kullandığımız bazı hizmet sağlayıcıların (örneğin bot koruması için Cloudflare) sunucuları yurt dışında
@@ -89,6 +106,8 @@ bu süreler dolduğunda silinir, yok edilir veya anonim hâle getirilir:</p>
 <li>Sözleşmeye dönüşmeyen teklif talepleri ve yüklediğiniz belgeler, talep üzerindeki son işlemden itibaren
 <b>2 yıl</b> sonra otomatik olarak anonim hâle getirilir; belgeler depolama alanından silinir.</li>
 <li>Spam veya mükerrer olarak işaretlenen kayıtlar <b>30 gün</b> sonra anonim hâle getirilir.</li>
+<li>İmar durumu sorgularına ait kayıtlar, sorgu tarihinden itibaren <b>2 yıl</b> sonra otomatik olarak
+silinir.</li>
 <li>Sözleşmeye dönüşen taleplere ait veriler, sözleşme kayıtlarıyla birlikte ilgili mevzuatın öngördüğü süre
 boyunca saklanır.</li>
 <li>Anonimleştirilen kayıtlardan yalnızca kişiyi veya binayı belirlemeyen istatistiki bilgiler (ilçe, talep
@@ -122,8 +141,8 @@ kural olarak ücretsiz sonuçlandırılır. Başvurunuz hakkında bilgi almak i�
 bize ulaşabilirsiniz.</p>
 
 <h2>10. Metindeki değişiklikler</h2>
-<p>Bu metin güncellendiğinde yeni sürümü bu sayfada yayımlanır. Formu gönderdiğinizde onayladığınız sürüm,
-tarih ve dijital parmak iziyle birlikte kayıt altına alınır.</p>
+<p>Bu metin güncellendiğinde yeni sürümü bu sayfada yayımlanır. Formu gönderdiğinizde veya imar sorgusu
+yaptığınızda onayladığınız sürüm, tarih ve dijital parmak iziyle birlikte kayıt altına alınır.</p>
 """
 
 ACIK_RIZA_PAZARLAMA_INTRO = (
@@ -162,9 +181,9 @@ gönderim yapana kadar sunucumuza iletilmez. Gönderimden sonra talep numaranız
 aynı şekilde, aynı sekmede tutulur.</li>
 <li><b>Çerez tercihiniz (localStorage):</b> Analiz çerezlerini kabul veya reddettiğinizi hatırlamak için
 tarayıcınızda tek bir kayıt tutulur; bu kayıt kişisel veri içermez.</li>
-<li><b>Cloudflare Turnstile:</b> Otomatik (bot) başvuruları engellemek için yalnızca teklif formunun son
-adımında yüklenir. Cloudflare bu doğrulama için kendi alan adında cihaz ve tarayıcıya ilişkin teknik
-sinyaller işleyebilir. Bu araç olmadan form güvenli biçimde gönderilemez.</li>
+<li><b>Cloudflare Turnstile:</b> Otomatik (bot) başvuruları engellemek için teklif formunun son adımında ve
+imar durumu sorgusu sayfasında yüklenir. Cloudflare bu doğrulama için kendi alan adında cihaz ve
+tarayıcıya ilişkin teknik sinyaller işleyebilir. Bu araç olmadan form ve sorgu güvenli biçimde gönderilemez.</li>
 </ul>
 
 <h2>Analiz çerezleri (yalnızca onayınızla)</h2>
@@ -218,6 +237,10 @@ kullanmıyoruz. Ayrıntılar <a href="/cerez-politikasi/">Çerez Politikası</a>
 formun son adımında ve aydınlatma metnini okuduğunuzu onaylamanızla alırız. Kampanya ve bilgilendirme iletileri
 yalnızca ayrıca <a href="/ticari-ileti-onayi/">açık rıza</a> verirseniz gönderilir.</p>
 
+<h2>İmar durumu sorguladığınızda</h2>
+<p>İmar durumu sorgusunda ad, soyad, telefon ve e-posta bilgilerinizi, aydınlatma metnini okuduğunuzu
+onaylamanızla alırız.</p>
+
 <h2>Bizi telefonla aradığınızda</h2>
 <p>Telefon görüşmesinde paylaştığınız bilgileri yalnızca talebinizi yanıtlamak ve size geri dönmek için
 kullanırız.</p>
@@ -228,8 +251,8 @@ kullanırız.</p>
 <li>IP adresinizin kendisi saklanmaz; yalnızca geri döndürülemeyecek biçimde özetlenmiş hâli tutulur.</li>
 <li>Yüklediğiniz belgeler herkese açık olmayan bir depoda tutulur, virüs taramasından geçirilir ve
 fotoğraflardaki konum bilgisi silinir. Taranmamış dosyalar panelde açılamaz.</li>
-<li>Talepler yalnızca yetkili çalışanlarımızın erişebildiği yönetim panelinde izlenir; yeni talep bildirim
-e-postalarına kişisel veri yazılmaz.</li>
+<li>Talepler yalnızca yetkili çalışanlarımızın erişebildiği yönetim panelinde ve ekip
+e-postasında izlenir.</li>
 <li>Bilgileriniz satılmaz ve pazarlama amacıyla üçüncü kişilerle paylaşılmaz.</li>
 </ul>
 
@@ -246,8 +269,8 @@ LEGAL_PAGES = [
         "aydinlatma",
         AYDINLATMA_INTRO,
         AYDINLATMA,
-        "Teklif ve ön analiz formunda işlenen kişisel veriler, amaçlar, hukuki sebepler, aktarım, saklama ve "
-        "KVKK kapsamındaki haklarınız.",
+        "Teklif formunda ve imar durumu sorgusunda işlenen kişisel veriler, amaçlar, hukuki sebepler, aktarım, saklama "
+        "ve KVKK kapsamındaki haklarınız.",
     ),
     (
         "ticari-ileti-onayi",
@@ -272,7 +295,7 @@ LEGAL_PAGES = [
         "gizlilik",
         GIZLILIK_INTRO,
         GIZLILIK,
-        "Site ziyareti, teklif formu ve telefon görüşmelerinde bilgilerinizin nasıl korunduğu.",
+        "Site ziyareti, teklif formu, imar sorgusu ve telefon görüşmelerinde bilgilerinizin nasıl korunduğu.",
     ),
 ]
 
