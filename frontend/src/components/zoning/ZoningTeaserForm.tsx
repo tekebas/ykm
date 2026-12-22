@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 import { useT } from "@/i18n/client";
+import { latinDigits } from "@/lib/phone";
 
 import { writeZoningHandoff } from "./handoff";
 
@@ -43,11 +44,11 @@ export function ZoningTeaserForm({ districts, path }: { districts: Option[]; pat
       </label>
       <label className="block text-base font-medium text-fg">
         {t("Ada")}
-        <input inputMode="numeric" value={block} onChange={(e) => setBlock(e.target.value.replace(/\D/g, ""))} className={fieldCls} placeholder={t("ör. {n}", { n: 185 })} maxLength={6} />
+        <input inputMode="numeric" value={block} onChange={(e) => setBlock(latinDigits(e.target.value).replace(/\D/g, ""))} className={fieldCls} placeholder={t("ör. {n}", { n: 185 })} maxLength={6} />
       </label>
       <label className="block text-base font-medium text-fg">
         {t("Parsel")}
-        <input inputMode="numeric" value={parcel} onChange={(e) => setParcel(e.target.value.replace(/\D/g, ""))} className={fieldCls} placeholder={t("ör. {n}", { n: 21 })} maxLength={6} />
+        <input inputMode="numeric" value={parcel} onChange={(e) => setParcel(latinDigits(e.target.value).replace(/\D/g, ""))} className={fieldCls} placeholder={t("ör. {n}", { n: 21 })} maxLength={6} />
       </label>
       <button type="submit" className="btn btn-gilt justify-center sm:col-span-2 lg:col-span-1">
         {t("İmar durumunu sorgula")}

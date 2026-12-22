@@ -1,4 +1,5 @@
 import re
+import unicodedata
 
 from rest_framework import serializers
 
@@ -7,14 +8,24 @@ from apps.locations.models import District, Neighbourhood
 from . import choices as c
 from .models import Attachment, QuoteRequest
 
-PHONE_RE = re.compile(r"^\+90[2-5]\d{9}$")
+# Türkiye numarası ya da ülke koduyla yazılmış yurt dışı numarası (E.164: en çok 15 hane)
+PHONE_RE = re.compile(r"^\+(?:90[2-5][0-9]{9}|(?!90)[1-9][0-9]{7,14})$")
 
 ALLOWED_MIME = {"application/pdf", "image/jpeg", "image/png", "image/webp", "image/heic"}
 MAX_FILE_BYTES = 15 * 1024 * 1024
 
 
-def normalize_tr_phone(raw: str) -> str:
-    digits = re.sub(r"\D", "", raw or "")
+def normalize_phone(raw: str) -> str:
+    """E.164. "+" ya da "00" ile başlayan numara ülke koduyla, diğerleri Türkiye numarası olarak okunur.
+
+    Arapça klavyenin rakamları (٠-٩) da kabul edilir. Frontend'deki eşi: src/lib/phone.ts.
+    """
+    s = "".join(str(unicodedata.digit(ch)) if ch.isdecimal() else ch for ch in raw or "" if ch.isdecimal() or ch == "+")
+    digits = s.replace("+", "")
+    if s.startswith("+") or s.startswith("00"):
+        digits = digits if s.startswith("+") else digits[2:]
+        if not digits.startswith("90"):
+            return f"+{digits}"
     if digits.startswith("90"):
         digits = digits[2:]
     if digits.startswith("0"):
@@ -61,9 +72,11 @@ class QuoteRequestCreateSerializer(serializers.ModelSerializer):
         return v
 
     def validate_phone(self, v):
-        e164 = normalize_tr_phone(v)
+        e164 = normalize_phone(v)
         if not PHONE_RE.match(e164):
-            raise serializers.ValidationError("Geçerli bir Türkiye telefon numarası girin.")
+            raise serializers.ValidationError(
+                "Geçerli bir telefon numarası yazın (ör. 0532 123 45 67; yurt dışı numaralarda ülke koduyla: +49…)."
+            )
         return e164
 
     def validate_kvkk_notice_ack(self, v):

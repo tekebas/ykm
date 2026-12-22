@@ -10,7 +10,7 @@ from apps.leads import choices as lc
 from apps.leads import legal
 from apps.leads.models import LegalTextVersion
 from apps.leads.permissions import IsFrontendService, client_ip
-from apps.leads.serializers import PHONE_RE, normalize_tr_phone
+from apps.leads.serializers import PHONE_RE, normalize_phone
 from apps.leads.services import hash_ip
 from apps.leads.throttles import ClientIPThrottle
 from apps.locations.models import District
@@ -52,9 +52,11 @@ class ZoningQuerySerializer(serializers.Serializer):
         return self._name(v, "Soyad")
 
     def validate_phone(self, v):
-        e164 = normalize_tr_phone(v)
+        e164 = normalize_phone(v)
         if not PHONE_RE.match(e164):
-            raise serializers.ValidationError("Geçerli bir Türkiye telefon numarası girin.")  # i18n
+            raise serializers.ValidationError(
+                "Geçerli bir telefon numarası yazın (ör. 0532 123 45 67; yurt dışı numaralarda ülke koduyla: +49…)."
+            )  # i18n
         return e164
 
     def validate_kvkk_notice_ack(self, v):

@@ -81,6 +81,9 @@ function stems(text: string, lang: Lang = DEFAULT_LANG): string[] {
       .replace(/[^\u0621-\u064A0-9a-zA-Z]+/g, " ")
       .split(" ")
       .map((w) => w.replace(/^(وال|بال|كال|فال|لل|ال)/, "").replace(/^[وف](?=...)/, ""))
+      // "عملية" (süreç) kökü "عمل" (iş yeri) ile karışmasın; çekimli fiilin ت/ي ön eki birleşsin (تستغرق / يستغرق)
+      .filter((w) => w !== "عمليه")
+      .map((w) => w.replace(/^[تي](?=.{4})/, ""))
       .map((w) => w.replace(/(ات|ون|ين|ها|هم|كم|نا|يه|يه)$/, ""))
       .filter((w) => w.length >= 2 && !STOP_AR.has(w))
       .map((w) => (w.length > 5 ? w.slice(0, 5) : w));
@@ -341,8 +344,10 @@ function search(ix: Index, query: string): Hit[] {
       }
       // Soru, yanıtın başlığıyla neredeyse aynıysa (ör. öneri soruları) o yanıt öne geçer
       const titleTerms = new Set(stems(doc.title, ix.lang));
-      const same = titleTerms.size > 0 && q.filter((t) => titleTerms.has(t)).length >= Math.max(2, titleTerms.size - 1);
-      return { doc, score: score * (doc.boost ?? 1) * (same ? 1.5 : 1), coverage: totalIdf ? matched / totalIdf : 0 };
+      // Başlık, soruda geçmeyen bir yıla aitse ("2027 kira yardımı…") genel sorunun ilk yanıtı olmaz
+      const otherYear = [...titleTerms].some((t) => /^20\d\d$/.test(t) && !q.includes(t));
+      const same = !otherYear && titleTerms.size > 0 && q.filter((t) => titleTerms.has(t)).length >= Math.max(2, titleTerms.size - 1);
+      return { doc, score: score * (doc.boost ?? 1) * (same ? 1.5 : otherYear ? 0.6 : 1), coverage: totalIdf ? matched / totalIdf : 0 };
     })
     .filter((h) => h.score > 0)
     .sort((a, b) => b.score - a.score);

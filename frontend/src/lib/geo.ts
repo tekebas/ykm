@@ -4,7 +4,7 @@
  * Yapay zekâ yanıtları kısa, kaynaklı ve tarihli cümleleri alıntılar: her madde tek bir soruya cevap verir
  * ve sitedeki ayrıntılı sayfaya bağlanır. Rakamlar /devlet-destekleri/ sayfası (backend content/support.py)
  * ve hesaplama araçlarıyla (components/calculators/Calculators.tsx) aynı kalmalı; biri değişince bu dosya da
- * güncellenir ve CHECKED tarihi yenilenir.
+ * güncellenir; CHECKED tarihi ve kira yardımı maddesindeki tarih yenilenir.
  */
 export const CHECKED = "18 Aralık 2026";
 
@@ -150,7 +150,8 @@ export const KEY_FACTS: { q: string; a: string; path: string }[] = [
   },
   {
     q: "İstanbul'da kira yardımı ne kadar?",
-    a: `Aylık 8.000 TL (Çevre, Şehircilik ve İklim Değişikliği Bakanlığı; Aralık 2024'ten beri geçerli, ${CHECKED} itibarıyla 2027 tablosu açıklanmadı). İBB, Yarısı Bizden'e uygun maliklere aynı tutarda ek kira ödeyeceğini duyurdu; meclis kararı bekleniyor.`,
+    // Düz metin olmalı: çeviri anahtarı metnin kendisidir (`${CHECKED}` yazılınca İngilizce/Arapça karşılığı bulunamıyordu)
+    a: "Aylık 8.000 TL (Çevre, Şehircilik ve İklim Değişikliği Bakanlığı; Aralık 2024'ten beri geçerli, 18 Aralık 2026 itibarıyla 2027 tablosu açıklanmadı). İBB, Yarısı Bizden'e uygun maliklere aynı tutarda ek kira ödeyeceğini duyurdu; meclis kararı bekleniyor.",
     path: "/devlet-destekleri/",
   },
   {

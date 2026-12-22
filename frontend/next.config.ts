@@ -67,6 +67,9 @@ const securityHeaders = [
 const basePath = (process.env.NEXT_PUBLIC_BASE_PATH ?? "").replace(/\/$/, "") || undefined;
 
 const config: NextConfig = {
+  // Kapalı: istemci, /en ve /ar altındaki kod sayfalarını (proxy'nin yeniden yazdığı adresler) [...slug] rotası
+  // sanıp önden yükleme isteğini yanlış parçaya atıyor ve her sayfada 404 alıyordu.
+  experimental: { optimisticRouting: false },
   output: "standalone",
   basePath, // rewrite/header kaynakları ve <Link> bunu kendisi ekler
 

@@ -36,7 +36,7 @@ export async function ContactDetails({ site }: { site: SiteInfo }) {
         {o.phone ? (
           <div className="bg-ground p-8 md:col-span-7 md:p-12">
             <p className="eyebrow text-stone-500">{t("Telefon")}</p>
-            <a href={`tel:${o.phone}`} className="phone mt-4 block text-3xl text-fg hover:text-accent md:text-4xl">
+            <a href={`tel:${o.phone}`} className="phone mt-3 flex min-h-11 items-center text-3xl text-fg hover:text-accent md:text-4xl">
               {displayPhone(o.phone)}
             </a>
             {o.whatsapp ? (
@@ -75,7 +75,7 @@ export async function ContactDetails({ site }: { site: SiteInfo }) {
         {o.email ? (
           <div className="bg-ground p-8 md:col-span-12 md:p-12">
             <p className="eyebrow text-stone-500">{t("E-posta")}</p>
-            <a href={`mailto:${o.email}`} className="display mt-4 block text-3xl text-fg hover:text-accent">{o.email}</a>
+            <a href={`mailto:${o.email}`} className="display mt-3 flex min-h-11 items-center text-3xl text-fg hover:text-accent">{o.email}</a>
           </div>
         ) : null}
       </div>

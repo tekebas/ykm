@@ -6,6 +6,7 @@ import { useEffect, useReducer, useRef, useState } from "react";
 import { useLocalize, useT } from "@/i18n/client";
 import type { TFunction } from "@/i18n/translate";
 import { track } from "@/lib/analytics";
+import { isValidPhone, latinDigits } from "@/lib/phone";
 import { withBase } from "@/lib/site";
 import type { LegalVersions } from "@/lib/types";
 
@@ -102,7 +103,7 @@ function stepErrors(step: number, f: Form, t: TFunction, hasNeighbourhoods = tru
   }
   if (step === LAST) {
     if (f.full_name.trim().length < 2) e.full_name = t("Adınızı girin.");
-    if (f.phone.replace(/\D/g, "").length < 10) e.phone = t("Geçerli bir telefon girin.");
+    if (!isValidPhone(f.phone)) e.phone = t("Geçerli bir telefon numarası yazın (ör. 0532 123 45 67; yurt dışı numaralarda ülke koduyla: +49…).");
     if (!EMAIL_RE.test(f.email.trim())) e.email = t("Geçerli bir e-posta girin.");
     if (!f.kvkk_notice_ack) e.kvkk_notice_ack = t("Devam etmek için onaylayın.");
   }
@@ -142,7 +143,8 @@ function Field({ label, error, children }: { label: string; error?: string; chil
 }
 const inputCls = "min-h-[3.25rem] w-full border border-stone-300 bg-ground px-4 py-3 text-lg text-fg transition-colors focus:border-fg focus:outline-none focus:ring-0 disabled:text-stone-500";
 
-export function QuoteWizard({ districts, legal: initialLegal }: { districts: District[]; legal: LegalVersions }) {
+/** `uploads`: belge deposu (S3) tanımlı mı; değilse gönderim sonrası belge yükleme bölümü gösterilmez. */
+export function QuoteWizard({ districts, legal: initialLegal, uploads }: { districts: District[]; legal: LegalVersions; uploads: boolean }) {
   const t = useT();
   const L = useLocalize();
   const [s, dispatch] = useReducer(reducer, { step: 0, form: EMPTY, idempotencyKey: "" });
@@ -218,8 +220,8 @@ export function QuoteWizard({ districts, legal: initialLegal }: { districts: Dis
   // Geri tuşu: URL değişmeden adım geri (history state ile; ?step= yok → indeks kirliliği yok)
   useEffect(() => {
     const onPop = (e: PopStateEvent) => {
-      const step = (e.state as { ykmStep?: number } | null)?.ykmStep;
-      if (typeof step === "number") dispatch({ type: "go", step });
+      // İlk adımın geçmiş kaydında ykmStep yoktur: oraya dönülünce ilk adım gösterilir
+      dispatch({ type: "go", step: (e.state as { ykmStep?: number } | null)?.ykmStep ?? 0 });
     };
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
@@ -321,7 +323,7 @@ export function QuoteWizard({ districts, legal: initialLegal }: { districts: Dis
         <p className="mt-2 text-[17px] text-stone-600">
           {t("Bilgilerinizi inceleyip ön teklifinizi hazırlayacağız; hazır olduğunda size kişisel bir bağlantı göndereceğiz. Bağlantıdan teklifi görüntüleyebilir, PDF indirebilir ve yanıtınızı iletebilirsiniz.")}
         </p>
-        <AttachmentUploader publicRef={done.public_ref} uploadToken={done.upload_token} />
+        {uploads ? <AttachmentUploader publicRef={done.public_ref} uploadToken={done.upload_token} /> : null}
         <button
           type="button"
           onClick={() => { sessionStorage.removeItem(DONE_KEY); window.location.reload(); }}
@@ -369,8 +371,8 @@ export function QuoteWizard({ districts, legal: initialLegal }: { districts: Dis
                 {neighbourhoods.map((n) => <option key={n.slug} value={n.slug}>{n.name}</option>)}
               </select>
             </Field>
-            <Field label={`${t("Ada")} *`} error={errors.ada}><input className={inputCls} inputMode="numeric" maxLength={10} value={f.ada} onChange={(e) => set("ada", e.target.value)} /></Field>
-            <Field label={`${t("Parsel")} *`} error={errors.parsel}><input className={inputCls} maxLength={10} value={f.parsel} onChange={(e) => set("parsel", e.target.value)} /></Field>
+            <Field label={`${t("Ada")} *`} error={errors.ada}><input className={inputCls} inputMode="numeric" maxLength={10} value={f.ada} onChange={(e) => set("ada", latinDigits(e.target.value))} /></Field>
+            <Field label={`${t("Parsel")} *`} error={errors.parsel}><input className={inputCls} maxLength={10} value={f.parsel} onChange={(e) => set("parsel", latinDigits(e.target.value))} /></Field>
           </div>
           <p className="text-[15px] leading-relaxed text-stone-600">
             {t("Ada ve parsel numarası tapunuzda yazar. Elinizde yoksa")}{" "}

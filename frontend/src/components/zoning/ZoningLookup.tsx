@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { useIntlLocale, useLang, useLocalize, useT } from "@/i18n/client";
 import type { TFunction } from "@/i18n/translate";
+import { isValidPhone, latinDigits } from "@/lib/phone";
 import { withBase } from "@/lib/site";
 import type { LegalVersions } from "@/lib/types";
 import type { ZoningContact, ZoningInfo, ZoningResult } from "@/lib/zoning/types";
@@ -33,8 +34,7 @@ function check(d: string, b: string, p: string, c: Contact, t: TFunction): Error
   if (!/^\d{1,6}$/.test(b) || !/^\d{1,6}$/.test(p)) e.block = t("Ada ve parsel numaralarını rakamla yazın.");
   if (c.firstName.trim().length < 2) e.firstName = t("Adınızı yazın.");
   if (c.lastName.trim().length < 2) e.lastName = t("Soyadınızı yazın.");
-  const digits = c.phone.replace(/\D/g, "").replace(/^90/, "").replace(/^0/, "");
-  if (!/^[2-5]\d{9}$/.test(digits)) e.phone = t("Geçerli bir telefon numarası yazın (ör. 0532 123 45 67).");
+  if (!isValidPhone(c.phone)) e.phone = t("Geçerli bir telefon numarası yazın (ör. 0532 123 45 67; yurt dışı numaralarda ülke koduyla: +49…).");
   if (!EMAIL.test(c.email.trim())) e.email = t("Geçerli bir e-posta adresi yazın.");
   if (!c.kvkkNoticeAck) e.kvkkNoticeAck = t("Sorgu için aydınlatma metnini onaylayın.");
   return e;
@@ -220,12 +220,12 @@ export function ZoningLookup({ districts, legal: initialLegal }: { districts: Op
         </label>
         <label className="block text-base font-medium text-fg">
           {t("Ada")} *
-          <input inputMode="numeric" value={block} onChange={(e) => setBlock(e.target.value.replace(/\D/g, ""))} className={fieldCls} placeholder={t("ör. {n}", { n: 185 })} maxLength={6} aria-invalid={Boolean(errors.block)} />
+          <input inputMode="numeric" value={block} onChange={(e) => setBlock(latinDigits(e.target.value).replace(/\D/g, ""))} className={fieldCls} placeholder={t("ör. {n}", { n: 185 })} maxLength={6} aria-invalid={Boolean(errors.block)} />
           <Err msg={errors.block} />
         </label>
         <label className="block text-base font-medium text-fg">
           {t("Parsel")} *
-          <input inputMode="numeric" value={parcel} onChange={(e) => setParcel(e.target.value.replace(/\D/g, ""))} className={fieldCls} placeholder={t("ör. {n}", { n: 21 })} maxLength={6} aria-invalid={Boolean(errors.block)} />
+          <input inputMode="numeric" value={parcel} onChange={(e) => setParcel(latinDigits(e.target.value).replace(/\D/g, ""))} className={fieldCls} placeholder={t("ör. {n}", { n: 21 })} maxLength={6} aria-invalid={Boolean(errors.block)} />
         </label>
 
         <fieldset className="grid gap-5 border-t border-white/10 pt-5 sm:col-span-2 sm:grid-cols-2 lg:col-span-4 lg:grid-cols-4">

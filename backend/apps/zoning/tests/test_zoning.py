@@ -34,6 +34,8 @@ class HelpersTest(TestCase):
     def test_num(self):
         self.assertEqual(istanbul._num("1,50"), 1.5)
         self.assertEqual(istanbul._num("135,20 m²"), 135.2)
+        self.assertEqual(istanbul._num("1.250,50 m²"), 1250.5)
+        self.assertEqual(istanbul._num("1250.50"), 1250.5)
         self.assertIsNone(istanbul._num("-"))
         self.assertIsNone(istanbul._num("<Null>"))
         self.assertIsNone(istanbul._num(0))

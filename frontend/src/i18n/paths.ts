@@ -82,7 +82,7 @@ export async function getAlternates(path: string): Promise<Alternates> {
   return { [DEFAULT_LANG]: path };
 }
 
-/** Dilin CMS'teki kısa yolları (istemci bileşenleri için): Türkçe yol → bu dildeki yol. Rehber/proje hariç. */
+/** Dilin CMS'teki kısa yolları (istemci bileşenleri için): Türkçe yol → bu dildeki yol. İlçe rehberleri dizini dahil; tek tek rehberler ve projeler hariç. */
 export async function clientLinks(lang: Lang): Promise<Record<string, string>> {
   if (lang === DEFAULT_LANG) return {};
   const index = await getPathIndex();
@@ -90,7 +90,7 @@ export async function clientLinks(lang: Lang): Promise<Record<string, string>> {
   for (const alts of index.byPath.values()) {
     const tr = alts.tr;
     const own = alts[lang];
-    if (tr && own && tr.split("/").filter(Boolean).length <= 1) out[tr] = own;
+    if (tr && own && (tr === "/kentsel-donusum/istanbul/" || tr.split("/").filter(Boolean).length <= 1)) out[tr] = own;
   }
   return out;
 }

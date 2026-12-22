@@ -93,6 +93,9 @@ def _num(value) -> float | None:
     s = str(value).strip().replace(" ", "")
     if s in ("", "-", "<Null>", "None"):
         return None
+    # Türkçe binlik ayırıcı: "1.250,50" → 1250.50 (yalnız virgüllü ondalık varsa; "1.250" belirsizdir)
+    if re.match(r"-?\d{1,3}(?:\.\d{3})+,\d", s):
+        s = s.replace(".", "")
     m = re.search(r"-?\d+(?:[.,]\d+)?", s)
     if not m:
         return None
