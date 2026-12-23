@@ -7,6 +7,7 @@ import { ProjectGrid, type ProjectCardData } from "@/components/projects/Project
 import { ElevationArt } from "@/components/art/ElevationArt";
 import { HeroRotator } from "./HeroRotator";
 import { HeroSlider, type HeroSlide } from "./HeroSlider";
+import { heroFilm } from "@/lib/hero-films";
 import { withBase } from "@/lib/site";
 import type { Image as Img, StreamBlock } from "@/lib/types";
 
@@ -118,6 +119,7 @@ function Hero({
       ].filter(Boolean),
       url: (p.hero ?? p.cover ?? p.thumb)!.url,
       tallUrl: p.hero_tall?.url,
+      film: showcase ? heroFilm(p.path) : undefined,
     }));
 
   // Ana sayfa: açılış ekranı gayrimenkul projesi vitrini; kentsel dönüşüm mesajı hemen altındaki bölümde

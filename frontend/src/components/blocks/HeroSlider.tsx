@@ -2,11 +2,14 @@
 
 import { getImageProps } from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 import { useLocalize, useT } from "@/i18n/client";
+import type { HeroFilm as Film } from "@/lib/hero-films";
 import { withBase } from "@/lib/site";
 import type { ProjectStatus } from "@/lib/types";
+
+import { HeroFilm } from "./HeroFilm";
 
 export type HeroSlide = {
   id: number;
@@ -19,6 +22,8 @@ export type HeroSlide = {
   url: string;
   /** Dikey fotoğraf (yalnız mobil vitrin) */
   tallUrl?: string;
+  /** Kapağın yerine oynayan kısa film (varsa); kare film bitene kadar kalır */
+  film?: Film;
 };
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -41,6 +46,13 @@ function SlideImage({ s, first, active }: { s: HeroSlide; first: boolean; active
       <img {...props} className={`object-cover ${active ? "hero-kenburns" : ""}`} />
     </picture>
   );
+}
+
+/** Hareket azaltma, veri tasarrufu ya da çok yavaş bağlantıda film inmez, kapak fotoğrafı kalır. */
+function canPlayFilm() {
+  const net = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+  if (net?.saveData || /2g/.test(net?.effectiveType ?? "")) return false;
+  return !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
 const STATUS: Record<string, string> = { completed: "Tamamlandı", ongoing: "İnşaat sürüyor", planned: "Planlanan proje" };
@@ -66,10 +78,18 @@ export function HeroSlider({ slides, eyebrow }: { slides: HeroSlide[]; eyebrow?:
   // Diğer kareler ilk kare (LCP) ve sayfa yüklendikten sonra indirilir: mobilde açılışı yavaşlatmasın
   const [rest, setRest] = useState(false);
   const count = slides.length;
+  // Film oynatılamazsa kapak fotoğrafına dönülür
+  const [films, setFilms] = useState(false);
+  const noFilm = useCallback(() => setFilms(false), []);
+  const film = films ? slides[idx].film : undefined;
+  const duration = film ? film.seconds * 1000 : INTERVAL;
 
   useEffect(() => {
     if (count < 2) return;
-    const start = () => window.setTimeout(() => setRest(true), 1500);
+    const start = () => window.setTimeout(() => {
+      setRest(true);
+      setFilms(canPlayFilm());
+    }, 1500);
     if (document.readyState === "complete") {
       const t = start();
       return () => window.clearTimeout(t);
@@ -89,9 +109,9 @@ export function HeroSlider({ slides, eyebrow }: { slides: HeroSlide[]; eyebrow?:
     const t = window.setTimeout(() => {
       setAnim(true);
       setIdx((i) => (i + 1) % count);
-    }, INTERVAL);
+    }, duration);
     return () => window.clearTimeout(t);
-  }, [idx, paused, count, rest]);
+  }, [idx, paused, count, rest, duration]);
 
   const go = (d: number) => show((idx + d + count) % count);
   // Parmakla kaydırma: yatay hareket 40 px'i geçerse önceki/sonraki proje (dikey kaydırmaya karışmaz)
@@ -139,6 +159,8 @@ export function HeroSlider({ slides, eyebrow }: { slides: HeroSlide[]; eyebrow?:
             className={`absolute inset-0 transition-opacity duration-[1400ms] ease-out ${i === idx ? "opacity-100" : "opacity-0"}`}
           >
             {i === 0 || i === idx || rest ? <SlideImage s={s} first={i === 0} active={i === idx} /> : null}
+            {/* Sırası yaklaşan film önceden iner; biten film, kare kaybolana kadar son karesinde bekler */}
+            {films && s.film && [idx, (idx + 1) % count, (idx - 1 + count) % count].includes(i) ? <HeroFilm film={s.film} active={i === idx} paused={paused} onFail={noFilm} /> : null}
           </div>
         ))}
       </div>
@@ -185,7 +207,7 @@ export function HeroSlider({ slides, eyebrow }: { slides: HeroSlide[]; eyebrow?:
             aria-live="polite"
           >
             {eyebrow ? (
-              <p className="eyebrow mb-5 hidden items-center gap-4 text-gilt md:flex">
+              <p className="eyebrow mb-5 hidden items-center gap-4 text-fg md:flex">
                 <span className="h-px w-10 bg-current" aria-hidden="true" />
                 {eyebrow}
               </p>
@@ -252,7 +274,7 @@ export function HeroSlider({ slides, eyebrow }: { slides: HeroSlide[]; eyebrow?:
                     <span className="relative block h-[3px] w-full overflow-hidden bg-white/30">
                       <span
                         className={`absolute inset-y-0 start-0 bg-gilt ${i === idx ? (paused ? "w-full" : "hero-progress") : i < idx ? "w-full" : "w-0"}`}
-                        style={{ animationDuration: `${INTERVAL}ms` }}
+                        style={{ animationDuration: `${duration}ms` }}
                       />
                     </span>
                   </button>
@@ -278,7 +300,7 @@ export function HeroSlider({ slides, eyebrow }: { slides: HeroSlide[]; eyebrow?:
                     <span className="relative block h-[2px] w-12 lg:w-24 overflow-hidden bg-white/20">
                       <span
                         className={`absolute inset-y-0 start-0 bg-gilt ${i === idx ? (paused ? "w-full" : "hero-progress") : i < idx ? "w-full" : "w-0"}`}
-                        style={{ animationDuration: `${INTERVAL}ms` }}
+                        style={{ animationDuration: `${duration}ms` }}
                       />
                     </span>
                     <span className="eyebrow mt-3 hidden max-w-24 truncate !text-xs lg:block">{s.title}</span>
