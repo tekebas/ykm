@@ -17,7 +17,7 @@ import { MeetingVideo, type MeetingCue } from "./MeetingVideo";
 export async function MeetingFilm({ stepsHref, ldPath }: { stepsHref: string; /** Verilirse VideoObject üretilir (tek sayfada). */ ldPath?: string }) {
   const [lang, t, L] = await Promise.all([getLang(), getT(), getLocalizer()]);
   const poster = getImageProps({ src: withBase(film.poster), alt: "", width: film.width, height: film.height, quality: 70 }).props.src;
-  const lead = t("Daire planlarını perdeye yansıtıyor, projeyi kat maliklerinin karşısında anlatıyoruz. Bu görüntüler kentsel dönüşüm çalışmalarımız kapsamında yaptığımız bir toplantıdan.");
+  const lead = t("Evini yenileyecek insanın aklında çok soru olur: Ödemeyi nasıl yapacağız, teminatımız ne, inşaat ne kadar sürer? Toplantılarımızda bunları bütün komşuların önünde açık açık konuşuyoruz. Kararı da sizlere bırakıyoruz.");
   const label = t("Kat malikleri toplantısından konuşmalar: sahnede masa, perdede daire planı, salonda kat malikleri");
   // Altyazı: konuşmanın düzeltilmiş dökümü; `at` filmdeki saniye. Film yeniden kurgulanırsa birlikte güncellenir.
   const cues: MeetingCue[] = [
@@ -37,9 +37,9 @@ export async function MeetingFilm({ stepsHref, ldPath }: { stepsHref: string; /*
     { at: 63.7, chapter: t("Karar sizin"), text: t("Bunun karar mercii sizlersiniz.") },
   ];
   const facts = [
-    [t("Perdede"), t("Daire planı, brüt ve net alanıyla")],
-    [t("Salonda"), t("Kat malikleri, hep birlikte")],
-    [t("Sonrasında"), t("Binanıza özel ücretsiz ön analiz")],
+    [t("Teknik şartname"), t("Kullanılacak malzeme ve markalar yazılı olarak belirlenir.")],
+    [t("Teminat"), t("Kat maliklerinin güvencesi sözleşmeyle kayıt altına alınır.")],
+    [t("Denetim"), t("İnşaat, maliklerin belirlediği heyetle birlikte düzenli olarak incelenir.")],
   ];
   return (
     <section id={film.anchor} aria-labelledby="toplanti-baslik" className="relative isolate scroll-mt-20 overflow-hidden bg-night text-fg">

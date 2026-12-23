@@ -137,6 +137,7 @@ class Command(BaseCommand):
             **{f: spec[f] for f in KUNYE if spec.get(f)},
             summary=spec["summary"],
             cover_image=cover,
+            mobile_cover=self._mobile_cover(spec),
             video_url=spec.get("video_url", ""),
             is_visualization=spec.get("is_visualization", False),
             seo_title=self._seo_title(spec),
@@ -164,6 +165,8 @@ class Command(BaseCommand):
                 named += [(f"{spec['title']} — {w} {i}", f) for i, f in enumerate(spec.get(key, []), start=1)]
             if spec.get("cover_photo"):
                 named.append((f"{spec['title']} — kapak", spec["cover_photo"]))
+            if spec.get("mobile_cover"):
+                named.append((f"{spec['title']} — mobil kapak", spec["mobile_cover"]))
             for title, filename in named:
                 img = Image.objects.filter(title=title, collection__name=portfolio.COLLECTION).first()
                 if img is None:
@@ -196,6 +199,10 @@ class Command(BaseCommand):
 
     def _cover_photo(self, spec):
         return self._image(spec["cover_photo"], f"{spec['title']} — kapak") if spec.get("cover_photo") else None
+
+    def _mobile_cover(self, spec):
+        name = spec.get("mobile_cover")
+        return self._image(name, f"{spec['title']} — mobil kapak") if name else None
 
     def _add_photos(self, page, spec):
         """Gerçek fotoğrafları galeriye ekler: `real_photos` başa, `site_photos` sona.
@@ -287,6 +294,7 @@ class Command(BaseCommand):
             ("neighbourhood", self._neighbourhood(spec)),
             ("is_visualization", spec.get("is_visualization")),
             ("video_url", spec.get("video_url")),
+            ("mobile_cover", self._mobile_cover(spec)),
             *((f, spec.get(f)) for f in KUNYE),
         ):
             # boşsa ya da önceki aktarımın değeri duruyorsa (replaces_kunye; editör değiştirmemiş) yaz

@@ -99,7 +99,7 @@ function Hero({
     unit_count?: number | null;
     floor_count?: number | null;
     hero?: Img;
-    hero_square?: Img;
+    hero_tall?: Img;
     cover?: Img;
     thumb?: Img;
   };
@@ -117,6 +117,7 @@ function Hero({
         p.floor_count ? t("{n} kat", { n: p.floor_count }) : "",
       ].filter(Boolean),
       url: (p.hero ?? p.cover ?? p.thumb)!.url,
+      tallUrl: p.hero_tall?.url,
     }));
 
   // Ana sayfa: açılış ekranı gayrimenkul projesi vitrini; kentsel dönüşüm mesajı hemen altındaki bölümde
