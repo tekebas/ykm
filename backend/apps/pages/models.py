@@ -230,6 +230,16 @@ class ProjectPage(BasePage):
     cover_image = models.ForeignKey(
         "wagtailimages.Image", null=True, blank=True, on_delete=models.SET_NULL, related_name="+"
     )
+    mobile_cover = models.ForeignKey(
+        "wagtailimages.Image",
+        verbose_name="Mobil kapak (dikey)",
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="+",
+        help_text="Yalnız ana sayfa vitrininde, telefonda görünür. Boşsa galerinin ilk fotoğrafı dikeyse o, "
+        "değilse kapak kullanılır.",
+    )
     unit_count = models.PositiveIntegerField("Daire sayısı", null=True, blank=True)
     unit_mix = models.CharField("Daire tipleri", max_length=80, blank=True, help_text="Ör. 2+1, 3+1, 4+1")
     shop_count = models.PositiveSmallIntegerField("Dükkân sayısı", null=True, blank=True)
@@ -306,6 +316,7 @@ class ProjectPage(BasePage):
         ),
         FieldPanel("summary"),
         FieldPanel("cover_image"),
+        FieldPanel("mobile_cover"),
         FieldPanel("gallery"),
         FieldPanel("floor_plans"),
         FieldPanel("video_url"),

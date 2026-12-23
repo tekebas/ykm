@@ -27,6 +27,7 @@ Alanlar: status ("completed" | "ongoing" | "planned" | ""), district, neighbourh
 unit_mix, shop_count, commercial_area (dükkân m²), block_count, floor_count, floors_label, parking_floors,
 build_years ("2014–2015"), started_on / delivered_on (date), replaces_kunye ({alan: önceki aktarımın değeri}),
 is_visualization, caption, video_url, real_photos, site_photos, cover_photo,
+mobile_cover (dikey görsel; yalnız mobil vitrin, galeriye girmez; editör seçtiyse korunur),
 first (listede ilk sıraya al),
 floor_plans (kat planları; ProjectPage.floor_plans boşsa doldurulur, bkz. _plan).
 Var olan sayfalar için (import_portfolio yeniden çalışınca): boş künye alanları doldurulur;
@@ -47,7 +48,7 @@ def all_files(spec):
     """Bir projenin depodaki bütün görsel dosyaları (görselleştirme, plan, gerçek fotoğraf, kapak)."""
     files = spec["images"] + [pl["image"] for pl in spec.get("floor_plans", [])]
     files += spec.get("real_photos", []) + spec.get("site_photos", [])
-    return files + ([spec["cover_photo"]] if spec.get("cover_photo") else [])
+    return files + [spec[k] for k in ("cover_photo", "mobile_cover") if spec.get(k)]
 
 
 def _imgs(key, n):
@@ -285,6 +286,7 @@ PROJECTS = [
         "başlanıp Aralık 2028'de teslim edilmesi planlanıyor.",
         "replaces_summary": "Bahçelievler'de planladığımız iki bloklu konut projesi.",
         "images": _imgs("bahcelievler-konut", 6),
+        "mobile_cover": "bahcelievler-konut-dikey.webp",  # görsel 4: binanın tamamı, gökyüzü ve zemin uzatılmış
         "video_url": "/video/bahcelievler-konut-projesi.mp4",  # "YENİBOSNA 10645 PARSEL" tanıtım filmi
         "floor_plans": BAHCELIEVLER_PLANS,
         "is_visualization": True,
