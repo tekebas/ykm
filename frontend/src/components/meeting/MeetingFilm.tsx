@@ -17,7 +17,7 @@ import { MeetingVideo, type MeetingCue } from "./MeetingVideo";
 export async function MeetingFilm({ stepsHref, ldPath }: { stepsHref: string; /** Verilirse VideoObject üretilir (tek sayfada). */ ldPath?: string }) {
   const [lang, t, L] = await Promise.all([getLang(), getT(), getLocalizer()]);
   const poster = getImageProps({ src: withBase(film.poster), alt: "", width: film.width, height: film.height, quality: 70 }).props.src;
-  const lead = t("Evini yenileyecek insanın aklında çok soru olur: Ödemeyi nasıl yapacağız, teminatımız ne, inşaat ne kadar sürer? Bu toplantıda bunları bütün komşuların önünde açık açık konuştuk. Kararı da onlara bıraktık.");
+  const lead = t("Evini yenileyecek insanın aklında çok soru olur: Ödemeyi nasıl yapacağız, teminatımız ne, inşaat ne kadar sürer? Toplantılarımızda bunları bütün komşuların önünde açık açık konuşuyoruz. Kararı da sizlere bırakıyoruz.");
   const label = t("Kat malikleri toplantısından konuşmalar: sahnede masa, perdede daire planı, salonda kat malikleri");
   // Altyazı: konuşmanın düzeltilmiş dökümü; `at` filmdeki saniye. Film yeniden kurgulanırsa birlikte güncellenir.
   const cues: MeetingCue[] = [

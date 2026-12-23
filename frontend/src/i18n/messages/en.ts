@@ -798,7 +798,7 @@ const messages: Messages = {
   "Kat malikleriyle": "In the same hall",
   "aynı salonda,": "as the owners,",
   "yüz yüze.": "face to face.",
-  "Evini yenileyecek insanın aklında çok soru olur: Ödemeyi nasıl yapacağız, teminatımız ne, inşaat ne kadar sürer? Bu toplantıda bunları bütün komşuların önünde açık açık konuştuk. Kararı da onlara bıraktık.": "Anyone about to rebuild their home has plenty of questions: How will we pay, what is our guarantee, how long will construction take? At this meeting we talked them through openly, in front of all the neighbours. And we left the decision to them.",
+  "Evini yenileyecek insanın aklında çok soru olur: Ödemeyi nasıl yapacağız, teminatımız ne, inşaat ne kadar sürer? Toplantılarımızda bunları bütün komşuların önünde açık açık konuşuyoruz. Kararı da sizlere bırakıyoruz.": "Anyone about to rebuild their home has plenty of questions: How will we pay, what is our guarantee, how long will construction take? At our meetings we talk them through openly, in front of all the neighbours. And we leave the decision to you.",
   "Kullanılacak malzeme ve markalar yazılı olarak belirlenir.": "The materials and brands to be used are set out in writing.",
   "Kat maliklerinin güvencesi sözleşmeyle kayıt altına alınır.": "The owners' security is recorded in the contract.",
   "Denetim": "Inspection",

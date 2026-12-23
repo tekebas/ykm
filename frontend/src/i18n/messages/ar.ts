@@ -801,7 +801,7 @@ const messages: Messages = {
   "Kat malikleriyle": "مع مالكي الشقق",
   "aynı salonda,": "في القاعة نفسها،",
   "yüz yüze.": "وجهًا لوجه.",
-  "Evini yenileyecek insanın aklında çok soru olur: Ödemeyi nasıl yapacağız, teminatımız ne, inşaat ne kadar sürer? Bu toplantıda bunları bütün komşuların önünde açık açık konuştuk. Kararı da onlara bıraktık.": "من يستعد لتجديد بيته تدور في ذهنه أسئلة كثيرة: كيف سندفع، وما الضمان، وكم يستغرق البناء؟ في هذا الاجتماع تحدثنا عنها بصراحة أمام جميع الجيران، وتركنا القرار لهم.",
+  "Evini yenileyecek insanın aklında çok soru olur: Ödemeyi nasıl yapacağız, teminatımız ne, inşaat ne kadar sürer? Toplantılarımızda bunları bütün komşuların önünde açık açık konuşuyoruz. Kararı da sizlere bırakıyoruz.": "من يستعد لتجديد بيته تدور في ذهنه أسئلة كثيرة: كيف سندفع، وما الضمان، وكم يستغرق البناء؟ في اجتماعاتنا نتحدث عنها بصراحة أمام جميع الجيران، ونترك القرار لكم.",
   "Kullanılacak malzeme ve markalar yazılı olarak belirlenir.": "تُحدَّد المواد والعلامات التجارية المستخدمة كتابةً.",
   "Kat maliklerinin güvencesi sözleşmeyle kayıt altına alınır.": "تُوثَّق ضمانات المالكين في العقد.",
   "Denetim": "المتابعة",
