@@ -292,6 +292,10 @@ export function videoLd(opts: {
   path: string;
   /** Filmin sayfadaki bölümü */
   anchor?: string;
+  /** ISO 8601 süre (PT67S) */
+  duration?: string;
+  /** Konuşma metni */
+  transcript?: string;
 }): Json | null {
   if (!opts.thumbnail || !opts.uploadDate) return null;
   return {
@@ -302,6 +306,8 @@ export function videoLd(opts: {
     contentUrl: absoluteMediaUrl(opts.contentUrl),
     thumbnailUrl: absoluteMediaUrl(opts.thumbnail),
     uploadDate: opts.uploadDate,
+    ...(opts.duration ? { duration: opts.duration } : {}),
+    ...(opts.transcript ? { transcript: opts.transcript } : {}),
     // Filmin konuşma dili Türkçe (çeviri sayfasında da)
     inLanguage: "tr-TR",
     url: `${absoluteUrl(opts.path)}#${opts.anchor ?? "tanitim-filmi"}`,
