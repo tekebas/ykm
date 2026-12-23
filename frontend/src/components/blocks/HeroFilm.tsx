@@ -6,7 +6,8 @@ import type { HeroFilm as Film } from "@/lib/hero-films";
 import { withBase } from "@/lib/site";
 
 /**
- * Vitrin karesinin filmi: kapak fotoğrafının üstünde durur, gerçekten oynamaya başlayınca yumuşakça belirir.
+ * Vitrin karesinin filmi: kapak fotoğrafının üstünde durur, gerçekten oynamaya başlayınca görünür
+ * (yumuşak geçişi karenin kendisi yapar).
  * Kare etkinleşince baştan oynar, bitince son karede bekler; ekrandan çıkınca ya da `paused` iken durur.
  * Oynatılamazsa `onFail` çağrılır ve kapak fotoğrafı kalır.
  */
@@ -55,7 +56,7 @@ export function HeroFilm({ film, active, paused, onFail }: { film: Film; active:
       tabIndex={-1}
       onPlaying={() => setShown(true)}
       onError={onFail}
-      className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ease-out ${shown ? "opacity-100" : "opacity-0"}`}
+      className={`absolute inset-0 h-full w-full object-cover ${shown ? "opacity-100" : "opacity-0"}`}
     />
   );
 }
