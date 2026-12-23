@@ -63,7 +63,7 @@ async function ProjectRow({ p, index, total, flip, priority }: { p: ProjectSumma
           </span>
           <span className="h-px flex-1 bg-fg/15" aria-hidden="true" />
         </div>
-        <p className="eyebrow !text-xs text-stone-500 md:mt-8 md:!text-xs">{[p.district ? t(p.district) : null, t("İstanbul")].filter(Boolean).join(", ")}</p>
+        <p className="eyebrow !text-xs text-stone-500 md:mt-8 md:!text-xs">{[p.district ? t(p.district) : null, t("İstanbul")].filter(Boolean).join(t(", "))}</p>
         <h3 className="display mt-1.5 text-[1.55rem] font-semibold leading-[1.08] md:mt-4 md:text-6xl md:leading-[1.02]">
           <Link href={p.path} className="transition-colors hover:text-accent">
             {p.title}
@@ -104,11 +104,11 @@ export async function ProjectIndex({ page, path }: { page: ProjectIndexPage; pat
   const count = (k: ProjectStatus) => real.filter((p) => p.status === k).length;
   const districts = new Set(real.map((p) => p.district).filter(Boolean)).size;
   const stats = [
-    { label: "Proje", value: real.length || projects.length },
+    { label: "Proje [sayaç]", value: real.length || projects.length },
     { label: "Tamamlanan", value: count("completed") },
     { label: "Devam eden", value: count("ongoing") },
     { label: "Planlanan", value: count("planned") },
-    { label: "İlçe", value: districts },
+    { label: "İlçe [sayaç]", value: districts },
   ]
     .filter((x) => x.value > 0)
     .slice(0, 4)

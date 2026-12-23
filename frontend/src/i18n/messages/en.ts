@@ -42,7 +42,7 @@ const messages: Messages = {
   "{title} için süreç, başvuru yerleri ve sık sorulan sorular.": "The process, where to apply and frequently asked questions for {title}.",
   "{title} planı": "{title} plan",
   "{title} planını büyüt": "Enlarge the {title} plan",
-  "{title} projesini incele": "View the {title} project",
+  "{title} projesini incele": "View {title}",
   "{title} tanıtım filmi": "{title} promotional film",
   "{year} yılında kurucumuz {founder} tarafından bir aile şirketi olarak temelleri atılan Kanca İnşaat, bugün 2. nesil temsilcimiz {leader} ile {partner} tarafından yürütülmektedir. Bağcılar, Bahçelievler, Esenyurt ve Beylikdüzü başta olmak üzere İstanbul'un çeşitli bölgelerinde binlerce aileyi ev sahibi yaptık.": "Founded as a family business in {year} by our founder {founder}, Kanca İnşaat is run today by {leader}, our second-generation representative, together with {partner}. We have helped thousands of families become homeowners across Istanbul, above all in Bağcılar, Bahçelievler, Esenyurt and Beylikdüzü.",
   "15 MB'tan büyük": "larger than 15 MB",
@@ -830,6 +830,10 @@ const messages: Messages = {
   "Karar sizin": "The decision is yours",
   "Bizimle veya bir başkasıyla, kiminle yol yürüyeceğinize siz karar vereceksiniz.": "With us or with someone else, you will decide who you go forward with.",
   "Bunun karar mercii sizlersiniz.": "You are the ones who decide this.",
+  "Planlar": "Plans",
+  "Proje [sayaç]": "Projects",
+  "İlçe [sayaç]": "Districts",
+  ", ": ", ",
 };
 
 export default messages;

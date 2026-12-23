@@ -15,11 +15,12 @@ import { RichText } from "./RichText";
 import { FOUNDING } from "@/lib/brands";
 import { CountUp } from "@/components/motion/CountUp";
 import { getLocalizer, localizeHtml } from "@/i18n/paths";
-import { getT } from "@/i18n/server";
+import { getLang, getT } from "@/i18n/server";
 import type { TFunction } from "@/i18n/translate";
 
 /** Çeviri ve adres yerelleştirme: StreamField bir kez alır, yardımcı bileşenlere geçer. */
-type I18n = { t: TFunction; L: (href: string) => string };
+/** `tr`: panelde yazılan görsel açıklamaları (alt) Türkçedir; başka dillerde gösterilmez. */
+type I18n = { t: TFunction; L: (href: string) => string; tr: boolean };
 
 /** Kentsel Dönüşüm sayfasındaki hesaplama girişi: araçların kendisi /kentsel-donusum/hesaplama/ sayfasında. */
 const CALC_TOOLS = [
@@ -159,7 +160,7 @@ function Hero({
       {image ? (
         // Editör görseli: tam genişlik arka plan + okunabilirlik için koyu degrade
         <>
-          <Image src={withBase(image.url)} alt={image.alt} fill priority={isFirst} sizes="100vw" className="-z-20 object-cover" />
+          <Image src={withBase(image.url)} alt={i18n.tr ? image.alt : ""} fill priority={isFirst} sizes="100vw" className="-z-20 object-cover" />
           <div className="absolute inset-0 -z-10 bg-gradient-to-r rtl:bg-gradient-to-l from-night via-night/80 to-night/20" aria-hidden="true" />
         </>
       ) : (
@@ -331,7 +332,7 @@ function ServiceCards({ items, i18n }: { items: ServiceItem[]; i18n: I18n }) {
             {it.image ? (
               <Image
                 src={withBase(it.image.url)}
-                alt={it.image.alt || ""}
+                alt={i18n.tr ? it.image.alt || "" : it.title || ""}
                 fill
                 sizes="(min-width: 1280px) 25vw, (min-width: 768px) 50vw, 80vw"
                 className="object-cover transition-transform duration-[1.6s] ease-out group-hover:scale-[1.06] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
@@ -380,8 +381,8 @@ export async function StreamField({
   /** Açılış bloğunun hemen altına giren bölüm (ana sayfa: kat malikleri toplantısı filmi) */
   afterHero?: React.ReactNode;
 }) {
-  const [t, L] = await Promise.all([getT(), getLocalizer()]);
-  const i18n: I18n = { t, L };
+  const [t, L, lang] = await Promise.all([getT(), getLocalizer(), getLang()]);
+  const i18n: I18n = { t, L, tr: lang === "tr" };
   const html = (h: string) => localizeHtml(h ?? "", L);
   // Sayfada tek H1: yalnız ilk hero bloğu (sayfa başlığı ayrıca H1 değilse)
   const h1HeroId = hasH1 ? null : (blocks.find((b) => b.type === "hero")?.id ?? null);

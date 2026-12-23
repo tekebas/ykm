@@ -24,13 +24,13 @@ function posterSrc(url: string) {
 type GalleryValue = { is_active?: boolean; anchor?: string; heading?: string; images: { image: Img; caption?: string; alt?: string }[] };
 
 /** Proje galerisi bloğu → görüntüleyici öğeleri (pasif blok ve boş görsel atlanır). */
-function galleryOf(blocks: StreamBlock[], fallbackHeading: string): { heading: string; anchor: string; items: GalleryItem[] } | null {
+function galleryOf(blocks: StreamBlock[], fallbackHeading: string, cmsAlt: boolean): { heading: string; anchor: string; items: GalleryItem[] } | null {
   const b = blocks.find((x) => x.type === "gallery" && (x.value as GalleryValue).is_active !== false);
   if (!b) return null;
   const v = b.value as GalleryValue;
   const items = v.images
     .filter((g) => g.image)
-    .map((g) => ({ url: g.image!.url, width: g.image!.width, height: g.image!.height, alt: g.alt || "", caption: g.caption || "" }));
+    .map((g) => ({ url: g.image!.url, width: g.image!.width, height: g.image!.height, alt: cmsAlt ? g.alt || "" : "", caption: g.caption || "" }));
   return items.length ? { heading: v.heading || fallbackHeading, anchor: v.anchor || "galeri", items } : null;
 }
 
@@ -46,9 +46,9 @@ function shops(count?: number | null, area?: number | null, intl = "tr-TR") {
 export async function ProjectDetail({ page: p, path }: { page: ProjectPage; path: string }) {
   const [lang, t, L] = await Promise.all([getLang(), getT(), getLocalizer()]);
   const intl = LANG_META[lang].intl;
-  const place = [p.neighbourhood?.name, p.district?.name ? t(p.district.name) : null].filter(Boolean).join(", ");
+  const place = [p.neighbourhood?.name, p.district?.name ? t(p.district.name) : null].filter(Boolean).join(t(", "));
   const facts: [string, string | number | null | undefined][] = [
-    ["Konum", place ? `${place}, ${t("İstanbul")}` : null],
+    ["Konum", place ? `${place}${t(", ")}${t("İstanbul")}` : null],
     ["Durum", STATUS_LABEL[p.status] ? t(STATUS_LABEL[p.status]) : null],
     ["Dönüşüm modeli", DELIVERY_LABEL[p.delivery_type] ? t(DELIVERY_LABEL[p.delivery_type]) : undefined],
     ["Daire", p.unit_count],
@@ -68,7 +68,7 @@ export async function ProjectDetail({ page: p, path }: { page: ProjectPage; path
   const shownFacts = facts.filter(([, v]) => v !== null && v !== undefined && v !== "");
   // Kapakta yalnız ana künye (en çok 5); tamamı "Proje hakkında" bölümündeki listede
   const heroFacts = shownFacts.filter(([k]) => HERO_FACTS.has(k)).slice(0, 5);
-  const gallery = galleryOf(p.gallery, t("Proje görselleri"));
+  const gallery = galleryOf(p.gallery, t("Proje görselleri"), lang === "tr");
   const plans = (p.floor_plans ?? []).filter((b) => b.type === "plan").map((b) => b.value as unknown as FloorPlan).filter((x) => x.image);
   const sections: [string, string][] = [
     ["proje-hakkinda", t("Proje hakkında")],
@@ -95,7 +95,7 @@ export async function ProjectDetail({ page: p, path }: { page: ProjectPage; path
         {p.cover_image ? (
           <Image
             src={withBase(p.cover_image.url)}
-            alt={p.cover_image.alt}
+            alt={lang === "tr" ? p.cover_image.alt : p.title}
             fill
             priority
             sizes="100vw"
