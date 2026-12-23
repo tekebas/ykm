@@ -78,7 +78,7 @@ export function FloorPlans({ plans, title }: { plans: FloorPlan[]; title: string
   return (
     <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
       {/* Plan listesi */}
-      <div role="tablist" aria-label="Planlar" aria-orientation="vertical" className="-mx-5 flex gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none] lg:col-span-4 lg:mx-0 lg:flex-col lg:overflow-visible lg:px-0 lg:pb-0">
+      <div role="tablist" aria-label={t("Planlar")} aria-orientation="vertical" className="-mx-5 flex gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none] lg:col-span-4 lg:mx-0 lg:flex-col lg:overflow-visible lg:px-0 lg:pb-0">
         {items.map((p, i) => {
           const on = i === active;
           return (

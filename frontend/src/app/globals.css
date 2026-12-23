@@ -13,8 +13,9 @@
 @import "@fontsource/ibm-plex-sans-arabic/arabic-400.css";
 @import "@fontsource/ibm-plex-sans-arabic/arabic-500.css";
 @import "@fontsource/ibm-plex-sans-arabic/arabic-600.css";
-@import "@fontsource/amiri/arabic-400.css";
-@import "@fontsource/amiri/arabic-700.css";
+/* Başlıklar: Markazi Text (çağdaş Arapça serif; Cormorant'a yakın ağırlıkta, eğik biçimi yoktur) */
+@import "@fontsource/markazi-text/arabic-500.css";
+@import "@fontsource/markazi-text/arabic-600.css";
 
 /*
  * Görsel kimlik "Lacivert & Altın" (12/2026): sitenin tamamı koyu lacivert kurumsal tema.
@@ -345,8 +346,10 @@ body:has([data-quote-page]) .closing-cta { display: none; }
  */
 :root:lang(ar) {
   --font-sans: "IBM Plex Sans Arabic", "Jost", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-  --font-serif: "Amiri", "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-serif: "Markazi Text", "Cormorant Garamond", Georgia, "Times New Roman", serif;
 }
+/* Arapçada eğik (italik) yazı yoktur; tarayıcının yapay eğmesi harfleri bozar. Vurgu yalnız renkle kalır. */
+:lang(ar) em, :lang(ar) i, :lang(ar) .italic { font-style: normal; }
 :lang(ar) * { letter-spacing: 0 !important; }
 :lang(ar) body { line-height: 1.8; }
 :lang(ar) .display { line-height: 1.35; }

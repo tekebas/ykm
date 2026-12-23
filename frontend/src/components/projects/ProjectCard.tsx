@@ -87,7 +87,7 @@ export async function ProjectTile({
       {img ? (
         <Image
           src={withBase(img.url)}
-          alt={[p.title, p.district ? t(p.district) : null].filter(Boolean).join(", ")}
+          alt={[p.title, p.district ? t(p.district) : null].filter(Boolean).join(t(", "))}
           fill
           sizes={sizes}
           className="object-cover transition-transform duration-[1.6s] ease-out group-hover:scale-[1.07] motion-reduce:transition-none motion-reduce:group-hover:scale-100"

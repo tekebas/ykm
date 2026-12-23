@@ -8,6 +8,8 @@ import en from "./messages/en";
  * Değişken: `t("{n} daire", { n: 12 })`.
  * Çoğul: çeviride `{n#one:# apartment|other:# apartments}` yazılır; `#` sayının yerini alır, biçim
  * dilin çoğul kuralına göre seçilir (Arapça: zero/one/two/few/many/other). Bulunmayan biçim `other`a düşer.
+ * Bağlam: aynı Türkçe sözcük başka dilde farklı çevrilecekse anahtara ` [bağlam]` eklenir
+ * (`t("Proje [sayaç]")`); Türkçe sitede köşeli parantezli kısım gösterilmez.
  */
 export type Messages = Record<string, string>;
 export type TFunction = (text: string, vars?: Record<string, string | number | null | undefined>) => string;
@@ -41,5 +43,5 @@ export function interpolate(text: string, vars?: Record<string, string | number 
 }
 
 export function makeT(lang: Lang, messages: Messages = MESSAGES[lang]): TFunction {
-  return (text, vars) => interpolate(messages[text] ?? text, vars, lang);
+  return (text, vars) => interpolate(messages[text] ?? text.replace(/\s\[[^\]]+\]$/, ""), vars, lang);
 }
