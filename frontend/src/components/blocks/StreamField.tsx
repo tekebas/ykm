@@ -1,3 +1,5 @@
+import { Fragment } from "react";
+
 import Image from "next/image";
 import Link from "next/link";
 
@@ -364,6 +366,7 @@ export async function StreamField({
   hasH1 = false,
   showcase = false,
   introExtra,
+  afterHero,
 }: {
   blocks: StreamBlock[];
   hasH1?: boolean;
@@ -371,6 +374,8 @@ export async function StreamField({
   showcase?: boolean;
   /** Ana sayfada kentsel dönüşüm mesajının altına eklenen içerik (imar sorgusu) */
   introExtra?: React.ReactNode;
+  /** Açılış bloğunun hemen altına giren bölüm (ana sayfa: kat malikleri toplantısı filmi) */
+  afterHero?: React.ReactNode;
 }) {
   const [t, L] = await Promise.all([getT(), getLocalizer()]);
   const i18n: I18n = { t, L };
@@ -386,7 +391,12 @@ export async function StreamField({
         const idx = !hasH1 && v.heading && b.type !== "hero" && b.type !== "cta_banner" ? ++n : undefined;
         switch (b.type) {
           case "hero":
-            return <Hero key={b.id} v={v} isFirst={b.id === h1HeroId} showcase={showcase && b.id === h1HeroId} introExtra={introExtra} i18n={i18n} />;
+            return (
+              <Fragment key={b.id}>
+                <Hero v={v} isFirst={b.id === h1HeroId} showcase={showcase && b.id === h1HeroId} introExtra={introExtra} i18n={i18n} />
+                {b.id === h1HeroId ? afterHero : null}
+              </Fragment>
+            );
           case "rich_text":
             // Hakkımızda > Tarihçemiz: kuruluş yılı büyük rakamla, metin panelden
             if (v.anchor === "tarihce")

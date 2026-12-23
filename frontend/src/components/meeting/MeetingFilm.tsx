@@ -1,0 +1,75 @@
+import { getImageProps } from "next/image";
+import Link from "next/link";
+
+import { JsonLd } from "@/components/JsonLd";
+import { getLocalizer } from "@/i18n/paths";
+import { getLang, getT } from "@/i18n/server";
+import { videoLd } from "@/lib/jsonld";
+import { MEETING_FILM as film } from "@/lib/meeting";
+import { withBase } from "@/lib/site";
+
+import { MeetingVideo } from "./MeetingVideo";
+
+/**
+ * Kat malikleri toplantısı: ana sayfa ve Kentsel Dönüşüm sayfasında filmli sahne.
+ * Toplantının yeri, tarihi ve hangi projeye ait olduğu bilinmediği için yazılmaz (CLAUDE.md §7).
+ */
+export async function MeetingFilm({ stepsHref, ldPath }: { stepsHref: string; /** Verilirse VideoObject üretilir (tek sayfada). */ ldPath?: string }) {
+  const [lang, t, L] = await Promise.all([getLang(), getT(), getLocalizer()]);
+  const poster = getImageProps({ src: withBase(film.poster), alt: "", width: film.width, height: film.height, quality: 70 }).props.src;
+  const lead = t("Daire planlarını perdeye yansıtıyor, projeyi kat maliklerinin karşısında anlatıyoruz. Bu görüntüler kentsel dönüşüm çalışmalarımız kapsamında yaptığımız bir toplantıdan.");
+  const label = t("Kat malikleri toplantısından sessiz görüntüler: sahnede masa, perdede daire planı, salonda kat malikleri");
+  const facts = [
+    [t("Perdede"), t("Daire planı, brüt ve net alanıyla")],
+    [t("Salonda"), t("Kat malikleri, hep birlikte")],
+    [t("Sonrasında"), t("Binanıza özel ücretsiz ön analiz")],
+  ];
+  return (
+    <section id={film.anchor} aria-labelledby="toplanti-baslik" className="relative isolate scroll-mt-20 overflow-hidden bg-night text-fg">
+      {/* Zemin: salonun bulanık ışığı; yazı tarafı lacivertle kapanır */}
+      <div className="absolute inset-0 -z-10 bg-cover bg-center" style={{ backgroundImage: `url(${withBase(film.backdrop)})` }} aria-hidden="true" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-night/85 via-night/80 to-night lg:bg-gradient-to-r lg:from-night lg:via-night/90 lg:to-night/25 rtl:lg:bg-gradient-to-l" aria-hidden="true" />
+      <div className="container-x grid gap-12 py-16 md:py-24 lg:grid-cols-12 lg:items-center lg:gap-16 lg:py-28">
+        <div className="lg:col-span-7">
+          <p className="eyebrow flex items-center gap-4 text-gilt">
+            {t("Kat malikleri toplantısı")} <span className="h-px w-12 bg-gilt/50" aria-hidden="true" />
+          </p>
+          <h2 id="toplanti-baslik" className="display mt-5 text-[2.9rem] font-semibold leading-[0.98] md:text-7xl xl:text-[5.5rem]">
+            {t("Kat malikleriyle")} <em className="inline-block text-gilt">{t("aynı salonda,")}</em> {t("yüz yüze.")}
+          </h2>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-stone-700 md:mt-8 md:text-xl">{lead}</p>
+          {/* Mobilde sayfa uzamasın: üç kısa not yalnız geniş ekranda */}
+          <dl className="mt-12 hidden max-w-2xl grid-cols-3 border-t hairline-light md:grid">
+            {facts.map(([k, v]) => (
+              <div key={k} className="py-6 pe-6">
+                <dt className="eyebrow text-gilt">{k}</dt>
+                <dd className="mt-2 text-[17px] leading-snug">{v}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4 md:mt-10">
+            <Link href={L("/iletisim/")} className="btn btn-gilt">
+              {t("Binanız için görüşelim")} <span className="dir-arrow" aria-hidden="true">→</span>
+            </Link>
+            <Link href={stepsHref} className="link-line text-fg hover:text-gilt">
+              {t("Süreci adım adım görün")}
+            </Link>
+          </div>
+        </div>
+        {/* Film: altın köşe çizgisiyle çerçevelenmiş dikey kadraj; mobilde başlıktan hemen önce */}
+        <div className="relative order-first mx-auto w-full max-w-[30rem] lg:order-none lg:col-span-5">
+          <span className="absolute -end-3 -top-3 h-2/5 w-2/5 border-e-2 border-t-2 border-gilt md:-end-5 md:-top-5" aria-hidden="true" />
+          <span className="absolute -bottom-3 -start-3 h-2/5 w-2/5 border-b-2 border-s-2 border-gilt md:-bottom-5 md:-start-5" aria-hidden="true" />
+          <div className="relative shadow-[0_50px_90px_-30px_rgb(0_0_0/0.8)]">
+            <MeetingVideo src={withBase(film.video)} poster={poster} width={film.width} height={film.height} label={label} />
+          </div>
+        </div>
+      </div>
+      {ldPath ? (
+        <JsonLd
+          data={videoLd({ lang, name: t("Kat malikleri toplantısı"), description: lead, contentUrl: film.video, thumbnail: film.poster, uploadDate: film.uploadDate, path: ldPath, anchor: film.anchor })}
+        />
+      ) : null}
+    </section>
+  );
+}

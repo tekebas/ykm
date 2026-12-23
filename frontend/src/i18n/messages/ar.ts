@@ -795,6 +795,22 @@ const messages: Messages = {
   "Avrupa Yakası": "الجانب الأوروبي",
   "Anadolu Yakası": "الجانب الآسيوي",
   "dubleks": "دوبلكس",
+  "Kat malikleri toplantısı": "اجتماع مالكي الشقق",
+  "Kat malikleri toplantısından sessiz görüntüler: sahnede masa, perdede daire planı, salonda kat malikleri": "لقطات صامتة من اجتماع مالكي الشقق: طاولة على المنصة، ومخطط شقة على الشاشة، والمالكون في القاعة",
+  "Kat malikleriyle": "مع مالكي الشقق",
+  "aynı salonda,": "في القاعة نفسها،",
+  "yüz yüze.": "وجهًا لوجه.",
+  "Daire planlarını perdeye yansıtıyor, projeyi kat maliklerinin karşısında anlatıyoruz. Bu görüntüler kentsel dönüşüm çalışmalarımız kapsamında yaptığımız bir toplantıdan.": "نعرض مخططات الشقق على الشاشة ونشرح المشروع أمام المالكين. هذه اللقطات من اجتماع عقدناه ضمن أعمالنا في التحول الحضري.",
+  "Perdede": "على الشاشة",
+  "Daire planı, brüt ve net alanıyla": "مخطط الشقة بمساحتيه الإجمالية والصافية",
+  "Salonda": "في القاعة",
+  "Kat malikleri, hep birlikte": "مالكو الشقق مجتمعين",
+  "Sonrasında": "بعد ذلك",
+  "Binanıza özel ücretsiz ön analiz": "تحليل أولي مجاني خاص بمبناك",
+  "Binanız için görüşelim": "لنتحدث عن مبناك",
+  "Süreci adım adım görün": "تعرّف على العملية خطوة بخطوة",
+  "Videoyu durdur": "إيقاف الفيديو",
+  "Videoyu oynat": "تشغيل الفيديو",
 };
 
 export default messages;

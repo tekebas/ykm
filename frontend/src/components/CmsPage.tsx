@@ -7,6 +7,7 @@ import { Brands, HistoryTeaser } from "@/components/brand/Brands";
 import { DistrictQuestions, KbIndex, KbQuestions, KdHub, KdSubnav } from "@/components/kb/KbChrome";
 import { ContactDetails } from "@/components/contact/ContactDetails";
 import { JsonLd } from "@/components/JsonLd";
+import { MeetingFilm } from "@/components/meeting/MeetingFilm";
 import { Breadcrumbs, PageHeader, PhotoHeader, ProcessHeader } from "@/components/PageChrome";
 import { ProjectDetail } from "@/components/projects/ProjectDetail";
 import { ProjectIndex } from "@/components/projects/ProjectIndex";
@@ -53,7 +54,7 @@ export async function CmsPage({ path, page: given }: { path: string; page?: AnyP
             const at = cut === -1 ? p.body.length : cut;
             return (
               <>
-                <StreamField blocks={p.body.slice(0, at)} showcase introExtra={<ZoningIntroBox />} />
+                <StreamField blocks={p.body.slice(0, at)} showcase introExtra={<ZoningIntroBox />} afterHero={<MeetingFilm stepsHref={L("/kentsel-donusum/")} />} />
                 <KbQuestions limit={4} />
                 <HistoryTeaser />
                 <Brands />
@@ -96,6 +97,7 @@ export async function CmsPage({ path, page: given }: { path: string; page?: AnyP
           {isKdHub ? (
             <>
               <StreamField blocks={p.body.slice(0, heroFirst ? 1 : 0)} hasH1={!heroFirst} />
+              <MeetingFilm stepsHref={`#${kdStepsAnchor}`} ldPath={path} />
               <ZoningSection />
               <KdHub />
               <KbQuestions />
