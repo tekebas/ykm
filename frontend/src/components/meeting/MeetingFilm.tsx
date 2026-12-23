@@ -37,9 +37,9 @@ export async function MeetingFilm({ stepsHref, ldPath }: { stepsHref: string; /*
     { at: 63.7, chapter: t("Karar sizin"), text: t("Bunun karar mercii sizlersiniz.") },
   ];
   const facts = [
-    [t("Önce gezin"), t("Yaptığımız binaları gelip yerinde görün.")],
-    [t("Sonra okuyun"), t("Şartnameyi ve sözleşme örneğini imzadan önce inceleyin.")],
-    [t("Kararı siz verin"), t("Bizimle ya da bir başkasıyla, son söz sizin.")],
+    [t("Teknik şartname"), t("Kullanılacak malzeme ve markalar yazılı olarak belirlenir.")],
+    [t("Teminat"), t("Kat maliklerinin güvencesi sözleşmeyle kayıt altına alınır.")],
+    [t("Denetim"), t("İnşaat, maliklerin belirlediği heyetle birlikte düzenli olarak incelenir.")],
   ];
   return (
     <section id={film.anchor} aria-labelledby="toplanti-baslik" className="relative isolate scroll-mt-20 overflow-hidden bg-night text-fg">
