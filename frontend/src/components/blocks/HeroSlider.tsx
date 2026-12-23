@@ -217,7 +217,7 @@ export function HeroSlider({ slides, eyebrow }: { slides: HeroSlide[]; eyebrow?:
               {status ? <span className="tone-gold px-3 py-1 text-sm font-semibold uppercase tracking-[0.12em]">{status}</span> : null}
               {place ? <span>{place}</span> : null}
             </p>
-            <p className={`display rise rise-2 ${anim ? "hero-in hero-in-2" : ""} mt-3 text-[2.9rem] font-semibold leading-[0.95] md:mt-6 md:text-8xl xl:text-[7.5rem]`}>{cur.title}</p>
+            <p className={`display rise rise-2 ${anim ? "hero-in hero-in-2" : ""} mt-3 text-[2.9rem] max-md:rtl:text-[2.2rem] font-semibold leading-[0.95] md:mt-6 md:text-8xl xl:text-[7.5rem]`}>{cur.title}</p>
             {cur.facts?.length ? (
               <>
                 {/* Mobil: künye rakamları büyük, açıklaması küçük ("80" / "bağımsız bölüm") */}

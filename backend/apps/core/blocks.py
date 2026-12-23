@@ -85,8 +85,8 @@ class ProjectChooserBlock(blocks.PageChooserBlock):
             "cover": image_rep(getattr(p, "cover_image", None), "fill-1600x1000"),
             # tam ekran vitrin (hero): geniş ekranda yumuşamasın
             "hero": image_rep(getattr(p, "cover_image", None), "fill-2400x1350"),
-            # mobil vitrin: galerinin ilk fotoğrafı dikeyse ekranı o doldurur (yoksa kapak kırpılır)
-            "hero_tall": image_rep(first_portrait(p), "width-1200"),
+            # mobil vitrin: editörün dikey kapağı, yoksa galerinin dikey ilk fotoğrafı (o da yoksa kapak kırpılır)
+            "hero_tall": image_rep(getattr(p, "mobile_cover", None) or first_portrait(p), "width-1200"),
             "photo_count": getattr(p, "photo_count", 0),
         }
 
