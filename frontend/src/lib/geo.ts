@@ -99,8 +99,13 @@ export const KEY_FACTS: { q: string; a: string; path: string }[] = [
     path: "/kentsel-donusum/bilgi-bankasi/evde-oturmayan-ev-sahibi-kira-yardimi-alabilir-mi/",
   },
   {
+    q: "Kira yardımı her ay yatar mı, ayın kaçında ödenir?",
+    a: "Malike kira yardımı aylık tutar üzerinden 18 ay boyunca Ziraat Bankası hesabına ödenir; kiracıya tek seferde. Yönetmelik'te ve Bakanlığın kılavuzunda ayın belirli bir ödeme günü yazmaz; ödemeler bina yıkıldıktan ve başvuru onaylandıktan sonra başlar.",
+    path: "/kentsel-donusum/bilgi-bankasi/kira-yardimi-ne-zaman-baslar-ne-zaman-yatar/",
+  },
+  {
     q: "Kentsel dönüşümde taşınma yardımı ne kadar?",
-    a: "Yarısı Bizden kampanyasında İstanbul'daki riskli konut ve iş yerleri için 125.000 TL taşınma desteği verilir. Kiracıya ayrı taşınma yardımı yoktur; aylık kira yardımının iki katını tek seferde alır.",
+    a: "Yarısı Bizden kampanyasında İstanbul'daki riskli konut ve iş yerleri için 125.000 TL tahliye ve taşınma desteği tek seferde ödenir; dairede kiracı oturuyorsa kiracıya, oturmuyorsa ev sahibine. Kiracı ayrıca aylık kira yardımının iki katını tek seferde alabilir.",
     path: "/kentsel-donusum/bilgi-bankasi/kentsel-donusumde-tasinma-yardimi-ne-kadar/",
   },
   {

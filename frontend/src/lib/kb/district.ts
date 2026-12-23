@@ -46,6 +46,16 @@ export function districtQuestions(district: string, lang: Lang = "tr"): District
       a: `Kiracı karara katılmaz ve tahliye süresine uyar; buna karşılık aylık kira yardımı tutarının iki katını tek seferde alabilir. Başvuru ${b}'ne yapılır.`,
       more: { label: "Kiracının hakları", path: kbPath("kentsel-donusumde-kiracinin-haklari") },
     },
+    {
+      q: `${b} kentsel dönüşüm müdürlüğünde hangi işlemler yapılır?`,
+      a: `${d} sınırlarındaki riskli yapılar için yıkım ruhsatı, yapı ruhsatı ve kira yardımı başvuruları ${b}'nde yürütülür. İşlemlere bakan birimin adı ilçeye göre değişir (kentsel dönüşüm ya da imar ve şehircilik müdürlüğü); adres ve telefon için belediyenin resmî sitesine veya çağrı merkezine bakın. Riskli yapı tespitine itiraz ise Bakanlığın İstanbul'daki Kentsel Dönüşüm Müdürlüğü'ne yapılır.`,
+      more: { label: "Hangi işlem için hangi kurum", path: kbPath("kentsel-donusum-baskanligi-ve-il-mudurlugu-ne-yapar") },
+    },
+    {
+      q: `${d} ilçesinde imar durumu nasıl öğrenilir?`,
+      a: `İmar durumu parsele özeldir ve ada, parsel numarasıyla sorgulanır. Ön bilgi için sitemizdeki imar durumu sorgusunu kullanabilirsiniz; resmî imar durumu belgesi için başvuru ${b}'ne yapılır.`,
+      more: { label: "İmar durumu sorgusu", path: "/kentsel-donusum/imar-durumu/" },
+    },
   ];
 }
 
@@ -82,6 +92,16 @@ function districtQuestionsEn(d: string): DistrictQuestion[] {
       a: `Tenants do not take part in the decision and must comply with the eviction period; in return, they can receive a one-off payment equal to twice the monthly rent assistance. The application is made to ${b}.`,
       more: { label: "Tenants' rights", path: kbPath("kentsel-donusumde-kiracinin-haklari") },
     },
+    {
+      q: `What does the urban transformation office of ${b} handle?`,
+      a: `For risky buildings within ${d}, applications for the demolition permit, building permit and rent assistance are handled by ${b}. The name of the unit in charge varies by district (urban transformation directorate or zoning and urban planning directorate); see the municipality's official website or call centre for the address and phone number. Objections to a risky building assessment go to the Ministry's Urban Transformation Directorate in Istanbul.`,
+      more: { label: "Which office handles what", path: kbPath("kentsel-donusum-baskanligi-ve-il-mudurlugu-ne-yapar") },
+    },
+    {
+      q: `How do you find out the zoning status in ${d}?`,
+      a: `Zoning status is specific to each parcel and is looked up with the block (ada) and parcel numbers. For a first look you can use the zoning status lookup on our site; for the official zoning status document you apply to ${b}.`,
+      more: { label: "Look up the zoning status", path: "/kentsel-donusum/imar-durumu/" },
+    },
   ];
 }
 
@@ -117,6 +137,16 @@ function districtQuestionsAr(d: string): DistrictQuestion[] {
       q: `ما حقوق المستأجرين في التحول الحضري في ${d}؟`,
       a: `لا يشارك المستأجر في القرار ويلتزم بمدة الإخلاء؛ وفي المقابل يمكنه الحصول دفعة واحدة على ضعف مبلغ مساعدة الإيجار الشهرية. ويُقدَّم الطلب إلى ${b}.`,
       more: { label: "حقوق المستأجر", path: kbPath("kentsel-donusumde-kiracinin-haklari") },
+    },
+    {
+      q: `ما الإجراءات التي تُنجَز في مديرية التحول الحضري لدى ${b}؟`,
+      a: `للمباني الخطرة الواقعة ضمن حدود ${d} تُنجَز طلبات رخصة الهدم ورخصة البناء ومساعدة الإيجار لدى ${b}. ويختلف اسم الوحدة المختصة من منطقة إلى أخرى (مديرية التحول الحضري أو مديرية التنظيم والتخطيط العمراني)؛ وللعنوان ورقم الهاتف راجع الموقع الرسمي للبلدية أو مركز الاتصال. أما الاعتراض على تقييم المبنى الخطر فيُقدَّم إلى مديرية التحول الحضري التابعة للوزارة في إسطنبول.`,
+      more: { label: "أي جهة لأي إجراء", path: kbPath("kentsel-donusum-baskanligi-ve-il-mudurlugu-ne-yapar") },
+    },
+    {
+      q: `كيف يُعرَف الوضع التنظيمي (imar) في ${d}؟`,
+      a: `الوضع التنظيمي خاص بكل قطعة ويُستعلَم عنه برقمي البلوك (ada) والقطعة (parsel). للاطلاع الأولي يمكنك استخدام استعلام الوضع التنظيمي في موقعنا؛ أما وثيقة الوضع التنظيمي الرسمية فيُقدَّم طلبها إلى ${b}.`,
+      more: { label: "استعلام الوضع التنظيمي", path: "/kentsel-donusum/imar-durumu/" },
     },
   ];
 }

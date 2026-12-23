@@ -1,7 +1,7 @@
 {
   "slug": "shop-and-business-owners-in-urban-transformation",
   "title": "What rights do shop and business owners get in urban transformation?",
-  "summary": "A workplace owner, like a home owner, takes part in the decision with their land share and receives rent assistance. Under Yarısı Bizden there is a 437,500 TL grant, a 437,500 TL loan and 125,000 TL moving support for a workplace. A workplace tenant receives twice the monthly rent assistance in a single payment.",
+  "summary": "A workplace owner, like a home owner, takes part in the decision with their land share and receives rent assistance. Under Yarısı Bizden there is a 437,500 TL grant, a 437,500 TL loan and 125,000 TL vacating support for a workplace; if a tenant uses the workplace, the vacating support is paid to the tenant. A workplace tenant receives twice the monthly rent assistance in a single payment.",
   "tags": [
     "shop",
     "workplace",
@@ -34,8 +34,8 @@
         ],
         [
           "Yarısı Bizden",
-          "437,500 TL grant + 437,500 TL loan + 125,000 TL moving",
-          "None"
+          "437,500 TL grant + 437,500 TL loan; the 125,000 TL vacating support if the owner uses the workplace",
+          "If a tenant uses the workplace, the 125,000 TL vacating support is paid to the tenant"
         ],
         [
           "Application documents",
@@ -90,6 +90,10 @@
     },
     {
       "title": "Ministry: Yarısı Bizden support amounts increased (in Turkish)",
+      "publisher": "Ministry of Environment, Urbanisation and Climate Change"
+    },
+    {
+      "title": "Ministry: Yarısı Bizden questions and answers (in Turkish)",
       "publisher": "Ministry of Environment, Urbanisation and Climate Change"
     }
   ]

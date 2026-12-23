@@ -1,16 +1,19 @@
 {
   "slug": "kira-yardimi-ne-zaman-baslar-ne-zaman-yatar",
-  "title": "Kira yardımı ne zaman başlar, ne zaman yatar?",
+  "title": "Kira yardımı ne zaman yatar? Her ay yatar mı, ayın kaçında ödenir?",
   "category": "kira-yardimi",
   "order": 64,
-  "summary": "Kira yardımı ödemeleri bina yıkıldıktan ve başvurunuz onaylandıktan sonra başlar; yıkım gerçekleşmeden ödeme yapılmaz. Ödemeler Ziraat Bankası hesabınıza yatırılır. Malike 18 ay boyunca aylık, kiracıya tek seferde ödenir.",
-  "updated": "2026-12-18",
+  "summary": "Kira yardımı, bina yıkıldıktan ve başvurunuz onaylandıktan sonra Ziraat Bankası hesabınıza yatmaya başlar; yıkım gerçekleşmeden ödeme yapılmaz. Malike 18 ay boyunca aylık, kiracıya tek seferde ödenir. Yönetmelik'te ve Bakanlık kılavuzunda ayın belirli bir ödeme günü yazmaz.",
+  "updated": "2026-12-23",
   "tags": [
     "kira yardımı",
     "ne zaman yatar",
     "ne zaman başlar",
     "ödeme",
-    "yıkım"
+    "yıkım",
+    "her ay",
+    "ayın kaçında",
+    "onaylandıktan sonra"
   ],
   "legal_basis": [
     "Uygulama Yönetmeliği md. 16",
@@ -64,6 +67,18 @@
     {
       "q": "Kira yardımı toplu ödenir mi?",
       "a": "Kiracıya tek seferde ödenir. Maliklerde Başkanlık uygun görürse bir yıla kadar olan kısım peşin ödenebilir; aksi hâlde aylık ödenir."
+    },
+    {
+      "q": "Kira yardımı her ay yatar mı?",
+      "a": "Malike kira yardımı aylık tutar üzerinden 18 ay boyunca ödenir; Başkanlık uygun görürse bir yıla kadar olan kısım peşin ödenebilir. Kiracıya aylık tutarın iki katı tek seferde ödenir."
+    },
+    {
+      "q": "Kira yardımı ayın kaçında yatıyor?",
+      "a": "Yönetmelik'te ve Bakanlığın Kira Yardımı Kılavuzu'nda belirli bir ödeme günü yazmaz. Ödeme Ziraat Bankası hesabına yapılır; o ayın ödemesinin gönderilip gönderilmediğini başvuruyu yaptığınız ilçe belediyesinden öğrenin."
+    },
+    {
+      "q": "Kira yardımı onaylandıktan sonra ne zaman yatar?",
+      "a": "Kılavuz, onaydan sonra ilk ödeme için bir süre belirtmez. Ödemenin başlaması için binanın yıkılmış, yıkımın sisteme işlenmiş ve eksik evrakın tamamlanmış olması gerekir."
     }
   ],
   "sources": [
@@ -84,7 +99,7 @@
   ],
   "review": {
     "status": "yayinda",
-    "checked_on": "2026-12-18",
+    "checked_on": "2026-12-23",
     "checked_by": "Kanca İnşaat editörü",
     "note": "Mevzuat metni (mevzuat.gov.tr) ve Bakanlık kılavuzlarıyla karşılaştırıldı. Hukuki görüş değildir."
   }

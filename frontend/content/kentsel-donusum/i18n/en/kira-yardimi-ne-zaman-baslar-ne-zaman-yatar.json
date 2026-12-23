@@ -1,7 +1,7 @@
 {
   "slug": "when-does-rent-assistance-start-and-get-paid",
-  "title": "When does rent assistance start and when is it paid?",
-  "summary": "Rent assistance payments start after the building is demolished and your application is approved; no payment is made before demolition. Payments are made into your Ziraat Bank account. Owners are paid monthly for 18 months; tenants in a single payment.",
+  "title": "When is rent assistance paid? Is it paid every month, and on which day?",
+  "summary": "Rent assistance starts to be paid into your Ziraat Bank account after the building is demolished and your application is approved; no payment is made before demolition. Owners are paid monthly for 18 months; tenants in a single payment. Neither the Regulation nor the Ministry's guide sets a specific payment day of the month.",
   "tags": [
     "rent assistance",
     "when is it paid",
@@ -61,6 +61,18 @@
     {
       "q": "Is rent assistance paid as a lump sum?",
       "a": "Tenants are paid in a single payment. For owners, up to one year may be paid in advance if the Presidency sees fit; otherwise it is paid monthly."
+    },
+    {
+      "q": "Is rent assistance paid every month?",
+      "a": "Owners are paid on the basis of the monthly amount for 18 months; if the Presidency sees fit, up to one year may be paid in advance. Tenants receive twice the monthly amount in a single payment."
+    },
+    {
+      "q": "On which day of the month is rent assistance paid?",
+      "a": "Neither the Regulation nor the Ministry's Rent Assistance Guide sets a specific payment day. Payment is made into a Ziraat Bank account; ask the district municipality where you applied whether that month's payment has been sent."
+    },
+    {
+      "q": "How soon after approval is rent assistance paid?",
+      "a": "The Guide gives no time limit for the first payment after approval. For payments to start, the building must have been demolished, the demolition entered in the system and any missing documents completed."
     }
   ],
   "sources": [
