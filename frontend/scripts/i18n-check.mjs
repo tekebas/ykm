@@ -27,7 +27,7 @@ const SKIP = [/i18n\/messages\//, /components\/prequote\//, /app\/\[lang\]\/on-t
 // Doğrudan t() çağırmayan ama etiketleri başka dosyada t() ile çevrilen modüller
 const LABEL_MODULES = [/lib\/geo\.ts$/, /lib\/brands\.ts$/, /lib\/site\.ts$/, /lib\/support-loan\.ts$/, /lib\/kb\/[^/]+\.ts$/, /wizard\/options\.ts$/, /zoning\/handoff\.ts$/];
 // Bu adlı özelliklerin değerleri metin değildir
-const NON_TEXT_PROPS = new Set(["className", "href", "path", "slug", "key", "id", "url", "icon", "type", "kind", "variant", "src", "rel", "target", "as", "name_en", "hreflang", "lang", "dir", "method", "mode", "cache", "action", "event", "category", "status", "value", "theme", "size", "appearance", "sizes", "fetchPriority", "loading", "decoding", "autoComplete", "inputMode", "role", "tone", "@type", "@id", "@context", "addressCountry", "contentType", "encodingFormat", "inLanguage"]);
+const NON_TEXT_PROPS = new Set(["className", "href", "path", "slug", "key", "id", "url", "icon", "type", "kind", "variant", "src", "rel", "target", "as", "name_en", "hreflang", "lang", "dir", "method", "mode", "cache", "action", "event", "category", "status", "value", "theme", "size", "appearance", "sizes", "fetchPriority", "loading", "decoding", "autoComplete", "inputMode", "role", "tone", "@type", "@id", "@context", "addressCountry", "contentType", "encodingFormat", "inLanguage", "uploadDate"]);
 
 function walk(dir, out = []) {
   for (const f of fs.readdirSync(dir)) {

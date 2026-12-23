@@ -5,10 +5,10 @@ import { JsonLd } from "@/components/JsonLd";
 import { getLocalizer } from "@/i18n/paths";
 import { getLang, getT } from "@/i18n/server";
 import { videoLd } from "@/lib/jsonld";
-import { MEETING_FILM as film } from "@/lib/meeting";
+import { MEETING_FILM as film, meetingCues, meetingLead, meetingTranscript } from "@/lib/meeting";
 import { withBase } from "@/lib/site";
 
-import { MeetingVideo, type MeetingCue } from "./MeetingVideo";
+import { MeetingVideo } from "./MeetingVideo";
 
 /**
  * Kat malikleri toplantısı: ana sayfa ve Kentsel Dönüşüm sayfasında filmli sahne.
@@ -17,25 +17,9 @@ import { MeetingVideo, type MeetingCue } from "./MeetingVideo";
 export async function MeetingFilm({ stepsHref, ldPath }: { stepsHref: string; /** Verilirse VideoObject üretilir (tek sayfada). */ ldPath?: string }) {
   const [lang, t, L] = await Promise.all([getLang(), getT(), getLocalizer()]);
   const poster = getImageProps({ src: withBase(film.poster), alt: "", width: film.width, height: film.height, quality: 70 }).props.src;
-  const lead = t("Evini yenileyecek insanın aklında çok soru olur: Ödemeyi nasıl yapacağız, teminatımız ne, inşaat ne kadar sürer? Toplantılarımızda bunları bütün komşuların önünde açık açık konuşuyoruz. Kararı da sizlere bırakıyoruz.");
+  const lead = meetingLead(t);
   const label = t("Kat malikleri toplantısından konuşmalar: sahnede masa, perdede daire planı, salonda kat malikleri");
-  // Altyazı: konuşmanın düzeltilmiş dökümü; `at` filmdeki saniye. Film yeniden kurgulanırsa birlikte güncellenir.
-  const cues: MeetingCue[] = [
-    { at: 0, chapter: t("1992'den beri"), text: t("Biz 92 yılından beri inşaat firmasıyız. Baba mesleğini sürdürüyoruz.") },
-    { at: 4.7, chapter: t("1992'den beri"), text: t("O günden beri Beylikdüzü'nde, Büyükçekmece'de, Esenyurt'ta, Bağcılar'da, Yenibosna'da, Bahçelievler'de,") },
-    { at: 11.75, chapter: t("1992'den beri"), text: t("yani İstanbul'un çeşitli ilçelerinde inşaatlarımız hâlihazırda devam etmektedir.") },
-    { at: 16.3, chapter: t("Teknik şartname"), text: t("Burada kullanılacak olan malzeme isimleri, markaları") },
-    { at: 19.65, chapter: t("Teknik şartname"), text: t("ve yapılacak olan inşaatın tümü, o teknik detay, şartnamemizde vardır.") },
-    { at: 24.95, chapter: t("Aynı kalite"), text: t("Dolayısıyla biz 46 dairemize ne uygulayacaksak aynısını sizin dairenize de uygulayacağız.") },
-    { at: 31, chapter: t("Aynı kalite"), text: t("Kaliteli bir ürün inşa etmemiz lazım. Yani yaşanabilir, refah bir daire ortamı yaratmamız lazım.") },
-    { at: 36.2, chapter: t("Teminat"), text: t("Heyet, müteahhidin adındaki tüm taşınmazlara ipotek koyacaktır.") },
-    { at: 41.65, chapter: t("Teminat"), text: t("Yani satılamaz şerhi koyacaktır.") },
-    { at: 43.47, chapter: t("Her ay denetim"), text: t("Ayda bir, belirlemiş olduğunuz heyet inşaatın durumunu öğrenmek için bizden yazılı müracaatta bulunur.") },
-    { at: 51.57, chapter: t("Her ay denetim"), text: t("Beraber bizim şantiye şefimiz ve mühendisimizle inşaatı gezerler, denetlerler.") },
-    { at: 57.1, chapter: t("Her ay denetim"), text: t("Bunun bilgileri sizinle paylaşılacaktır.") },
-    { at: 59.13, chapter: t("Karar sizin"), text: t("Bizimle veya bir başkasıyla, kiminle yol yürüyeceğinize siz karar vereceksiniz.") },
-    { at: 63.7, chapter: t("Karar sizin"), text: t("Bunun karar mercii sizlersiniz.") },
-  ];
+  const cues = meetingCues(t);
   const facts = [
     [t("Teknik şartname"), t("Kullanılacak malzeme ve markalar yazılı olarak belirlenir.")],
     [t("Teminat"), t("Kat maliklerinin güvencesi sözleşmeyle kayıt altına alınır.")],
@@ -84,7 +68,7 @@ export async function MeetingFilm({ stepsHref, ldPath }: { stepsHref: string; /*
       </div>
       {ldPath ? (
         <JsonLd
-          data={videoLd({ lang, name: t("Kat malikleri toplantısı"), description: lead, contentUrl: film.video, thumbnail: film.poster, uploadDate: film.uploadDate, path: ldPath, anchor: film.anchor, duration: film.duration, transcript: cues.map((c) => c.text).join(" ") })}
+          data={videoLd({ lang, name: t("Kat malikleri toplantısı"), description: lead, contentUrl: film.video, thumbnail: film.poster, uploadDate: film.uploadDate, path: ldPath, anchor: film.anchor, duration: `PT${film.seconds}S`, transcript: meetingTranscript(t) })}
         />
       ) : null}
     </section>
