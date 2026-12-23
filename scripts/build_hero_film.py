@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Ana sayfa vitrini için Bahçelievler filmi (sessiz, yazısız): masaüstü 16:9 ve telefon 9:16.
 
-Akış: altın mimari çizgiler binayı kurar, çizim gerçek görünüme döner, pencereler yanar; kamera avluya,
-bahçeye ve cepheye girer, akşam ışığında binanın bütünüyle kapanır. Bütün planlar aynı akşam rengine çekilir.
+Akış: gerçek kat planı altın çizgiyle çizilir, kamera eğilirken katlar üst üste yükselir ve bina çizimine oturur;
+çizim gerçek görünüme döner, pencereler yanar. Kamera avluya, bahçeye ve cepheye girer, binanın bütünüyle kapanır.
+Bütün planlar aynı aydınlık akşam rengine çekilir.
 
-Gerekenler: ffmpeg, `pip install numpy opencv-python-headless`
+Gerekenler: ffmpeg, `pip install numpy scipy opencv-python-headless pymupdf`
 Kullanım: python3 scripts/build_hero_film.py "<BAHÇELİEVLER 2 klasörü>" [--taslak]
-  klasörde: "YENİBOSNA 10645 PARSEL (1).mp4", "10645 render_6 - Photo.jpg", "10645 render_12 - Foto.jpg"
+  klasörde: "YENİBOSNA 10645 PARSEL (1).mp4", "10645 render_6 - Photo.jpg", "10645 render_12 - Foto.jpg",
+  "A2-A3 BLOK NORMAL KATLAR.pdf"
 Özgün dosyalar repoda tutulmaz. Süre değişirse frontend/src/lib/hero-films.ts içindeki `seconds` güncellenir.
 """
 import subprocess
@@ -16,6 +18,8 @@ from pathlib import Path
 
 import cv2
 import numpy as np
+import pymupdf
+from scipy.spatial.transform import Rotation, Slerp
 
 FPS = 24
 NIGHT = (46, 15, 10)  # --navy-950 (BGR)
@@ -50,8 +54,8 @@ def write_luts():
     gr, br = g / (r + 1e-3), b / (r + 1e-3)
     warm *= 1 - np.maximum(np.clip((0.40 - br) * 8, 0, 1), np.clip((gr - 0.80) * 14, 0, 1) * np.clip((0.55 - br) * 8, 0, 1))  # doygun sarı pencere ışığı değildir (taksi, oyun parkı, palmiye)
     w = warm[:, None]
-    dusk = np.clip(rgb, 0, 1) ** 1.4 * [0.66, 0.74, 0.90] + np.array([0.012, 0.02, 0.045]) * (1 - luma[:, None])
-    lit = dusk * (1 - w) + np.clip(rgb * [1.18, 0.92, 0.62], 0, 1) * w
+    dusk = np.clip(rgb, 0, 1) ** 0.94 * [0.95, 0.96, 1.0] + np.array([0.02, 0.028, 0.05]) * (1 - luma[:, None])
+    lit = dusk * (1 - w) + np.clip(rgb * [1.22, 1.0, 0.72], 0, 1) * w
     for name, table in {"unlit": dusk, "lit": lit, "glow": lit * w * [1, 0.75, 0.45], "mask": np.repeat(w, 3, 1)}.items():
         rows = "\n".join("%.5f %.5f %.5f" % tuple(v) for v in np.clip(table, 0, 1))
         (tmp / f"{name}.cube").write_text(f"LUT_3D_SIZE {n}\n{rows}\n")
@@ -63,7 +67,7 @@ def graded(w, h):
         f"scale={w}:{h}:flags=area,format=gbrp,split[a][b];[a]{lut('lit')}[a1];"
         f"[b]scale=iw/4:ih/4:flags=area,{lut('glow')},split[c][d];"
         f"[c]gblur=sigma={w / 420}[c1];[d]gblur=sigma={w / 100}[d1];[c1][d1]blend=all_mode=addition[e];"
-        f"[e]scale={w}:{h}:flags=bilinear,format=gbrp[f];[a1][f]blend=all_mode=addition:all_opacity=0.85,format=gbrp"
+        f"[e]scale={w}:{h}:flags=bilinear,format=gbrp[f];[a1][f]blend=all_mode=addition:all_opacity=0.7,format=gbrp"
     )
 
 
@@ -169,6 +173,107 @@ class Still:
         return out
 
 
+# --- Kat planından binaya: PDF'teki gerçek plan çizgileri, 3B ---
+class Plan:
+    """A2-A3 blok normal kat planı. Bitiş kamerası açılış çizimindeki bloğa oturacak şekilde çözüldü (en küçük kareler)."""
+
+    WIDTH, DEPTH, FLOORS = 18.9, 26.8, 8
+    STOREY = 24.4 * 0.953 / FLOORS
+    END = Rotation.from_rotvec([1.52420178, 0.513434424, -0.49832017])
+    END_T, FOCAL = np.array([-11.5272459, 10.7447783, 34.3304135]), 772.24  # 1920x1080 çizim ölçüsü
+
+    def __init__(self):
+        page = pymupdf.open(src / "A2-A3 BLOK NORMAL KATLAR.pdf")[0]
+        k = 1200 / page.rect.height
+        rows = [(a.x, a.y, b.x, b.y, d["width"] or 0) for d in page.get_drawings() for op, *pts in d["items"] if op == "l" for a, b in [pts[:2]]]
+        q = np.array(rows)
+        w = q[:, 4]
+        q = q[:, :4] * k
+        size = np.hypot(q[:, 0] - q[:, 2], q[:, 1] - q[:, 3])
+        x0, y0, x1, y1 = 151, 211, 744, 1054  # planın sayfadaki yeri; pafta çerçevesi ve sokak adı dışarıda kalır
+        inside = (q[:, [0, 2]].min(1) > x0) & (q[:, [0, 2]].max(1) < x1) & (q[:, [1, 3]].min(1) > y0) & (q[:, [1, 3]].max(1) < y1)
+        keep = inside & (size > 8) & ~((w < 0.2) & (size > 45))  # ölçü çizgileri çizilmez
+        q, w = q[keep], w[keep]
+        m = lambda x, y: np.stack([(x - x0) / (x1 - x0) * self.WIDTH, (y1 - y) / (y1 - y0) * self.DEPTH], 1)  # noqa: E731
+        self.a, self.b = m(q[:, 0], q[:, 1]), m(q[:, 2], q[:, 3])
+        self.wall = w > 0.5
+        edge = lambda p: (p[:, 0] < 0.35) | (p[:, 0] > self.WIDTH - 0.35) | (p[:, 1] < 0.35) | (p[:, 1] > self.DEPTH - 0.35)  # noqa: E731
+        self.shell = edge(self.a) & edge(self.b) & self.wall
+        mid = (self.a + self.b) / 2 / [self.WIDTH, self.DEPTH]
+        far = np.abs(mid - 0.5).max(1) * 2  # dış duvardan içeri doğru çizilir
+        self.start = (1 - far) * 0.55 + np.random.default_rng(5).random(len(mid)) * 0.2
+        # kuşbakışı başlangıç: plan ekrana paralel, bitişe en az dönüşle ulaşan dik açı
+        flat = min((Rotation.from_matrix(np.array([[c, s_, 0], [s_, -c, 0], [0, 0, -1]], float)) for c, s_ in ((1, 0), (0, 1), (-1, 0), (0, -1))),
+                   key=lambda rot: (self.END * rot.inv()).magnitude())
+        self.turn = Slerp([0, 1], Rotation.concatenate([flat, self.END]))
+        axis = self.END.inv().apply([0, 0, 1])
+        eye = -self.END.inv().apply(self.END_T)
+        self.far_end = 40.0
+        self.look = np.array([self.WIDTH / 2, self.DEPTH / 2, 0]), eye + axis * self.far_end
+
+    def draw(self, tall, view, t):
+        """t: saniye. 0-1,6 plan çizilir; 1,9-3,9 kamera eğilir, katlar yükselir."""
+        w, h = TALL if tall else WIDE
+        e = float(smooth((t - 1.9) / 2.0))
+        rot = self.turn([e])[0]
+        target = self.look[0] * (1 - e) + self.look[1] * e
+        dist = 46 * (1 - e) + self.far_end * e
+
+        def raw(p):
+            c = rot.apply(p - target) + [0, 0, dist]
+            return c[:, :2] / np.maximum(c[:, 2:], 1) * self.FOCAL + [960, 540]
+
+        # başlangıçta plan ekranda ayrılan kutuya oturur, sonda çizimin kendi yerine
+        s, tx, ty = view
+        s *= SW / 1920
+        flat = self.turn([0])[0].apply(np.array([[0, 0, 0], [self.WIDTH, self.DEPTH, 0]]) - self.look[0])[:, :2] * self.FOCAL / 46
+        span = np.abs(flat[1] - flat[0])
+        box = (0.5, 0.385, SAFE * 0.94, 0.36) if tall else (0.70, 0.49, 0.50, 0.72)
+        fit = min(box[2] * w / span[0], box[3] * h / span[1]) * (1 + 0.04 * min(t / 1.9, 1))
+        scale = fit * (1 - e) + s * e
+        shift = np.array([box[0] * w - 960 * fit, box[1] * h - 540 * fit]) * (1 - e) + np.array([tx, ty]) * e
+        project = lambda p: raw(p) * scale + shift  # noqa: E731
+
+        ink = np.zeros((h, w, 3), np.uint8)
+        thick = 1 if tall else max(1, round(h / 720))
+
+        def strokes(p, q, light, width=1):
+            colour = tuple(int(c * light) for c in GOLD)
+            for u, v in zip((p * 16).astype(int), (q * 16).astype(int)):
+                cv2.line(ink, tuple(map(int, u)), tuple(map(int, v)), colour, width, cv2.LINE_AA, 4)
+
+        lift = lambda p, z: np.column_stack([p, np.full(len(p), z)])  # noqa: E731
+        grow = smooth((t / 1.35 + 0.25 - self.start) / 0.45)[:, None]
+        for floor in range(self.FLOORS):
+            up = float(smooth((t - 2.1 - 0.17 * floor) / 0.5))
+            if floor and up <= 0:
+                break
+            z0 = floor * self.STOREY
+            z1 = z0 + self.STOREY * up
+            inner = (1 - 0.8 * e) * (1 if floor == 0 else 0.45)
+            some = ~self.shell & (self.wall | (floor == 0))
+            base = z0 if floor == 0 else z1 - self.STOREY * 0.02
+            for group, light in ((some & ~self.wall, inner * 0.45), (some & self.wall, inner), (self.shell, 1.0)):
+                a, b, g = self.a[group], self.b[group], grow[group]
+                seen = g[:, 0] > 0.02
+                a, b = a[seen], a[seen] + (b[seen] - a[seen]) * g[seen]
+                if not len(a):
+                    continue
+                if light > 0.06:
+                    strokes(project(lift(a, base)), project(lift(b, base)), light, thick)
+                if up > 0 and light > 0.06 and group is self.shell:
+                    strokes(project(lift(a, z1)), project(lift(b, z1)), light, thick)
+                    strokes(project(lift(a, z0)), project(lift(a, z1)), light * 0.5, 1)
+                elif up > 0 and floor == 0 and light > 0.06:
+                    strokes(project(lift(a, z1)), project(lift(b, z1)), light * 0.6, 1)
+        if not tall:  # proje adının altına denk gelen çizgiler kısılır
+            left = int(w * 0.6)
+            k = 0.22 + 0.78 * smooth((np.linspace(0, 0.6, left) - 0.40) / 0.17)
+            ink[:, :left] = (ink[:, :left] * k[None, :, None]).astype(np.uint8)
+        halo = cv2.resize(cv2.GaussianBlur(cv2.resize(ink, (w // 4, h // 4), interpolation=cv2.INTER_AREA), (0, 0), 4), (w, h))
+        return cv2.add(np.full_like(ink, NIGHT), cv2.addWeighted(ink, 1, halo, 0.45 if tall else 0.8, 0))
+
+
 # --- Film planı: hız eğrisi + ileri hareketin yakınlaşma bulanıklığı ---
 class Clip:
     def __init__(self, start, end, speed, crop):
@@ -212,15 +317,28 @@ def writer(name, size, args):
 
 
 write_luts()
-opening = Still("10645 render_6 - Photo.jpg", 0.475, 0.53, tint=(0.90, 0.76, 0.70))
+opening = Still("10645 render_6 - Photo.jpg", 0.475, 0.53, tint=(1, 0.94, 0.91))
 closing = Still("10645 render_12 - Foto.jpg", 0.497, 0.73)
+
+
+plan = Plan()
+RISE = 3.75  # kat planından yükselen bina bu saniyede açılış çizimine dönüşür
 
 
 def open_shot(i, n):
     t = i / FPS
-    kw = dict(draw=t / 1.3 + 0.28, reveal=smooth((t - 1.4) / 1.5), lights=float(np.clip((t - 2.7) / 1.4, 0, 1)), lines=float(1 - smooth((t - 1.9) / 1.0)))
-    push = smooth(t / (n / FPS)) if n else 0
-    return opening.frame(False, push, **kw), opening.frame(True, push, **kw)
+    u = t - RISE
+    kw = dict(reveal=smooth((u - 0.35) / 1.3), lights=float(np.clip((u - 1.3) / 1.2, 0, 1)), lines=float(1 - smooth((u - 0.8) / 0.9)))
+    push = smooth(max(u, 0) / (n / FPS - RISE))
+    pair = []
+    for tall in (False, True):
+        mix = float(smooth(u / 0.5))
+        frame = opening.frame(tall, push, **kw) if mix > 0 else None
+        if mix < 1:
+            lines = plan.draw(tall, opening.view(tall, push), t)
+            frame = lines if frame is None else cv2.addWeighted(frame, mix, lines, 1 - mix, 0)
+        pair.append(frame)
+    return tuple(pair)
 
 
 orbit = Clip(27.9, 31.3, (2.4, 1.1, 0.8, 0.8, 0.8), (0.5, 0.45))
@@ -234,7 +352,7 @@ def close_shot(i, n):
 courtyard = Clip(15.4, 18.6, (2.6, 1.0, 0.8, 0.8, 1.0, 2.6), (0.5, 0.5))
 garden = Clip(45.6, 47.85, (2.2, 0.8, 0.8, 0.8, 1.8), (0.40, 0.42))
 facade = Clip(23.9, 25.9, (2.2, 0.8, 0.8, 0.8, 2.2), (0.42, 0.62))
-shots = [(4.9 * FPS // 1, open_shot), (courtyard.n, lambda i, n: courtyard.pair(i)), (garden.n, lambda i, n: garden.pair(i)),
+shots = [(6.6 * FPS, open_shot), (courtyard.n, lambda i, n: courtyard.pair(i)), (garden.n, lambda i, n: garden.pair(i)),
          (facade.n, lambda i, n: facade.pair(i)), (orbit.n, close_shot)]
 
 outs = [writer("bahcelievler-vitrin.mp4", WIDE, ["-crf", "26", "-maxrate", "3400k", "-bufsize", "6800k"]),

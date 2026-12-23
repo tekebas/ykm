@@ -8,7 +8,7 @@ export type HeroFilm = { src: string; srcMobile: string; seconds: number };
 const BAHCELIEVLER: HeroFilm = {
   src: "/video/bahcelievler-vitrin.mp4",
   srcMobile: "/video/bahcelievler-vitrin-mobil.mp4",
-  seconds: 14.4,
+  seconds: 16.1,
 };
 
 const FILMS: Record<string, HeroFilm> = {

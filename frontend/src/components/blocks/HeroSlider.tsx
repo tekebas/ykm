@@ -207,7 +207,7 @@ export function HeroSlider({ slides, eyebrow }: { slides: HeroSlide[]; eyebrow?:
             aria-live="polite"
           >
             {eyebrow ? (
-              <p className="eyebrow mb-5 hidden items-center gap-4 text-gilt md:flex">
+              <p className="eyebrow mb-5 hidden items-center gap-4 text-fg md:flex">
                 <span className="h-px w-10 bg-current" aria-hidden="true" />
                 {eyebrow}
               </p>
