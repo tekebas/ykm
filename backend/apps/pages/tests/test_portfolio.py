@@ -286,6 +286,22 @@ class PortfolioImportTests(TestCase):
         call_command("upgrade_home_page", stdout=StringIO())
         self.assertEqual(hero_slugs(), ["aktas-apartmani"])
 
+    def test_mobile_hero_uses_first_gallery_photo_only_when_portrait(self):
+        from types import SimpleNamespace as NS
+
+        from apps.core.blocks import first_portrait
+
+        tall, wide = NS(width=1800, height=2400), NS(width=2400, height=1350)
+
+        def project(*images, active=True):
+            value = {"is_active": active, "images": [{"image": i} for i in images]}
+            return NS(gallery=[NS(block_type="gallery", value=value)])
+
+        self.assertIs(first_portrait(project(tall, wide)), tall)
+        self.assertIsNone(first_portrait(project(wide, tall)))  # sıradaki dikey görsel plan/detay olabilir
+        self.assertIsNone(first_portrait(project(tall, active=False)))
+        self.assertIsNone(first_portrait(NS(gallery=[])))
+
     def test_changed_repo_file_replaces_image_file(self):
         from wagtail.images import get_image_model
 

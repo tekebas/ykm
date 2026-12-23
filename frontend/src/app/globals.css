@@ -215,8 +215,7 @@ body { font-feature-settings: "kern", "liga"; font-size: 1.0625rem; line-height:
 
 /* Ana sayfa vitrini: yavaş yakınlaşma (yalnız geniş ekran) + ilerleme çubuğu */
 @media (prefers-reduced-motion: no-preference) {
-  /* Mobilde yakınlaşma çok hafif: fotoğrafın kenarları kesilmesin */
-  /* Mobilde fotoğraf kırpılmadan, yakınlaşmadan durur (tamamı görünsün); hareket yalnız geniş ekranda */
+  /* Mobilde fotoğraf yakınlaşmadan durur; hareket yalnız geniş ekranda */
   @media (min-width: 768px) { .hero-kenburns { animation: kenburns 9s ease-out both; --kb-from: 1.1; } }
   @keyframes kenburns { from { transform: scale(var(--kb-from)); } to { transform: scale(1); } }
   /* Mobil vitrin: kare değişince künye aşağıdan kısa bir süzülüşle gelir (geniş ekranda .rise var) */

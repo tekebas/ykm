@@ -18,6 +18,16 @@ def image_rep(image, spec="max-1600x1600"):
     return rendition_rep(image, spec)
 
 
+def first_portrait(project):
+    """Projenin yayındaki galerisinin ilk görseli dikey çekilmişse o görsel; değilse None."""
+    for b in getattr(project, "gallery", None) or []:
+        if b.block_type != "gallery" or not b.value.get("is_active", True):
+            continue
+        image = next((i["image"] for i in b.value["images"] if i["image"]), None)
+        return image if image and image.height > image.width else None
+    return None
+
+
 class ImageChooserBlock(_ImageChooserBlock):
     def get_api_representation(self, value, context=None):
         return image_rep(value)
@@ -75,8 +85,8 @@ class ProjectChooserBlock(blocks.PageChooserBlock):
             "cover": image_rep(getattr(p, "cover_image", None), "fill-1600x1000"),
             # tam ekran vitrin (hero): geniş ekranda yumuşamasın
             "hero": image_rep(getattr(p, "cover_image", None), "fill-2400x1350"),
-            # mobil vitrin: kare kırpım; 16:9 görseli dar ekranda büyütüp bulanıklaştırmamak için
-            "hero_square": image_rep(getattr(p, "cover_image", None), "fill-1200x1200"),
+            # mobil vitrin: galerinin ilk fotoğrafı dikeyse ekranı o doldurur (yoksa kapak kırpılır)
+            "hero_tall": image_rep(first_portrait(p), "width-1200"),
             "photo_count": getattr(p, "photo_count", 0),
         }
 
