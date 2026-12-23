@@ -838,6 +838,9 @@ const messages: Messages = {
   "İlçe [sayaç]": "عدد المناطق",
   // Liste ayırıcı (Arapça virgül)
   ", ": "، ",
+  "Videolar": "مقاطع الفيديو",
+  "Filmdeki konuşmalar:": "ما قيل في الفيلم:",
+  "Kanca İnşaat'ın kat malikleriyle yaptığı toplantıdan {n} saniyelik film; konuşma dili Türkçe. Konuşulanlar: 1992'den beri süren inşaat işi, malzeme ve markaların yazılı olduğu teknik şartname, bütün dairelerde aynı kalite, teminat, maliklerin belirlediği heyetin aylık denetimi ve kararın maliklere ait olması.": "فيلم مدته {n} ثانية من اجتماع عقدته Kanca İnşaat مع مالكي الشقق، ولغة الحديث فيه التركية. المواضيع: العمل في البناء منذ عام 1992، والمواصفات الفنية التي تُدوَّن فيها المواد والعلامات التجارية، والجودة نفسها في جميع الشقق، والضمان، والمعاينة الشهرية من اللجنة التي يحددها المالكون، وأن القرار يعود إلى المالكين.",
 };
 
 export default messages;

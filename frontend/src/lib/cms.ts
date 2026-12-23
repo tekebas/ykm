@@ -95,6 +95,8 @@ export type IndexedPage = {
   lastmod: string | null;
   /** Image sitemap için içerik görselleri (site köküne göre yol); yalnız projelerde dolu */
   images?: string[];
+  /** Video sitemap ve llms.txt için proje tanıtım filmi; filmi olmayan sayfada null */
+  video?: { url: string; thumbnail: string; description: string; published: string | null } | null;
   /** Sayfanın dili (tr/en/ar) ve çevirileri birbirine bağlayan anahtar (hreflang) */
   locale?: Lang;
   translation_key?: string;

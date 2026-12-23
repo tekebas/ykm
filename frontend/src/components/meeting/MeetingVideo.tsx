@@ -3,8 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 import { useT } from "@/i18n/client";
-
-export type MeetingCue = { at: number; chapter: string; text: string };
+import type { MeetingCue } from "@/lib/meeting";
 
 /**
  * Döngülü film: görünür olunca SESSİZ oynar (tarayıcılar sesli otomatik oynatmayı engeller), ekrandan çıkınca durur;

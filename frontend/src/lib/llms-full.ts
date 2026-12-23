@@ -7,6 +7,7 @@ import { emptyOnError, getSiteInfo, listAllPages, listLlmsFull, type IndexedPage
 import { entryMarkdown, kbEntries, kbPath } from "@/lib/kb";
 import { apartmentSpec } from "@/lib/kb/apartment-spec";
 import { absolutizeLinks, joinLines, llmsHeader } from "@/lib/llms";
+import { MEETING_FILM, meetingLead, meetingTranscript } from "@/lib/meeting";
 import { absoluteUrl } from "@/lib/site";
 
 const date = (d: string | null) => (d ? d.slice(0, 10) : null);
@@ -62,5 +63,17 @@ export async function buildLlmsFull(lang: Lang = DEFAULT_LANG): Promise<string> 
     spec.intro,
     ...spec.groups.flatMap((g) => ["", `## ${g.title}`, "", ...g.rows.map(([k, v]) => `- **${k}:** ${v}`), ...(g.note ? ["", g.note] : [])]),
   ];
-  return joinLines([...llmsHeader(site, index, lang, L), ...sections, ...kb, ...specMd]);
+  const meetingMd = [
+    "",
+    "---",
+    "",
+    `# ${t("Kat malikleri toplantısı")}`,
+    "",
+    `${t("Kaynak:")} ${absoluteUrl(L(MEETING_FILM.page))}#${MEETING_FILM.anchor}`,
+    "",
+    meetingLead(t),
+    "",
+    `**${t("Filmdeki konuşmalar:")}** ${meetingTranscript(t)}`,
+  ];
+  return joinLines([...llmsHeader(site, index, lang, L), ...sections, ...kb, ...specMd, ...meetingMd]);
 }

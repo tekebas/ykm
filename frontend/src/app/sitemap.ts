@@ -1,10 +1,12 @@
 import type { MetadataRoute } from "next";
 
 import { DEFAULT_LANG, LANGS, langPrefix, publicStaticPath, type Lang } from "@/i18n/config";
+import { makeT } from "@/i18n/translate";
 import { emptyOnError, listAllPagesAnyLang, type IndexedPage } from "@/lib/cms";
 import { KB_BASE, kbEntries, kbPath, kbTranslationsOf } from "@/lib/kb";
 import { apartmentSpec } from "@/lib/kb/apartment-spec";
-import { absoluteUrl } from "@/lib/site";
+import { MEETING_FILM, meetingLead } from "@/lib/meeting";
+import { absoluteMediaUrl, absoluteUrl } from "@/lib/site";
 
 export const revalidate = 3600;
 
@@ -30,10 +32,44 @@ function staticAlts(trPath: string): Alts {
   return Object.fromEntries(LANGS.map((l) => [l, l === DEFAULT_LANG ? trPath : `${langPrefix(l)}${publicStaticPath(trPath, l)}`])) as Alts;
 }
 
+/** Next, sitemap metinlerini XML'e kaçışsız yazar; panelden gelen "&" ya da "<" dosyayı bozmasın. */
+const xml = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+type Videos = NonNullable<MetadataRoute.Sitemap[number]["videos"]>;
+
+/**
+ * Sayfadaki filmlerin video sitemap kayıtları; ad, açıklama ve kapak sayfadaki VideoObject ile aynı metinlerden.
+ * Ana sayfa vitrinindeki sessiz, yazısız kurgu dekoratiftir, yazılmaz; toplantı filmi yalnız Kentsel Dönüşüm sayfasında.
+ */
+function videosOf(p: IndexedPage, trPath: string | undefined): Videos {
+  const t = makeT(p.locale ?? DEFAULT_LANG);
+  const videos: Videos = [];
+  if (trPath === MEETING_FILM.page) {
+    videos.push({
+      title: xml(t("Kat malikleri toplantısı")),
+      description: xml(meetingLead(t)),
+      thumbnail_loc: absoluteMediaUrl(MEETING_FILM.poster),
+      content_loc: absoluteMediaUrl(MEETING_FILM.video),
+      duration: MEETING_FILM.seconds,
+      publication_date: MEETING_FILM.uploadDate,
+    });
+  }
+  if (p.video) {
+    videos.push({
+      title: xml(t("{title} tanıtım filmi", { title: p.title })),
+      description: xml(p.video.description || p.search_description || p.title),
+      thumbnail_loc: xml(absoluteMediaUrl(p.video.thumbnail)),
+      content_loc: xml(absoluteMediaUrl(p.video.url)),
+      ...(p.video.published ? { publication_date: p.video.published } : {}),
+    });
+  }
+  return videos;
+}
+
 /**
  * Dinamik sitemap (tüm diller): Wagtail'de yayında ve indekslenebilir her sayfa (kurumsal, rehberler, 39 ilçe,
  * projeler, yasal) ve çevirileri, hreflang eşleriyle birlikte. Temsili/noindex sayfalar girmez.
- * Projelerde kapak, galeri ve kat planı görselleri image sitemap olarak eklenir (Google Görseller).
+ * Projelerde kapak, galeri ve kat planı görselleri image sitemap, filmler video sitemap olarak eklenir.
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const pages = (await listAllPagesAnyLang().catch(emptyOnError<IndexedPage>)).filter((p) => !p.noindex);
@@ -47,10 +83,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const alts: Alts = Object.fromEntries(group.map((p) => [(p.locale ?? DEFAULT_LANG) as Lang, p.path]));
     const langs = languages(alts);
     for (const p of group) {
+      const videos = videosOf(p, alts[DEFAULT_LANG]);
       entries.push({
         url: absoluteUrl(p.path),
         lastModified: p.lastmod ?? undefined,
         ...(p.images?.length ? { images: p.images.map((src) => (src.startsWith("http") ? src : absoluteUrl(src))) } : {}),
+        ...(videos.length ? { videos } : {}),
         ...(langs ? { alternates: { languages: langs } } : {}),
       });
     }

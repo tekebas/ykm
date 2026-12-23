@@ -393,6 +393,16 @@ class SitemapAndLlmsDataTests(TestCase):
         self.assertEqual(len(elmas["images"]), 1 + 28 + 34 + 3)  # yatay kapak + gerçek + görselleştirme + plan
         self.assertEqual(rows["/"]["images"], [])
 
+    def test_index_lists_project_video(self):
+        rows = {r["path"]: r for r in self.client.get("/api/v1/pages/index/").json()}
+        row = rows["/projeler/bahcelievler-konut-projesi/"]
+        self.assertEqual(row["video"]["url"], "/video/bahcelievler-konut-projesi.mp4")
+        self.assertEqual(row["video"]["thumbnail"], row["images"][0])  # kapak
+        self.assertTrue(row["video"]["description"])
+        self.assertTrue(row["video"]["published"])
+        self.assertIsNone(rows["/projeler/elmas-istanbul-konaklari/"]["video"])  # filmi yok
+        self.assertIsNone(rows["/"]["video"])
+
     def test_llms_full_has_floor_plan_areas(self):
         rows = self.client.get("/api/v1/pages/llms-full/").json()
         md = next(r["markdown"] for r in rows if r["path"] == "/projeler/bagcilar-kirazli-konut-projesi/")

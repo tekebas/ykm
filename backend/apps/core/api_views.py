@@ -92,6 +92,25 @@ def _page_images(p) -> list[str]:
     return out
 
 
+def _page_video(p) -> dict | None:
+    """Video sitemap ve llms.txt için proje tanıtım filmi. Kapaksız film yazılmaz (Google zorunlu tutar)."""
+    from apps.pages.models import ProjectPage
+
+    if not isinstance(p, ProjectPage) or getattr(p, "is_demo", False) or not p.video_url or not p.cover_image:
+        return None
+    try:
+        thumbnail = p.cover_image.get_rendition("max-1600x1600").url
+    except Exception:  # bozuk/eksik dosya sitemap'i düşürmesin
+        logger.warning("Sitemap videosu atlandı: sayfa %s", p.pk, exc_info=True)
+        return None
+    return {
+        "url": p.video_url,
+        "thumbnail": thumbnail,
+        "description": p.summary,
+        "published": p.first_published_at,
+    }
+
+
 def _project_facts(p) -> dict | None:
     from apps.pages.models import ProjectPage
 
@@ -125,6 +144,7 @@ class PageIndexView(APIView):
                 "search_description": p.search_description,
                 "lastmod": _lastmod(p),
                 "images": _page_images(p),
+                "video": _page_video(p),
                 "project": _project_facts(p),
             }
             for p, path in _live_pages(request, _locale_param(request))

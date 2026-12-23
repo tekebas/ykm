@@ -6,6 +6,7 @@ import { makeT } from "@/i18n/translate";
 import { emptyOnError, getSiteInfo, listAllPages, type IndexedPage } from "@/lib/cms";
 import { categoryLabel, KB_BASE, kbEntries, kbPath } from "@/lib/kb";
 import { indexable, joinLines, llmsHeader } from "@/lib/llms";
+import { MEETING_FILM } from "@/lib/meeting";
 import { absoluteUrl } from "@/lib/site";
 
 const clean = (s: string) => s.replace(/\s+/g, " ").trim();
@@ -59,6 +60,12 @@ export async function buildLlmsIndex(lang: Lang = DEFAULT_LANG): Promise<string>
       `- [${t("Daire yapılarımız")}](${absoluteUrl(L("/kentsel-donusum/daire-yapilari/"))}): ${t("dairelerimizi yaparken kullandığımız beton, yalıtım, doğrama ve tesisat; ölçü ve detaylar proje mimarisine göre değişir.")}`,
     ]),
     ...section(t("Projeler"), [...of("ProjectIndexPage").map(line), ...of("ProjectPage").map(projectLine)]),
+    ...section(t("Videolar"), [
+      `- [${t("Kat malikleri toplantısı")}](${absoluteUrl(L(MEETING_FILM.page))}#${MEETING_FILM.anchor}): ${t("Kanca İnşaat'ın kat malikleriyle yaptığı toplantıdan {n} saniyelik film; konuşma dili Türkçe. Konuşulanlar: 1992'den beri süren inşaat işi, malzeme ve markaların yazılı olduğu teknik şartname, bütün dairelerde aynı kalite, teminat, maliklerin belirlediği heyetin aylık denetimi ve kararın maliklere ait olması.", { n: MEETING_FILM.seconds })}`,
+      ...of("ProjectPage")
+        .filter((p) => p.video)
+        .map((p) => `- [${t("{title} tanıtım filmi", { title: p.title })}](${absoluteUrl(p.path)}#tanitim-filmi)`),
+    ]),
     ...section(t("İstanbul ilçe rehberleri"), of("DistrictIndexPage", "DistrictGuidePage", "NeighbourhoodGuidePage").map(line)),
     "",
     "## Optional",
