@@ -17,7 +17,7 @@ IMAGES = Path(tempfile.mkdtemp(prefix="ykm-test-portfolio-"))
 def _fake_images():
     IMAGES.mkdir(parents=True, exist_ok=True)  # önceki test sınıfı tearDown'da silmiş olabilir
     for spec in portfolio.PROJECTS:
-        for f in spec["images"] + [pl["image"] for pl in spec.get("floor_plans", [])]:
+        for f in portfolio.all_files(spec):
             PILImage.new("RGB", (160, 120), (120, 110, 100)).save(IMAGES / f, "WEBP")
 
 
@@ -52,7 +52,8 @@ class PortfolioImportTests(TestCase):
             self.assertEqual(p.delivered_on, spec.get("delivered_on"))  # yalnız Word notunda tarih olanlarda
             self.assertEqual(p.build_years, spec.get("build_years", ""))
             self.assertIsNotNone(p.cover_image)
-            self.assertEqual(len(p.gallery[0].value["images"]), len(spec["images"]))
+            photos = len(spec.get("real_photos", [])) + len(spec.get("site_photos", []))
+            self.assertEqual(len(p.gallery[0].value["images"]), len(spec["images"]) + photos)
         esenyurt = real.get(slug="istanbul-rezidans-esenyurt")
         self.assertEqual(esenyurt.district.name, "Esenyurt")
         self.assertEqual((esenyurt.status, esenyurt.unit_count), ("completed", 99))
@@ -118,10 +119,15 @@ class PortfolioImportTests(TestCase):
         elmas.refresh_from_db()
         self.assertEqual((page.status, page.unit_count, page.summary), ("completed", 99, spec["summary"]))
         titles = [i["image"].title for i in page.gallery[0].value["images"]]
-        self.assertEqual(len(titles), len(spec["images"]))
-        self.assertTrue(all("— foto " in t for t in titles))
-        self.assertNotIn(page.cover_image_id, {im.pk for im in legacy})
-        self.assertEqual([i["image"].pk for i in elmas.gallery[0].value["images"]], [own.pk])
+        real = len(spec["real_photos"])
+        self.assertEqual(len(titles), real + len(spec["images"]))
+        self.assertTrue(all("— gerçek " in t for t in titles[:real]))
+        self.assertTrue(all("— foto " in t for t in titles[real:]))
+        self.assertEqual(page.cover_image.title, f"{spec['title']} — kapak")
+        # editörün galerisi korunur; yalnız gerçek fotoğraflar başa eklenir
+        elmas_imgs = [i["image"] for i in elmas.gallery[0].value["images"]]
+        self.assertEqual(elmas_imgs[-1].pk, own.pk)
+        self.assertEqual(len(elmas_imgs), len(portfolio.PROJECTS[3]["real_photos"]) + 1)
 
     def test_yenibosna_first_with_video_and_visualization_note(self):
         index = ProjectIndexPage.objects.get()
@@ -138,6 +144,49 @@ class PortfolioImportTests(TestCase):
         home = HomePage.objects.get()
         featured = next(b for b in home.body if b.block_type == "featured_projects")
         self.assertEqual(featured.value["projects"][0].pk, first.pk)
+
+    def test_real_photos_lead_gallery_and_become_cover(self):
+        from wagtail.images import get_image_model
+
+        Image = get_image_model()
+        specs = {s["slug"]: s for s in portfolio.PROJECTS}
+        for slug in ("elmas-istanbul-konaklari", "istanbul-rezidans-esenyurt"):
+            page = ProjectPage.objects.get(slug=slug)
+            titles = [i["image"].title for i in page.gallery[0].value["images"]]
+            n = len(specs[slug]["real_photos"])
+            self.assertEqual(titles[:n], [f"{page.title} — gerçek {i}" for i in range(1, n + 1)])
+            self.assertEqual(page.cover_image.title, f"{page.title} — kapak")
+        bag = ProjectPage.objects.get(slug="bagcilar-kirazli-konut-projesi")
+        titles = [i["image"].title for i in bag.gallery[0].value["images"]]
+        self.assertEqual(titles[-3:], [f"{bag.title} — şantiye {i}" for i in (1, 2, 3)])
+        self.assertNotIn("şantiye", bag.cover_image.title)  # planlanan projede kapak görselleştirme kalır
+        bah = ProjectPage.objects.get(slug="bahcelievler-konut-projesi")
+        self.assertEqual(bah.video_url, "/video/bahcelievler-konut-projesi.mp4")
+
+        # Var olan sayfa (fotoğraflardan önceki aktarım): kapak aktarımın görseliyse değişir, editörünki kalır
+        rez = ProjectPage.objects.get(slug="istanbul-rezidans-esenyurt")
+        old = Image.objects.get(title=f"{rez.title} — foto 1")
+        rez.cover_image = old
+        rez.gallery = [
+            (b.block_type, {**b.value, "images": [i for i in b.value["images"] if "gerçek" not in i["image"].title]})
+            for b in rez.gallery
+        ]
+        rez.save_revision().publish()
+        elmas = ProjectPage.objects.get(slug="elmas-istanbul-konaklari")
+        own = Image.objects.create(title="Editörün kapağı", file=elmas.cover_image.file.name, width=16, height=12)
+        elmas.cover_image = own
+        elmas.save_revision().publish()
+        with mock.patch("apps.pages.management.commands.import_portfolio.IMAGES_DIR", IMAGES):
+            call_command("import_portfolio", verbosity=0)
+            call_command("import_portfolio", verbosity=0)  # ikinci tur bir şey değiştirmez
+        rez.refresh_from_db()
+        elmas.refresh_from_db()
+        self.assertEqual(rez.cover_image.title, f"{rez.title} — kapak")
+        titles = [i["image"].title for i in rez.gallery[0].value["images"]]
+        n = len(specs[rez.slug]["real_photos"])
+        self.assertEqual(len(titles), n + len(specs[rez.slug]["images"]))
+        self.assertTrue(all("— gerçek " in t for t in titles[:n]))
+        self.assertEqual(elmas.cover_image_id, own.pk)
 
     def test_video_url_must_be_local_or_https(self):
         from django.core.exceptions import ValidationError
@@ -185,14 +234,14 @@ class PortfolioImportTests(TestCase):
         data = r.json()
         self.assertFalse(data["is_demo"])
         self.assertEqual(data["status"], "completed")
-        self.assertEqual(data["photo_count"], 11)
+        self.assertEqual(data["photo_count"], 11 + 13)  # 11 görselleştirme + 13 gerçek fotoğraf
 
     def test_listing_has_wide_cover_and_photo_count(self):
         r = self.client.get(
             "/api/v2/pages/", {"type": "pages.ProjectPage", "fields": "cover_wide,photo_count", "order": "title"}
         )
         items = {i["title"]: i for i in r.json()["items"]}
-        self.assertEqual(items["Elmas İstanbul Konakları"]["photo_count"], 34)
+        self.assertEqual(items["Elmas İstanbul Konakları"]["photo_count"], 34 + 28)
         self.assertIn("fill-1600x1000", items["İstanbul Rezidans Esenyurt"]["cover_wide"]["url"])
 
     def test_stale_about_blocks_replaced_but_editor_text_kept(self):
@@ -238,8 +287,10 @@ class PortfolioImportTests(TestCase):
         self.assertEqual(hero_slugs(), ["aktas-apartmani"])
 
     def test_changed_repo_file_replaces_image_file(self):
+        from wagtail.images import get_image_model
+
         page = ProjectPage.objects.get(slug="elmas-istanbul-konaklari")
-        cover = page.cover_image
+        cover = get_image_model().objects.get(title=f"{page.title} — foto 1")
         before = cover.get_file_hash()
         spec = next(s for s in portfolio.PROJECTS if s["slug"] == page.slug)
         PILImage.new("RGB", (200, 100), (10, 120, 200)).save(IMAGES / spec["images"][0], "WEBP")
@@ -250,7 +301,7 @@ class PortfolioImportTests(TestCase):
         self.assertNotEqual(cover.get_file_hash(), before)
         self.assertEqual((cover.width, cover.height), (200, 100))
         page.refresh_from_db()
-        self.assertEqual(page.cover_image_id, cover.pk)
+        self.assertIn(cover.pk, {i["image"].pk for i in page.gallery[0].value["images"]})
 
 
 @override_settings(DEBUG=True, MEDIA_ROOT=MEDIA)
@@ -270,7 +321,7 @@ class FloorPlanImportTests(TestCase):
         self.assertEqual(len(plans), 4)
         self.assertEqual(plans[1]["unit_type"], "3+1")
         self.assertEqual(str(plans[1]["net_area"]), "78.11")
-        self.assertEqual(page.photo_count, 1)  # kat planı galeride değil, planlar bölümünde
+        self.assertEqual(page.photo_count, 1 + 3)  # kesit + 3 yıkım fotoğrafı; kat planı planlar bölümünde
         res = self.client.get("/api/v2/pages/find/?html_path=/projeler/bagcilar-kirazli-konut-projesi/", follow=True)
         api = res.json()["floor_plans"]
         self.assertEqual(api[1]["value"]["rooms"][0], {"name": "Salon", "area": 20.32})
@@ -278,22 +329,21 @@ class FloorPlanImportTests(TestCase):
 
     def test_editor_plans_kept_and_gallery_extended_only_if_untouched(self):
         page = ProjectPage.objects.get(slug="elmas-istanbul-konaklari")
-        self.assertEqual(
-            page.photo_count,
-            len(
-                portfolio.PROJECTS[[p["slug"] for p in portfolio.PROJECTS].index("elmas-istanbul-konaklari")]["images"]
-            ),
-        )
-        # galeri kısaltılmış (eski aktarım gibi) → yeniden çalışınca eksik fotoğraflar sona eklenir
+        spec = portfolio.PROJECTS[[p["slug"] for p in portfolio.PROJECTS].index("elmas-istanbul-konaklari")]
+        real = len(spec["real_photos"])
+        self.assertEqual(page.photo_count, len(spec["images"]) + real)
+        # galeri kısaltılmış (eski aktarım gibi) → yeniden çalışınca eksik görseller gerçek fotoğrafların ardına eklenir
         value = dict(page.gallery[0].value)
-        value["images"] = list(value["images"])[:17]
+        value["images"] = list(value["images"])[: real + 17]
         page.gallery = [("gallery", value)]
         page.floor_plans = [("plan", page.floor_plans[0].value)]  # editör planları düzenlemiş
         page.save_revision().publish()
         with mock.patch("apps.pages.management.commands.import_portfolio.IMAGES_DIR", IMAGES):
             call_command("import_portfolio", verbosity=0)
         page.refresh_from_db()
-        self.assertEqual(page.photo_count, 34)
+        self.assertEqual(page.photo_count, 34 + real)
+        titles = [i["image"].title for i in page.gallery[0].value["images"]]
+        self.assertEqual(titles[real:], [f"{page.title} — foto {k}" for k in range(1, 35)])
         self.assertEqual(len(page.floor_plans), 1)
 
 
@@ -313,7 +363,7 @@ class SitemapAndLlmsDataTests(TestCase):
         elmas = rows["/projeler/elmas-istanbul-konaklari/"]
         self.assertEqual(elmas["project"]["unit_count"], 80)
         self.assertEqual(elmas["project"]["plan_count"], 3)
-        self.assertEqual(len(elmas["images"]), 34 + 3)  # kapak galerinin ilk fotoğrafı: tekrar yazılmaz
+        self.assertEqual(len(elmas["images"]), 1 + 28 + 34 + 3)  # yatay kapak + gerçek + görselleştirme + plan
         self.assertEqual(rows["/"]["images"], [])
 
     def test_llms_full_has_floor_plan_areas(self):

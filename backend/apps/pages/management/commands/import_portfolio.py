@@ -66,6 +66,10 @@ ABOUT_STALE = {
 }
 
 
+# Gerçek fotoğraflar (portfolio.py): anahtar → (görsel başlığındaki sözcük, galerideki yeri)
+PHOTO_SETS = (("real_photos", "gerçek", "start"), ("site_photos", "şantiye", "end"))
+
+
 class Command(BaseCommand):
     help = "Gerçek projeleri (portfolio.py) aktarır, temsili projeleri yayından kaldırır."
 
@@ -76,11 +80,7 @@ class Command(BaseCommand):
         index = ProjectIndexPage.objects.filter(locale_id=default_locale_id()).first()
         if index is None:
             raise CommandError("Projeler sayfası yok: önce bootstrap_site çalıştırın.")
-        files = [
-            f
-            for spec in portfolio.PROJECTS
-            for f in spec["images"] + [pl["image"] for pl in spec.get("floor_plans", [])]
-        ]
+        files = [f for spec in portfolio.PROJECTS for f in portfolio.all_files(spec)]
         missing = [f for f in files if not (IMAGES_DIR / f).is_file()]
         if missing:
             raise CommandError(f"Görsel dosyaları eksik ({IMAGES_DIR}): {', '.join(missing)}")
@@ -124,6 +124,9 @@ class Command(BaseCommand):
             return existing
         # "foto": galerisi yenilenen projelerin görselleri ilk aktarımınkilerle (— görsel N) karışmasın
         images = self._images(spec, "foto" if spec.get("replaces_gallery") else "görsel")
+        real = self._photo_images(spec, "real_photos", "gerçek")
+        site = self._photo_images(spec, "site_photos", "şantiye")
+        cover = self._cover_photo(spec) or (real or images)[0]
         page = ProjectPage(
             slug=spec["slug"],
             title=spec["title"],
@@ -133,12 +136,12 @@ class Command(BaseCommand):
             neighbourhood=self._neighbourhood(spec),
             **{f: spec[f] for f in KUNYE if spec.get(f)},
             summary=spec["summary"],
-            cover_image=images[0],
+            cover_image=cover,
             video_url=spec.get("video_url", ""),
             is_visualization=spec.get("is_visualization", False),
             seo_title=self._seo_title(spec),
             search_description=spec["summary"][:160],
-            gallery=self._gallery(spec, images),
+            gallery=self._gallery(spec, real + images + site),
             floor_plans=self._floor_plans(spec),
         )
         index.add_child(instance=page)
@@ -156,10 +159,13 @@ class Command(BaseCommand):
         updated = 0
         for spec in portfolio.PROJECTS:
             word = "foto" if spec.get("replaces_gallery") else "görsel"
-            for i, filename in enumerate(spec["images"], start=1):
-                img = Image.objects.filter(
-                    title=f"{spec['title']} — {word} {i}", collection__name=portfolio.COLLECTION
-                ).first()
+            named = [(f"{spec['title']} — {word} {i}", f) for i, f in enumerate(spec["images"], start=1)]
+            for key, w, _pos in PHOTO_SETS:
+                named += [(f"{spec['title']} — {w} {i}", f) for i, f in enumerate(spec.get(key, []), start=1)]
+            if spec.get("cover_photo"):
+                named.append((f"{spec['title']} — kapak", spec["cover_photo"]))
+            for title, filename in named:
+                img = Image.objects.filter(title=title, collection__name=portfolio.COLLECTION).first()
                 if img is None:
                     continue
                 with open(IMAGES_DIR / filename, "rb") as fh:
@@ -184,6 +190,57 @@ class Command(BaseCommand):
 
     def _images(self, spec, word):
         return [self._image(f, f"{spec['title']} — {word} {i}") for i, f in enumerate(spec["images"], start=1)]
+
+    def _photo_images(self, spec, key, word):
+        return [self._image(f, f"{spec['title']} — {word} {i}") for i, f in enumerate(spec.get(key, []), start=1)]
+
+    def _cover_photo(self, spec):
+        return self._image(spec["cover_photo"], f"{spec['title']} — kapak") if spec.get("cover_photo") else None
+
+    def _add_photos(self, page, spec):
+        """Gerçek fotoğrafları galeriye ekler: `real_photos` başa, `site_photos` sona.
+
+        Bir set galeride yoksa ya da eksikse (yeni fotoğraf geldi) setin tamamı yeniden yerleştirilir;
+        galerideki diğer görsellere (aktarım ya da editör) dokunulmaz. Kapak hâlâ aktarımın koyduğu bir
+        görselse `cover_photo` (yoksa ilk gerçek fotoğraf) kapak olur; editörün seçtiği kapak kalır.
+        """
+        blocks = [b for b in page.gallery if b.block_type == "gallery"]
+        if len(blocks) > 1:
+            return False
+        value = dict(blocks[0].value) if blocks else None
+        items = (
+            [{"image": i["image"], "caption": i["caption"], "alt": i["alt"]} for i in value["images"]] if value else []
+        )
+        changed = False
+        for key, word, pos in PHOTO_SETS:
+            if not spec.get(key):
+                continue
+            imgs = self._photo_images(spec, key, word)
+            prefix = f"{spec['title']} — {word} "
+            present = [i for i in items if i["image"] and i["image"].title.startswith(prefix)]
+            if [i["image"].pk for i in present] == [im.pk for im in imgs]:
+                continue
+            rest = [i for i in items if not (i["image"] and i["image"].title.startswith(prefix))]
+            new = [{"image": im, "caption": "", "alt": ""} for im in imgs]
+            items = new + rest if pos == "start" else rest + new
+            changed = True
+        if changed:
+            if value is None:
+                value = dict(self._gallery(spec, [])[0][1])
+            value["images"] = items
+            page.gallery = [("gallery", value)]
+        cover = self._cover_photo(spec) or (
+            self._photo_images(spec, "real_photos", "gerçek")[0] if spec.get("real_photos") else None
+        )
+        current = page.cover_image
+        imported = current is None or (
+            current.title.startswith(f"{spec['title']} — ")
+            and not current.title.startswith((f"{spec['title']} — gerçek", f"{spec['title']} — kapak"))
+        )
+        if cover and imported and current != cover:
+            page.cover_image = cover
+            changed = True
+        return changed
 
     @staticmethod
     def _gallery(spec, images):
@@ -229,6 +286,7 @@ class Command(BaseCommand):
             ("district", self._district(spec)),
             ("neighbourhood", self._neighbourhood(spec)),
             ("is_visualization", spec.get("is_visualization")),
+            ("video_url", spec.get("video_url")),
             *((f, spec.get(f)) for f in KUNYE),
         ):
             # boşsa ya da önceki aktarımın değeri duruyorsa (replaces_kunye; editör değiştirmemiş) yaz
@@ -257,6 +315,8 @@ class Command(BaseCommand):
         elif spec.get("replaces_gallery") and self._extend_gallery(page, spec):
             changed = True
         if self._drop_legacy_captions(page):
+            changed = True
+        if self._add_photos(page, spec):
             changed = True
         if spec.get("floor_plans") and not len(page.floor_plans):
             page.floor_plans = self._floor_plans(spec)
@@ -290,16 +350,26 @@ class Command(BaseCommand):
         blocks = [b for b in page.gallery if b.block_type == "gallery"]
         if len(blocks) != 1:
             return False
-        items = blocks[0].value["images"]
+        prefixes = tuple(f"{spec['title']} — {w} " for _k, w, _p in PHOTO_SETS)
+        raw_all = [{"image": i["image"], "caption": i["caption"], "alt": i["alt"]} for i in blocks[0].value["images"]]
+
+        def is_photo(i):
+            return bool(i["image"]) and i["image"].title.startswith(prefixes)
+
+        lead = []  # gerçek fotoğraflar (başta) ve şantiye fotoğrafları (sonda) yerinde kalır
+        for i in raw_all:
+            if not is_photo(i):
+                break
+            lead.append(i)
+        items = [i for i in raw_all if not is_photo(i)]
+        tail = [i for i in raw_all[len(lead) :] if is_photo(i)]
         titles = [i["image"].title if i["image"] else None for i in items]
         n = len(titles)
         if n >= len(spec["images"]) or titles != [f"{spec['title']} — foto {k}" for k in range(1, n + 1)]:
             return False
         caption = spec.get("caption", "")
         images = self._images(spec, "foto")
-        raw = [{"image": i["image"], "caption": i["caption"], "alt": i["alt"]} for i in items] + [
-            {"image": im, "caption": caption, "alt": ""} for im in images[n:]
-        ]
+        raw = lead + items + [{"image": im, "caption": caption, "alt": ""} for im in images[n:]] + tail
         value = dict(blocks[0].value)
         value["images"] = raw
         page.gallery = [("gallery", value)]
