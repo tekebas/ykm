@@ -134,7 +134,7 @@ export async function ProcessHeader({
         </div>
         <h1 className="display text-[3.4rem] font-semibold leading-[0.92] md:mt-10 md:text-7xl xl:text-[6.25rem]">{title}</h1>
         {intro ? <p className="mt-5 max-w-xl text-lg leading-relaxed text-stone-700 md:mt-7">{intro}</p> : null}
-        <div className="mt-6 flex gap-3 md:mt-9">
+        <div className="mt-6 flex flex-wrap gap-3 md:mt-9">
           <Link href={L("/teklif-al/")} className="btn btn-gilt flex-1 justify-center whitespace-nowrap !px-4 sm:flex-none sm:!px-6">
             {t("Ön analiz iste")}
           </Link>

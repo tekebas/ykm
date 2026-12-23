@@ -792,6 +792,22 @@ const messages: Messages = {
   "Avrupa Yakası": "European side",
   "Anadolu Yakası": "Asian side",
   "dubleks": "duplex",
+  "Kat malikleri toplantısı": "Apartment owners' meeting",
+  "Kat malikleri toplantısından sessiz görüntüler: sahnede masa, perdede daire planı, salonda kat malikleri": "Silent footage from an apartment owners' meeting: a table on stage, an apartment plan on the screen, the owners in the hall",
+  "Kat malikleriyle": "In the same hall",
+  "aynı salonda,": "as the owners,",
+  "yüz yüze.": "face to face.",
+  "Daire planlarını perdeye yansıtıyor, projeyi kat maliklerinin karşısında anlatıyoruz. Bu görüntüler kentsel dönüşüm çalışmalarımız kapsamında yaptığımız bir toplantıdan.": "We put the apartment plans on the screen and explain the project in front of the owners. This footage is from a meeting we held as part of our urban transformation work.",
+  "Perdede": "On the screen",
+  "Daire planı, brüt ve net alanıyla": "The apartment plan, with gross and net areas",
+  "Salonda": "In the hall",
+  "Kat malikleri, hep birlikte": "The apartment owners, all together",
+  "Sonrasında": "Next",
+  "Binanıza özel ücretsiz ön analiz": "A free preliminary assessment for your building",
+  "Binanız için görüşelim": "Let's talk about your building",
+  "Süreci adım adım görün": "See the process step by step",
+  "Videoyu durdur": "Pause video",
+  "Videoyu oynat": "Play video",
 };
 
 export default messages;

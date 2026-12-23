@@ -290,6 +290,8 @@ export function videoLd(opts: {
   thumbnail?: string | null;
   uploadDate?: string | null;
   path: string;
+  /** Filmin sayfadaki bölümü */
+  anchor?: string;
 }): Json | null {
   if (!opts.thumbnail || !opts.uploadDate) return null;
   return {
@@ -302,7 +304,7 @@ export function videoLd(opts: {
     uploadDate: opts.uploadDate,
     // Filmin konuşma dili Türkçe (çeviri sayfasında da)
     inLanguage: "tr-TR",
-    url: `${absoluteUrl(opts.path)}#tanitim-filmi`,
+    url: `${absoluteUrl(opts.path)}#${opts.anchor ?? "tanitim-filmi"}`,
     publisher: { "@id": ORG_ID },
   };
 }
