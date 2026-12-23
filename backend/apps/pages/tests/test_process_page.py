@@ -18,7 +18,7 @@ IMAGES = Path(tempfile.mkdtemp(prefix="ykm-test-process-"))
 def _fake_images():
     IMAGES.mkdir(parents=True, exist_ok=True)  # önceki sınıfın tearDown'ı silmiş olabilir
     for spec in portfolio.PROJECTS:
-        for f in spec["images"] + [pl["image"] for pl in spec.get("floor_plans", [])]:
+        for f in portfolio.all_files(spec):
             PILImage.new("RGB", (160, 120), (120, 110, 100)).save(IMAGES / f, "WEBP")
 
 

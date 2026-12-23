@@ -1989,6 +1989,902 @@
     "kat planı: renk işlemi uygulanmaz"
    ],
    "sha": "5f23a5b44d6c38a7"
+  },
+  "backend/apps/pages/content/portfolio_images/bagcilar-kirazli-yikim-1.webp": {
+   "boyut": "1200x1600",
+   "once": {
+    "parlaklik": 123.8,
+    "kontrast_araligi": 243.5,
+    "renk_sapmasi_rb": 22.2
+   },
+   "uyari": [],
+   "islem": [
+    "renk dengesi",
+    "lacivert tonlama + netlik"
+   ],
+   "sonra": {
+    "parlaklik": 122.5,
+    "kontrast_araligi": 249.9,
+    "renk_sapmasi_rb": 12.9
+   },
+   "sha": "b9de40c0ba7e24d9"
+  },
+  "backend/apps/pages/content/portfolio_images/bagcilar-kirazli-yikim-2.webp": {
+   "boyut": "1200x1600",
+   "once": {
+    "parlaklik": 133.1,
+    "kontrast_araligi": 244.3,
+    "renk_sapmasi_rb": -0.1
+   },
+   "uyari": [],
+   "islem": [
+    "lacivert tonlama + netlik"
+   ],
+   "sonra": {
+    "parlaklik": 132.6,
+    "kontrast_araligi": 251.8,
+    "renk_sapmasi_rb": -1.2
+   },
+   "sha": "3290c4f11b42e40f"
+  },
+  "backend/apps/pages/content/portfolio_images/bagcilar-kirazli-yikim-3.webp": {
+   "boyut": "1200x1600",
+   "once": {
+    "parlaklik": 141.0,
+    "kontrast_araligi": 234.9,
+    "renk_sapmasi_rb": 14.1
+   },
+   "uyari": [],
+   "islem": [
+    "renk dengesi",
+    "lacivert tonlama + netlik"
+   ],
+   "sonra": {
+    "parlaklik": 139.9,
+    "kontrast_araligi": 240.6,
+    "renk_sapmasi_rb": 8.2
+   },
+   "sha": "29a0a124ec56d2fc"
+  },
+  "backend/apps/pages/content/portfolio_images/elmas-ik-gercek-1.webp": {
+   "boyut": "1800x2400",
+   "once": {
+    "parlaklik": 124.4,
+    "kontrast_araligi": 231.2,
+    "renk_sapmasi_rb": 5.2
+   },
+   "uyari": [],
+   "islem": [
+    "renk dengesi",
+    "lacivert tonlama + netlik"
+   ],
+   "sonra": {
+    "parlaklik": 123.0,
+    "kontrast_araligi": 244.1,
+    "renk_sapmasi_rb": 1.8
+   },
+   "sha": "dc9fbcfca6352776"
+  },
+  "backend/apps/pages/content/portfolio_images/elmas-ik-gercek-10.webp": {
+   "boyut": "768x1024",
+   "once": {
+    "parlaklik": 125.2,
+    "kontrast_araligi": 231.4,
+    "renk_sapmasi_rb": -12.2
+   },
+   "uyari": [
+    "düşük çözünürlük (768x1024): daha büyük özgün dosya istenmeli"
+   ],
+   "islem": [
+    "renk dengesi",
+    "lacivert tonlama + netlik"
+   ],
+   "sonra": {
+    "parlaklik": 125.1,
+    "kontrast_araligi": 242.9,
+    "renk_sapmasi_rb": -9.2
+   },
+   "sha": "16fccc2a2afeb845"
+  },
+  "backend/apps/pages/content/portfolio_images/elmas-ik-gercek-11.webp": {
+   "boyut": "575x1024",
+   "once": {
+    "parlaklik": 109.4,
+    "kontrast_araligi": 156.4,
+    "renk_sapmasi_rb": 10.5
+   },
+   "uyari": [
+    "düşük çözünürlük (575x1024): daha büyük özgün dosya istenmeli"
+   ],
+   "islem": [
+    "renk dengesi",
+    "kontrast",
+    "lacivert tonlama + netlik"
+   ],
+   "sonra": {
+    "parlaklik": 107.8,
+    "kontrast_araligi": 189.3,
+    "renk_sapmasi_rb": 6.2
+   },
+   "sha": "8e8732804417a256"
+  },
+  "backend/apps/pages/content/portfolio_images/elmas-ik-gercek-12.webp": {
+   "boyut": "768x1024",
+   "once": {
+    "parlaklik": 87.8,
+    "kontrast_araligi": 236.9,
+    "renk_sapmasi_rb": 12.6
+   },
+   "uyari": [
+    "düşük çözünürlük (768x1024): daha büyük özgün dosya istenmeli"
+   ],
+   "islem": [
+    "renk dengesi",
+    "gölgeler açıldı",
+    "lacivert tonlama + netlik"
+   ],
+   "sonra": {
+    "parlaklik": 103.6,
+    "kontrast_araligi": 228.6,
+    "renk_sapmasi_rb": 6.6
+   },
+   "sha": "31979a38cac42a37"
+  },
+  "backend/apps/pages/content/portfolio_images/elmas-ik-gercek-13.webp": {
+   "boyut": "768x1024",
+   "once": {
+    "parlaklik": 138.1,
+    "kontrast_araligi": 210.2,
+    "renk_sapmasi_rb": 14.3
+   },
+   "uyari": [
+    "düşük çözünürlük (768x1024): daha büyük özgün dosya istenmeli"
+   ],
+   "islem": [
+    "renk dengesi",
+    "kontrast",
+    "lacivert tonlama + netlik"
+   ],
+   "sonra": {
+    "parlaklik": 127.5,
+    "kontrast_araligi": 231.7,
+    "renk_sapmasi_rb": 9.1
+   },
+   "sha": "a4f995c4a1fdc98b"
+  },
+  "backend/apps/pages/content/portfolio_images/elmas-ik-gercek-14.webp": {
+   "boyut": "575x1024",
+   "once": {
+    "parlaklik": 69.3,
+    "kontrast_araligi": 211.6,
+    "renk_sapmasi_rb": 3.1
+   },
+   "uyari": [
+    "düşük çözünürlük (575x1024): daha büyük özgün dosya istenmeli"
+   ],
+   "islem": [
+    "renk dengesi",
+    "kontrast",
+    "gölgeler açıldı",
+    "lacivert tonlama + netlik"
+   ],
+   "sonra": {
+    "parlaklik": 80.0,
+    "kontrast_araligi": 224.2,
+    "renk_sapmasi_rb": -1.2
+   },
+   "sha": "bcba46df20562304"
+  },
+  "backend/apps/pages/content/portfolio_images/elmas-ik-gercek-15.webp": {
+   "boyut": "768x1024",
+   "once": {
+    "parlaklik": 110.2,
+    "kontrast_araligi": 221.2,
+    "renk_sapmasi_rb": 10.4
+   },
+   "uyari": [
+    "düşük çözünürlük (768x1024): daha büyük özgün dosya istenmeli"
+   ],
+   "islem": [
+    "renk dengesi",
+    "kontrast",
+    "gölgeler açıldı",
+    "lacivert tonlama + netlik"
+   ],
+   "sonra": {
+    "parlaklik": 115.1,
+    "kontrast_araligi": 227.5,
+    "renk_sapmasi_rb": 6.0
+   },
+   "sha": "2af0d485786d1bbe"
+  },
+  "backend/apps/pages/content/portfolio_images/elmas-ik-gercek-16.webp": {
+   "boyut": "1024x768",
+   "once": {
+    "parlaklik": 141.3,
+    "kontrast_araligi": 179.7,
+    "renk_sapmasi_rb": 16.4
+   },
+   "uyari": [
+    "düşük çözünürlük (1024x768): daha büyük özgün dosya istenmeli"
+   ],
+   "islem": [
+    "renk dengesi",
+    "kontrast",
+    "lacivert tonlama + netlik"
+   ],
+   "sonra": {
+    "parlaklik": 129.3,
+    "kontrast_araligi": 209.0,
+    "renk_sapmasi_rb": 11.3
+   },
+   "sha": "8676848118e8f310"
+  },
+  "backend/apps/pages/content/portfolio_images/elmas-ik-gercek-18.webp": {
+   "boyut": "1800x2400",
+   "once": {
+    "parlaklik": 106.9,
+    "kontrast_araligi": 236.9,
+    "renk_sapmasi_rb": 28.7
+   },
+   "uyari": [],
+   "islem": [
+    "renk dengesi",
+    "lacivert tonlama + netlik"
+   ],
+   "sonra": {
+    "parlaklik": 104.6,
+    "kontrast_araligi": 245.7,
+    "renk_sapmasi_rb": 17.1
+   },
+   "sha": "107882f7d6663c47"
+  },
+  "backend/apps/pages/content/portfolio_images/elmas-ik-gercek-19.webp": {
+   "boyut": "1800x2400",
+   "once": {
+    "parlaklik": 122.2,
+    "kontrast_araligi": 218.4,
+    "renk_sapmasi_rb": -33.4
+   },
+   "uyari": [],
+   "islem": [
+    "renk dengesi",
+    "lacivert tonlama + netlik"
+   ],
+   "sonra": {
+    "parlaklik": 123.1,
+    "kontrast_araligi": 229.3,
+    "renk_sapmasi_rb": -23.3
+   },
+   "sha": "519885832cc3387b"
+  },
+  "backend/apps/pages/content/portfolio_images/elmas-ik-gercek-2.webp": {
+   "boyut": "1800x2400",
+   "once": {
+    "parlaklik": 124.3,
+    "kontrast_araligi": 230.9,
+    "renk_sapmasi_rb": -11.6
+   },
+   "uyari": [],
+   "islem": [
+    "renk dengesi",
+    "lacivert tonlama + netlik"
+   ],
+   "sonra": {
+    "parlaklik": 123.8,
+    "kontrast_araligi": 237.6,
+    "renk_sapmasi_rb": -9.2
+   },
+   "sha": "6e942fc8704312f2"
+  },
+  "backend/apps/pages/content/portfolio_images/elmas-ik-gercek-20.webp": {
+   "boyut": "768x1024",
+   "once": {
+    "parlaklik": 120.8,
+    "kontrast_araligi": 222.6,
+    "renk_sapmasi_rb": 12.2
+   },
+   "uyari": [
+    "düşük çözünürlük (768x1024): daha büyük özgün dosya istenmeli"
+   ],
+   "islem": [
+    "renk dengesi",
+    "kontrast",
+    "lacivert tonlama + netlik"
+   ],
+   "sonra": {
+    "parlaklik": 118.2,
+    "kontrast_araligi": 245.8,
+    "renk_sapmasi_rb": 6.7
+   },
+   "sha": "caf16f22af3ac07e"
+  },
+  "backend/apps/pages/content/portfolio_images/elmas-ik-gercek-21.webp": {
+   "boyut": "1800x2400",
+   "once": {
+    "parlaklik": 122.1,
+    "kontrast_araligi": 232.1,
+    "renk_sapmasi_rb": -10.5
+   },
+   "uyari": [],
+   "islem": [
+    "renk dengesi",
+    "lacivert tonlama + netlik"
+   ],
+   "sonra": {
+    "parlaklik": 122.1,
+    "kontrast_araligi": 237.1,
+    "renk_sapmasi_rb": -8.0
+   },
+   "sha": "a97f2a20115ac78d"
+  },
+  "backend/apps/pages/content/portfolio_images/elmas-ik-gercek-22.webp": {
+   "boyut": "1800x2400",
+   "once": {
+    "parlaklik": 118.5,
+    "kontrast_araligi": 243.2,
+    "renk_sapmasi_rb": -18.9
+   },
+   "uyari": [],
+   "islem": [
+    "renk dengesi",
+    "lacivert tonlama + netlik"
+   ],
+   "sonra": {
+    "parlaklik": 118.6,
+    "kontrast_araligi": 247.7,
+    "renk_sapmasi_rb": -13.6
+   },
+   "sha": "9e5d0399d9ad7524"
+  },
+  "backend/apps/pages/content/portfolio_images/elmas-ik-gercek-23.webp": {
+   "boyut": "1800x2400",
+   "once": {
+    "parlaklik": 122.7,
+    "kontrast_araligi": 244.0,
+    "renk_sapmasi_rb": 3.7
+   },
+   "uyari": [],
+   "islem": [
+    "lacivert tonlama + netlik"
+   ],
+   "sonra": {
+    "parlaklik": 122.2,
+    "kontrast_araligi": 253.4,
+    "renk_sapmasi_rb": 2.3
+   },
+   "sha": "b22b485553cbeeb7"
+  },
+  "backend/apps/pages/content/portfolio_images/elmas-ik-gercek-24.webp": {
+   "boyut": "768x1024",
+   "once": {
+    "parlaklik": 116.3,
+    "kontrast_araligi": 230.9,
+    "renk_sapmasi_rb": -3.2
+   },
+   "uyari": [
+    "düşük çözünürlük (768x1024): daha büyük özgün dosya istenmeli"
+   ],
+   "islem": [
+    "lacivert tonlama + netlik"
+   ],
+   "sonra": {
+    "parlaklik": 115.7,
+    "kontrast_araligi": 245.2,
+    "renk_sapmasi_rb": -4.9
+   },
+   "sha": "78b49d41f418a706"
+  },
+  "backend/apps/pages/content/portfolio_images/elmas-ik-gercek-25.webp": {
+   "boyut": "1800x2400",
+   "once": {
+    "parlaklik": 144.2,
+    "kontrast_araligi": 217.4,
+    "renk_sapmasi_rb": 17.3
+   },
+   "uyari": [],
+   "islem": [
+    "renk dengesi",
+    "kontrast",
+    "lacivert tonlama + netlik"
+   ],
+   "sonra": {
+    "parlaklik": 138.6,
+    "kontrast_araligi": 236.0,
+    "renk_sapmasi_rb": 11.0
+   },
+   "sha": "9f4d9d56966ecdbb"
+  },
+  "backend/apps/pages/content/portfolio_images/elmas-ik-gercek-26.webp": {
+   "boyut": "1800x2400",
+   "once": {
+    "parlaklik": 120.0,
+    "kontrast_araligi": 231.3,
+    "renk_sapmasi_rb": 3.8
+   },
+   "uyari": [],
+   "islem": [
+    "lacivert tonlama + netlik"
+   ],
+   "sonra": {
+    "parlaklik": 119.5,
+    "kontrast_araligi": 243.5,
+    "renk_sapmasi_rb": 2.1
+   },
+   "sha": "f0c3da4d5146da07"
+  },
+  "backend/apps/pages/content/portfolio_images/elmas-ik-gercek-27.webp": {
+   "boyut": "1800x2400",
+   "once": {
+    "parlaklik": 126.7,
+    "kontrast_araligi": 233.1,
+    "renk_sapmasi_rb": 15.6
+   },
+   "uyari": [],
+   "islem": [
+    "renk dengesi",
+    "lacivert tonlama + netlik"
+   ],
+   "sonra": {
+    "parlaklik": 125.2,
+    "kontrast_araligi": 252.1,
+    "renk_sapmasi_rb": 8.7
+   },
+   "sha": "5465e2a234762563"
+  },
+  "backend/apps/pages/content/portfolio_images/elmas-ik-gercek-28.webp": {
+   "boyut": "2400x1800",
+   "once": {
+    "parlaklik": 149.4,
+    "kontrast_araligi": 237.9,
+    "renk_sapmasi_rb": 0.3
+   },
+   "uyari": [],
+   "islem": [
+    "lacivert tonlama + netlik"
+   ],
+   "sonra": {
+    "parlaklik": 148.9,
+    "kontrast_araligi": 251.0,
+    "renk_sapmasi_rb": -0.1
+   },
+   "sha": "9bc6d6a49fc1ca9c"
+  },
+  "backend/apps/pages/content/portfolio_images/elmas-ik-gercek-29.webp": {
+   "boyut": "1800x2400",
+   "once": {
+    "parlaklik": 125.1,
+    "kontrast_araligi": 230.2,
+    "renk_sapmasi_rb": 5.5
+   },
+   "uyari": [],
+   "islem": [
+    "lacivert tonlama + netlik"
+   ],
+   "sonra": {
+    "parlaklik": 124.7,
+    "kontrast_araligi": 254.7,
+    "renk_sapmasi_rb": 4.2
+   },
+   "sha": "265c72dfa6996efb"
+  },
+  "backend/apps/pages/content/portfolio_images/elmas-ik-gercek-3.webp": {
+   "boyut": "2400x1800",
+   "once": {
+    "parlaklik": 127.6,
+    "kontrast_araligi": 232.0,
+    "renk_sapmasi_rb": -41.9
+   },
+   "uyari": [],
+   "islem": [
+    "renk dengesi",
+    "lacivert tonlama + netlik"
+   ],
+   "sonra": {
+    "parlaklik": 127.9,
+    "kontrast_araligi": 245.7,
+    "renk_sapmasi_rb": -28.9
+   },
+   "sha": "96dae992f25c0856"
+  },
+  "backend/apps/pages/content/portfolio_images/elmas-ik-gercek-4.webp": {
+   "boyut": "1800x2400",
+   "once": {
+    "parlaklik": 108.8,
+    "kontrast_araligi": 226.1,
+    "renk_sapmasi_rb": -38.7
+   },
+   "uyari": [],
+   "islem": [
+    "renk dengesi",
+    "lacivert tonlama + netlik"
+   ],
+   "sonra": {
+    "parlaklik": 109.0,
+    "kontrast_araligi": 233.7,
+    "renk_sapmasi_rb": -28.5
+   },
+   "sha": "3e0bdb94fea53922"
+  },
+  "backend/apps/pages/content/portfolio_images/elmas-ik-gercek-5.webp": {
+   "boyut": "1800x2400",
+   "once": {
+    "parlaklik": 124.4,
+    "kontrast_araligi": 223.0,
+    "renk_sapmasi_rb": 1.1
+   },
+   "uyari": [],
+   "islem": [
+    "kontrast",
+    "lacivert tonlama + netlik"
+   ],
+   "sonra": {
+    "parlaklik": 121.6,
+    "kontrast_araligi": 238.9,
+    "renk_sapmasi_rb": -0.9
+   },
+   "sha": "7d20298301a27f91"
+  },
+  "backend/apps/pages/content/portfolio_images/elmas-ik-gercek-6.webp": {
+   "boyut": "1800x2400",
+   "once": {
+    "parlaklik": 132.7,
+    "kontrast_araligi": 227.5,
+    "renk_sapmasi_rb": 5.2
+   },
+   "uyari": [],
+   "islem": [
+    "lacivert tonlama + netlik"
+   ],
+   "sonra": {
+    "parlaklik": 132.3,
+    "kontrast_araligi": 233.1,
+    "renk_sapmasi_rb": 4.3
+   },
+   "sha": "46a69785fc8c9e10"
+  },
+  "backend/apps/pages/content/portfolio_images/elmas-ik-gercek-7.webp": {
+   "boyut": "1800x2400",
+   "once": {
+    "parlaklik": 130.7,
+    "kontrast_araligi": 214.7,
+    "renk_sapmasi_rb": 6.2
+   },
+   "uyari": [],
+   "islem": [
+    "kontrast",
+    "lacivert tonlama + netlik"
+   ],
+   "sonra": {
+    "parlaklik": 125.5,
+    "kontrast_araligi": 236.0,
+    "renk_sapmasi_rb": 5.1
+   },
+   "sha": "35a339aa7de7bdc6"
+  },
+  "backend/apps/pages/content/portfolio_images/elmas-ik-gercek-8.webp": {
+   "boyut": "1800x2400",
+   "once": {
+    "parlaklik": 125.1,
+    "kontrast_araligi": 234.5,
+    "renk_sapmasi_rb": -12.1
+   },
+   "uyari": [],
+   "islem": [
+    "renk dengesi",
+    "lacivert tonlama + netlik"
+   ],
+   "sonra": {
+    "parlaklik": 124.9,
+    "kontrast_araligi": 243.6,
+    "renk_sapmasi_rb": -9.7
+   },
+   "sha": "17c1d8ad5b38dcda"
+  },
+  "backend/apps/pages/content/portfolio_images/elmas-ik-gercek-9.webp": {
+   "boyut": "768x1024",
+   "once": {
+    "parlaklik": 123.4,
+    "kontrast_araligi": 214.4,
+    "renk_sapmasi_rb": -21.4
+   },
+   "uyari": [
+    "düşük çözünürlük (768x1024): daha büyük özgün dosya istenmeli"
+   ],
+   "islem": [
+    "renk dengesi",
+    "lacivert tonlama + netlik"
+   ],
+   "sonra": {
+    "parlaklik": 123.9,
+    "kontrast_araligi": 221.2,
+    "renk_sapmasi_rb": -15.3
+   },
+   "sha": "05a281c3e54761c5"
+  },
+  "backend/apps/pages/content/portfolio_images/rezidans-esenyurt-gercek-1.webp": {
+   "boyut": "1800x2400",
+   "once": {
+    "parlaklik": 114.2,
+    "kontrast_araligi": 236.9,
+    "renk_sapmasi_rb": -50.2
+   },
+   "uyari": [],
+   "islem": [
+    "renk dengesi",
+    "lacivert tonlama + netlik"
+   ],
+   "sonra": {
+    "parlaklik": 114.6,
+    "kontrast_araligi": 242.8,
+    "renk_sapmasi_rb": -37.5
+   },
+   "sha": "16e0e354bdb2d4ab"
+  },
+  "backend/apps/pages/content/portfolio_images/rezidans-esenyurt-gercek-10.webp": {
+   "boyut": "1800x2400",
+   "once": {
+    "parlaklik": 117.9,
+    "kontrast_araligi": 237.2,
+    "renk_sapmasi_rb": 18.4
+   },
+   "uyari": [],
+   "islem": [
+    "renk dengesi",
+    "lacivert tonlama + netlik"
+   ],
+   "sonra": {
+    "parlaklik": 116.9,
+    "kontrast_araligi": 239.1,
+    "renk_sapmasi_rb": 10.9
+   },
+   "sha": "ca1acacf24f4e44a"
+  },
+  "backend/apps/pages/content/portfolio_images/rezidans-esenyurt-gercek-11.webp": {
+   "boyut": "1800x2400",
+   "once": {
+    "parlaklik": 105.2,
+    "kontrast_araligi": 238.4,
+    "renk_sapmasi_rb": 6.0
+   },
+   "uyari": [],
+   "islem": [
+    "lacivert tonlama + netlik"
+   ],
+   "sonra": {
+    "parlaklik": 104.5,
+    "kontrast_araligi": 241.9,
+    "renk_sapmasi_rb": 3.6
+   },
+   "sha": "cf540594ad1f9d8d"
+  },
+  "backend/apps/pages/content/portfolio_images/rezidans-esenyurt-gercek-12.webp": {
+   "boyut": "2400x1800",
+   "once": {
+    "parlaklik": 131.3,
+    "kontrast_araligi": 196.8,
+    "renk_sapmasi_rb": 7.8
+   },
+   "uyari": [],
+   "islem": [
+    "renk dengesi",
+    "kontrast",
+    "lacivert tonlama + netlik"
+   ],
+   "sonra": {
+    "parlaklik": 115.4,
+    "kontrast_araligi": 242.7,
+    "renk_sapmasi_rb": 4.0
+   },
+   "sha": "5eabc4879b8520a4"
+  },
+  "backend/apps/pages/content/portfolio_images/rezidans-esenyurt-gercek-13.webp": {
+   "boyut": "1800x2400",
+   "once": {
+    "parlaklik": 134.6,
+    "kontrast_araligi": 227.6,
+    "renk_sapmasi_rb": 20.7
+   },
+   "uyari": [],
+   "islem": [
+    "renk dengesi",
+    "lacivert tonlama + netlik"
+   ],
+   "sonra": {
+    "parlaklik": 133.1,
+    "kontrast_araligi": 237.4,
+    "renk_sapmasi_rb": 12.6
+   },
+   "sha": "07a8172be6130ceb"
+  },
+  "backend/apps/pages/content/portfolio_images/rezidans-esenyurt-gercek-14.webp": {
+   "boyut": "1800x2400",
+   "once": {
+    "parlaklik": 146.9,
+    "kontrast_araligi": 207.2,
+    "renk_sapmasi_rb": 11.1
+   },
+   "uyari": [],
+   "islem": [
+    "renk dengesi",
+    "kontrast",
+    "lacivert tonlama + netlik"
+   ],
+   "sonra": {
+    "parlaklik": 140.9,
+    "kontrast_araligi": 229.0,
+    "renk_sapmasi_rb": 6.6
+   },
+   "sha": "d7b77e120ff710ee"
+  },
+  "backend/apps/pages/content/portfolio_images/rezidans-esenyurt-gercek-3.webp": {
+   "boyut": "1800x2400",
+   "once": {
+    "parlaklik": 121.1,
+    "kontrast_araligi": 239.3,
+    "renk_sapmasi_rb": -7.1
+   },
+   "uyari": [],
+   "islem": [
+    "renk dengesi",
+    "lacivert tonlama + netlik"
+   ],
+   "sonra": {
+    "parlaklik": 119.8,
+    "kontrast_araligi": 240.9,
+    "renk_sapmasi_rb": -6.0
+   },
+   "sha": "9a9948b673c76050"
+  },
+  "backend/apps/pages/content/portfolio_images/rezidans-esenyurt-gercek-4.webp": {
+   "boyut": "1800x2400",
+   "once": {
+    "parlaklik": 120.9,
+    "kontrast_araligi": 230.7,
+    "renk_sapmasi_rb": 5.6
+   },
+   "uyari": [],
+   "islem": [
+    "lacivert tonlama + netlik"
+   ],
+   "sonra": {
+    "parlaklik": 120.4,
+    "kontrast_araligi": 242.1,
+    "renk_sapmasi_rb": 3.9
+   },
+   "sha": "5cb3d992dc0e4c58"
+  },
+  "backend/apps/pages/content/portfolio_images/rezidans-esenyurt-gercek-5.webp": {
+   "boyut": "1800x2400",
+   "once": {
+    "parlaklik": 118.2,
+    "kontrast_araligi": 231.8,
+    "renk_sapmasi_rb": -48.5
+   },
+   "uyari": [],
+   "islem": [
+    "renk dengesi",
+    "lacivert tonlama + netlik"
+   ],
+   "sonra": {
+    "parlaklik": 118.1,
+    "kontrast_araligi": 237.6,
+    "renk_sapmasi_rb": -35.4
+   },
+   "sha": "74bb835e662b6490"
+  },
+  "backend/apps/pages/content/portfolio_images/rezidans-esenyurt-gercek-6.webp": {
+   "boyut": "1800x2400",
+   "once": {
+    "parlaklik": 112.0,
+    "kontrast_araligi": 236.9,
+    "renk_sapmasi_rb": -49.4
+   },
+   "uyari": [],
+   "islem": [
+    "renk dengesi",
+    "lacivert tonlama + netlik"
+   ],
+   "sonra": {
+    "parlaklik": 112.3,
+    "kontrast_araligi": 240.4,
+    "renk_sapmasi_rb": -36.4
+   },
+   "sha": "55a327154b0eaf95"
+  },
+  "backend/apps/pages/content/portfolio_images/rezidans-esenyurt-gercek-7.webp": {
+   "boyut": "1800x2400",
+   "once": {
+    "parlaklik": 111.2,
+    "kontrast_araligi": 241.4,
+    "renk_sapmasi_rb": 2.1
+   },
+   "uyari": [],
+   "islem": [
+    "lacivert tonlama + netlik"
+   ],
+   "sonra": {
+    "parlaklik": 110.6,
+    "kontrast_araligi": 253.4,
+    "renk_sapmasi_rb": 0.2
+   },
+   "sha": "a1e9e81ed5d3ae21"
+  },
+  "backend/apps/pages/content/portfolio_images/rezidans-esenyurt-gercek-8.webp": {
+   "boyut": "1800x2400",
+   "once": {
+    "parlaklik": 124.0,
+    "kontrast_araligi": 239.8,
+    "renk_sapmasi_rb": -4.5
+   },
+   "uyari": [],
+   "islem": [
+    "lacivert tonlama + netlik"
+   ],
+   "sonra": {
+    "parlaklik": 123.4,
+    "kontrast_araligi": 240.8,
+    "renk_sapmasi_rb": -6.1
+   },
+   "sha": "be50da884e914cf3"
+  },
+  "backend/apps/pages/content/portfolio_images/rezidans-esenyurt-gercek-9.webp": {
+   "boyut": "1800x2400",
+   "once": {
+    "parlaklik": 108.5,
+    "kontrast_araligi": 238.7,
+    "renk_sapmasi_rb": 13.6
+   },
+   "uyari": [],
+   "islem": [
+    "renk dengesi",
+    "lacivert tonlama + netlik"
+   ],
+   "sonra": {
+    "parlaklik": 107.8,
+    "kontrast_araligi": 240.3,
+    "renk_sapmasi_rb": 6.9
+   },
+   "sha": "0b876f13e46689e6"
+  },
+  "backend/apps/pages/content/portfolio_images/elmas-ik-gercek-kapak.webp": {
+   "boyut": "1800x1200",
+   "once": {
+    "parlaklik": 100.6,
+    "kontrast_araligi": 233.0,
+    "renk_sapmasi_rb": 9.5
+   },
+   "uyari": [],
+   "islem": [
+    "renk dengesi",
+    "gölgeler açıldı",
+    "lacivert tonlama + netlik"
+   ],
+   "sonra": {
+    "parlaklik": 113.1,
+    "kontrast_araligi": 242.1,
+    "renk_sapmasi_rb": 5.5
+   },
+   "sha": "422ab6ffe47ad00e"
+  },
+  "backend/apps/pages/content/portfolio_images/rezidans-esenyurt-gercek-kapak.webp": {
+   "boyut": "1800x1200",
+   "once": {
+    "parlaklik": 113.9,
+    "kontrast_araligi": 222.3,
+    "renk_sapmasi_rb": -46.3
+   },
+   "uyari": [],
+   "islem": [
+    "renk dengesi",
+    "lacivert tonlama + netlik"
+   ],
+   "sonra": {
+    "parlaklik": 113.9,
+    "kontrast_araligi": 233.2,
+    "renk_sapmasi_rb": -34.4
+   },
+   "sha": "4b1b3115e0f0e9cc"
   }
  }
 }

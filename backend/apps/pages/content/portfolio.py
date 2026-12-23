@@ -14,15 +14,19 @@ Kaynaklar:
   kapalı otopark, başlama/bitiş ya da yapım yılları), Bahçelievler 10645 ada mimari planları (A1–A4 blok
   bodrum/zemin/normal kat PDF'leri), İstanbul Rezidans broşüründeki 8 daire tipi (Tip 01–08, mekân alanları
   broşür tablosundan) ve iç mekân görselleri, Elmas İstanbul Konakları'nın 2018 tarihli görselleri.
+- Aynı klasörün güncellenmiş hâli (ufuk, 2026-12-23): Elmas İstanbul Konakları ve İstanbul Rezidans'ın telefonla
+  çekilmiş GERÇEK fotoğrafları (bitmiş bina, teslim edilen daire içleri, şantiye aşamaları), Bağcılar Kirazlı'daki
+  eski binanın yıkım fotoğrafları ve Bahçelievler 10645 ada tanıtım filmi.
 
 Kural: yalnız bu kaynaklarda yazan bilgi girilir. Kaynakta olmayan alan (teslim tarihi, kat sayısı,
-daire sayısı...) BOŞ kalır ve panelden doldurulur. Görsellerin tümü 3D görselleştirmedir.
+daire sayısı...) BOŞ kalır ve panelden doldurulur. `images` 3D görselleştirmedir; `real_photos` (galerinin
+başına, ilki ya da `cover_photo` kapak olur) ve `site_photos` (galerinin sonuna) gerçek fotoğraftır.
 Görseller `portfolio_images/` altında; asıllarından en uzun kenar ≤2400 px, WebP q80, EXIF/GPS'siz.
 
 Alanlar: status ("completed" | "ongoing" | "planned" | ""), district, neighbourhood, unit_count (daire),
 unit_mix, shop_count, commercial_area (dükkân m²), block_count, floor_count, floors_label, parking_floors,
 build_years ("2014–2015"), started_on / delivered_on (date), replaces_kunye ({alan: önceki aktarımın değeri}),
-is_visualization, caption, video_url,
+is_visualization, caption, video_url, real_photos, site_photos, cover_photo,
 first (listede ilk sıraya al),
 floor_plans (kat planları; ProjectPage.floor_plans boşsa doldurulur, bkz. _plan).
 Var olan sayfalar için (import_portfolio yeniden çalışınca): boş künye alanları doldurulur;
@@ -37,6 +41,13 @@ COLLECTION = "Projeler"
 
 LEGACY_CAPTION = "Görselleştirme"  # eski aktarımın her fotoğrafa yazdığı not; yeniden çalışınca silinir
 _IN = {"Esenyurt": "Esenyurt'ta", "Beylikdüzü": "Beylikdüzü'nde"}
+
+
+def all_files(spec):
+    """Bir projenin depodaki bütün görsel dosyaları (görselleştirme, plan, gerçek fotoğraf, kapak)."""
+    files = spec["images"] + [pl["image"] for pl in spec.get("floor_plans", [])]
+    files += spec.get("real_photos", []) + spec.get("site_photos", [])
+    return files + ([spec["cover_photo"]] if spec.get("cover_photo") else [])
 
 
 def _imgs(key, n):
@@ -274,6 +285,7 @@ PROJECTS = [
         "başlanıp Aralık 2028'de teslim edilmesi planlanıyor.",
         "replaces_summary": "Bahçelievler'de planladığımız iki bloklu konut projesi.",
         "images": _imgs("bahcelievler-konut", 6),
+        "video_url": "/video/bahcelievler-konut-projesi.mp4",  # "YENİBOSNA 10645 PARSEL" tanıtım filmi
         "floor_plans": BAHCELIEVLER_PLANS,
         "is_visualization": True,
     },
@@ -297,6 +309,7 @@ PROJECTS = [
         "normal katta 6 adet 3+1 daire (net 78–79 m², brüt 91–92 m²).",
         # kat planı artık "Kat planları" bölümünde; galeride yalnız kesit görseli kalır
         "images": _imgs("bagcilar-kirazli", 1),
+        "site_photos": _imgs("bagcilar-kirazli-yikim", 3),  # eski binanın yıkımı (Aralık 2025)
         "is_visualization": True,
         "replaces_gallery": True,
         "floor_plans": BAGCILAR_PLANS,
@@ -324,6 +337,11 @@ PROJECTS = [
         ],
         # 21–34: 2018 tarihli görseller (KANCA İNŞAAT klasörü, 2026-12-19)
         "images": _imgs("elmas-ik", 34),
+        # gerçek fotoğraflar: bitmiş bina, teslim edilen daire içleri (2020), şantiye aşamaları (2018–2021)
+        "real_photos": [
+            f"elmas-ik-gercek-{i}.webp" for i in (1, 2, 4, 3, 5, 6, 7, 8, 9, 10, *range(11, 17), *range(18, 30))
+        ],
+        "cover_photo": "elmas-ik-gercek-kapak.webp",  # gercek-1'in yatay kırpımı
         "floor_plans": ELMAS_PLANS,
         "is_visualization": True,
         "replaces_gallery": True,
@@ -351,6 +369,9 @@ PROJECTS = [
         ],
         # 7–11: broşürdeki iç mekân görselleri (lobi, salon, yatak odaları, mutfak), yazısız kırpım
         "images": _imgs("rezidans-esenyurt", 11),
+        # gerçek fotoğraflar: bitmiş bina, sonra şantiye aşamaları (kazı, temel, karkas, cephe)
+        "real_photos": [f"rezidans-esenyurt-gercek-{i}.webp" for i in (1, 3, 5, 6, 4, 7, 8, 9, 10, 11, 12, 13, 14)],
+        "cover_photo": "rezidans-esenyurt-gercek-kapak.webp",  # gercek-1'in yatay kırpımı
         "floor_plans": REZIDANS_PLANS,
         "is_visualization": True,
         "replaces_gallery": True,
