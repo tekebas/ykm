@@ -1,10 +1,10 @@
 {
   "slug": "kentsel-donusumde-tasinma-yardimi-ne-kadar",
-  "title": "Kentsel dönüşümde taşınma yardımı ne kadar?",
+  "title": "Kentsel dönüşümde taşınma yardımı ne kadar, kime ve ne zaman ödenir?",
   "category": "kredi-destek",
   "order": 73,
-  "summary": "Yarısı Bizden kampanyasında İstanbul'daki riskli konut ve iş yerleri için 125.000 TL taşınma desteği verilir. Kiracıya ayrı bir taşınma yardımı tanımlı değildir; kiracı, aylık kira yardımının iki katını (İstanbul'da 16.000 TL) tek seferde alır.",
-  "updated": "2026-12-18",
+  "summary": "Yarısı Bizden kampanyasında İstanbul'daki riskli konut ve iş yerleri için 125.000 TL tahliye ve taşınma desteği tek seferde ödenir. Bakanlığın açıklamasına göre dairede veya iş yerinde kiracı oturuyorsa destek kiracıya, oturmuyorsa ev sahibine ödenir.",
+  "updated": "2026-12-23",
   "tags": [
     "taşınma yardımı",
     "125 bin TL",
@@ -25,9 +25,9 @@
       ],
       "rows": [
         [
-          "Yarısı Bizden taşınma desteği",
-          "Kampanya kapsamındaki riskli konut veya iş yeri maliki",
-          "125.000 TL"
+          "Yarısı Bizden tahliye ve taşınma desteği",
+          "Dairede veya iş yerinde oturan kiracıysa kiracıya, değilse ev sahibine",
+          "125.000 TL, tek seferde"
         ],
         [
           "Kiracıya kira yardımı",
@@ -47,7 +47,15 @@
     },
     {
       "type": "p",
-      "text": "125.000 TL'lik taşınma desteği [Yarısı Bizden](/kentsel-donusum/bilgi-bankasi/yarisi-bizden-hibe-ve-kredi/) kampanyasının parçasıdır: konut için 875.000 TL hibe ve 875.000 TL krediyle birlikte, iş yeri için 437.500 TL hibe ve 437.500 TL krediyle birlikte verilir. Kampanyanın kapsamadığı diğer konut ve iş yerlerinde taşınma desteği yoktur."
+      "text": "125.000 TL'lik destek [Yarısı Bizden](/kentsel-donusum/bilgi-bankasi/yarisi-bizden-hibe-ve-kredi/) kampanyasının parçasıdır: konut için 875.000 TL hibe ve 875.000 TL krediyle birlikte, iş yeri için 437.500 TL hibe ve 437.500 TL krediyle birlikte sayılır. Bakanlığın soru-cevap açıklamasına göre destek, daireyi veya iş yerini kiracı kullanıyorsa kiracıya, kullanmıyorsa ev sahibine ödenir. Kampanyanın kapsamadığı diğer konut ve iş yerlerinde taşınma desteği yoktur."
+    },
+    {
+      "type": "h",
+      "text": "Taşınma desteği ne zaman ödenir?"
+    },
+    {
+      "type": "p",
+      "text": "Bakanlığın açıklamasında desteğin **tek seferde** ödendiği yazar; ödemenin hesaba geçeceği gün belirtilmez. Kampanyaya e-Devlet'ten başvurulmaz: kat irtifakı kurulduktan sonra hak sahibi tespiti için ilçe belediyesine başvurulur, Bakanlığın verdiği randevu gününde hibe taahhütnamesi ve kredi sözleşmesi imzalanır. Ödemenizin durumunu başvuruyu yaptığınız ilçe belediyesinden takip edin."
     },
     {
       "type": "h",
@@ -55,7 +63,7 @@
     },
     {
       "type": "p",
-      "text": "Olağan riskli yapı dönüşümünde kiracı için ayrı bir taşınma yardımı yoktur; kiracıya aylık kira yardımının iki katı tek seferde ödenir. Yönetmelik yalnız Kanun'un 6/A maddesine göre Başkanlıkça resen yürütülen uygulamalarda maliklere, kiracılara ve binada oturan sınırlı ayni hak sahiplerine aylık tutarın üç katı kadar taşınma yardımı yapılabileceğini düzenler."
+      "text": "Yarısı Bizden kapsamındaki binalarda var: dairede kiracı oturuyorsa 125.000 TL'lik tahliye desteği kiracıya ödenir. Bundan ayrı olarak kiracı, aylık kira yardımının iki katını tek seferde alabilir. Yönetmelik ayrıca Kanun'un 6/A maddesine göre Başkanlıkça resen yürütülen uygulamalarda maliklere, kiracılara ve binada oturan sınırlı ayni hak sahiplerine aylık tutarın üç katı kadar taşınma yardımı yapılabileceğini düzenler."
     },
     {
       "type": "note",
@@ -65,11 +73,15 @@
   "faq": [
     {
       "q": "Taşınma yardımı 125 bin TL kimlere verilir?",
-      "a": "Yarısı Bizden kampanyasından yararlanan İstanbul'daki riskli konut ve iş yeri maliklerine."
+      "a": "Yarısı Bizden kampanyasındaki İstanbul'daki riskli konut ve iş yerleri için verilir. Dairede veya iş yerinde kiracı oturuyorsa kiracıya, oturmuyorsa ev sahibine ödenir."
     },
     {
-      "q": "Kiracıya taşınma yardımı ne kadar?",
-      "a": "Kiracı için ayrı bir taşınma yardımı yoktur; aylık kira yardımının iki katı (İstanbul'da 16.000 TL) tek seferde ödenir."
+      "q": "125 bin TL taşınma yardımı ne zaman yatar?",
+      "a": "Bakanlığın açıklamasına göre tek seferde ödenir; belirli bir ödeme günü açıklanmamıştır. Başvuru, kat irtifakı kurulduktan sonra ilçe belediyesine yapılır; durumu oradan takip edin."
+    },
+    {
+      "q": "Kiracı 125 bin TL taşınma desteğini alabilir mi?",
+      "a": "Evet. Bakanlığın açıklamasına göre dairede veya iş yerinde oturan kiracıysa tahliye desteği kiracıya ödenir."
     },
     {
       "q": "Taşınma yardımı geri ödenir mi?",
@@ -89,11 +101,18 @@
       "publisher": "Mevzuat Bilgi Sistemi",
       "date": "2026-02-04",
       "kind": "resmi"
+    },
+    {
+      "title": "Bakanlık: Yarısı Bizden'de merak edilen sorular ve yanıtları",
+      "url": "https://csb.gov.tr/haberler/yarisi-bizden-de-merak-edilen-sorular-ve-yanitlari-301954",
+      "publisher": "ÇŞB",
+      "date": "2025-05-04",
+      "kind": "resmi"
     }
   ],
   "review": {
     "status": "yayinda",
-    "checked_on": "2026-12-18",
+    "checked_on": "2026-12-23",
     "checked_by": "Kanca İnşaat editörü",
     "note": "Mevzuat metni (mevzuat.gov.tr) ve Bakanlık kılavuzlarıyla karşılaştırıldı. Hukuki görüş değildir."
   }

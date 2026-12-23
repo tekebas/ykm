@@ -66,6 +66,22 @@
     {
       "q": "Until when is the campaign valid?",
       "a": "31 December 2027."
+    },
+    {
+      "q": "How do you apply for Yarısı Bizden?",
+      "a": "No e-Devlet application is needed. Once condominium servitude (kat irtifakı) is established, you apply to the district municipality to be identified as a beneficiary; on the appointment day set by the Ministry the grant undertaking and loan agreement are signed."
+    },
+    {
+      "q": "To whom and when is the Yarısı Bizden payment made?",
+      "a": "In building-based transformation, payments are made to the contractor on behalf of the beneficiaries: 30 per cent when work starts, 30 per cent when the structural system is finished, 30 per cent at the plastering stage and 10 per cent when the occupancy permit is obtained."
+    },
+    {
+      "q": "Who is the moving support paid to?",
+      "a": "The 125,000 TL vacating support is paid in a single payment: to the tenant if the occupant of the flat or workplace is a tenant, otherwise to the owner."
+    },
+    {
+      "q": "Can the new building be larger than the old one?",
+      "a": "Under the campaign's precondition, the new building, excluding car park and shelter, must not exceed one and a half times the size of the old building."
     }
   ],
   "sources": [
@@ -76,6 +92,10 @@
     {
       "title": "Anadolu Agency: Yarısı Bizden extended to 31 December 2027 (in Turkish)",
       "publisher": "Anadolu Agency"
+    },
+    {
+      "title": "Ministry: Yarısı Bizden questions and answers (in Turkish)",
+      "publisher": "Ministry of Environment, Urbanisation and Climate Change"
     }
   ]
 }

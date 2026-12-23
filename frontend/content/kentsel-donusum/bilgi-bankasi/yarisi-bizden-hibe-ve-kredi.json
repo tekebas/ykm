@@ -4,7 +4,7 @@
   "category": "kredi-destek",
   "order": 70,
   "summary": "Yarısı Bizden kampanyasında İstanbul'daki riskli konutlar için 875.000 TL hibe, 875.000 TL kredi ve 125.000 TL taşınma desteği verilir; toplam 1.875.000 TL. Kampanya 31 Aralık 2027'ye kadar uzatıldı.",
-  "updated": "2026-12-18",
+  "updated": "2026-12-23",
   "tags": [
     "Yarısı Bizden",
     "hibe",
@@ -69,6 +69,22 @@
     {
       "q": "Kampanya ne zamana kadar geçerli?",
       "a": "31 Aralık 2027."
+    },
+    {
+      "q": "Yarısı Bizden'e nasıl başvurulur?",
+      "a": "e-Devlet başvurusu gerekmez. Kat irtifakı kurulduktan sonra hak sahibi tespiti için ilçe belediyesine başvurulur; Bakanlığın belirlediği randevu gününde hibe taahhütnamesi ve kredi sözleşmesi imzalanır."
+    },
+    {
+      "q": "Yarısı Bizden ödemesi kime ve ne zaman yapılır?",
+      "a": "Bina bazlı dönüşümde ödemeler hak sahipleri adına yükleniciye yapılır: iş başlayınca yüzde 30, taşıyıcı sistem bitince yüzde 30, sıva aşamasında yüzde 30, yapı kullanma izin belgesi alınınca yüzde 10."
+    },
+    {
+      "q": "Taşınma desteği kime ödenir?",
+      "a": "125.000 TL'lik tahliye desteği tek seferde ödenir; dairede veya iş yerinde oturan kiracıysa kiracıya, değilse ev sahibine."
+    },
+    {
+      "q": "Yeni bina eskisinden büyük olabilir mi?",
+      "a": "Kampanyanın ön şartına göre yeni yapı, otopark ve sığınak hariç, eski yapının bir buçuk katı büyüklüğünü geçmemelidir."
     }
   ],
   "sources": [
@@ -85,11 +101,18 @@
       "publisher": "Anadolu Ajansı",
       "date": "2026-09-08",
       "kind": "haber"
+    },
+    {
+      "title": "Bakanlık: Yarısı Bizden'de merak edilen sorular ve yanıtları",
+      "url": "https://csb.gov.tr/haberler/yarisi-bizden-de-merak-edilen-sorular-ve-yanitlari-301954",
+      "publisher": "ÇŞB",
+      "date": "2025-05-04",
+      "kind": "resmi"
     }
   ],
   "review": {
     "status": "yayinda",
-    "checked_on": "2026-12-18",
+    "checked_on": "2026-12-23",
     "checked_by": "Kanca İnşaat editörü",
     "note": "Resmî kaynaklarla karşılaştırıldı. Hukuki görüş değildir."
   }

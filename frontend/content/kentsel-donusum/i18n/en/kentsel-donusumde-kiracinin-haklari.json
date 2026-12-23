@@ -83,6 +83,10 @@
     {
       "q": "Does a shop tenant also receive assistance?",
       "a": "Yes. Tenants running a workplace in the building can also receive one-off assistance equal to twice the monthly amount."
+    },
+    {
+      "q": "Can a tenant receive the 125,000 TL moving support?",
+      "a": "If the building benefits from the Yarısı Bizden campaign, yes: according to the Ministry, if the occupant of the flat or workplace is a tenant, the 125,000 TL vacating support is paid to the tenant."
     }
   ],
   "sources": [
@@ -100,6 +104,10 @@
     },
     {
       "title": "Ministry: rent support in Istanbul 8,000 TL (in Turkish)",
+      "publisher": "Ministry of Environment, Urbanisation and Climate Change"
+    },
+    {
+      "title": "Ministry: Yarısı Bizden questions and answers (in Turkish)",
       "publisher": "Ministry of Environment, Urbanisation and Climate Change"
     }
   ]

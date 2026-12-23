@@ -4,7 +4,7 @@
   "category": "hak-sahipleri",
   "order": 32,
   "summary": "Kiracı riskli yapı tespitine itiraz edemez ve karara katılmaz; bina boşaltılırken o da tahliye eder. Buna karşılık kiracıya, aylık kira yardımı tutarının iki katı kadar tek seferlik kira yardımı yapılabilir (İstanbul'da 8.000 TL üzerinden 16.000 TL).",
-  "updated": "2026-12-18",
+  "updated": "2026-12-23",
   "tags": [
     "kiracı",
     "kira yardımı",
@@ -86,6 +86,10 @@
     {
       "q": "Dükkân kiracısı da yardım alır mı?",
       "a": "Evet. Binada iş yeri işleten kiracılara da aylık tutarın iki katı kadar tek seferlik yardım yapılabilir."
+    },
+    {
+      "q": "Kiracı 125 bin TL taşınma desteğini alabilir mi?",
+      "a": "Bina Yarısı Bizden kampanyasından yararlanıyorsa evet: Bakanlığın açıklamasına göre dairede veya iş yerinde oturan kiracıysa 125.000 TL'lik tahliye desteği kiracıya ödenir."
     }
   ],
   "sources": [
@@ -114,11 +118,18 @@
       "publisher": "ÇŞB",
       "date": "2024-12-22",
       "kind": "resmi"
+    },
+    {
+      "title": "Bakanlık: Yarısı Bizden'de merak edilen sorular ve yanıtları",
+      "url": "https://csb.gov.tr/haberler/yarisi-bizden-de-merak-edilen-sorular-ve-yanitlari-301954",
+      "publisher": "ÇŞB",
+      "date": "2025-05-04",
+      "kind": "resmi"
     }
   ],
   "review": {
     "status": "yayinda",
-    "checked_on": "2026-12-18",
+    "checked_on": "2026-12-23",
     "checked_by": "Kanca İnşaat editörü",
     "note": "Mevzuat metniyle (mevzuat.gov.tr) karşılaştırıldı. Hukuki görüş değildir."
   }

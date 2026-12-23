@@ -1,7 +1,7 @@
 {
   "slug": "how-much-is-moving-support",
-  "title": "How much is moving support in urban transformation?",
-  "summary": "Under the Yarısı Bizden campaign, 125,000 TL moving support is given for risky homes and workplaces in Istanbul. No separate moving support is defined for tenants; a tenant receives twice the monthly rent assistance (16,000 TL in Istanbul) in a single payment.",
+  "title": "How much is moving support in urban transformation, who gets it and when is it paid?",
+  "summary": "Under the Yarısı Bizden campaign, 125,000 TL of vacating and moving support is paid in a single payment for risky homes and workplaces in Istanbul. According to the Ministry, if a tenant occupies the flat or workplace the support is paid to the tenant; otherwise it is paid to the owner.",
   "tags": [
     "moving support",
     "125,000 TL",
@@ -22,9 +22,9 @@
       ],
       "rows": [
         [
-          "Yarısı Bizden moving support",
-          "Owner of a risky home or workplace covered by the campaign",
-          "125,000 TL"
+          "Yarısı Bizden vacating and moving support",
+          "The tenant if a tenant occupies the flat or workplace; otherwise the owner",
+          "125,000 TL, in a single payment"
         ],
         [
           "Rent assistance for tenants",
@@ -44,7 +44,15 @@
     },
     {
       "type": "p",
-      "text": "The 125,000 TL moving support is part of the [Yarısı Bizden](/kentsel-donusum/bilgi-bankasi/yarisi-bizden-hibe-ve-kredi/) campaign: for a home it is given together with a 875,000 TL grant and a 875,000 TL loan, and for a workplace together with a 437,500 TL grant and a 437,500 TL loan. There is no moving support for other homes and workplaces not covered by the campaign."
+      "text": "The 125,000 TL support is part of the [Yarısı Bizden](/kentsel-donusum/bilgi-bankasi/yarisi-bizden-hibe-ve-kredi/) campaign: for a home it is counted together with a 875,000 TL grant and a 875,000 TL loan, and for a workplace together with a 437,500 TL grant and a 437,500 TL loan. According to the Ministry's questions and answers, the support is paid to the tenant if a tenant uses the flat or workplace, and to the owner if not. There is no moving support for other homes and workplaces not covered by the campaign."
+    },
+    {
+      "type": "h",
+      "text": "When is moving support paid?"
+    },
+    {
+      "type": "p",
+      "text": "The Ministry's statement says the support is paid **in a single payment**; it does not give a payment day. You do not apply for the campaign through e-Devlet: once condominium servitude (kat irtifakı) has been established, you apply to the district municipality to be identified as a beneficiary, and on the appointment day set by the Ministry the grant undertaking and loan agreement are signed. Follow the status of your payment with the district municipality where you applied."
     },
     {
       "type": "h",
@@ -52,7 +60,7 @@
     },
     {
       "type": "p",
-      "text": "In an ordinary risky building transformation there is no separate moving support for tenants; tenants receive twice the monthly rent assistance in a single payment. The Regulation provides only that, in procedures carried out ex officio by the Presidency under Article 6/A of the Law, moving support of three times the monthly amount may be given to owners, tenants and holders of limited real rights living in the building."
+      "text": "In buildings covered by Yarısı Bizden, yes: if a tenant lives in the flat, the 125,000 TL vacating support is paid to the tenant. Separately, a tenant may receive twice the monthly rent assistance in a single payment. The Regulation also provides that, in procedures carried out ex officio by the Presidency under Article 6/A of the Law, moving support of three times the monthly amount may be given to owners, tenants and holders of limited real rights living in the building."
     },
     {
       "type": "note",
@@ -62,11 +70,15 @@
   "faq": [
     {
       "q": "Who receives the 125,000 TL moving support?",
-      "a": "Owners of risky homes and workplaces in Istanbul who benefit from the Yarısı Bizden campaign."
+      "a": "It is given for risky homes and workplaces in Istanbul under the Yarısı Bizden campaign. It is paid to the tenant if a tenant occupies the flat or workplace, otherwise to the owner."
     },
     {
-      "q": "How much is moving support for a tenant?",
-      "a": "There is no separate moving support for tenants; twice the monthly rent assistance (16,000 TL in Istanbul) is paid in a single payment."
+      "q": "When is the 125,000 TL moving support paid?",
+      "a": "According to the Ministry it is paid in a single payment; no specific payment day has been announced. The application is made to the district municipality after condominium servitude is established; follow the status there."
+    },
+    {
+      "q": "Can a tenant receive the 125,000 TL moving support?",
+      "a": "Yes. According to the Ministry, if the occupant of the flat or workplace is a tenant, the vacating support is paid to the tenant."
     },
     {
       "q": "Is moving support repaid?",
@@ -81,6 +93,10 @@
     {
       "title": "Implementing Regulation of Law No. 6306 (last amended 4 February 2026, in Turkish)",
       "publisher": "Legislation Information System"
+    },
+    {
+      "title": "Ministry: Yarısı Bizden questions and answers (in Turkish)",
+      "publisher": "Ministry of Environment, Urbanisation and Climate Change"
     }
   ]
 }
