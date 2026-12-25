@@ -71,6 +71,14 @@
     {
       "q": "What is the floor area ratio?",
       "a": "The ratio of the total floor area built to the area of the zoning parcel (KAKS)."
+    },
+    {
+      "q": "How many storeys will the building have in urban transformation?",
+      "a": "The number of storeys and the construction area are determined by the zoning status of the parcel. You can look up the floor area ratio and storey information for your parcel with the zoning status lookup on our site."
+    },
+    {
+      "q": "How many flats do you get in urban transformation?",
+      "a": "There is no fixed number. The flat you receive is determined by your land share, the parcel's zoning rights and the allocation agreed with the contractor."
     }
   ],
   "sources": [

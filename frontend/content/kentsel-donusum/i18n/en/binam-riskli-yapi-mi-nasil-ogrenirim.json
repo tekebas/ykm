@@ -78,6 +78,10 @@
     {
       "q": "Is the municipality's rapid screening result enough?",
       "a": "No. The assessment with legal consequences is the one made and approved under Law No. 6306."
+    },
+    {
+      "q": "How old does a building have to be to enter urban transformation?",
+      "a": "The Law sets no age limit. A risky building is one that has completed its economic life or that a technical examination finds to be at risk of collapse or severe damage; what counts is the result of the assessment, not the age of the building."
     }
   ],
   "sources": [

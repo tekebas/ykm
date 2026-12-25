@@ -309,6 +309,7 @@ const messages: Messages = {
   "Hakkımızda": "About us",
   "Hane gelirim il eşiğinin altında (İstanbul: 72.314 TL)": "My household income is below the provincial threshold (Istanbul: 72,314 TL)",
   "Hangi harç ve vergiler alınmaz?": "Which fees and taxes are waived?",
+  "Riskli yapı ile riskli alan farkı": "The difference between a risky building and a risky area",
   "Hangi işlem için hangi kurum": "Which authority for which step",
   "Hangi projeleriniz var?": "What projects do you have?",
   "Haritada aç": "Open in maps",

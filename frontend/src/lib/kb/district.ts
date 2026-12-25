@@ -56,6 +56,11 @@ export function districtQuestions(district: string, lang: Lang = "tr"): District
       a: `İmar durumu parsele özeldir ve ada, parsel numarasıyla sorgulanır. Ön bilgi için sitemizdeki imar durumu sorgusunu kullanabilirsiniz; resmî imar durumu belgesi için başvuru ${b}'ne yapılır.`,
       more: { label: "İmar durumu sorgusu", path: "/kentsel-donusum/imar-durumu/" },
     },
+    {
+      q: `${d} ilçesinde kentsel dönüşüm var mı, hangi alanları kapsıyor?`,
+      a: `Riskli yapı tespiti ${d} ilçesinin her mahallesinde tek bina için yapılabilir; binanın riskli alan içinde olması gerekmez. Riskli alanlar ise Cumhurbaşkanı kararıyla ilan edilir; binanızın böyle bir alanda olup olmadığını ${b}'nden ve Bakanlığın İstanbul müdürlüğünden öğrenebilirsiniz.`,
+      more: { label: "Riskli yapı ile riskli alan farkı", path: kbPath("riskli-yapi-riskli-alan-rezerv-yapi-alani-farki") },
+    },
   ];
 }
 
@@ -102,6 +107,11 @@ function districtQuestionsEn(d: string): DistrictQuestion[] {
       a: `Zoning status is specific to each parcel and is looked up with the block (ada) and parcel numbers. For a first look you can use the zoning status lookup on our site; for the official zoning status document you apply to ${b}.`,
       more: { label: "Look up the zoning status", path: "/kentsel-donusum/imar-durumu/" },
     },
+    {
+      q: `Is there urban transformation in ${d}, and which areas does it cover?`,
+      a: `A risky building assessment can be made for a single building in any neighbourhood of ${d}; the building does not have to be inside a risky area. Risky areas are declared by Presidential decision; you can find out whether your building is in such an area from ${b} and from the Ministry's Istanbul directorate.`,
+      more: { label: "The difference between a risky building and a risky area", path: kbPath("riskli-yapi-riskli-alan-rezerv-yapi-alani-farki") },
+    },
   ];
 }
 
@@ -147,6 +157,11 @@ function districtQuestionsAr(d: string): DistrictQuestion[] {
       q: `كيف يُعرَف الوضع التنظيمي (imar) في ${d}؟`,
       a: `الوضع التنظيمي خاص بكل قطعة ويُستعلَم عنه برقمي البلوك (ada) والقطعة (parsel). للاطلاع الأولي يمكنك استخدام استعلام الوضع التنظيمي في موقعنا؛ أما وثيقة الوضع التنظيمي الرسمية فيُقدَّم طلبها إلى ${b}.`,
       more: { label: "استعلام الوضع التنظيمي", path: "/kentsel-donusum/imar-durumu/" },
+    },
+    {
+      q: `هل يوجد تحول حضاري في ${d}، وأي المناطق يشمل؟`,
+      a: `يمكن إجراء تقييم المبنى الخطر لمبنى واحد في أي حي من أحياء ${d}؛ ولا يُشترط أن يكون المبنى داخل منطقة خطرة. أما المناطق الخطرة فتُعلَن بقرار رئاسي؛ ويمكنك معرفة ما إذا كان مبناك في منطقة كهذه من ${b} ومن مديرية الوزارة في إسطنبول.`,
+      more: { label: "الفرق بين المبنى الخطر والمنطقة الخطرة", path: kbPath("riskli-yapi-riskli-alan-rezerv-yapi-alani-farki") },
     },
   ];
 }

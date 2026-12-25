@@ -312,6 +312,7 @@ const messages: Messages = {
   "Hakkımızda": "من نحن",
   "Hane gelirim il eşiğinin altında (İstanbul: 72.314 TL)": "دخل أسرتي أقل من الحد المعتمد في الولاية (إسطنبول: 72,314 ليرة)",
   "Hangi harç ve vergiler alınmaz?": "ما الرسوم والضرائب التي لا تُستوفى؟",
+  "Riskli yapı ile riskli alan farkı": "الفرق بين المبنى الخطر والمنطقة الخطرة",
   "Hangi işlem için hangi kurum": "أي جهة لأي إجراء",
   "Hangi projeleriniz var?": "ما المشاريع التي لديكم؟",
   "Haritada aç": "افتح في الخرائط",

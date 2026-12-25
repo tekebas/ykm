@@ -4,7 +4,7 @@
   "category": "surec",
   "order": 10,
   "summary": "Kentsel dönüşüm, riskli yapı tespitiyle başlar; malikler arsa payı çoğunluğuyla karar alır, ardından sözleşme, tahliye ve yıkım, ruhsat, inşaat ve iskân gelir. Her adımda kimin ne yaptığı ve yasal süreler aşağıda.",
-  "updated": "2026-12-18",
+  "updated": "2026-12-25",
   "tags": [
     "süreç",
     "6306",
@@ -80,6 +80,10 @@
     {
       "q": "İlk adım nedir?",
       "a": "Riskli yapı tespitidir. Tek bir malik de lisanslı kuruluşa başvurabilir; tüm maliklerin onayı gerekmez."
+    },
+    {
+      "q": "Kentsel dönüşüm nasıl başlar?",
+      "a": "Maliklerden birinin Bakanlıkça lisanslandırılmış bir kuruluşa riskli yapı tespiti yaptırmasıyla başlar. Bunun için diğer maliklerin izni gerekmez."
     }
   ],
   "sources": [
@@ -112,7 +116,7 @@
   ],
   "review": {
     "status": "yayinda",
-    "checked_on": "2026-12-18",
+    "checked_on": "2026-12-25",
     "checked_by": "Kanca İnşaat editörü",
     "note": "Sitenin hukukçu kontrolünden geçmiş süreç ve SSS metinlerine dayanır (10.12.2026)."
   }

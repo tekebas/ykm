@@ -4,7 +4,7 @@
   "category": "paylasim",
   "order": 36,
   "summary": "Yeni dairenizin büyüklüğünü üç şey belirler: arsa payınız, parselin imar hakkı (emsal) ve kat karşılığı yapılıyorsa müteahhitle anlaşılan paylaşım. Mevzuatta \"eski dairenin şu kadarı verilir\" diye sabit bir oran yoktur; rakam sözleşmedeki paylaşım listesinde yazar.",
-  "updated": "2026-12-18",
+  "updated": "2026-12-25",
   "tags": [
     "metrekare",
     "daire büyüklüğü",
@@ -74,6 +74,14 @@
     {
       "q": "Emsal nedir?",
       "a": "Yapının inşa edilen tüm kat alanlarının toplamının imar parseli alanına oranıdır (KAKS)."
+    },
+    {
+      "q": "Kentsel dönüşümde bina kaç kat yapılır?",
+      "a": "Kat sayısını ve inşaat alanını parselin imar durumu belirler. Parselinizin emsal ve kat bilgisine sitemizdeki imar durumu sorgusundan bakabilirsiniz."
+    },
+    {
+      "q": "Kentsel dönüşümde kaç daire verilir?",
+      "a": "Sabit bir sayı yoktur. Alacağınız daireyi arsa payınız, parselin imar hakkı ve müteahhitle yapılan paylaşım belirler."
     }
   ],
   "sources": [
@@ -99,7 +107,7 @@
   ],
   "review": {
     "status": "yayinda",
-    "checked_on": "2026-12-18",
+    "checked_on": "2026-12-25",
     "checked_by": "Kanca İnşaat editörü",
     "note": "Mevzuat metniyle (mevzuat.gov.tr) karşılaştırıldı. Hukuki görüş değildir."
   }

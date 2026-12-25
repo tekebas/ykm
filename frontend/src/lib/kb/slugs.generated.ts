@@ -81,6 +81,10 @@ export const KB_SLUGS: Record<string, { en?: string; ar?: string }> = {
     "en": "how-long-does-urban-transformation-take",
     "ar": "how-long-does-urban-transformation-take"
   },
+  "kentsel-donusum-nedir": {
+    "en": "what-is-urban-transformation",
+    "ar": "what-is-urban-transformation"
+  },
   "kentsel-donusum-sureci-adim-adim": {
     "en": "urban-transformation-process-step-by-step",
     "ar": "urban-transformation-process-step-by-step"

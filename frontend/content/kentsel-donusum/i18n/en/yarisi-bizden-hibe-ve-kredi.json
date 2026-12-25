@@ -82,6 +82,18 @@
     {
       "q": "Can the new building be larger than the old one?",
       "a": "Under the campaign's precondition, the new building, excluding car park and shelter, must not exceed one and a half times the size of the old building."
+    },
+    {
+      "q": "Where is the Yarısı Bizden campaign valid?",
+      "a": "The campaign is valid for owners of risky buildings in all 39 districts of Istanbul."
+    },
+    {
+      "q": "How is the 875,000 TL loan repaid?",
+      "a": "Repayment starts 2 years after the building permit and the term is up to 10 years. No interest is charged in the first year; in later years the debt is updated by half of the CPI rate."
+    },
+    {
+      "q": "Will Yarısı Bizden continue in 2027?",
+      "a": "Yes. The campaign has been extended until 31 December 2027."
     }
   ],
   "sources": [

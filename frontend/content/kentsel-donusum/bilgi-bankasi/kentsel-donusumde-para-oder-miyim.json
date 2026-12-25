@@ -4,7 +4,7 @@
   "category": "paylasim",
   "order": 35,
   "summary": "Para ödeyip ödemeyeceğiniz seçilen modele bağlıdır. Kat karşılığı modelde inşaat maliyetini müteahhit üstlenir, karşılığında yeni binadan pay alır; malikler binayı kendi yaptırırsa inşaat bedelini arsa payları oranında öder. Her iki durumda da 6306 kapsamındaki işlemlerde noter, tapu ve belediye harçları ile damga vergisi alınmaz.",
-  "updated": "2026-12-18",
+  "updated": "2026-12-25",
   "tags": [
     "maliyet",
     "para",
@@ -92,6 +92,10 @@
     {
       "q": "Kentsel dönüşümde tapu harcı ve noter masrafı var mı?",
       "a": "6306 kapsamındaki işlemlerde noter harcı ile tapu ve kadastro harcı alınmaz."
+    },
+    {
+      "q": "Kentsel dönüşümde müteahhit yüzde kaç alır?",
+      "a": "Kanun bir oran belirlemez. Paylaşım oranı, parselin imar hakkına, konuma ve inşaat maliyetine göre maliklerle müteahhit arasındaki sözleşmede kararlaştırılır."
     }
   ],
   "sources": [
@@ -111,7 +115,7 @@
   ],
   "review": {
     "status": "yayinda",
-    "checked_on": "2026-12-18",
+    "checked_on": "2026-12-25",
     "checked_by": "Kanca İnşaat editörü",
     "note": "Mevzuat metniyle (mevzuat.gov.tr) karşılaştırıldı. Hukuki görüş değildir."
   }

@@ -4,7 +4,7 @@
   "category": "kredi-destek",
   "order": 70,
   "summary": "Yarısı Bizden kampanyasında İstanbul'daki riskli konutlar için 875.000 TL hibe, 875.000 TL kredi ve 125.000 TL taşınma desteği verilir; toplam 1.875.000 TL. Kampanya 31 Aralık 2027'ye kadar uzatıldı.",
-  "updated": "2026-12-23",
+  "updated": "2026-12-25",
   "tags": [
     "Yarısı Bizden",
     "hibe",
@@ -85,6 +85,18 @@
     {
       "q": "Yeni bina eskisinden büyük olabilir mi?",
       "a": "Kampanyanın ön şartına göre yeni yapı, otopark ve sığınak hariç, eski yapının bir buçuk katı büyüklüğünü geçmemelidir."
+    },
+    {
+      "q": "Yarısı Bizden kampanyası nerede geçerli?",
+      "a": "Kampanya İstanbul'un 39 ilçesindeki riskli yapıların malikleri için geçerlidir."
+    },
+    {
+      "q": "875 bin TL'lik kredinin geri ödemesi nasıl yapılır?",
+      "a": "Geri ödeme yapı ruhsatından 2 yıl sonra başlar ve vade 10 yıla kadardır. İlk yıl faiz alınmaz; sonraki yıllarda borç TÜFE oranının yarısı kadar güncellenir."
+    },
+    {
+      "q": "Yarısı Bizden 2027'de devam edecek mi?",
+      "a": "Evet. Kampanya 31 Aralık 2027'ye kadar uzatıldı."
     }
   ],
   "sources": [
@@ -112,7 +124,7 @@
   ],
   "review": {
     "status": "yayinda",
-    "checked_on": "2026-12-23",
+    "checked_on": "2026-12-25",
     "checked_by": "Kanca İnşaat editörü",
     "note": "Resmî kaynaklarla karşılaştırıldı. Hukuki görüş değildir."
   }
