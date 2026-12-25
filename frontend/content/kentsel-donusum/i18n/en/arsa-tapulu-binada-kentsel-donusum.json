@@ -1,0 +1,98 @@
+{
+  "slug": "urban-transformation-in-a-building-with-land-title",
+  "title": "How is urban transformation carried out in a building with a land title deed?",
+  "summary": "Buildings with a land-share title deed, where neither condominium servitude nor condominium ownership has been established, can also enter urban transformation. The land-share owner has the risky building assessment made and the decision is taken by absolute majority of land shares. For rent assistance, a Building Property Tax Declaration showing the flat and the share is required.",
+  "tags": [
+    "land title deed",
+    "land-share title",
+    "shared title deed",
+    "no condominium servitude",
+    "property tax declaration"
+  ],
+  "legal_basis": [
+    "Law No. 6306 Art. 3, 6",
+    "Implementing Regulation Art. 7, 15",
+    "Rent Assistance Guide Art. 9"
+  ],
+  "body": [
+    {
+      "type": "table",
+      "head": [
+        "Topic",
+        "In a building with a land title deed"
+      ],
+      "rows": [
+        [
+          "Risky building assessment",
+          "Requested by the land-share owner who owns the building"
+        ],
+        [
+          "Decision",
+          "Taken by absolute majority of land shares; the number of people is not counted"
+        ],
+        [
+          "Rent assistance",
+          "Paid according to the proportions in the Building Property Tax Declaration showing the flat and the share"
+        ],
+        [
+          "New building",
+          "Condominium servitude is established according to the project; after the occupancy permit it becomes condominium ownership"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "text": "How is the decision taken?"
+    },
+    {
+      "type": "p",
+      "text": "The Law ties the decision to the land share in the title deed and does not look at whether the co-owner has a flat in the building. In buildings with a land title deed, the share in the deed and the flat actually used do not always match; so before the process starts, check whether your share in the deed is proportionate to the flat you use. How the majority is calculated is explained in the [owners' decision](/kentsel-donusum/bilgi-bankasi/malik-karari-salt-cogunluk/) entry, and the path followed for a co-owner who does not join is explained in the [owner who does not agree](/kentsel-donusum/bilgi-bankasi/kentsel-donusumu-istemeyen-malik-olursa/) entry."
+    },
+    {
+      "type": "h",
+      "text": "Which document is required for rent assistance?"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Because the title deed does not show an independent unit, a **Building Property Tax Declaration** showing the flat and the share is required; rent assistance is paid according to the proportions in this declaration.",
+        "The declaration must have been issued for the building; a **Land Property Tax Declaration** is not accepted.",
+        "If the declaration does not show the flat and the share, an official letter is obtained from the municipality.",
+        "The number of independent units is determined by the number in the risky building assessment report.",
+        "If one co-owner applies for the whole flat, a waiver is required from the other beneficiaries."
+      ]
+    },
+    {
+      "type": "note",
+      "text": "For the other application documents and steps see the [rent assistance application](/kentsel-donusum/bilgi-bankasi/kira-yardimi-basvurusu-nasil-yapilir/) entry, and for the order of title deed procedures see [what happens to the title deed](/kentsel-donusum/bilgi-bankasi/kentsel-donusumde-tapu-islemleri/)."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can a building with a land title deed enter urban transformation?",
+      "a": "Yes. The absence of condominium servitude or condominium ownership is not an obstacle; the land-share owner has the risky building assessment made."
+    },
+    {
+      "q": "How is the decision taken in a building with a land title deed?",
+      "a": "By absolute majority of land shares. The calculation is based on the share in the title deed, not on the number of people."
+    },
+    {
+      "q": "Is rent assistance available in a building with a land title deed?",
+      "a": "Yes. A Building Property Tax Declaration showing the flat and the share is required; a land declaration is not accepted."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Law No. 6306 on the Transformation of Areas under Disaster Risk (in Turkish)",
+      "publisher": "Legislation Information System"
+    },
+    {
+      "title": "Implementing Regulation of Law No. 6306 (last amended 4 February 2026, in Turkish)",
+      "publisher": "Legislation Information System"
+    },
+    {
+      "title": "Rent Assistance Application Guide (2024, in Turkish)",
+      "publisher": "Ministry of Environment, Urbanisation and Climate Change, Urban Transformation Presidency"
+    }
+  ]
+}

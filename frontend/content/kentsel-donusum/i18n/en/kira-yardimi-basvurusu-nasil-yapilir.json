@@ -92,6 +92,14 @@
     {
       "q": "What is the application deadline?",
       "a": "One year from the vacating or demolition date."
+    },
+    {
+      "q": "Where do you apply for rent assistance?",
+      "a": "In Istanbul, to the district municipality where the risky building is located; in other provinces, to the Ministry's provincial directorate. Those with an e-signature or mobile signature can also apply through e-Devlet."
+    },
+    {
+      "q": "How long does a rent assistance application take to be decided?",
+      "a": "The Ministry's guide does not give a number of days for the review. The district municipality examines the application and, if it is found eligible, enters the record in the system. Payment starts after the building is demolished and any missing documents are completed."
     }
   ],
   "sources": [

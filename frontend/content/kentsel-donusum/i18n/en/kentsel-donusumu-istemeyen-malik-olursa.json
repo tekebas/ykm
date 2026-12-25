@@ -61,6 +61,10 @@
     {
       "q": "What can I do if my share is sold at a low price?",
       "a": "You can file a lawsuit on the grounds that the price was calculated too low; the difference set by the court is paid to you, but the sale is not automatically reversed."
+    },
+    {
+      "q": "What happens to an owner who does not join the urban transformation?",
+      "a": "The decision taken by absolute majority is notified to the owner who did not join. If they do not accept within 15 days, their land share is sold by auction, first to the agreeing owners, for no less than the market value determined by the Presidency."
     }
   ],
   "sources": [

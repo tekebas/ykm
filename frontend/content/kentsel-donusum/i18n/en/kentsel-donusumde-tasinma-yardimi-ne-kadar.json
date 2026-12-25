@@ -83,6 +83,10 @@
     {
       "q": "Is moving support repaid?",
       "a": "Under Yarısı Bizden only the loan part is repaid; the grant is not repaid."
+    },
+    {
+      "q": "Is moving support paid by the municipality?",
+      "a": "No. The 125,000 TL vacating support is paid from the Ministry's Yarısı Bizden campaign; the district municipality is the office that takes the application."
     }
   ],
   "sources": [

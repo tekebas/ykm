@@ -5,6 +5,10 @@ export const KB_SLUGS: Record<string, { en?: string; ar?: string }> = {
     "en": "how-is-a-dissenting-owners-share-sold",
     "ar": "how-is-a-dissenting-owners-share-sold"
   },
+  "arsa-tapulu-binada-kentsel-donusum": {
+    "en": "urban-transformation-in-a-building-with-land-title",
+    "ar": "urban-transformation-in-a-building-with-land-title"
+  },
   "ayni-parselde-birden-fazla-bina-kentsel-donusum": {
     "en": "more-than-one-building-on-the-same-parcel",
     "ar": "more-than-one-building-on-the-same-parcel"

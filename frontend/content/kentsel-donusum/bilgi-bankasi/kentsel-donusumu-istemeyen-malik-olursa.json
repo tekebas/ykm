@@ -4,7 +4,7 @@
   "category": "hak-sahipleri",
   "order": 33,
   "summary": "Arsa payı çoğunluğuyla alınan karara katılmayan malike teklif bildirilir ve 15 gün süre verilir. Kabul etmezse arsa payı, Başkanlıkça belirlenen rayiç değerden az olmamak üzere açık artırmayla önce anlaşan maliklere satılır. Azınlıktaki malik süreci tek başına durduramaz.",
-  "updated": "2026-12-18",
+  "updated": "2026-12-25",
   "tags": [
     "anlaşmayan malik",
     "hisse satışı",
@@ -64,6 +64,10 @@
     {
       "q": "Hissem düşük bedelle satılırsa ne yapabilirim?",
       "a": "Bedelin eksik hesaplandığı gerekçesiyle dava açabilirsiniz; mahkemenin belirlediği fark size ödenir, satış kendiliğinden geri dönmez."
+    },
+    {
+      "q": "Kentsel dönüşüme katılmayan malike ne olur?",
+      "a": "Salt çoğunlukla alınan karara katılmayan malike karar bildirilir. 15 gün içinde kabul etmezse arsa payı, Başkanlıkça belirlenen rayiç değerden az olmamak üzere açık artırmayla önce anlaşan maliklere satılır."
     }
   ],
   "sources": [
@@ -83,7 +87,7 @@
   ],
   "review": {
     "status": "yayinda",
-    "checked_on": "2026-12-18",
+    "checked_on": "2026-12-25",
     "checked_by": "Kanca İnşaat editörü",
     "note": "Mevzuat metniyle (mevzuat.gov.tr) karşılaştırıldı. Hukuki görüş değildir."
   }
