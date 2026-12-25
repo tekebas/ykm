@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { DEFAULT_LANG, LANG_META, LANGS, type Lang } from "@/i18n/config";
 import { makeT } from "@/i18n/translate";
 
+import { hasMarkdown, toMdPath } from "./md-path";
 import { absoluteUrl, DEFAULT_OG_IMAGE } from "./site";
 import type { BasePage, Image, SiteInfo } from "./types";
 
@@ -72,6 +73,9 @@ function projectTitle(raw: string, brand?: string): string {
   return `${name}${district && !name.includes(district) ? `, ${district}` : ""} | ${brand}`;
 }
 
+/** <link rel="alternate" type="text/markdown">: sayfanın Markdown sürümü (yalnız indekslenebilir sayfalarda). */
+const markdownType = (path: string) => (hasMarkdown(path) ? { "text/markdown": absoluteUrl(toMdPath(path)) } : undefined);
+
 /**
  * Sayfa metadata'sı: title, description, canonical, robots, OpenGraph, Twitter.
  * Editör SEO başlığına markayı kendisi yazdıysa ("… | Kanca İnşaat") şablon ikinci kez eklemez.
@@ -101,7 +105,7 @@ export function pageMetadata(
   return {
     title,
     description,
-    alternates: { canonical: url, languages: hreflangs(opts.alternates) },
+    alternates: { canonical: url, languages: hreflangs(opts.alternates), types: page.noindex ? undefined : markdownType(path) },
     robots: page.noindex ? { index: false, follow: true } : undefined,
     openGraph: {
       type: isArticle ? "article" : "website",
@@ -131,6 +135,8 @@ export function staticMetadata(
     description: string;
     path: string;
     noindex?: boolean;
+    /** Sayfanın Markdown sürümü var (lib/page-md.ts) */
+    markdown?: boolean;
     article?: { modified?: string };
     lang?: Lang;
     alternates?: Alternates;
@@ -145,7 +151,7 @@ export function staticMetadata(
   return {
     title: opts.title,
     description,
-    alternates: { canonical: url, languages: hreflangs(opts.alternates) },
+    alternates: { canonical: url, languages: hreflangs(opts.alternates), types: opts.markdown ? markdownType(opts.path) : undefined },
     robots: opts.noindex ? { index: false, follow: true } : undefined,
     openGraph: {
       type: opts.article ? "article" : "website",

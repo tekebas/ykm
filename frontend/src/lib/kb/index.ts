@@ -8,6 +8,11 @@ export * from "./types";
 export const KB_BASE = "/kentsel-donusum/bilgi-bankasi";
 export const kbPath = (slug: string) => `${KB_BASE}/${slug}/`;
 
+/** Bilgi bankası ana sayfasının başlığı ve girişi (sayfa ve Markdown sürümü). */
+export const KB_TITLE = "Kentsel Dönüşüm Bilgi Bankası";
+export const KB_INTRO =
+  "İstanbul'un hangi ilçesinde olursanız olun kentsel dönüşümle ilgili sorularınızın cevabı burada: süreç, süreler, maliyet, daire paylaşımı, kiracılar, sözleşme, kira yardımı ve krediler. Her cevabı 6306 sayılı Kanun'a ve Bakanlık kaynaklarına dayanarak yazdık; kaynakları maddenin sonunda bulursunuz.";
+
 /** Taslaklar yalnız yerelde ve KB_SHOW_DRAFTS=1 iken görünür; canlıda yalnız editörün yayına aldıkları. */
 const SHOW_DRAFTS = process.env.KB_SHOW_DRAFTS === "1" && process.env.NODE_ENV !== "production";
 const visible = (r: { status: string }) => r.status === "yayinda" || SHOW_DRAFTS;

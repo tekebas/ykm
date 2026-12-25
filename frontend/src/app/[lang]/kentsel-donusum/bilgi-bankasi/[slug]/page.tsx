@@ -37,6 +37,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: e.title,
     description: e.summary.length > 158 ? `${e.summary.slice(0, 155).replace(/\s+\S*$/, "")}…` : e.summary,
     path: L(kbPath(e.slug)),
+    markdown: true,
     article: { modified: e.updated },
     lang,
     alternates: await getAlternates(kbPath(e.slug)),

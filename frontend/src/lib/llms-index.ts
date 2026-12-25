@@ -6,6 +6,7 @@ import { makeT } from "@/i18n/translate";
 import { emptyOnError, getSiteInfo, listAllPages, type IndexedPage } from "@/lib/cms";
 import { categoryLabel, KB_BASE, kbEntries, kbPath } from "@/lib/kb";
 import { indexable, joinLines, llmsHeader } from "@/lib/llms";
+import { toMdPath } from "@/lib/md-path";
 import { MEETING_FILM } from "@/lib/meeting";
 import { absoluteUrl } from "@/lib/site";
 
@@ -44,6 +45,8 @@ export async function buildLlmsIndex(lang: Lang = DEFAULT_LANG): Promise<string>
   const kb = kbEntries(lang);
   return joinLines([
     ...llmsHeader(site, pages, lang, L),
+    "",
+    t("İçerik sayfalarının Markdown sürümü vardır: adresin sonundaki / yerine .md yazın (ör. {example}). Kaynak gösterirken web sayfasının adresini kullanın.", { example: absoluteUrl(toMdPath(L("/kentsel-donusum/"))) }),
     ...section(t("Kentsel dönüşüm rehberi"), [
       ...core.filter((p) => !support.includes(p)).map(line),
       `- [${t("Kentsel dönüşüm hesaplama araçları")}](${absoluteUrl(L("/kentsel-donusum/hesaplama/"))}): ${t("emsal ve daire kapasitesi, inşaat maliyeti, devlet desteği ve 3 milyon TL kredi taksiti hesaplayıcıları.")}`,

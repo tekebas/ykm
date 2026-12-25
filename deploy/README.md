@@ -187,6 +187,22 @@ Anahtar dosyası `frontend/public/6d1c78035d1d77242605044b94775145.txt` (gizli d
 canlı sitede çalışır (`SITE_ENV=production` ya da `SITE_INDEXABLE=1`, https). Bing Webmaster Tools'a site eklenirse
 gönderimler orada "IndexNow" altında görünür.
 
+## Sayfaların Markdown sürümü (deneme, 12/2026)
+
+Her içerik sayfasının `.md` sürümü vardır (`/kentsel-donusum/` → `/kentsel-donusum.md`, `/en/` → `/en/index.md`).
+Metin HTML ile aynı kaynaktan üretilir (`frontend/src/lib/page-md.ts`), ayrı bakım istemez; panelde yayınlayınca tazelenir.
+`Accept: text/markdown` yazan araçlar aynı adresten Markdown alır. User-Agent'a göre ayrım bilerek yapılmaz: Googlebot
+dahil botlar HTML görür. `.md` adresleri `noindex`tir ve sitemap'e girmez. Teklif formu ve hesaplama sayfasının sürümü yoktur.
+
+Ölçüm için bir kez: `mkdir -p /var/log/ykm`, güncel `nginx-domain.conf` → `nginx -t && systemctl reload nginx`. Rapor:
+
+```
+sh deploy/ai-bot-report.sh                 # tüm kayıt
+sh deploy/ai-bot-report.sh 2027-01-01      # bu tarihten sonrası
+```
+
+Denemeyi kapatmak: `frontend/src/proxy.ts` içindeki iki Markdown koşulunu ve `seo.ts` içindeki `markdownType`ı kaldırın.
+
 ## Site asistanı ("Soru sorun" düğmesi ve sayfa sonu bandı)
 
 İki modu var, varsayılan **ücretsiz** olanı:

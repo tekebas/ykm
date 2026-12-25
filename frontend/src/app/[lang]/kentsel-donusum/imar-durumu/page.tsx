@@ -8,9 +8,9 @@ import { getAlternates, getLocalizer } from "@/i18n/paths";
 import { getLang, getT } from "@/i18n/server";
 import { getLegalVersions, getSiteInfo } from "@/lib/cms";
 import { faqPairsLd, webAppLd } from "@/lib/jsonld";
-import { kbPath } from "@/lib/kb";
 import { staticMetadata } from "@/lib/seo";
 import { ZONING_PUBLIC } from "@/lib/zoning";
+import { ZONING_FAQ, ZONING_LEAD } from "@/lib/zoning/faq";
 import { ZONING_PATH } from "@/lib/zoning/path";
 
 export const revalidate = 3600;
@@ -20,41 +20,13 @@ const TITLE = "Ada Parsel İmar Durumu Sorgulama (İstanbul)";
 const DESCRIPTION =
   "İstanbul'da ada ve parsel numarasıyla ücretsiz imar durumu sorgulama: parsel sınırı haritada, tapu alanı, emsal (KAKS), TAKS, kat adedi ve plan kararı.";
 
-/**
- * Sorgu aracının yanında görünen kısa soru-cevaplar: araç tek başına "ince içerik" sayılır; arama motorları ve
- * yapay zekâ yanıtları "emsal nedir, ada parsel nereden öğrenilir" sorularını buradan alıntılayabilir.
- * Yalnız tanım ve yol tarifi; değişken rakam yok (örnek hesaplar açıkça örnektir).
- */
-const FAQ: { q: string; a: string; link?: { href: string; label: string } }[] = [
-  {
-    q: "Ada ve parsel numaramı nereden öğrenirim?",
-    a: "Tapu senedinizde yazar. Tapu elinizde değilse e-Devlet'teki tapu bilgileri sorgulamasından ya da Tapu ve Kadastro Genel Müdürlüğü'nün Parsel Sorgu uygulamasında haritadan bulabilirsiniz.",
-  },
-  {
-    q: "Emsal (KAKS) nedir?",
-    a: "Kat alanı katsayısıdır: parselde yapılabilecek toplam kat alanının parsel alanına oranı. Örneğin 500 m² parselde emsal 2 ise yaklaşık 1.000 m² kat alanı yapılabilir. Otopark ve sığınak gibi bazı alanlar emsale dahil edilmez.",
-  },
-  {
-    q: "TAKS nedir?",
-    a: "Taban alanı katsayısıdır: binanın zemine oturan alanının parsel alanına oranı. Örneğin TAKS 0,40 ise 500 m² parselde binanın taban alanı en fazla 200 m² olur.",
-  },
-  {
-    q: "İmar durumu kentsel dönüşümde neden önemli?",
-    a: "Yeni binanın kaç kat ve kaç metrekare olacağını, dolayısıyla kaç daire çıkacağını imar hakları belirler. Malik toplantısından ve müteahhit tekliflerinden önce bilmek, teklifleri karşılaştırmayı kolaylaştırır.",
-    link: { href: kbPath("kentsel-donusumde-kac-metrekare-daire-alirim"), label: "Kentsel dönüşümde kaç metrekare daire alırım?" },
-  },
-  {
-    q: "Bu sorgu resmî imar durumu belgesi yerine geçer mi?",
-    a: "Hayır. Sonuçlar İBB e-Plan ve ilçe belediyelerinin e-İmar sistemlerinden bilgi amaçlı alınır. Proje ve ruhsat işlemleri için resmî imar durumu belgesi ilçe belediyesinin imar müdürlüğünden alınır.",
-  },
-];
-
 export async function generateMetadata(): Promise<Metadata> {
   const [lang, t, L] = await Promise.all([getLang(), getT(), getLocalizer()]);
   return staticMetadata(await getSiteInfo(lang), {
     title: t(TITLE),
     description: t(DESCRIPTION),
     path: L(PATH),
+    markdown: ZONING_PUBLIC,
     noindex: !ZONING_PUBLIC,
     lang,
     alternates: await getAlternates(PATH),
@@ -66,7 +38,7 @@ export default async function Page() {
   const [site, legal] = await Promise.all([getSiteInfo(lang), getLegalVersions()]);
   // İlçe adı görünürde dile çevrilir; sorguya giden değer Türkçe slug'dır
   const districts = [...site.served_districts].map((d) => ({ name: t(d.name), slug: d.slug })).sort((a, b) => a.name.localeCompare(b.name, lang));
-  const faq = FAQ.map((f) => ({ q: t(f.q), a: t(f.a), link: f.link ? { href: L(f.link.href), label: t(f.link.label) } : undefined }));
+  const faq = ZONING_FAQ.map((f) => ({ q: t(f.q), a: t(f.a), link: f.link ? { href: L(f.link.href), label: t(f.link.label) } : undefined }));
   return (
     <>
       <KdSubnav current={PATH} />
@@ -75,7 +47,7 @@ export default async function Page() {
         <p className="eyebrow text-gilt">{t("Yalnız İstanbul")}</p>
         <h1 className="display mt-4 max-w-4xl text-[2.6rem] leading-[1.02] md:text-7xl">{t("Ada ve parsel ile imar durumu")}</h1>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-stone-700 md:text-xl">
-          {t("Ada ve parsel numarasıyla parselinizi haritada sınırlarıyla görün; alanını, emsalini, kat adedini ve plan kararını öğrenin. Bilgiler İBB e-Plan ve ilçe belediyesinin e-İmar sisteminden anlık alınır.")}
+          {t(ZONING_LEAD)}
         </p>
       </header>
       <section className="container-x pb-16 md:pb-24">

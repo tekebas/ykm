@@ -58,6 +58,10 @@ Bu dosyadaki kurallar her oturumda geçerlidir. Bir kural değişecekse önce bu
 - Bilgi bankası çevirileri `frontend/content/kentsel-donusum/i18n/{en,ar}/<türkçe-slug>.json`; blok sayısı ve türleri Türkçeyle aynı olmalıdır (`npm run kb` denetler). Türkçe madde değişince çevirisi de güncellenir.
 - Çevirilerde rakam, tarih, proje ve kişi bilgisi Türkçe metinle birebir aynıdır; yeni bilgi eklenmez. Marka, proje ve ilçe adları Latin harfle kalır. Hukuki metin çevirilerinde "bağlayıcı olan Türkçe metindir" notu bulunur.
 
+## 8c. Sayfaların Markdown sürümü (deneme, 12/2026)
+- Her içerik sayfası `.md` adresinde de yayınlanır; metin HTML ile aynı kaynaktan üretilir (`frontend/src/lib/page-md.ts`), elle kopya tutulmaz. Yeni kod sayfası eklenince oraya da eklenir ya da `md-path.ts` içindeki `NO_MARKDOWN` listesine yazılır.
+- Bota özel içerik sunulmaz (User-Agent ayrımı yok); yalnız `Accept: text/markdown` ile istenince Markdown döner. `.md` adresleri `noindex`tir, sitemap'e girmez.
+
 ## 9. Her değişiklikten sonra kontrol
 ```
 bash scripts/check-site.sh          # eski logo, kat karşılığı hesaplayıcısı, sabit renk, bilgi deposu
