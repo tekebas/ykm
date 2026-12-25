@@ -1,0 +1,115 @@
+{
+  "slug": "arsa-tapulu-binada-kentsel-donusum",
+  "title": "Arsa tapulu binada kentsel dönüşüm nasıl yapılır?",
+  "category": "hak-sahipleri",
+  "order": 74,
+  "summary": "Kat irtifakı veya kat mülkiyeti kurulmamış, arsa paylı tapulu binalar da kentsel dönüşüme girer. Riskli yapı tespitini arsa payı sahibi yaptırır, karar arsa paylarının salt çoğunluğuyla alınır. Kira yardımında daireyi ve hisseyi gösteren Bina Emlak Vergi Beyannamesi istenir.",
+  "updated": "2026-12-25",
+  "tags": [
+    "arsa tapulu",
+    "arsa paylı tapu",
+    "hisseli tapu",
+    "kat irtifakı yok",
+    "emlak vergi beyannamesi"
+  ],
+  "legal_basis": [
+    "6306 sayılı Kanun md. 3, 6",
+    "Uygulama Yönetmeliği md. 7, 15",
+    "Kira Yardımı Kılavuzu md. 9"
+  ],
+  "body": [
+    {
+      "type": "table",
+      "head": [
+        "Konu",
+        "Arsa tapulu binada"
+      ],
+      "rows": [
+        [
+          "Riskli yapı tespiti",
+          "Yapının sahibi olan arsa payı sahibi yaptırır"
+        ],
+        [
+          "Karar",
+          "Arsa paylarının salt çoğunluğuyla alınır; kişi sayısına bakılmaz"
+        ],
+        [
+          "Kira yardımı",
+          "Daireyi ve hisseyi gösteren Bina Emlak Vergi Beyannamesi'ndeki oranlara göre ödenir"
+        ],
+        [
+          "Yeni bina",
+          "Projeye göre kat irtifakı kurulur; iskândan sonra kat mülkiyetine geçilir"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Karar nasıl alınır?"
+    },
+    {
+      "type": "p",
+      "text": "Kanun kararı tapudaki arsa payına bağlar ve paydaşın binada dairesi olup olmadığına bakmaz. Arsa tapulu binalarda tapudaki pay ile fiilen kullanılan daire her zaman birbirini tutmaz; bu yüzden süreç başlamadan tapudaki payınızın kullandığınız daireyle orantılı olup olmadığını kontrol edin. Çoğunluğun nasıl hesaplandığı [malik kararı](/kentsel-donusum/bilgi-bankasi/malik-karari-salt-cogunluk/) maddesinde, karara katılmayan paydaş için izlenen yol [anlaşmayan malik](/kentsel-donusum/bilgi-bankasi/kentsel-donusumu-istemeyen-malik-olursa/) maddesinde anlatılır."
+    },
+    {
+      "type": "h",
+      "text": "Kira yardımı için hangi belge istenir?"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Tapuda bağımsız bölüm yazmadığı için, daireyi ve hisse oranını gösteren **Bina Emlak Vergi Beyannamesi** istenir; kira yardımı bu beyannamedeki oranlara göre ödenir.",
+        "Beyanname bina için düzenlenmiş olmalıdır; **Arsa Emlak Vergi Beyannamesi** ile işlem yapılmaz.",
+        "Beyannamede daire ve hisse bilgisi yoksa belediyeden resmî yazı alınır.",
+        "Bağımsız bölüm sayısı riskli yapı tespit raporundaki sayıya göre belirlenir.",
+        "Bir hissedar dairenin tamamı için başvuruyorsa diğer hak sahiplerinden feragatname istenir."
+      ]
+    },
+    {
+      "type": "note",
+      "text": "Diğer başvuru belgeleri ve adımlar için [kira yardımı başvurusu](/kentsel-donusum/bilgi-bankasi/kira-yardimi-basvurusu-nasil-yapilir/) maddesine, tapu işlemlerinin sırası için [kentsel dönüşümde tapuya ne olur](/kentsel-donusum/bilgi-bankasi/kentsel-donusumde-tapu-islemleri/) maddesine bakın."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Arsa tapulu bina kentsel dönüşüme girer mi?",
+      "a": "Evet. Kat irtifakı veya kat mülkiyeti kurulmamış olması engel değildir; riskli yapı tespitini arsa payı sahibi yaptırır."
+    },
+    {
+      "q": "Arsa tapulu binada karar nasıl alınır?",
+      "a": "Arsa paylarının salt çoğunluğuyla. Hesap kişi sayısına göre değil tapudaki paya göre yapılır."
+    },
+    {
+      "q": "Arsa tapulu binada kira yardımı alınır mı?",
+      "a": "Alınır. Daireyi ve hisseyi gösteren Bina Emlak Vergi Beyannamesi istenir; arsa beyannamesiyle işlem yapılmaz."
+    }
+  ],
+  "sources": [
+    {
+      "title": "6306 sayılı Afet Riski Altındaki Alanların Dönüştürülmesi Hakkında Kanun",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6306&MevzuatTur=1&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "kind": "resmi"
+    },
+    {
+      "title": "6306 sayılı Kanunun Uygulama Yönetmeliği (son değişiklik: 4 Şubat 2026)",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=16849&MevzuatTur=7&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "date": "2026-02-04",
+      "kind": "resmi"
+    },
+    {
+      "title": "Kira Yardımı Başvuru Kılavuzu (2024)",
+      "url": "https://webdosya.csb.gov.tr/db/altyapi/icerikler/kira-yardim-kilavuzu-2024-20240506155234.pdf",
+      "publisher": "ÇŞB Kentsel Dönüşüm Başkanlığı",
+      "date": "2024-05-06",
+      "kind": "resmi"
+    }
+  ],
+  "review": {
+    "status": "yayinda",
+    "checked_on": "2026-12-25",
+    "checked_by": "Kanca İnşaat editörü",
+    "note": "Sitede daha önce mevzuat metniyle karşılaştırılmış maddelerdeki bilgiler ve Kira Yardımı Kılavuzu (md. 9) esas alındı. Hukuki görüş değildir."
+  }
+}
