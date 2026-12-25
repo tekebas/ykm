@@ -77,6 +77,10 @@
     {
       "q": "What is the first step?",
       "a": "The risky building assessment. A single owner can apply to a licensed institution; the approval of all owners is not needed."
+    },
+    {
+      "q": "How does urban transformation start?",
+      "a": "It starts when one of the owners has a risky building assessment made by an institution licensed by the Ministry. The consent of the other owners is not required for this."
     }
   ],
   "sources": [

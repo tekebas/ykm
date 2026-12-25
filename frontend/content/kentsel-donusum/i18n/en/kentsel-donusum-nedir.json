@@ -1,0 +1,71 @@
+{
+  "slug": "what-is-urban-transformation",
+  "title": "What is urban transformation and which buildings does it apply to?",
+  "summary": "Urban transformation is the renewal of buildings and areas at disaster risk under Law No. 6306. There is no age limit for a building to enter transformation; what counts is the risky building assessment made by a licensed institution. The decision is taken by a majority of the owners' land shares.",
+  "tags": [
+    "what is urban transformation",
+    "meaning",
+    "6306",
+    "risky building",
+    "building age"
+  ],
+  "legal_basis": [
+    "Law No. 6306 Art. 1, 2, 3, 6"
+  ],
+  "body": [
+    {
+      "type": "p",
+      "text": "Urban transformation is the demolition and safe rebuilding of structures in areas under disaster risk and on parcels with risky buildings. Its basis is **Law No. 6306 on the Transformation of Areas under Disaster Risk**."
+    },
+    {
+      "type": "h",
+      "text": "When does it apply?"
+    },
+    {
+      "type": "list",
+      "items": [
+        "**Risky building:** a single building that has completed its economic life or is found to be at risk of collapse or severe damage. It may be inside or outside a risky area.",
+        "**Risky area:** a zone that carries a risk of loss of life and property because of its ground conditions or the buildings on it, declared by Presidential decision.",
+        "**Reserve building area:** an area designated by the Ministry for use in the procedures under the Law."
+      ]
+    },
+    {
+      "type": "h",
+      "text": "How does it work, in brief?"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "One of the owners has a [risky building assessment](/kentsel-donusum/bilgi-bankasi/riskli-yapi-tespiti-nasil-yapilir/) made by a licensed institution.",
+        "Once approved, the assessment is entered in the title deed; the owners are given a period not exceeding 90 days to vacate and demolish the building.",
+        "The owners decide how the new building will be built [by a majority of land shares](/kentsel-donusum/bilgi-bankasi/malik-karari-salt-cogunluk/).",
+        "The building is demolished, the permit is obtained, the new building is built and it is handed over with the occupancy permit."
+      ]
+    },
+    {
+      "type": "note",
+      "text": "For all the steps and their time limits see [the urban transformation process step by step](/kentsel-donusum/bilgi-bankasi/kentsel-donusum-sureci-adim-adim/), and for the difference between the three concepts see [risky building, risky area and reserve building area](/kentsel-donusum/bilgi-bankasi/riskli-yapi-riskli-alan-rezerv-yapi-alani-farki/)."
+    }
+  ],
+  "faq": [
+    {
+      "q": "What does urban transformation mean?",
+      "a": "It means demolishing and safely rebuilding buildings and areas at disaster risk under Law No. 6306."
+    },
+    {
+      "q": "What determines whether a building enters urban transformation?",
+      "a": "Not the age of the building, but the risky building assessment made by an institution licensed by the Ministry and approved by the administration."
+    },
+    {
+      "q": "Is urban transformation compulsory?",
+      "a": "If the building is assessed as risky and the assessment becomes final, yes: the owners are given a period not exceeding 90 days for demolition, and a building not demolished within that period is demolished by the administration."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Law No. 6306 on the Transformation of Areas under Disaster Risk (in Turkish)",
+      "publisher": "Legislation Information System"
+    }
+  ]
+}

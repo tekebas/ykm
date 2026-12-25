@@ -1,0 +1,82 @@
+{
+  "slug": "kentsel-donusum-nedir",
+  "title": "Kentsel dönüşüm nedir, hangi binalara yapılır?",
+  "category": "surec",
+  "order": 9,
+  "summary": "Kentsel dönüşüm, afet riski taşıyan binaların ve alanların 6306 sayılı Kanun'a göre yenilenmesidir. Bir binanın dönüşüme girmesi için yaş sınırı yoktur; belirleyici olan, lisanslı kuruluşun yaptığı riskli yapı tespitidir. Karar maliklerin arsa payı çoğunluğuyla alınır.",
+  "updated": "2026-12-25",
+  "tags": [
+    "kentsel dönüşüm nedir",
+    "ne demek",
+    "6306",
+    "riskli yapı",
+    "kaç yıllık bina"
+  ],
+  "legal_basis": [
+    "6306 sayılı Kanun md. 1, 2, 3, 6"
+  ],
+  "body": [
+    {
+      "type": "p",
+      "text": "Kentsel dönüşüm, afet riski altındaki alanlarda ve riskli yapıların bulunduğu parsellerde yapıların yıkılıp güvenli biçimde yeniden yapılmasıdır. Dayanağı **6306 sayılı Afet Riski Altındaki Alanların Dönüştürülmesi Hakkında Kanun**'dur."
+    },
+    {
+      "type": "h",
+      "text": "Hangi durumlarda uygulanır?"
+    },
+    {
+      "type": "list",
+      "items": [
+        "**Riskli yapı:** ekonomik ömrünü tamamlamış ya da yıkılma veya ağır hasar görme riski taşıdığı tespit edilen tek bina. Riskli alan içinde de dışında da olabilir.",
+        "**Riskli alan:** zemin yapısı veya üzerindeki yapılaşma nedeniyle can ve mal kaybı riski taşıyan, Cumhurbaşkanı kararıyla ilan edilen bölge.",
+        "**Rezerv yapı alanı:** Kanun kapsamındaki uygulamalarda kullanılmak üzere Bakanlıkça belirlenen alan."
+      ]
+    },
+    {
+      "type": "h",
+      "text": "Kısaca nasıl işler?"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Maliklerden biri lisanslı kuruluşa [riskli yapı tespiti](/kentsel-donusum/bilgi-bankasi/riskli-yapi-tespiti-nasil-yapilir/) yaptırır.",
+        "Tespit onaylanınca tapuya işlenir; maliklere binayı tahliye edip yıktırmaları için 90 günü geçmeyen süre verilir.",
+        "Malikler yeni binanın nasıl yapılacağına [arsa payı çoğunluğuyla](/kentsel-donusum/bilgi-bankasi/malik-karari-salt-cogunluk/) karar verir.",
+        "Bina yıkılır, ruhsat alınır, yeni bina yapılır ve iskânla birlikte teslim edilir."
+      ]
+    },
+    {
+      "type": "note",
+      "text": "Adımların tamamı ve süreleri için [kentsel dönüşüm süreci adım adım](/kentsel-donusum/bilgi-bankasi/kentsel-donusum-sureci-adim-adim/) maddesine, üç kavramın farkı için [riskli yapı, riskli alan ve rezerv yapı alanı](/kentsel-donusum/bilgi-bankasi/riskli-yapi-riskli-alan-rezerv-yapi-alani-farki/) maddesine bakın."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Kentsel dönüşüm ne demek?",
+      "a": "Afet riski taşıyan binaların ve alanların 6306 sayılı Kanun'a göre yıkılıp güvenli biçimde yeniden yapılması demektir."
+    },
+    {
+      "q": "Kentsel dönüşüm neye göre belirlenir?",
+      "a": "Binanın yaşına göre değil, Bakanlıkça lisanslandırılmış kuruluşun yaptığı ve idarenin onayladığı riskli yapı tespitine göre."
+    },
+    {
+      "q": "Kentsel dönüşüm zorunlu mu?",
+      "a": "Bina riskli yapı olarak tespit edilip tespit kesinleşirse evet: maliklere yıkım için 90 günü geçmeyen süre verilir, sürede yıkılmayan bina idarece yıktırılır."
+    }
+  ],
+  "sources": [
+    {
+      "title": "6306 sayılı Afet Riski Altındaki Alanların Dönüştürülmesi Hakkında Kanun",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6306&MevzuatTur=1&MevzuatTertip=5",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "kind": "resmi"
+    }
+  ],
+  "review": {
+    "status": "yayinda",
+    "checked_on": "2026-12-25",
+    "checked_by": "Kanca İnşaat editörü",
+    "note": "Sitede daha önce mevzuat metniyle (mevzuat.gov.tr) karşılaştırılmış maddelerdeki tanım ve süreler esas alındı. Hukuki görüş değildir."
+  }
+}

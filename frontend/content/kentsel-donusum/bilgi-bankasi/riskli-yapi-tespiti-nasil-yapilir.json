@@ -4,7 +4,7 @@
   "category": "riskli-yapi",
   "order": 20,
   "summary": "Riskli yapı tespitini Bakanlıkça lisanslandırılmış kuruluşlar yapar. Tek bir malik başvurabilir; kuruluş binadan karot alır, donatıyı inceler ve raporu idareye sunar. Onaylanan tespit tapuya şerh edilir.",
-  "updated": "2026-12-18",
+  "updated": "2026-12-25",
   "tags": [
     "riskli yapı",
     "karot",
@@ -59,6 +59,10 @@
     {
       "q": "Kiracının izni gerekir mi?",
       "a": "Hayır. Ancak incelemede dairelere erişim gerekebildiği için kiracıları önceden bilgilendirmek süreci kolaylaştırır."
+    },
+    {
+      "q": "Riskli yapı tespit raporu nereden alınır?",
+      "a": "Bakanlıkça lisanslandırılmış kuruluşlardan. Malik tapu ve kimlik bilgileriyle doğrudan kuruluşa başvurur; kuruluş raporu onay için idareye sunar."
     }
   ],
   "sources": [
@@ -83,7 +87,7 @@
   ],
   "review": {
     "status": "yayinda",
-    "checked_on": "2026-12-18",
+    "checked_on": "2026-12-25",
     "checked_by": "Kanca İnşaat editörü",
     "note": "Sitenin hukukçu kontrolünden geçmiş süreç ve SSS metinlerine dayanır (10.12.2026)."
   }

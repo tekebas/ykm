@@ -4,7 +4,7 @@
   "category": "tahliye",
   "order": 50,
   "summary": "Riskli yapının yıktırılması için maliklere 90 günü geçmemek üzere süre verilir. Sürede yıkım yapılmazsa bina idarece tahliye edilir ve yıktırılır; masraf maliklerden alınır. Yıkım ruhsatı, bina boşaltılıp abonelikler kapatıldıktan sonra 6 iş günü içinde verilir.",
-  "updated": "2026-12-18",
+  "updated": "2026-12-25",
   "tags": [
     "tahliye",
     "yıkım",
@@ -56,6 +56,10 @@
     {
       "q": "Yıkım masrafını kim öder?",
       "a": "Malikler. Kat karşılığı sözleşmelerde yıkımı genellikle müteahhit üstlenir; sözleşmede yazmalıdır."
+    },
+    {
+      "q": "Riskli yapıda tahliye süresi ne kadar?",
+      "a": "Maliklere binayı tahliye edip yıktırmaları için 90 günü geçmeyen bir süre verilir. Sürede yıkılmayan bina idarece tahliye edilir ve yıktırılır."
     }
   ],
   "sources": [
@@ -81,7 +85,7 @@
   ],
   "review": {
     "status": "yayinda",
-    "checked_on": "2026-12-18",
+    "checked_on": "2026-12-25",
     "checked_by": "Kanca İnşaat editörü",
     "note": "Sitenin hukukçu kontrolünden geçmiş süreç ve SSS metinlerine dayanır (10.12.2026)."
   }

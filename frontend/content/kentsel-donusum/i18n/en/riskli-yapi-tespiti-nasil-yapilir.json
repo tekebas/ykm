@@ -56,6 +56,10 @@
     {
       "q": "Is the tenant's permission needed?",
       "a": "No. However, since access to the flats may be needed during the inspection, informing tenants in advance makes the process easier."
+    },
+    {
+      "q": "Where do you get a risky building assessment report?",
+      "a": "From institutions licensed by the Ministry. The owner applies directly to the institution with their title deed and identity details; the institution submits the report to the administration for approval."
     }
   ],
   "sources": [

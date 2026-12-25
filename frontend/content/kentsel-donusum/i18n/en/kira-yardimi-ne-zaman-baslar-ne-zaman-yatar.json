@@ -73,6 +73,10 @@
     {
       "q": "How soon after approval is rent assistance paid?",
       "a": "The Guide gives no time limit for the first payment after approval. For payments to start, the building must have been demolished, the demolition entered in the system and any missing documents completed."
+    },
+    {
+      "q": "How do you check the status of rent assistance?",
+      "a": "Your application is given a registration date and number. With this number you can ask the district municipality where you applied about the status of the application and the payment."
     }
   ],
   "sources": [
