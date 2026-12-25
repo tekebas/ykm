@@ -6,11 +6,10 @@ import { makeT } from "@/i18n/translate";
 import { emptyOnError, getSiteInfo, listAllPages, listLlmsFull, type IndexedPage, type LlmsFullPage } from "@/lib/cms";
 import { entryMarkdown, kbEntries, kbPath } from "@/lib/kb";
 import { apartmentSpec } from "@/lib/kb/apartment-spec";
-import { absolutizeLinks, joinLines, llmsHeader } from "@/lib/llms";
-import { MEETING_FILM, meetingLead, meetingTranscript } from "@/lib/meeting";
+import { joinLines, llmsHeader } from "@/lib/llms";
+import { MEETING_FILM } from "@/lib/meeting";
+import { isoDay, localizeMdLinks, meetingMarkdown, specMarkdown } from "@/lib/page-md";
 import { absoluteUrl } from "@/lib/site";
-
-const date = (d: string | null) => (d ? d.slice(0, 10) : null);
 
 /**
  * Sitenin tüm görünen metni tek Markdown dosyasında: /llms-full.txt ve sitedeki yapay zekâ asistanının bilgi kaynağı.
@@ -26,8 +25,7 @@ export async function buildLlmsFull(lang: Lang = DEFAULT_LANG): Promise<string> 
     getLocalizer(lang),
   ]);
   const spec = apartmentSpec(lang);
-  // Site içi göreli bağlantılar önce dile, sonra mutlak adrese çevrilir
-  const links = (md: string) => absolutizeLinks(md.replace(/\]\((\/[^)\s]*)\)/g, (_, p: string) => `](${L(p)})`));
+  const links = (md: string) => localizeMdLinks(md, L);
   const sections = pages.flatMap((p) => [
     "",
     "---",
@@ -35,7 +33,7 @@ export async function buildLlmsFull(lang: Lang = DEFAULT_LANG): Promise<string> 
     `# ${p.title}`,
     "",
     `${t("Kaynak:")} ${absoluteUrl(p.path)}`,
-    date(p.lastmod) ? `${t("Son güncelleme:")} ${date(p.lastmod)}` : "",
+    isoDay(p.lastmod) ? `${t("Son güncelleme:")} ${isoDay(p.lastmod)}` : "",
     "",
     // Backend blok başlıklarını ## ve altından yazar; sayfa başlığı # olarak kalır
     p.markdown ? links(p.markdown) : p.description,
@@ -60,8 +58,7 @@ export async function buildLlmsFull(lang: Lang = DEFAULT_LANG): Promise<string> 
     `${t("Kaynak:")} ${absoluteUrl(L("/kentsel-donusum/daire-yapilari/"))}`,
     `${t("Son güncelleme:")} ${spec.updated}`,
     "",
-    spec.intro,
-    ...spec.groups.flatMap((g) => ["", `## ${g.title}`, "", ...g.rows.map(([k, v]) => `- **${k}:** ${v}`), ...(g.note ? ["", g.note] : [])]),
+    ...specMarkdown(spec),
   ];
   const meetingMd = [
     "",
@@ -71,9 +68,7 @@ export async function buildLlmsFull(lang: Lang = DEFAULT_LANG): Promise<string> 
     "",
     `${t("Kaynak:")} ${absoluteUrl(L(MEETING_FILM.page))}#${MEETING_FILM.anchor}`,
     "",
-    meetingLead(t),
-    "",
-    `**${t("Filmdeki konuşmalar:")}** ${meetingTranscript(t)}`,
+    ...meetingMarkdown(t),
   ];
   return joinLines([...llmsHeader(site, index, lang, L), ...sections, ...kb, ...specMd, ...meetingMd]);
 }

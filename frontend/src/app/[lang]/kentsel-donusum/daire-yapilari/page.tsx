@@ -17,7 +17,7 @@ const DESCRIPTION =
 
 export async function generateMetadata(): Promise<Metadata> {
   const [lang, t, L] = await Promise.all([getLang(), getT(), getLocalizer()]);
-  return staticMetadata(await getSiteInfo(lang), { title: t(TITLE), description: t(DESCRIPTION), path: L(PATH), lang, alternates: await getAlternates(PATH) });
+  return staticMetadata(await getSiteInfo(lang), { title: t(TITLE), description: t(DESCRIPTION), path: L(PATH), markdown: true, lang, alternates: await getAlternates(PATH) });
 }
 
 export default async function Page() {

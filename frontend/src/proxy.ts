@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 
 import { DEFAULT_LANG, internalStaticPath, publicStaticPath, splitLang } from "@/i18n/config";
+import { fromMdPath, hasMarkdown, prefersMarkdown } from "@/lib/md-path";
 
 /**
  * Dil yönlendirmesi. Tüm sayfa rotaları `app/[lang]/` altındadır:
@@ -9,9 +10,18 @@ import { DEFAULT_LANG, internalStaticPath, publicStaticPath, splitLang } from "@
  *   /en/urban-transformation/knowledge-base/  → (iç) /en/kentsel-donusum/bilgi-bankasi/  kod sayfası
  *   /tr/...                                   → 308 /...                  tek adres (kopya içerik yok)
  *   /en/kentsel-donusum/bilgi-bankasi/        → 308 /en/urban-transformation/knowledge-base/
+ * Sayfaların Markdown sürümü (app/md):
+ *   /hakkimizda.md                            → (iç) /md/tr/hakkimizda/  kopya sayılmasın diye noindex
+ *   /hakkimizda/ + Accept: text/markdown      → (iç) aynı; adres değişmez (HTML yanıtlarının Vary'si nginx'te)
  */
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  const mdOf = fromMdPath(pathname);
+  if (mdOf) {
+    if (!hasMarkdown(mdOf)) return new NextResponse(null, { status: 404 });
+    return rewriteToMarkdown(request, mdOf, { "X-Robots-Tag": "noindex" });
+  }
 
   if (pathname === `/${DEFAULT_LANG}` || pathname.startsWith(`/${DEFAULT_LANG}/`)) {
     const url = request.nextUrl.clone();
@@ -20,6 +30,9 @@ export function proxy(request: NextRequest) {
   }
 
   const { lang, rest } = splitLang(pathname);
+  if (hasMarkdown(pathname) && prefersMarkdown(request.headers.get("accept"))) {
+    return rewriteToMarkdown(request, pathname, { Vary: "Accept" });
+  }
   if (lang === DEFAULT_LANG) {
     const url = request.nextUrl.clone();
     url.pathname = `/${DEFAULT_LANG}${pathname}`;
@@ -43,6 +56,14 @@ export function proxy(request: NextRequest) {
     return NextResponse.rewrite(url);
   }
   return NextResponse.next();
+}
+
+function rewriteToMarkdown(request: NextRequest, page: string, headers: Record<string, string>) {
+  const { lang, rest } = splitLang(page);
+  const url = request.nextUrl.clone();
+  url.pathname = `/md/${lang}${rest}`;
+  url.search = "";
+  return NextResponse.rewrite(url, { headers });
 }
 
 export const config = {

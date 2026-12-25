@@ -837,6 +837,7 @@ const messages: Messages = {
   "Videolar": "Videos",
   "Filmdeki konuşmalar:": "What is said in the film:",
   "Kanca İnşaat'ın kat malikleriyle yaptığı toplantıdan {n} saniyelik film; konuşma dili Türkçe. Konuşulanlar: 1992'den beri süren inşaat işi, malzeme ve markaların yazılı olduğu teknik şartname, bütün dairelerde aynı kalite, teminat, maliklerin belirlediği heyetin aylık denetimi ve kararın maliklere ait olması.": "A {n}-second film from a meeting Kanca İnşaat held with apartment owners; spoken in Turkish. Topics: construction work since 1992, the technical specification listing materials and brands in writing, the same quality in every apartment, security for the owners, monthly inspection by the committee the owners appoint, and the decision resting with the owners.",
+  "İçerik sayfalarının Markdown sürümü vardır: adresin sonundaki / yerine .md yazın (ör. {example}). Kaynak gösterirken web sayfasının adresini kullanın.": "Content pages have a Markdown version: replace the final / of the address with .md (e.g. {example}). When citing, use the address of the web page.",
 };
 
 export default messages;
