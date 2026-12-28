@@ -190,6 +190,10 @@
     {
       "q": "Will I make payments in the first year?",
       "a": "No, the first 12 months are payment-free; instalments start at the end of this period."
+    },
+    {
+      "q": "What is the repayment plan for the 3 million TL loan?",
+      "a": "No payment is made in the first 12 months. After that, equal instalments are paid over at most 180 months at 0.69% interest per month; for 3,000,000 TL the instalment is about 29,157 TL. There is no penalty for early repayment."
     }
   ],
   "sources": [

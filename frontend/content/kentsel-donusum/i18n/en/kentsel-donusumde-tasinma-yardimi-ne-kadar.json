@@ -87,6 +87,10 @@
     {
       "q": "Is moving support paid by the municipality?",
       "a": "No. The 125,000 TL vacating support is paid from the Ministry's Yarısı Bizden campaign; the district municipality is the office that takes the application."
+    },
+    {
+      "q": "How do I check the status of the moving payment?",
+      "a": "Applications for the campaign are not made through e-Devlet. Follow the status of your payment with the district municipality where you applied."
     }
   ],
   "sources": [

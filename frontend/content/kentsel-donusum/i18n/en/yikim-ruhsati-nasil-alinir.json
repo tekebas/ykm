@@ -79,6 +79,10 @@
     {
       "q": "Where is the demolition permit obtained?",
       "a": "In Istanbul, from the district municipality where the building is located."
+    },
+    {
+      "q": "Which documents are required for a demolition permit?",
+      "a": "A document showing that the building has been evacuated, and documents from the relevant institutions showing that electricity, water and natural gas services have been closed. If these documents are not available, it is also sufficient for the authority to determine and record in a report that the building has been evacuated and the services closed."
     }
   ],
   "sources": [

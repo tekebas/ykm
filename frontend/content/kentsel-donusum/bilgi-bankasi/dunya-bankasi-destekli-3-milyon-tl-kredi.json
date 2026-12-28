@@ -4,7 +4,7 @@
   "category": "kredi-destek",
   "order": 71,
   "summary": "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı, Dünya Bankası finansmanıyla riskli yapı maliklerine bağımsız bölüm başına 3 milyon TL'ye kadar kredi veriyor: aylık %0,69 faiz, ilk 12 ay ödemesiz, 180 aya kadar vade.",
-  "updated": "2026-12-18",
+  "updated": "2026-12-28",
   "tags": [
     "3 milyon TL",
     "Dünya Bankası",
@@ -193,6 +193,10 @@
     {
       "q": "İlk yıl ödeme yapacak mıyım?",
       "a": "Hayır, ilk 12 ay ödemesizdir; taksitler bu dönemin sonunda başlar."
+    },
+    {
+      "q": "3 milyon TL'lik kredinin ödeme planı nasıl?",
+      "a": "İlk 12 ay ödeme yapılmaz. Ardından en çok 180 ay vadeyle, aylık %0,69 faizle eşit taksit ödenir; 3.000.000 TL için taksit yaklaşık 29.157 TL'dir. Erken kapamada ceza alınmaz."
     }
   ],
   "sources": [

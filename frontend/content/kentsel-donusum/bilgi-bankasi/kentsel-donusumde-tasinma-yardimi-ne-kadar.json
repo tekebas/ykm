@@ -4,7 +4,7 @@
   "category": "kredi-destek",
   "order": 73,
   "summary": "Yarısı Bizden kampanyasında İstanbul'daki riskli konut ve iş yerleri için 125.000 TL tahliye ve taşınma desteği tek seferde ödenir. Bakanlığın açıklamasına göre dairede veya iş yerinde kiracı oturuyorsa destek kiracıya, oturmuyorsa ev sahibine ödenir.",
-  "updated": "2026-12-25",
+  "updated": "2026-12-28",
   "tags": [
     "taşınma yardımı",
     "125 bin TL",
@@ -90,6 +90,10 @@
     {
       "q": "Taşınma yardımını belediye mi veriyor?",
       "a": "Hayır. 125.000 TL'lik tahliye desteği Bakanlığın Yarısı Bizden kampanyasından ödenir; ilçe belediyesi başvuruyu alan kurumdur."
+    },
+    {
+      "q": "Taşınma parası nasıl sorgulanır?",
+      "a": "Kampanyaya e-Devlet'ten başvurulmaz. Ödemenizin durumunu başvuruyu yaptığınız ilçe belediyesinden takip edin."
     }
   ],
   "sources": [

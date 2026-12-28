@@ -4,7 +4,7 @@
   "category": "surec",
   "order": 10,
   "summary": "Kentsel dönüşüm, riskli yapı tespitiyle başlar; malikler arsa payı çoğunluğuyla karar alır, ardından sözleşme, tahliye ve yıkım, ruhsat, inşaat ve iskân gelir. Her adımda kimin ne yaptığı ve yasal süreler aşağıda.",
-  "updated": "2026-12-25",
+  "updated": "2026-12-28",
   "tags": [
     "süreç",
     "6306",
@@ -84,6 +84,10 @@
     {
       "q": "Kentsel dönüşüm nasıl başlar?",
       "a": "Maliklerden birinin Bakanlıkça lisanslandırılmış bir kuruluşa riskli yapı tespiti yaptırmasıyla başlar. Bunun için diğer maliklerin izni gerekmez."
+    },
+    {
+      "q": "Kentsel dönüşüm başvurusu nasıl yapılır?",
+      "a": "Tek bir başvuru yoktur. Önce maliklerden biri Bakanlıkça lisanslandırılmış bir kuruluşa riskli yapı tespiti yaptırır. İstanbul'da yıkım ruhsatı, yapı ruhsatı ve kira yardımı için binanın bulunduğu ilçe belediyesine başvurulur. Ayrıntı: [İstanbul'da nereye başvurulur?](/kentsel-donusum/bilgi-bankasi/istanbulda-kentsel-donusum-icin-nereye-basvurulur/)"
     }
   ],
   "sources": [

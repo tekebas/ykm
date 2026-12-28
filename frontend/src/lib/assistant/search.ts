@@ -6,6 +6,8 @@ import { makeT } from "@/i18n/translate";
 import { emptyOnError, getSiteInfo, listAllPages, type IndexedPage } from "@/lib/cms";
 import { KEY_FACTS, SERVICES } from "@/lib/geo";
 import { kbEntries, kbPath } from "@/lib/kb";
+import { districtQuestions } from "@/lib/kb/district";
+import { MESSAGES } from "@/i18n/translate";
 import { displayPhone } from "@/lib/site";
 
 /**
@@ -26,6 +28,8 @@ type Doc = {
   titleMatch: string;
   match: string;
   boost?: number;
+  /** Yalnız soruda bu köklerden biri geçiyorsa aday olur (ilçe adıyla sorulan sorular) */
+  only?: string[];
 };
 
 /* ---------- Türkçe metin işleme ---------- */
@@ -33,7 +37,7 @@ type Doc = {
 const FOLD: Record<string, string> = { ç: "c", ğ: "g", ı: "i", ö: "o", ş: "s", ü: "u", â: "a", î: "i", û: "u" };
 
 const STOP = new Set(
-  "ve veya ile ya de da ki mi mu bir bu su o icin gibi acaba ben biz siz sen bana bize size benim bizim sizin ama fakat lutfen merhaba selam rica ederim tesekkurler var yok olur olursa olacak olacagim nedir neler nelerdir nasil hangi yapilir yaparim yapmaliyim yapabilirim etmeliyim gerekir gerekiyor lazim istiyorum".split(" "),
+  "ve veya ile ya de da ki mi mu bir bu su o icin gibi acaba ben biz siz sen bana bize size benim bizim sizin ama fakat lutfen merhaba selam rica ederim tesekkurler yok olur olursa olacak olacagim nedir neler nelerdir nasil hangi yapilir yaparim yapmaliyim yapabilirim etmeliyim gerekir gerekiyor lazim istiyorum edilir edilebilir".split(" "),
 );
 
 /** Ziyaretçinin gündelik kelimesi → sitedeki terim (sorguya eklenir). */
@@ -53,6 +57,7 @@ const SYNONYMS: Record<string, string> = {
   sure: "surer",
   sozle: "sozlesme",
   kredi: "kredi destek",
+  durdu: "iptal",
 };
 
 const STOP_EN = new Set(
@@ -77,7 +82,7 @@ const foldAr = (s: string) =>
 function stems(text: string, lang: Lang = DEFAULT_LANG): string[] {
   const base = text.replace(/\[([^\]]*)\]\([^)]*\)/g, "$1");
   if (lang === "ar") {
-    return foldAr(base)
+    return foldAr(base.toLowerCase())
       .replace(/[^\u0621-\u064A0-9a-zA-Z]+/g, " ")
       .split(" ")
       .map((w) => w.replace(/^(وال|بال|كال|فال|لل|ال)/, "").replace(/^[وف](?=...)/, ""))
@@ -112,7 +117,7 @@ const withSynonyms = (q: string[], lang: Lang) =>
 /* ---------- Dizin ---------- */
 
 type Field = { tf: Map<string, number>[]; len: number[]; avg: number };
-type Index = { lang: Lang; docs: Doc[]; title: Field; body: Field; df: Map<string, number>; vocab: string[]; contact: string; cta: string };
+type Index = { lang: Lang; docs: Doc[]; general: number; title: Field; body: Field; df: Map<string, number>; vocab: string[]; contact: string; cta: string };
 
 const cache = new Map<Lang, { index: Index; at: number }>();
 const TTL = 60 * 60 * 1000;
@@ -139,7 +144,7 @@ async function buildIndex(lang: Lang): Promise<Index> {
   const stem = (x: string) => stems(x, lang);
   const docs: Doc[] = [];
   const add = (d: Omit<Doc, "match" | "titleMatch"> & { keywords?: string }) =>
-    docs.push({ title: d.title, answer: d.answer, path: d.path, link: d.link, boost: d.boost, titleMatch: `${d.title} ${d.keywords ?? ""}`, match: `${d.title} ${d.keywords ?? ""} ${d.answer}` });
+    docs.push({ title: d.title, answer: d.answer, path: d.path, link: d.link, boost: d.boost, only: d.only, titleMatch: `${d.title} ${d.keywords ?? ""}`, match: `${d.title} ${d.keywords ?? ""} ${d.answer}` });
 
   // Bilgi bankası: madde özeti + her SSS sorusu ayrı yanıt
   for (const e of kbEntries(lang)) {
@@ -190,6 +195,26 @@ async function buildIndex(lang: Lang): Promise<Index> {
       link: t("Rehberi okuyun"),
       keywords: t("ilce rehber belediye basvuru"),
     });
+  }
+  // İlçe adıyla sorulan sorular (rehber sayfasındakilerle aynı metin). İlçe adı Türkçe sayfa başlığından alınır;
+  // bu yanıtlar yalnız soruda o ilçenin adı geçerse aday olur, genel soruların sırasını etkilemez. Ağırlıkları düşüktür:
+  // ilçe adı nadir bir kelime olduğu için, başlığı soruyla örtüşen genel yanıtın (ör. tutar sorusu) önüne geçmesin.
+  {
+    const trPages = lang === "tr" ? pages : await listAllPages("tr").catch(emptyOnError<IndexedPage>);
+    const nameOf = new Map<string, string>();
+    for (const p of trPages) {
+      const m = p.type === "DistrictGuidePage" && !p.noindex ? /^(.+?) Kentsel Dönüşüm Rehberi/.exec(p.title) : null;
+      if (m && p.translation_key) nameOf.set(p.translation_key, m[1]);
+    }
+    for (const p of pages) {
+      const name = p.type === "DistrictGuidePage" && !p.noindex && p.translation_key ? nameOf.get(p.translation_key) : undefined;
+      if (!name) continue;
+      const shown = lang === "ar" ? (MESSAGES.ar[name] ?? name) : name;
+      // Ziyaretçi adı Türkçe harfsiz de yazabilir ("Besiktas"): kök her iki yazımdan alınır
+      const ascii = name.toLocaleLowerCase("tr-TR").replace(/[çğıöşüâîû]/g, (c) => FOLD[c] ?? c);
+      const only = [...new Set([...stem(shown), ...stem(ascii)])];
+      for (const dq of districtQuestions(name, lang)) add({ title: dq.q, answer: dq.a, path: p.path, link: p.title, keywords: `${shown} ${ascii}`, only, boost: 0.7 });
+    }
   }
   const aboutPath = L("/hakkimizda/");
   const about = pages.find((p) => p.path === aboutPath);
@@ -270,8 +295,15 @@ async function buildIndex(lang: Lang): Promise<Index> {
   };
   const title = field(docs.map((d) => d.titleMatch));
   const body = field(docs.map((d) => d.match));
+  // Kelime sıklığı ilçe sorularını saymaz: 39 ilçede yinelenen aynı metin genel soruların ağırlığını bozmasın
   const df = new Map<string, number>();
-  for (const m of body.tf) for (const k of m.keys()) df.set(k, (df.get(k) ?? 0) + 1);
+  const vocab = new Set<string>();
+  body.tf.forEach((m, i) => {
+    for (const k of m.keys()) {
+      vocab.add(k);
+      if (!docs[i].only) df.set(k, (df.get(k) ?? 0) + 1);
+    }
+  });
   // Her yanıtın sonunda: ziyaretçiyi ekibe yönlendiren kısa çağrı (telefon, WhatsApp, ön analiz)
   const reach = [
     o.phone ? t("[{phone}](tel:{tel}) numarasından arayın", { phone: displayPhone(o.phone), tel: o.phone }) : "",
@@ -281,7 +313,7 @@ async function buildIndex(lang: Lang): Promise<Index> {
     `**${t("Binanıza özel net yanıt için ekibimizle görüşün.")}**`,
     [...reach, `[${t("ücretsiz ön analiz isteyin")}](${L("/teklif-al/")})`].join(", ").replace(/^\[(.)/, (_, c: string) => `[${c.toLocaleUpperCase(lang)}`) + ".",
   ].join(" ");
-  return { lang, docs, title, body, df, vocab: [...df.keys()], contact, cta };
+  return { lang, docs, general: docs.filter((d) => !d.only).length, title, body, df, vocab: [...vocab], contact, cta };
 }
 
 /** Bilgi bankası metnindeki site içi bağlantılar (`[metin](/yol/)`) dile çevrilir. */
@@ -304,7 +336,7 @@ type Hit = { doc: Doc; score: number; coverage: number };
 
 /** Sözlükte birebir yoksa kökü (ilk 3-4 harfi) aynı kelimeler, düşük ağırlıkla (Türkçe ek farkı: seçilir / seçerken). */
 function expand(ix: Index, t: string): { term: string; w: number }[] {
-  if (ix.df.has(t)) return [{ term: t, w: 1 }];
+  if (ix.vocab.includes(t)) return [{ term: t, w: 1 }];
   if (t.length < 4) return [];
   const p4 = t.slice(0, 4);
   const four = ix.vocab.filter((v) => v.startsWith(p4)).map((term) => ({ term, w: 0.7 }));
@@ -316,9 +348,10 @@ function expand(ix: Index, t: string): { term: string; w: number }[] {
 const bm25 = (f: number, len: number, avg: number) => (f * (K1 + 1)) / (f + K1 * (1 - B + (B * len) / avg));
 
 function search(ix: Index, query: string): Hit[] {
-  const q = withSynonyms([...new Set(stems(query, ix.lang))], ix.lang);
+  const raw = [...new Set(stems(query, ix.lang))];
+  const q = withSynonyms(raw, ix.lang);
   if (!q.length) return [];
-  const N = ix.docs.length;
+  const N = ix.general;
   const idf = (t: string) => Math.log(1 + (N - (ix.df.get(t) ?? 0) + 0.5) / ((ix.df.get(t) ?? 0) + 0.5));
   const terms = q.map((t) => ({ t, forms: expand(ix, t) }));
   // Sitede hiç geçmeyen kelime de kapsamı düşürür ("futbol"), ağırlığı nadir bir kelime kadar
@@ -326,6 +359,7 @@ function search(ix: Index, query: string): Hit[] {
   const totalIdf = terms.reduce((a, x) => a + qIdf(x), 0);
   return ix.docs
     .map((doc, i) => {
+      if (doc.only && !doc.only.some((t) => q.includes(t))) return { doc, score: 0, coverage: 0 };
       let score = 0;
       let matched = 0;
       for (const x of terms) {
@@ -343,11 +377,13 @@ function search(ix: Index, query: string): Hit[] {
         }
       }
       // Soru, yanıtın başlığıyla neredeyse aynıysa (ör. öneri soruları) o yanıt öne geçer
-      const titleTerms = new Set(stems(doc.title, ix.lang));
+      const titleTerms = new Set(stems(doc.title.split(/[,،]/)[0], ix.lang));
       // Başlık, soruda geçmeyen bir yıla aitse ("2027 kira yardımı…") genel sorunun ilk yanıtı olmaz
       const otherYear = [...titleTerms].some((t) => /^20\d\d$/.test(t) && !q.includes(t));
       const same = !otherYear && titleTerms.size > 0 && q.filter((t) => titleTerms.has(t)).length >= Math.max(2, titleTerms.size - 1);
-      return { doc, score: score * (doc.boost ?? 1) * (same ? 1.5 : otherYear ? 0.6 : 1), coverage: totalIdf ? matched / totalIdf : 0 };
+      // Başlığın bütün kelimeleri ziyaretçinin kendi yazdıklarında varsa (eş anlamlılar sayılmaz) en öne geçer
+      const exact = same && [...titleTerms].every((t) => raw.includes(t));
+      return { doc, score: score * (doc.boost ?? 1) * (exact ? 2 : same ? 1.5 : otherYear ? 0.6 : 1), coverage: totalIdf ? matched / totalIdf : 0 };
     })
     .filter((h) => h.score > 0)
     .sort((a, b) => b.score - a.score);
