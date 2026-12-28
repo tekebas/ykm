@@ -4,7 +4,7 @@
   "category": "tahliye",
   "order": 53,
   "summary": "Riskli yapıda yıkım ruhsatı, maliklerden birinin veya vekilinin başvurusuyla, diğer maliklerin onayı aranmadan altı iş günü içinde düzenlenir. Başvuruda binanın tahliye edildiğini ve elektrik, su, doğal gaz hizmetlerinin kapatıldığını gösteren belgeler istenir.",
-  "updated": "2026-12-18",
+  "updated": "2026-12-28",
   "tags": [
     "yıkım ruhsatı",
     "yıkım",
@@ -82,6 +82,10 @@
     {
       "q": "Yıkım ruhsatı nereden alınır?",
       "a": "İstanbul'da binanın bulunduğu ilçe belediyesinden."
+    },
+    {
+      "q": "Yıkım ruhsatı için gerekli evraklar nelerdir?",
+      "a": "Binanın tahliye edildiğine dair belge ile elektrik, su ve doğal gaz hizmetlerinin kapatıldığına dair ilgili kurumlardan alınmış belgeler istenir. Bu belgeler yoksa, tahliyenin ve hizmetlerin kapatıldığının idarece tespit edilip tutanağa bağlanması da yeterlidir."
     }
   ],
   "sources": [
