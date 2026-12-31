@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 
 import { DEFAULT_LANG, internalStaticPath, publicStaticPath, splitLang } from "@/i18n/config";
 import { fromMdPath, hasMarkdown, prefersMarkdown } from "@/lib/md-path";
+import { pageExists } from "@/lib/page-exists";
 
 /**
  * Dil yönlendirmesi. Tüm sayfa rotaları `app/[lang]/` altındadır:
@@ -13,8 +14,9 @@ import { fromMdPath, hasMarkdown, prefersMarkdown } from "@/lib/md-path";
  * Sayfaların Markdown sürümü (app/md):
  *   /hakkimizda.md                            → (iç) /md/tr/hakkimizda/  kopya sayılmasın diye noindex
  *   /hakkimizda/ + Accept: text/markdown      → (iç) aynı; adres değişmez (HTML yanıtlarının Vary'si nginx'te)
+ * Olmayan adres                               → 404 + (iç) /<dil>/sayfa-yok/  gövdesi sunucuda üretilir, botlar da okur
  */
-export function proxy(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   const mdOf = fromMdPath(pathname);
@@ -33,6 +35,14 @@ export function proxy(request: NextRequest) {
   if (hasMarkdown(pathname) && prefersMarkdown(request.headers.get("accept"))) {
     return rewriteToMarkdown(request, pathname, { Vary: "Accept" });
   }
+  // Kod rotasının Türkçe yolu /en/ altında yazılmışsa önce aşağıdaki kalıcı yönlendirme çalışır
+  const publicPath = lang === DEFAULT_LANG ? null : publicStaticPath(rest);
+  if (!publicPath && !(await pageExists(pathname))) {
+    const url = request.nextUrl.clone();
+    url.pathname = `/${lang}/sayfa-yok/`;
+    url.search = "";
+    return NextResponse.rewrite(url, { status: 404 });
+  }
   if (lang === DEFAULT_LANG) {
     const url = request.nextUrl.clone();
     url.pathname = `/${DEFAULT_LANG}${pathname}`;
@@ -40,7 +50,6 @@ export function proxy(request: NextRequest) {
   }
 
   // Çeviri adresinde iç (Türkçe) kod rotası yazılmışsa İngilizce adrese kalıcı yönlendir
-  const publicPath = publicStaticPath(rest);
   if (publicPath) {
     const url = request.nextUrl.clone();
     url.pathname = `/${lang}${publicPath}`;

@@ -62,6 +62,10 @@ Bu dosyadaki kurallar her oturumda geçerlidir. Bir kural değişecekse önce bu
 - Her içerik sayfası `.md` adresinde de yayınlanır; metin HTML ile aynı kaynaktan üretilir (`frontend/src/lib/page-md.ts`), elle kopya tutulmaz. Yeni kod sayfası eklenince oraya da eklenir ya da `md-path.ts` içindeki `NO_MARKDOWN` listesine yazılır.
 - Bota özel içerik sunulmaz (User-Agent ayrımı yok); yalnız `Accept: text/markdown` ile istenince Markdown döner. `.md` adresleri `noindex`tir, sitemap'e girmez.
 
+## 8d. Olmayan adresler (404)
+- Olmayan adres proxy'de yakalanır ve 404 koduyla `app/[lang]/sayfa-yok` sayfasına yazılır (`frontend/src/lib/page-exists.ts`); böylece "Sayfa bulunamadı" metni sunucudan gelen HTML'de olur. Sayfa içindeki `notFound()` yalnız yedektir: Next.js onun gövdesini boş gönderir, botlar okuyamaz.
+- Yeni kod sayfası `STATIC_SEGMENTS`'e eklenmezse 404 döner.
+
 ## 9. Her değişiklikten sonra kontrol
 ```
 bash scripts/check-site.sh          # eski logo, kat karşılığı hesaplayıcısı, sabit renk, bilgi deposu
